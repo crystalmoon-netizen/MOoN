@@ -721,6 +721,41 @@ body.lang-en .crs-b.en{font-size:13.5px;color:var(--ink-2);}
 .dgx-canvas{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;cursor:crosshair;border-radius:12px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
 .dgx-legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--muted);}
 .dgx-legend span{display:inline-flex;align-items:center;gap:6px;}
+
+/* ---------- 도해도 확대 · 이동 · 전체화면 · 곡선 ---------- */
+.dgx-stage{position:relative;transition:box-shadow .16s ease;}
+.dgx-zoomtools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:2px 4px 8px;}
+.dgx-zoomtools .zlab{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dgx-zoomtools .tbtn{min-height:34px;font-size:12px;padding:0 11px;}
+.dgx-zoomtools .tbtn.zoom.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+.dgx-zoomtools .zclose{display:none;}
+.dgx-scroll{overflow:auto;-webkit-overflow-scrolling:touch;max-height:72vh;border-radius:12px;}
+.dgx-zoom{width:100%;transition:width .18s ease;}
+.dgx-stage.fs{position:fixed;inset:10px;z-index:1200;background:#FCFBF8;border:1px solid var(--line-2);border-radius:18px;padding:10px 12px 12px;box-shadow:0 24px 60px rgba(30,29,27,.28);display:flex;flex-direction:column;}
+.dgx-stage.fs .dgx-scroll{max-height:none;flex:1 1 auto;}
+.dgx-stage.fs .zclose{display:inline-flex;margin-left:auto;}
+body.dgx-fs-open{overflow:hidden;}
+.dgx-canvas.panning{cursor:grabbing;}
+.dgx-curve{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin-top:2px;padding:8px 12px;border:1px dashed #C9B99B;border-radius:10px;background:#FBF7F1;font-size:12.5px;color:#7A6642;width:100%;}
+.dgx-curve.on{display:flex;}
+.dgx-curve .tbtn{min-height:32px;font-size:12px;padding:0 12px;background:#fff;}
+.step-tag{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid #E4D8C6;border-radius:999px;padding:3px 9px;margin-left:auto;background:#FCF8F2;}
+.step-sec.designer .step-head{border-bottom-color:#C9B99B;}
+.hm-note b{color:var(--ink-2);font-weight:600;}
+body.lang-zh .chip.bi .ce,body.lang-ja .chip.bi .ce{font-size:13px;font-weight:500;opacity:.96;letter-spacing:0;}
+body.lang-zh .chip.bi .ck,body.lang-ja .chip.bi .ck{font-size:11px;opacity:.55;}
+body.lang-zh .ntc-body,body.lang-ja .ntc-body{font-size:12.5px;color:var(--muted);}
+body.lang-zh .ntc-body.en,body.lang-ja .ntc-body.en{font-size:14px;color:var(--ink-2);}
+body.lang-zh .crs-b,body.lang-ja .crs-b{font-size:12px;color:var(--muted);}
+body.lang-zh .crs-b.en,body.lang-ja .crs-b.en{font-size:13.5px;color:var(--ink-2);}
+body.lang-zh .crs-tag,body.lang-ja .crs-tag{font-size:12px;}
+body.lang-zh .crs-tag.en,body.lang-ja .crs-tag.en{font-size:13.5px;color:var(--ink-2);}
+.seg.seg-lang button{padding:0 12px;font-size:12.5px;}
+@media (max-width:900px){
+  .seg.seg-lang{flex-wrap:wrap;border-radius:14px;}
+  .seg.seg-lang button{min-height:32px;padding:0 11px;font-size:12.5px;}
+  .step-head .step-tag{margin-left:0;}
+}
 .ln{display:inline-block;width:18px;height:0;border-top:2px solid currentColor;}
 .ln.dashed{border-top-style:dashed;}
 .ln.curve{height:9px;border-top:0;border-bottom:2px solid currentColor;border-radius:0 0 60% 60%;}
@@ -1821,30 +1856,44 @@ window.HEAD_ANN = window.HEAD_ANN_SEX;
   function curlSVG(v){ return img('CURL_IMG', v, v + ' 컬 일러스트'); }
 
   /* ---------- cuticle stages ---------- */
+  /* ---------- cuticle stages — real strand + cuticle edges ---------- */
   function cuticleSVG(stage){
-    const g = '<g fill="none" stroke="' + INK + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">';
+    const line = '<g fill="none" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">';
+    const fine = '<g fill="none" stroke="#4A463F" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">';
+    const soft = '<g fill="none" stroke="#8C857B" stroke-width=".95" stroke-linecap="round">';
     if (stage === 'healthy'){
-      return '<svg viewBox="0 0 260 96" aria-hidden="true">' +
-        '<defs><pattern id="sc" width="15" height="13" patternUnits="userSpaceOnUse">' +
-        '<path d="M 0 6.5 L 7.5 0 L 15 6.5 L 7.5 13 Z" fill="none" stroke="#8C857B" stroke-width=".9"/></pattern></defs>' + g +
-        '<path d="M 16 24 H 212 C 240 24, 252 36, 252 48 C 252 60, 240 72, 212 72 H 16 C 7 72, 2 60, 2 48 C 2 36, 7 24, 16 24 Z"/>' +
-        '<rect x="20" y="27" width="188" height="42" fill="url(#sc)" stroke="none"/>' +
+      let sc = '';
+      for (let x = 58; x <= 240; x += 26){
+        const y = 61 + (x - 58) * 0.012, y2 = 92 - (x - 58) * 0.004;
+        sc += '<path d="M ' + x.toFixed(1) + ' ' + y.toFixed(1) + ' Q ' + (x + 9) + ' 76 ' + (x + 4).toFixed(1) + ' ' + y2.toFixed(1) + '"/>';
+      }
+      return '<svg viewBox="0 0 300 150" aria-hidden="true">' + line +
+        '<path d="M 22 82 C 34 72 46 66 64 63 C 110 58 200 62 244 72 C 258 75 268 78 274 82 C 268 87 258 90 244 92 C 200 97 110 96 64 92 C 46 90 34 88 22 82 Z"/>' +
+        '</g>' + fine + sc + '</g>' + soft +
+        '<path d="M 64 71 C 120 66 210 66 250 72"/><path d="M 66 84 C 130 88 200 87 244 83"/>' +
         '</g></svg>';
     }
     if (stage === 'damaged'){
-      return '<svg viewBox="0 0 260 96" aria-hidden="true">' + g +
-        '<path d="M 16 28 C 44 20, 66 32, 92 25 C 118 18, 140 32, 166 25 C 190 19, 214 31, 236 27 C 252 24, 258 38, 248 50 C 240 60, 224 58, 212 54 C 190 47, 172 62, 148 54 C 124 46, 106 62, 82 54 C 60 47, 40 58, 24 52 C 8 46, 4 34, 16 28 Z"/>' +
-        '<path d="M 58 23 C 52 8, 62 2, 72 12 M 124 18 C 118 4, 128 0, 138 9 M 190 23 C 184 8, 194 2, 204 12"/>' +
-        '<path d="M 104 58 C 100 71, 110 77, 118 67 M 172 56 C 168 69, 178 75, 186 65"/>' +
+      return '<svg viewBox="0 0 300 150" aria-hidden="true">' + line +
+        '<path d="M 24 80 C 46 64 78 76 104 66 C 130 56 152 74 178 64 C 204 54 232 70 254 72 C 272 74 280 84 268 90 C 250 98 224 86 198 94 C 172 102 148 88 120 94 C 92 100 56 98 34 92 C 22 88 18 84 24 80 Z"/>' +
+        '</g>' + fine +
+        '<path d="M 64 63 C 68 61 72 52 74 61 M 100 58 C 104 56 108 47 110 56 M 138 65 C 142 63 146 54 148 63 M 176 56 C 180 54 184 45 186 54 M 214 61 C 218 59 222 50 224 59 M 246 67 C 250 65 253 56 255 65"/>' +
+        '<path d="M 82 95 C 85 97 91 105 92 97 M 124 96 C 127 98 133 106 134 98 M 162 91 C 165 93 171 101 172 93 M 204 92 C 207 94 213 102 214 94"/>' +
+        '<path d="M 96 74 Q 104 80 99 86 M 152 74 Q 160 80 155 86 M 206 74 Q 214 80 209 86"/>' +
         '</g></svg>';
     }
-    return '<svg viewBox="0 0 260 96" aria-hidden="true">' + g +
-      '<path d="M 10 30 C 30 20, 54 36, 78 26 C 90 21, 96 28, 90 38 C 82 50, 58 52, 40 52 C 22 52, 10 44, 10 30 Z"/>' +
-      '<path d="M 104 22 C 126 12, 152 26, 174 20 C 186 16, 192 24, 184 34 C 174 46, 152 50, 132 50 C 112 50, 102 40, 104 22 Z"/>' +
-      '<path d="M 196 46 C 210 38, 234 42, 250 38"/>' +
-      '<path d="M 250 38 C 260 38, 261 46, 253 50 M 250 38 C 259 32, 265 34, 262 42"/>' +
-      '<path d="M 46 22 C 40 8, 50 2, 58 11 M 128 15 C 122 1, 132 -4, 140 6 M 216 30 C 210 16, 220 10, 228 19"/>' +
-      '<path d="M 62 50 C 58 64, 68 70, 76 60 M 148 48 C 144 64, 154 70, 162 60"/>' +
+    return '<svg viewBox="0 0 300 150" aria-hidden="true">' + line +
+      '<path d="M 22 78 C 44 64 72 74 96 68 C 112 64 124 72 130 78"/>' +
+      '<path d="M 22 90 C 48 100 74 90 96 92 C 110 94 120 90 128 84"/>' +
+      '<path d="M 22 78 C 18 84 18 88 22 90"/>' +
+      '<path d="M 126 80 C 160 76 190 66 224 60 C 244 56 262 58 278 66"/>' +
+      '<path d="M 128 84 C 164 86 196 84 226 78 C 248 74 264 76 280 82"/>' +
+      '<path d="M 130 82 C 168 96 208 98 244 92 C 260 90 270 92 278 96"/>' +
+      '</g>' + fine +
+      '<path d="M 84 54 C 96 48 110 52 114 60 M 150 48 C 162 42 176 46 180 54 M 210 44 C 222 38 236 42 240 50"/>' +
+      '<path d="M 96 104 C 110 112 124 108 128 100"/>' +
+      '<path d="M 126 78 C 122 80 122 86 128 86" stroke-width="2"/>' +
+      '<path d="M 96 88 C 100 84 106 84 108 88"/>' +
       '</g></svg>';
   }
 
@@ -1915,13 +1964,20 @@ window.HEAD_ANN = window.HEAD_ANN_SEX;
       const dashAttr = style === 'dashed'
         ? ' stroke-dasharray="' + (w * 3.4).toFixed(1) + ' ' + (w * 2.3).toFixed(1) + '"' : '';
       const head = st.ar ? arrowHead(pts[pts.length - 2], pts[pts.length - 1], w) : '';
-      if (head && style !== 'curve'){
+      if (head && style !== 'curve' && st.t !== 'curve'){
         return '<polyline points="' + ptsAttr(pts) + '" fill="none" stroke="' + col + '" stroke-width="' + w +
           '" stroke-linecap="round" stroke-linejoin="round"' + dashAttr + '/>' +
           '<path d="' + head + '" fill="none" stroke="' + col + '" stroke-width="' + w +
           '" stroke-linecap="round" stroke-linejoin="round"/>';
       }
-      const draw = (colour, width) => style === 'curve'
+      const arc = (st.t === 'curve' && pts.length >= 3)
+        ? 'M ' + (+pts[0][0]).toFixed(1) + ' ' + (+pts[0][1]).toFixed(1) + ' Q ' + (+pts[1][0]).toFixed(1) + ' ' +
+          (+pts[1][1]).toFixed(1) + ' ' + (+pts[2][0]).toFixed(1) + ' ' + (+pts[2][1]).toFixed(1)
+        : '';
+      const draw = (colour, width) => arc
+        ? '<path d="' + arc + '" fill="none" stroke="' + colour + '" stroke-width="' + width +
+          '" stroke-linecap="round" stroke-linejoin="round"' + dashAttr + '/>'
+        : style === 'curve'
         ? '<path d="' + curveD(pts) + '" fill="none" stroke="' + colour + '" stroke-width="' + width +
           '" stroke-linecap="round" stroke-linejoin="round"' + dashAttr + '/>'
         : '<polyline points="' + ptsAttr(pts) + '" fill="none" stroke="' + colour + '" stroke-width="' + width +
@@ -1954,20 +2010,89 @@ window.HEAD_ANN = window.HEAD_ANN_SEX;
      two  — 컷·펌 기본: 옆면 + 뒷면, 위아래 여백을 아주 크게
      five — 컷·펌 5면: 옆 · 탑 · 반대 옆 · 뒤 · 앞
      Strokes live in these coordinates. */
+  /* ---------- 도해도 밑그림 — 모발이 없는 두상 (헤어라인 점선 · 남녀 공용) ---------- */
+  const HVB_W = 400, HVB_H = 440;
+  function blankHead(view){
+    const L = 'fill="none" stroke="' + INK + '" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
+    const H = 'fill="none" stroke="#BCB09B" stroke-width="1.7" stroke-dasharray="7 5" stroke-linecap="round"';
+    const g = (d) => '<path d="' + d + '" ' + L + '/>';
+    const h = (d) => '<path d="' + d + '" ' + H + '/>';
+    if (view === 'back'){
+      return '<g>' +
+        g('M 78 322 C 110 306 140 298 150 286 C 150 272 150 260 152 250 C 128 230 114 196 114 152 C 114 86 150 44 200 44 C 250 44 286 86 286 152 C 286 196 272 230 248 250 C 250 260 250 272 250 286 C 260 298 290 306 322 322') +
+        g('M 114 152 C 102 150 96 164 98 180 C 100 194 108 202 114 200') +
+        g('M 286 152 C 298 150 304 164 302 180 C 300 194 292 202 286 200') +
+        h('M 126 168 C 136 216 162 252 200 252 C 238 252 264 216 274 168') +
+        '</g>';
+    }
+    if (view === 'top'){
+      return '<g>' +
+        g('M 200 64 C 260 64 318 126 318 216 C 318 302 262 354 200 354 C 138 354 82 302 82 216 C 82 126 140 64 200 64 Z') +
+        '<path d="M 200 64 L 184 34 L 200 44 L 216 34 Z" fill="' + INK + '" stroke="none"/>' +
+        g('M 200 44 L 200 64') +
+        g('M 82 214 C 70 212 66 226 70 240 C 74 252 82 254 86 248') +
+        g('M 318 214 C 330 212 334 226 330 240 C 326 252 318 254 314 248') +
+        h('M 116 156 C 140 124 260 124 284 156') +
+        h('M 284 156 C 302 196 298 268 270 306') +
+        h('M 116 156 C 98 196 102 268 130 306') +
+        '</g>';
+    }
+    if (view === 'front'){
+      return '<g>' +
+        g('M 200 50 C 148 50 118 92 116 152 C 114 208 138 262 172 286 C 184 294 216 294 228 286 C 262 262 286 208 284 152 C 282 92 252 50 200 50 Z') +
+        g('M 116 158 C 104 156 98 172 100 186 C 102 200 110 208 118 206') +
+        g('M 284 158 C 296 156 302 172 300 186 C 298 200 290 208 282 206') +
+        g('M 170 290 C 168 306 166 318 165 328') +
+        g('M 230 290 C 232 306 234 318 235 328') +
+        g('M 165 328 C 130 338 100 348 80 358') +
+        g('M 235 328 C 270 338 300 348 320 358') +
+        h('M 122 126 C 150 92 250 92 278 126') +
+        '</g>';
+    }
+    /* side — 채원님이 준 헤드시트처럼 얼굴선 · 귀 · 목만 있는 민머리 */
+    return '<g>' +
+      g('M 200 40 C 172 40 146 54 136 82 C 131 98 128 112 124 124 C 121 136 117 146 110 156 C 106 164 110 169 118 171 C 126 173 124 178 119 183 C 115 188 118 192 116 198 C 114 205 119 212 128 217 C 140 226 156 231 173 232 C 191 233 205 228 213 216 C 218 208 223 202 231 200 C 248 196 268 196 278 180 C 288 162 290 126 284 102 C 276 74 250 48 224 42 C 216 40 208 40 200 40 Z') +
+      g('M 173 232 C 183 238 195 240 205 238') +
+      g('M 212 150 C 226 142 239 152 239 169 C 239 187 228 202 215 205 C 209 206 205 201 208 195') +
+      g('M 220 158 C 228 156 231 163 230 171 C 229 181 223 190 216 192') +
+      g('M 201 240 C 198 260 195 280 194 298 C 173 310 133 322 96 334') +
+      g('M 251 234 C 257 254 263 274 265 294 C 287 306 322 318 352 330') +
+      h('M 174 54 C 164 70 172 84 176 104 C 180 130 186 166 196 190 C 199 198 202 204 203 210') +
+      h('M 210 216 C 224 226 246 238 258 252') +
+      '</g>';
+  }
+
+  /* 탑 · 미들 · 네이프 — 두상에서 오른쪽으로 펼친 삼각형 모발 패널 */
+  function hairPanels(){
+    const g = 'fill="none" stroke="#C6BFAF" stroke-width="1.5" stroke-linecap="round"';
+    const d = 'fill="none" stroke="#C6BFAF" stroke-width="1.2" stroke-dasharray="6 5"';
+    const band = (ax, ay, bx, by, apex, ko, en) => {
+      const mx = (ax + bx) / 2, my = (ay + by) / 2;
+      return '<path d="M ' + ax + ' ' + ay + ' Q ' + Math.round((ax + apex[0]) / 2) + ' ' + (ay - 14) + ' ' + apex[0] + ' ' + apex[1] + '" ' + g + '/>' +
+        '<path d="M ' + bx + ' ' + by + ' Q ' + Math.round((bx + apex[0]) / 2) + ' ' + (by + 10) + ' ' + apex[0] + ' ' + apex[1] + '" ' + g + '/>' +
+        '<path d="M ' + ax + ' ' + ay + ' L ' + bx + ' ' + by + '" ' + d + '/>' +
+        '<path d="M ' + (ax + 74) + ' ' + (ay - 2) + ' Q ' + (ax + 92) + ' ' + (my + 4) + ' ' + (bx + 74) + ' ' + (by + 2) + '" ' + d + '/>' +
+        '<text x="' + (ax + 104) + '" y="' + (my + 2) + '" font-size="19" fill="#8B857D" font-family="inherit" letter-spacing="-.01em">' + ko + '</text>' +
+        '<text x="' + (ax + 104) + '" y="' + (my + 24) + '" font-size="12" letter-spacing=".14em" fill="#B5AFA5" font-family="inherit">' + en + '</text>';
+    };
+    return band(284, 256, 302, 294, [1120, 402], '탑', 'TOP') +
+      band(298, 316, 316, 352, [1120, 428], '미들', 'MIDDLE') +
+      band(308, 378, 322, 412, [1120, 454], '네이프', 'NAPE');
+  }
+
   const LAYOUTS = {
     wide: { vbW: 1200, vbH: 780, cells: [
-      { v:'side', x:62, y:158, w:336, h:357 } ] },
+      { v:'side', x:56, y:176, w:280, h:308 } ] },
     two:  { vbW: 1240, vbH: 800, cells: [
-      { v:'side', x:150, y:190, w:330, h:351 },
-      { v:'back', x:760, y:190, w:330, h:351 } ] },
+      { v:'side', x:180, y:186, w:300, h:330 },
+      { v:'back', x:760, y:186, w:300, h:330 } ] },
     five: { vbW: 1100, vbH: 1040, cells: [
-      { v:'side',  x:60,  y:110, w:280, h:298 },
-      { v:'top',   x:410, y:110, w:280, h:298 },
-      { v:'right', x:760, y:110, w:280, h:298 },
-      { v:'back',  x:230, y:610, w:280, h:298 },
-      { v:'front', x:600, y:610, w:280, h:298 } ] }
+      { v:'side',  x:80,  y:120, w:250, h:275 },
+      { v:'top',   x:425, y:120, w:250, h:275 },
+      { v:'right', x:770, y:120, w:250, h:275 },
+      { v:'back',  x:250, y:600, w:250, h:275 },
+      { v:'front', x:600, y:600, w:250, h:275 } ] }
   };
-  const DIAG_IMG = { front:'SIDE_IMG', side:'HEAD_IMG', back:'BACK_IMG', right:'HEAD_IMG', top:'TOP_IMG' };
   const DIAG_LABEL = { front:'앞면', side:'옆면', back:'뒷면', right:'반대 옆면', top:'탑' };
   function layoutOf(mode){ return LAYOUTS[mode] || LAYOUTS.two; }
 
@@ -1975,7 +2100,7 @@ window.HEAD_ANN = window.HEAD_ANN_SEX;
     const g = 'stroke="#D2CBBE" stroke-width="1" stroke-dasharray="6 7" fill="none"';
     if (kind === 'length'){
       const c0 = L.cells[0];
-      const rows = [['턱선', c0.y + c0.h * 0.62], ['어깨선', c0.y + c0.h * 0.95], ['쇄골선', c0.y + c0.h * 1.18]];
+      const rows = [['턱선', c0.y + c0.h * 0.68], ['어깨선', c0.y + c0.h * 0.98], ['쇄골선', c0.y + c0.h * 1.22]];
       return rows.map(r => {
         const y = Math.round(r[1]);
         return '<line x1="46" y1="' + y + '" x2="' + (L.vbW - 46) + '" y2="' + y + '" ' + g + '/>' +
@@ -1994,72 +2119,548 @@ window.HEAD_ANN = window.HEAD_ANN_SEX;
     return '';
   }
 
-  function cellSVG(c, sex){
-    const src = (window[DIAG_IMG[c.v]] || {})[sex || 'f'];
-    if (!src) return '';
-    const label = '<text x="' + Math.round(c.x + c.w / 2) + '" y="' + Math.round(c.y + c.h + 27) +
+  function cellSVG(c){
+    const s = c.w / HVB_W;
+    const flip = c.v === 'right';
+    const art = blankHead(flip ? 'side' : c.v);
+    const label = '<text x="' + Math.round(c.x + c.w / 2) + '" y="' + Math.round(c.y + c.h + 26) +
       '" text-anchor="middle" font-size="14" letter-spacing=".16em" fill="#8B857D" font-family="inherit">' +
       (DIAG_LABEL[c.v] || '') + '</text>';
-    if (c.v === 'right'){
-      const cx = c.x + c.w / 2;
-      return '<g transform="translate(' + (2 * cx) + ',0) scale(-1,1)"><image href="' + src + '" x="' + c.x +
-        '" y="' + c.y + '" width="' + c.w + '" height="' + c.h + '"/></g>' + label;
-    }
-    return '<image href="' + src + '" x="' + c.x + '" y="' + c.y + '" width="' + c.w + '" height="' + c.h + '"/>' + label;
+    const tf = flip
+      ? 'translate(' + (c.x + c.w) + ',' + c.y + ') scale(' + (-s).toFixed(4) + ',' + s.toFixed(4) + ')'
+      : 'translate(' + c.x + ',' + c.y + ') scale(' + s.toFixed(4) + ')';
+    return '<g transform="' + tf + '">' + art + '</g>' + label;
   }
 
-  function diagramBase(mode, sex, guide){
+  function diagramBase(mode, sex, guide, panel){
     const L = layoutOf(mode);
+    const panelOn = (mode === 'wide') && panel !== false;
     return '<svg class="dgx-svg" viewBox="0 0 ' + L.vbW + ' ' + L.vbH + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
-      L.cells.map(c => cellSVG(c, sex)).join('') + (guide ? guideSVG(guide, L) : '') + '</svg>';
+      L.cells.map(cellSVG).join('') +
+      (panelOn ? hairPanels() : '') +
+      (guide && mode !== 'wide' ? guideSVG(guide, L) : '') + '</svg>';
   }
 
-  function diagramSVG(mode, strokes, sex, guide){
+  function diagramSVG(mode, strokes, sex, guide, panel){
     const L = layoutOf(mode);
+    const panelOn = (mode === 'wide') && panel !== false;
     return '<svg class="dgx-svg" viewBox="0 0 ' + L.vbW + ' ' + L.vbH + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
-      L.cells.map(c => cellSVG(c, sex)).join('') + (guide ? guideSVG(guide, L) : '') + strokeSVG(strokes) + '</svg>';
+      L.cells.map(cellSVG).join('') +
+      (panelOn ? hairPanels() : '') +
+      (guide && mode !== 'wide' ? guideSVG(guide, L) : '') + strokeSVG(strokes) + '</svg>';
   }
 
   window.ILLO = {faceSVG, headSVG, sideSVG, backSVG, curlSVG, cuticleSVG, scalpSVG, headMapSVG,
-    strokeSVG, diagramBase, diagramSVG, LAYOUTS, DIAG_IMG, DIAG_LABEL};
+    blankHead, hairPanels, strokeSVG, diagramBase, diagramSVG, LAYOUTS, DIAG_LABEL};
 })();
 
 </script>
 <script>
 window.SCALP = (function(){
+  /* ── 두피 · 헤드스파 — 한국어 원문을 기준으로 English · 中文(간체) · 日本語를 함께 둔다.
+        어떤 언어를 골라도 한국어 원문은 화면에 항상 같이 나온다. ── */
+  const M = {ko:'복수 선택 가능', en:'Multiple choice', zh:'可多选', ja:'複数選択可'};
+
   const SURVEY = [
-    {no:"01", ko:"현재 가장 신경 쓰이는 두피 고민은 무엇인가요?", en:"What are your main scalp concerns?", hint:"복수 선택 · Select all that apply", cols:3, opts:["탈모 · 빠지는 모발 증가", "모발이 가늘어짐", "유분 · 금방 기름짐", "비듬 · 각질", "가려움", "붉음 · 열감", "건조함 · 당김", "두피 냄새", "특별한 고민 없음"], optsEn:["Hair loss / Increased shedding", "Thinning hair", "Excess oiliness", "Dandruff / Flaking", "Itching", "Redness / Heat", "Dryness / Tightness", "Scalp odor", "No concerns"]},
-    {no:"02", ko:"평소 샴푸는 얼마나 자주 하시나요?", en:"How often do you shampoo?", cols:2, opts:["하루 2회 이상", "하루 1회", "2일에 1회", "그 이하"], optsEn:["Twice daily or more", "Once daily", "Every other day", "Less often"]},
-    {no:"03", ko:"샴푸 후 두피는 어떻게 말리시나요?", en:"How do you dry your scalp after shampooing?", cols:2, opts:["바로 완전히 건조", "대충 말림", "자연건조", "젖은 채 잠드는 경우 있음"], optsEn:["Dry completely right away", "Partially dry", "Air dry", "Sometimes sleep with wet hair"]},
-    {no:"04", ko:"최근 빠지는 모발이 늘었다고 느끼시나요?", en:"Have you noticed increased hair shedding recently?", cols:3, opts:["아니요", "조금", "많이"], optsEn:["No", "A little", "A lot"]},
-    {no:"05", ko:"최근 모발이 예전보다 가늘어졌다고 느끼시나요?", en:"Have you noticed your hair becoming finer recently?", cols:3, opts:["아니요", "조금", "많이"], optsEn:["No", "A little", "A lot"]},
-    {no:"06", ko:"두피에 자주 느껴지는 증상이 있나요?", en:"Do you frequently experience any scalp symptoms?", hint:"복수 선택 · Select all", cols:4, opts:["따가움", "가려움", "통증", "열감", "붉어짐", "뾰루지 · 염증", "딱지 · 상처", "없음"], optsEn:["Stinging", "Itching", "Pain", "Heat", "Redness", "Bumps / Inflammation", "Scabs / Wounds", "None"]},
-    {no:"07", ko:"최근 1개월 이내 받은 시술이 있나요?", en:"Have you had any treatments in the past month?", hint:"복수 선택 · Select all", cols:3, opts:["탈색", "염색", "펌 · 매직", "두피 시술 · 스케일링", "없음"], optsEn:["Bleaching", "Hair coloring", "Perm / Straightening", "Scalp treatment / Scaling", "None"]},
-    {no:"08", ko:"현재 두피에 상처 · 염증이 있거나 피부질환 치료 중이신가요?", en:"Do you have scalp wounds, inflammation, or ongoing skin treatment?", note:"관리 전 담당자에게 알려주세요. 필요 시 관리를 조정하거나 진행하지 않을 수 있습니다.", noteEn:"Please tell the stylist before your care. The treatment may be adjusted or postponed.", cols:2, opts:["예", "아니요"], optsEn:["Yes", "No"]},
-    {no:"09", ko:"평소 생활습관을 체크해 주세요.", en:"Please check your lifestyle habits.", hint:"복수 선택 · Select all", cols:3, opts:["수면 부족", "스트레스가 많은 편", "불규칙한 식사", "음주가 잦음", "흡연", "다이어트 · 식단 조절 중", "해당 없음"], optsEn:["Lack of sleep", "High stress", "Irregular meals", "Frequent alcohol use", "Smoking", "Dieting / Dietary changes", "None"]},
-    {no:"10", ko:"오늘 두피 케어에서 가장 원하는 부분은 무엇인가요?", en:"What would you most like from today’s scalp care?", cols:3, opts:["두피 딥클렌징", "유분 · 각질 관리", "두피 진정", "수분 · 보습", "모발 빠짐 상담", "두피 컨디션 유지", "진단 후 추천"], optsEn:["Deep scalp cleansing", "Oil / Flake care", "Scalp soothing", "Hydration / Moisture", "Hair shedding consultation", "Scalp maintenance", "Recommendation after assessment"]},
-    {no:"11", ko:"마사지 압력은 어느 정도를 원하시나요?", en:"What massage pressure do you prefer?", sec:"CARE PREFERENCES · 관리 선호도", cols:3, opts:["가볍게", "보통", "강하게"], optsEn:["Light", "Medium", "Firm"]},
-    {no:"12", ko:"관리 과정 촬영에 동의하시나요?", en:"Do you consent to filming the treatment?", cols:2, opts:["촬영 동의", "촬영 비동의"], optsEn:["I consent", "I do not consent"]},
-    {no:"13", ko:"두피케어 서브기기 사용 괜찮으신가요?", en:"Are you comfortable with the use of additional scalp-care devices?", cols:2, opts:["네", "아니요"], optsEn:["Yes", "No"]},
-    {no:"14", ko:"온열 아이필로우와 온도 없는 안대 사용을 원하시나요?", en:"Would you like a heated eye pillow or an unheated eye mask?", hint:"헤드스파 시 체크 · Head spa only", cols:3, opts:["온열 아이필로우 사용", "안대 사용", "모두 미사용"], optsEn:["Heated eye pillow", "Unheated eye mask", "Neither"]},
+    {no:'01',
+     ko:'현재 가장 신경 쓰이는 두피 고민은 무엇인가요?',
+     en:'What are your main scalp concerns?',
+     zh:'您目前最在意的头皮困扰是什么？',
+     ja:'現在、一番気になる頭皮のお悩みは何ですか？',
+     hint:M, cols:3, opts:[
+      {ko:'탈모 · 빠지는 모발 증가', en:'Hair loss / Increased shedding', zh:'脱发 · 掉发增多', ja:'脱毛・抜け毛の増加'},
+      {ko:'모발이 가늘어짐', en:'Thinning hair', zh:'头发变细', ja:'髪が細くなる'},
+      {ko:'유분 · 금방 기름짐', en:'Excess oiliness', zh:'出油 · 很快变油', ja:'皮脂・すぐ脂っぽくなる'},
+      {ko:'비듬 · 각질', en:'Dandruff / Flaking', zh:'头屑 · 角质', ja:'フケ・角質'},
+      {ko:'가려움', en:'Itching', zh:'瘙痒', ja:'かゆみ'},
+      {ko:'붉음 · 열감', en:'Redness / Heat', zh:'发红 · 发热', ja:'赤み・熱感'},
+      {ko:'건조함 · 당김', en:'Dryness / Tightness', zh:'干燥 · 紧绷', ja:'乾燥・つっぱり'},
+      {ko:'두피 냄새', en:'Scalp odor', zh:'头皮异味', ja:'頭皮のにおい'},
+      {ko:'특별한 고민 없음', en:'No concerns', zh:'没有特别困扰', ja:'特に気になる点はない'}]},
+
+    {no:'02',
+     ko:'평소 샴푸는 얼마나 자주 하시나요?',
+     en:'How often do you shampoo?',
+     zh:'平时多久洗一次头？',
+     ja:'普段シャンプーはどのくらいの頻度ですか？',
+     cols:2, opts:[
+      {ko:'하루 2회 이상', en:'Twice daily or more', zh:'每天2次以上', ja:'1日2回以上'},
+      {ko:'하루 1회', en:'Once daily', zh:'每天1次', ja:'1日1回'},
+      {ko:'2일에 1회', en:'Every other day', zh:'每2天1次', ja:'2日に1回'},
+      {ko:'그 이하', en:'Less often', zh:'更少', ja:'それ以下'}]},
+
+    {no:'03',
+     ko:'샴푸 후 두피는 어떻게 말리시나요?',
+     en:'How do you dry your scalp after shampooing?',
+     zh:'洗发后头皮是如何吹干的？',
+     ja:'シャンプー後、頭皮はどのように乾かしますか？',
+     cols:2, opts:[
+      {ko:'바로 두피모발 완전히 건조', en:'Dry scalp and hair completely right away', zh:'立即将头皮和头发完全吹干', ja:'すぐに頭皮と髪を完全に乾かす'},
+      {ko:'냉풍으로 두피건조', en:'Dry the scalp with cool air', zh:'用冷风吹干头皮', ja:'冷風で頭皮を乾かす'},
+      {ko:'대충 말림', en:'Rough dry', zh:'简单吹一下', ja:'ざっと乾かす'},
+      {ko:'자연건조', en:'Air dry', zh:'自然晾干', ja:'自然乾燥'},
+      {ko:'젖은 채 잠드는 경우 있음', en:'Sometimes sleep with wet hair', zh:'有时湿着头发睡觉', ja:'濡れたまま寝てしまうことがある'}]},
+
+    {no:'04',
+     ko:'최근 빠지는 모발이 늘었다고 느끼시나요?',
+     en:'Have you noticed increased hair shedding recently?',
+     zh:'最近是否感觉掉发增多？',
+     ja:'最近、抜け毛が増えたと感じますか？',
+     cols:3, opts:[
+      {ko:'아니요', en:'No', zh:'没有', ja:'いいえ'},
+      {ko:'조금', en:'A little', zh:'有一点', ja:'少し'},
+      {ko:'많이', en:'A lot', zh:'很多', ja:'かなり'}]},
+
+    {no:'05',
+     ko:'최근 모발이 예전보다 가늘어졌다고 느끼시나요?',
+     en:'Have you noticed your hair becoming finer recently?',
+     zh:'最近是否感觉头发比以前变细？',
+     ja:'最近、髪が以前より細くなったと感じますか？',
+     cols:3, opts:[
+      {ko:'아니요', en:'No', zh:'没有', ja:'いいえ'},
+      {ko:'조금', en:'A little', zh:'有一点', ja:'少し'},
+      {ko:'많이', en:'A lot', zh:'很多', ja:'かなり'}]},
+
+    {no:'06',
+     ko:'두피에 자주 느껴지는 증상이 있나요?',
+     en:'Do you frequently experience any scalp symptoms?',
+     zh:'头皮经常出现哪些症状？',
+     ja:'頭皮によく感じる症状はありますか？',
+     hint:M, cols:4, opts:[
+      {ko:'따가움', en:'Stinging', zh:'刺痛', ja:'ヒリヒリ'},
+      {ko:'가려움', en:'Itching', zh:'瘙痒', ja:'かゆみ'},
+      {ko:'통증', en:'Pain', zh:'疼痛', ja:'痛み'},
+      {ko:'열감', en:'Heat', zh:'发热', ja:'熱感'},
+      {ko:'붉어짐', en:'Redness', zh:'发红', ja:'赤み'},
+      {ko:'뾰루지 · 염증', en:'Bumps / Inflammation', zh:'痘痘 · 炎症', ja:'吹き出物・炎症'},
+      {ko:'딱지 · 상처', en:'Scabs / Wounds', zh:'结痂 · 伤口', ja:'かさぶた・傷'},
+      {ko:'없음', en:'None', zh:'没有', ja:'なし'}]},
+
+    {no:'07',
+     ko:'최근 1개월 이내 받은 시술이 있나요?',
+     en:'Have you had any treatments in the past month?',
+     zh:'最近1个月内做过哪些项目？',
+     ja:'最近1か月以内に受けた施術はありますか？',
+     hint:M, cols:3, opts:[
+      {ko:'탈색', en:'Bleaching', zh:'漂发', ja:'ブリーチ'},
+      {ko:'염색', en:'Hair coloring', zh:'染发', ja:'カラー'},
+      {ko:'펌 · 매직', en:'Perm / Straightening', zh:'烫发 · 拉直', ja:'パーマ・縮毛矯正'},
+      {ko:'두피 시술 · 스케일링', en:'Scalp treatment / Scaling', zh:'头皮护理 · 去角质', ja:'頭皮施術・スケーリング'},
+      {ko:'없음', en:'None', zh:'没有', ja:'なし'}]},
+
+    {no:'08',
+     ko:'현재 두피에 상처 · 염증이 있거나 피부질환 치료 중이신가요?',
+     en:'Do you have scalp wounds, inflammation, or ongoing skin treatment?',
+     zh:'目前头皮是否有伤口 · 炎症，或正在接受皮肤疾病治疗？',
+     ja:'現在、頭皮に傷・炎症がある、または皮膚疾患の治療中ですか？',
+     note:'관리 전 담당자에게 알려주세요. 필요 시 관리를 조정하거나 진행하지 않을 수 있습니다.',
+     noteEn:'Please tell the stylist before your care. The treatment may be adjusted or postponed.',
+     noteZh:'请在护理前告知护理师。必要时可能调整护理内容，或暂不进行护理。',
+     noteJa:'ケアの前に担当者へお伝えください。必要に応じて内容を調整、または実施しない場合があります。',
+     cols:2, opts:[
+      {ko:'예', en:'Yes', zh:'是', ja:'はい'},
+      {ko:'아니요', en:'No', zh:'否', ja:'いいえ'}]},
+
+    {no:'09',
+     ko:'평소 생활습관을 체크해 주세요.',
+     en:'Please check your lifestyle habits.',
+     zh:'请勾选您平时的生活习惯。',
+     ja:'普段の生活習慣をチェックしてください。',
+     hint:M, cols:3, opts:[
+      {ko:'수면 부족', en:'Lack of sleep', zh:'睡眠不足', ja:'睡眠不足'},
+      {ko:'스트레스가 많은 편', en:'High stress', zh:'压力较大', ja:'ストレスが多い'},
+      {ko:'불규칙한 식사', en:'Irregular meals', zh:'饮食不规律', ja:'不規則な食事'},
+      {ko:'음주가 잦음', en:'Frequent alcohol use', zh:'经常饮酒', ja:'飲酒が多い'},
+      {ko:'흡연', en:'Smoking', zh:'吸烟', ja:'喫煙'},
+      {ko:'다이어트 · 식단 조절 중', en:'Dieting / Dietary changes', zh:'正在减肥 · 控制饮食', ja:'ダイエット・食事制限中'},
+      {ko:'해당 없음', en:'None', zh:'无', ja:'該当なし'}]},
+
+    {no:'10',
+     ko:'오늘 두피 케어에서 가장 원하는 부분은 무엇인가요?',
+     en:'What would you most like from today’s scalp care?',
+     zh:'今天的头皮护理，您最希望改善哪方面？',
+     ja:'本日の頭皮ケアで一番ご希望の内容は？',
+     cols:3, opts:[
+      {ko:'두피 딥클렌징', en:'Deep scalp cleansing', zh:'头皮深层清洁', ja:'頭皮ディープクレンジング'},
+      {ko:'유분 · 각질 관리', en:'Oil / Flake care', zh:'控油 · 去角质', ja:'皮脂・角質ケア'},
+      {ko:'두피 진정', en:'Scalp soothing', zh:'头皮舒缓', ja:'頭皮鎮静'},
+      {ko:'수분 · 보습', en:'Hydration / Moisture', zh:'补水 · 保湿', ja:'水分・保湿'},
+      {ko:'모발 빠짐 상담', en:'Hair shedding consultation', zh:'掉发咨询', ja:'抜け毛相談'},
+      {ko:'두피 컨디션 유지', en:'Scalp maintenance', zh:'维持头皮状态', ja:'頭皮コンディション維持'},
+      {ko:'진단 후 추천', en:'Recommendation after assessment', zh:'诊断后推荐', ja:'診断後のご提案'}]},
+
+    {no:'11',
+     ko:'마사지 압력은 어느 정도를 원하시나요?',
+     en:'What massage pressure do you prefer?',
+     zh:'您希望多大的按摩力度？',
+     ja:'マッサージの圧力はどのくらいがご希望ですか？',
+     sec:'CARE PREFERENCES · 관리 선호도', cols:3, opts:[
+      {ko:'가볍게', en:'Light', zh:'轻', ja:'弱め'},
+      {ko:'보통', en:'Medium', zh:'适中', ja:'普通'},
+      {ko:'강하게', en:'Firm', zh:'强', ja:'強め'}]},
+
+    {no:'12',
+     ko:'관리 과정 촬영에 동의하시나요?',
+     en:'Do you consent to filming the treatment?',
+     zh:'是否同意拍摄护理过程？',
+     ja:'施術中の撮影に同意しますか？',
+     cols:2, opts:[
+      {ko:'촬영 동의', en:'I consent', zh:'同意拍摄', ja:'撮影に同意'},
+      {ko:'촬영 비동의', en:'I do not consent', zh:'不同意拍摄', ja:'撮影に同意しない'}]},
+
+    {no:'13',
+     ko:'두피케어 서브기기 사용 괜찮으신가요?',
+     en:'Are you comfortable with the use of additional scalp-care devices?',
+     zh:'可以使用头皮护理辅助仪器吗？',
+     ja:'頭皮ケアの補助機器の使用は問題ありませんか？',
+     cols:2, opts:[
+      {ko:'네', en:'Yes', zh:'是', ja:'はい'},
+      {ko:'아니요', en:'No', zh:'否', ja:'いいえ'}]},
+
+    {no:'14',
+     ko:'온열 아이필로우와 온도 없는 안대 사용을 원하시나요?',
+     en:'Would you like a heated eye pillow or an unheated eye mask?',
+     zh:'是否需要热敷眼枕或不加热的眼罩？',
+     ja:'温熱アイピロー、または温度なしのアイマスクをご希望ですか？',
+     hint:{ko:'헤드스파 시 체크', en:'Head spa only', zh:'仅头部SPA时选择', ja:'ヘッドスパ時のみ'},
+     cols:3, opts:[
+      {ko:'온열 아이필로우 사용', en:'Heated eye pillow', zh:'使用热敷眼枕', ja:'温熱アイピローを使用'},
+      {ko:'안대 사용', en:'Unheated eye mask', zh:'使用眼罩', ja:'アイマスクを使用'},
+      {ko:'모두 미사용', en:'Neither', zh:'都不使用', ja:'どちらも使用しない'}]},
   ];
+
   const DIAG = [
-    {id:"scalpType", ko:"두피 타입", en:"Scalp type", cols:5, opts:["정상", "지성", "건성", "민감", "복합"], optsEn:["Normal", "Oily", "Dry", "Sensitive", "Combination"]},
-    {id:"scalpFlake", ko:"각질", en:"Flaking", cols:4, opts:["없음", "약", "중", "강"], optsEn:["None", "Mild", "Moderate", "Severe"]},
-    {id:"scalpSebum", ko:"피지", en:"Sebum level", cols:3, opts:["부족", "정상", "과다"], optsEn:["Low", "Normal", "Excess"]},
-    {id:"scalpSensitive", ko:"민감 · 붉음", en:"Sensitivity / Redness", cols:4, opts:["없음", "약", "중", "강"], optsEn:["None", "Mild", "Moderate", "Severe"]},
-    {id:"scalpFollicle", ko:"모공 상태", en:"Follicular opening condition", cols:2, opts:["양호", "피지 · 각질 막힘"], optsEn:["Clear", "Sebum or flake buildup"]},
-    {id:"scalpDensity", ko:"모발 밀도", en:"Hair density", cols:3, opts:["양호", "보통", "낮음"], optsEn:["High", "Medium", "Low"]},
-    {id:"scalpThickness", ko:"모발 굵기", en:"Hair thickness", cols:3, opts:["굵음", "보통", "가느다움"], optsEn:["Thick", "Medium", "Fine"]},
+    {id:'scalpType', ko:'두피 타입', en:'Scalp type', zh:'头皮类型', ja:'頭皮タイプ', cols:5, opts:[
+      {ko:'정상', en:'Normal', zh:'正常', ja:'正常'},
+      {ko:'지성', en:'Oily', zh:'油性', ja:'脂性'},
+      {ko:'건성', en:'Dry', zh:'干性', ja:'乾性'},
+      {ko:'민감', en:'Sensitive', zh:'敏感', ja:'敏感'},
+      {ko:'복합', en:'Combination', zh:'混合', ja:'混合'}]},
+    {id:'scalpFlake', ko:'각질', en:'Flaking', zh:'角质', ja:'角質', cols:4, opts:[
+      {ko:'없음', en:'None', zh:'无', ja:'なし'},
+      {ko:'약', en:'Mild', zh:'轻', ja:'軽度'},
+      {ko:'중', en:'Moderate', zh:'中', ja:'中度'},
+      {ko:'강', en:'Severe', zh:'重', ja:'重度'}]},
+    {id:'scalpSebum', ko:'피지', en:'Sebum level', zh:'皮脂', ja:'皮脂', cols:3, opts:[
+      {ko:'부족', en:'Low', zh:'不足', ja:'不足'},
+      {ko:'정상', en:'Normal', zh:'正常', ja:'正常'},
+      {ko:'과다', en:'Excess', zh:'过多', ja:'過多'}]},
+    {id:'scalpSensitive', ko:'민감 · 붉음', en:'Sensitivity / Redness', zh:'敏感 · 发红', ja:'敏感・赤み', cols:4, opts:[
+      {ko:'없음', en:'None', zh:'无', ja:'なし'},
+      {ko:'약', en:'Mild', zh:'轻', ja:'軽度'},
+      {ko:'중', en:'Moderate', zh:'中', ja:'中度'},
+      {ko:'강', en:'Severe', zh:'重', ja:'重度'}]},
+    {id:'scalpFollicle', ko:'모공 상태', en:'Follicular opening condition', zh:'毛孔状态', ja:'毛穴の状態', cols:2, opts:[
+      {ko:'양호', en:'Clear', zh:'良好', ja:'良好'},
+      {ko:'피지 · 각질 막힘', en:'Sebum or flake buildup', zh:'皮脂 · 角质堵塞', ja:'皮脂・角質の詰まり'}]},
+    {id:'scalpDensity', ko:'모발 밀도', en:'Hair density', zh:'头发密度', ja:'髪の密度', cols:3, opts:[
+      {ko:'양호', en:'High', zh:'良好', ja:'多い'},
+      {ko:'보통', en:'Medium', zh:'一般', ja:'普通'},
+      {ko:'낮음', en:'Low', zh:'较少', ja:'少ない'}]},
+    {id:'scalpThickness', ko:'모발 굵기', en:'Hair thickness', zh:'头发粗细', ja:'髪の太さ', cols:3, opts:[
+      {ko:'굵음', en:'Thick', zh:'粗', ja:'太い'},
+      {ko:'보통', en:'Medium', zh:'中等', ja:'普通'},
+      {ko:'가느다움', en:'Fine', zh:'细', ja:'細い'}]},
   ];
-  const CARE = [{ko:"클렌징 / 스케일링", en:"Cleansing / Scaling"}, {ko:"민감 · 진정", en:"Sensitive / Calming"}, {ko:"수분 · 보습", en:"Hydration / Moisture"}, {ko:"모발 빠짐 상담", en:"Hair shedding consultation"}, {ko:"집중 두피 케어", en:"Intensive scalp care"}];
+
+  const CARE = [
+    {ko:'클렌징 / 스케일링', en:'Cleansing / Scaling', zh:'清洁 / 去角质', ja:'クレンジング／スケーリング'},
+    {ko:'민감 · 진정', en:'Sensitive / Calming', zh:'敏感 · 舒缓', ja:'敏感・鎮静'},
+    {ko:'수분 · 보습', en:'Hydration / Moisture', zh:'补水 · 保湿', ja:'水分・保湿'},
+    {ko:'모발 빠짐 상담', en:'Hair shedding consultation', zh:'掉发咨询', ja:'抜け毛相談'},
+    {ko:'집중 두피 케어', en:'Intensive scalp care', zh:'集中头皮护理', ja:'集中頭皮ケア'},
+  ];
+
+  const SI = '석션의 흡입 압력으로 붓어짐, 멍 또는 부항과 비슷한 자국이 남을 수 있습니다. 온도가 뜨겁거나 피부가 민감하거나 멍이 잘 든다면 미리 말씀해 주세요.';
+  const SI_EN = 'Suction may leave redness, bruises, or cupping-like marks. Please tell us in advance if the device feels too hot, your skin is sensitive, or you bruise easily.';
+  const SI_ZH = '吸引压力可能造成轻微肿胀、瘀青或类似拔罐的痕迹。若温度过热、皮肤敏感或容易瘀青，请提前告知。';
+  const SI_JA = '吸引圧により、むくみ・あざ・吸い玉のような跡が残ることがあります。熱すぎる、皮膚が敏感、あざになりやすい場合は事前にお知らせください。';
+  const ST = '스팀의 온열감이 뜨겁거나 불편하면 즉시 알려주세요.';
+  const ST_EN = 'Please tell us immediately if the steam feels too hot or uncomfortable.';
+  const ST_ZH = '如蒸汽温度过热或感到不适，请立即告知。';
+  const ST_JA = 'スチームの熱が熱すぎる、または不快な場合はすぐにお知らせください。';
+  const DV = '기기는 두피 케어 보조 장비입니다. 통증과 불편한 부분은 바로 말씀해 주세요.';
+  const DV_EN = 'This device supports scalp care. Please tell us immediately if you feel any pain or discomfort.';
+  const DV_ZH = '该仪器为头皮护理辅助设备。如有疼痛或不适，请立即告知。';
+  const DV_JA = 'この機器は頭皮ケアの補助装置です。痛みや不快な部分はすぐにお知らせください。';
+  const GB = '갈바닉은 미세 전류를 사용하는 장비입니다. 임신 중이거나 삽입형 전자 의료기기가 있다면 반드시 사전에 알려주세요.';
+  const GB_EN = 'The galvanic device uses a low electrical current. Please inform us beforehand if you are pregnant or have an implanted electronic medical device.';
+  const GB_ZH = '电流仪器使用微弱电流。如您怀孕或体内有植入式电子医疗设备，请务必提前告知。';
+  const GB_JA = 'ガルバニックは微弱電流を使用する機器です。妊娠中、または体内に電子医療機器が埋め込まれている場合は必ず事前にお知らせください。';
+  const TD = '드라이로 가볍게 말린 후 두피 상태에 맞는 토닉을 도포하여 흡수를 돕고 진정 케어로 마무리합니다.|We gently blow-dry the hair, then apply a scalp-appropriate tonic and gently work it in for a soothing finish.|先用吹风机轻轻吹干，再涂抹适合头皮状态的精华液帮助吸收，以舒缓护理收尾。|ドライで軽く乾かした後、頭皮状態に合ったトニックを塗布し、浸透を助けながら鎮静ケアで仕上げます。';
+  const TDB = '先用吹风机轻轻吹干，再涂抹适合头皮状态的精华液帮助吸收，以舒缓护理收尾。';
+  const TDJ = 'ドライで軽く乾かした後、頭皮状態に合ったトニックを塗布し、浸透を助けながら鎮静ケアで仕上げます。';
+
   const COURSES = [
-    {id:"full", name:"Scalp Care Full Course", ko:"풀 코스 · 12단계", tag:"클렌징 · 보습 · 릴랙싱을 함께 경험하는 토털 두피관리 프로그램", tagEn:"A complete scalp-care program combining cleansing, hydration, and relaxation.", steps:[{ko:"두피 진단", en:"Scalp Assessment", body:"두피 진단기로 유분, 각질, 민감도 등 현재 상태를 확인합니다.", bodyEn:"We assess oiliness, flakes, and sensitivity using a scalp analysis device.", notice:""}, {ko:"두피 브러싱", en:"Scalp Brushing", body:"부드러운 빗질로 모발을 정돈하고 두피 관리를 준비합니다.", bodyEn:"Gentle brushing detangles the hair and prepares the scalp for care.", notice:""}, {ko:"아로마 오일 케어", en:"Aroma Oil Care", body:"아로마 오일의 향과 함께 릴랙싱 케어를 시작합니다.", bodyEn:"We begin with relaxing aromatic oil care.", notice:""}, {ko:"온열 석션 릴랙싱 마사지", en:"Warm Suction Relaxation Massage", body:"석션 기기로 어깨와 승모근 주변을 부드럽게 관리합니다.", bodyEn:"Gentle suction care is applied around the shoulders and upper trapezius.", notice:"석션의 흡입 압력으로 붓어짐, 멍 또는 부항과 비슷한 자국이 남을 수 있습니다. 온도가 뜨겁거나 피부가 민감하거나 멍이 잘 든다면 미리 말씀해 주세요.|Suction may leave redness, bruises, or cupping-like marks. Please tell us in advance if the device feels too hot, your skin is sensitive, or you bruise easily."}, {ko:"스팀 케어", en:"Steam Care", body:"따뜻한 스팀으로 두피와 각질을 부드럽게 관리합니다.", bodyEn:"Warm steam gently softens the scalp and buildup.", notice:"스팀의 온열감이 뜨겁거나 불편하면 즉시 알려주세요.|Please tell us immediately if the steam feels too hot or uncomfortable."}, {ko:"두피 스케일링", en:"Scalp Scaling", body:"스케일링 제품을 도포하여 묵은 각질과 피지를 섬세하게 정돈하고 제거합니다.", bodyEn:"A scalp scaling product is applied to gently loosen and remove accumulated flakes and excess sebum.", notice:""}, {ko:"샴푸 · 기기케어 · 테크닉 케어", en:"Shampoo · Device Care · Cleansing Technique", body:"샴푸로 두피를 깨끗하게 세정하고 기기 케어와 클렌징 테크닉을 진행합니다.", bodyEn:"We cleanse the scalp with shampoo, followed by device-assisted care and a specialized cleansing technique.", notice:"기기는 두피 케어 보조 장비입니다. 통증과 불편한 부분은 바로 말씀해 주세요.|This device supports scalp care. Please tell us immediately if you feel any pain or discomfort."}, {ko:"두피팩 · 마사지", en:"Scalp Mask · Massage", body:"두피 전용 팩을 도포하고 부드러운 마사지로 보습과 컨디셔닝을 돕습니다.", bodyEn:"We apply a scalp mask and use gentle massage for hydration and conditioning.", notice:""}, {ko:"핫타월 · 헹굼", en:"Hot Towel · Rinse", body:"따뜻한 타월로 편안함을 더하고 남은 제품을 깨끗하게 헹굽니다.", bodyEn:"A warm towel adds comfort before we thoroughly rinse away remaining products.", notice:""}, {ko:"맞춤 앰플 케어", en:"Customized Ampoule Care", body:"두피 상태에 맞는 앰플을 도포해 필요한 컨디셔닝을 제공합니다.", bodyEn:"We apply an ampoule selected for your scalp condition.", notice:""}, {ko:"두피 토닉 · 드라이 마무리", en:"Scalp Tonic · Blow-Dry Finish", body:"드라이로 가볍게 말린 후 두피 상태에 맞는 토닉을 도포하여 흡수를 돕고 진정 케어로 마무리합니다.", bodyEn:"We gently blow-dry the hair, then apply a scalp-appropriate tonic and gently work it in for a soothing finish.", notice:""}, {ko:"홈케어 컨설팅", en:"Home-Care Consultation", body:"두피 상태에 맞는 제품과 일상 관리 방법을 안내합니다.", bodyEn:"We recommend suitable products and an everyday scalp-care routine.", notice:""}], rec:"클렌징, 보습, 릴랙싱을 함께 경험하고 싶은 고객", recEn:"Recommended for those seeking cleansing, hydration, and relaxation.", note:"두피 상태와 민감도에 따라 제품 · 기기 사용 및 강도를 조절합니다. 불편함이 있으면 즉시 말씀해 주세요.", noteEn:"Products, device use, and intensity may be adjusted to your scalp condition. Please tell us immediately if you feel discomfort."},
-    {id:"hydrating", name:"Scalp Hydrating Half Care", ko:"보습 · 진정 · 6단계", tag:"건조하고 민감한 두피를 위한 보습 · 진정 프로그램", tagEn:"A hydrating and soothing program for dry or sensitive scalps.", steps:[{ko:"두피 샴푸", en:"Scalp Shampoo", body:"두피와 모발을 부드럽게 세정해 보습 관리를 준비합니다.", bodyEn:"We gently cleanse the scalp and hair to prepare for hydrating care.", notice:""}, {ko:"아로마 오일 케어", en:"Aroma Oil Care", body:"아로마 오일의 향과 함께 편안한 릴랙싱 케어를 시작합니다.", bodyEn:"We begin with relaxing aromatic oil care.", notice:""}, {ko:"온열 석션 릴랙싱 마사지", en:"Warm Suction Relaxation Massage", body:"석션 기기로 어깨와 승모근 주변을 부드럽게 관리합니다.", bodyEn:"Gentle suction care is applied around the shoulders and upper trapezius.", notice:"석션의 흡입 압력으로 붓어짐, 멍 또는 부항과 비슷한 자국이 남을 수 있습니다. 온도가 뜨겁거나 피부가 민감하거나 멍이 잘 든다면 미리 말씀해 주세요.|Suction may leave redness, bruises, or cupping-like marks. Please tell us in advance if the device feels too hot, your skin is sensitive, or you bruise easily."}, {ko:"두피 보습팩 · 갈바닉", en:"Hydrating Scalp Mask · Galvanic Care", body:"두피 전용 보습팩을 도포하고 갈바닉 기기로 컨디셔닝 케어를 진행합니다.", bodyEn:"We apply a hydrating scalp mask and provide conditioning care using a galvanic device.", notice:"갈바닉은 미세 전류를 사용하는 장비입니다. 임신 중이거나 삽입형 전자 의료기기가 있다면 반드시 사전에 알려주세요.|The galvanic device uses a low electrical current. Please inform us beforehand if you are pregnant or have an implanted electronic medical device."}, {ko:"스팀 · 지압 마사지", en:"Steam · Pressure-Point Massage", body:"따뜻한 스팀과 부드러운 지압으로 편안함을 더합니다.", bodyEn:"Warm steam and gentle pressure-point massage enhance comfort.", notice:"스팀의 온열감이 뜨겁거나 불편하면 즉시 알려주세요.|Please tell us immediately if the steam feels too hot or uncomfortable."}, {ko:"두피 토닉 · 드라이 건조", en:"Scalp Tonic · Blow-Drying", body:"드라이로 가볍게 말린 후 두피 상태에 맞는 토닉을 도포하여 흡수를 돕고 진정 케어로 마무리합니다.", bodyEn:"We gently blow-dry the hair, then apply a scalp-appropriate tonic and gently work it in for a soothing finish.", notice:""}], rec:"건조, 당김, 민감함이 고민인 고객", recEn:"Recommended for dryness, tightness, or scalp sensitivity.", note:"두피 상태와 민감도에 따라 제품 · 기기 사용 및 강도를 조절합니다. 불편함이 있으면 즉시 말씀해 주세요.", noteEn:"Products, device use, and intensity may be adjusted to your scalp condition. Please tell us immediately if you feel discomfort."},
-    {id:"purifying", name:"Scalp Purifying Half Care", ko:"클렌징 · 7단계", tag:"각질 · 피지 · 노폐물을 집중적으로 정돈하는 두피 클렌징 프로그램", tagEn:"A cleansing program to help remove excess oil, flakes, and scalp buildup.", steps:[{ko:"두피 브러싱", en:"Scalp Brushing", body:"부드러운 빗질로 모발을 정돈하고 두피 관리 준비를 합니다.", bodyEn:"Gentle brushing detangles the hair and prepares the scalp for care.", notice:""}, {ko:"아로마 오일 케어", en:"Aroma Oil Care", body:"아로마 오일의 향과 함께 편안한 릴랙싱 케어를 시작합니다.", bodyEn:"We begin with relaxing aromatic oil care.", notice:""}, {ko:"온열 석션 릴랙싱 마사지", en:"Warm Suction Relaxation Massage", body:"석션 기기로 어깨와 승모근 주변을 부드럽게 관리합니다.", bodyEn:"Gentle suction care is applied around the shoulders and upper trapezius.", notice:"석션의 흡입 압력으로 붓어짐, 멍 또는 부항과 비슷한 자국이 남을 수 있습니다. 온도가 뜨겁거나 피부가 민감하거나 멍이 잘 든다면 미리 말씀해 주세요.|Suction may leave redness, bruises, or cupping-like marks. Please tell us in advance if the device feels too hot, your skin is sensitive, or you bruise easily."}, {ko:"스팀 케어", en:"Steam Care", body:"따뜻한 스팀으로 두피와 각질을 부드럽게 관리합니다.", bodyEn:"Warm steam gently softens the scalp and buildup.", notice:"스팀의 온열감이 뜨겁거나 불편하면 즉시 알려주세요.|Please tell us immediately if the steam feels too hot or uncomfortable."}, {ko:"두피 스케일링", en:"Scalp Scaling", body:"스케일링 제품을 도포하여 묵은 각질과 피지를 섬세하게 정돈하고 제거합니다.", bodyEn:"A scalp scaling product is applied to gently loosen and remove accumulated flakes and excess sebum.", notice:""}, {ko:"샴푸 · 기기케어 · 테크닉 마사지 케어", en:"Shampoo · Device Care · Technique Massage", body:"샴푸로 두피를 깨끗하게 세정하고 기기 케어와 테크닉 마사지를 진행합니다.", bodyEn:"We cleanse the scalp with shampoo, followed by device-assisted care and a technique-based massage.", notice:"기기는 두피 케어 보조 장비입니다. 통증과 불편한 부분은 바로 말씀해 주세요.|This device supports scalp care. Please tell us immediately if you feel any pain or discomfort."}, {ko:"두피 토닉 · 드라이 건조", en:"Scalp Tonic · Blow-Drying", body:"드라이로 가볍게 말린 후 두피 상태에 맞는 토닉을 도포하여 흡수를 돕고 진정 케어로 마무리합니다.", bodyEn:"We gently blow-dry the hair, then apply a scalp-appropriate tonic and gently work it in for a soothing finish.", notice:""}], rec:"유분, 각질, 두피의 답답함이 고민인 고객", recEn:"Recommended for excess oil, flakes, or a feeling of scalp buildup.", note:"두피 상태와 민감도에 따라 제품 · 기기 사용 및 강도를 조절합니다. 불편함이 있으면 즉시 말씀해 주세요.", noteEn:"Products, device use, and intensity may be adjusted to your scalp condition. Please tell us immediately if you feel discomfort."},
-    {id:"histemo", name:"두피 스케일링 · 보습 케어", ko:"히스테모 기본 코스 · 7단계", tag:"두피 상태에 맞춰 각질과 유분을 정돈하고, 두피와 모발에 보습을 더하는 케어입니다.", tagEn:"A care that settles flakes and oil to match the scalp and adds moisture to scalp and hair.", steps:[{ko:"두피 체크", en:"Scalp Check", body:"유분, 각질, 건조감과 민감도를 살펴보고 제품과 관리 강도를 정합니다.", bodyEn:"We check oiliness, flakes, dryness, and sensitivity to choose the products and intensity.", notice:""}, {ko:"아로마 오일 케어", en:"Aroma Oil Care", body:"히스테모 이온토 O 아로마오일의 향과 함께 케어를 시작합니다.", bodyEn:"We begin with Histemo Ionto O aroma oil.", notice:""}, {ko:"두피 스케일링", en:"Scalp Scaling", body:"스케일링 솔루션과 이온토 S 두피클렌저로 유분과 각질을 정돈합니다. 두피 상태에 따라 스케일링 강도를 조절하거나 생략합니다.", bodyEn:"Scaling solution and Ionto S scalp cleanser settle oil and flakes. Intensity is adjusted, or the step is skipped, according to the scalp condition.", notice:""}, {ko:"두피 샴푸", en:"Scalp Shampoo", body:"울트라스칼프케어 샴푸로 두피와 모발을 부드럽게 세정하고 헹굽니다.", bodyEn:"Ultra Scalp Care shampoo gently cleanses the scalp and hair, then we rinse.", notice:""}, {ko:"두피와 모발 보습팩", en:"Scalp & Hair Moisture Pack", body:"울트라스칼프케어 뉴트리셔너를 두피와 모발에 바른 뒤 헹굽니다.", bodyEn:"Ultra Scalp Care conditioner is applied to the scalp and hair, then rinsed.", notice:""}, {ko:"맞춤 세럼과 토닉", en:"Custom Serum & Tonic", body:"두피 상태에 맞춰 마무리 제품을 선택합니다. 이온토 T 포르테 · 건성 두피 및 탈모 증상 완화 케어용 토닉 / 이온토 C 카밍세럼 · 민감성, 아토피성, 건선 두피의 진정 케어용 세럼. 추가 비용 · 솔루션 앰플: 이온토 G · 성장인자 함유 두피 앰플, 탈모 증상 완화 케어 / 울트라그로잉 1st 파우더 포르테 · 전문가용 두피 및 모발 관리 파우더. 민감하거나 상처가 있는 두피에는 이온토 T를 사용하지 않습니다.", bodyEn:"Finishing products are chosen for the scalp: Ionto T Forte — tonic for dry scalp and alleviating hair-loss symptoms; Ionto C Calming Serum — soothing serum for sensitive, atopic, or psoriasis scalp. Extra cost · solution ampoule: Ionto G — scalp ampoule with growth factors for hair-loss symptoms; Ultra Growing 1st Powder Forte — professional scalp and hair powder. Ionto T is not used on sensitive or wounded scalps.", notice:""}, {ko:"드라이 마무리", en:"Blow-Dry Finish", body:"두피와 모발을 말리고 가볍게 정돈합니다.", bodyEn:"We dry the scalp and hair and tidy the finish.", notice:""}], rec:"두피 유분이나 각질이 신경 쓰이거나, 세정 후 보습까지 원하시는 분", recEn:"Recommended if oil or flakes bother you, or if you want moisture after cleansing.", note:"두피에 상처가 있거나 평소 제품에 자극을 느끼셨다면 미리 말씀해 주세요. 관리 중 따갑거나 불편하면 바로 알려주세요.", noteEn:"Please tell us beforehand if your scalp has wounds or if products usually irritate you. Tell us right away if you feel stinging or discomfort during care."},
+    {id:'full', name:'Scalp Care Full Course', ko:'풀 코스 · 12단계',
+     subZh:'全套护理 · 12步', subJa:'フルコース・12ステップ',
+     tag:'클렌징 · 보습 · 릴랙싱을 함께 경험하는 토털 두피관리 프로그램',
+     tagEn:'A complete scalp-care program combining cleansing, hydration, and relaxation.',
+     tagZh:'集清洁、保湿与放松于一体的全套头皮护理项目。',
+     tagJa:'クレンジング・保湿・リラックスを一度に体験するトータル頭皮ケアプログラム。',
+     steps:[
+      {ko:'두피 진단', en:'Scalp Assessment', zh:'头皮诊断', ja:'頭皮診断',
+       body:'두피 진단기로 유분, 각질, 민감도 등 현재 상태를 확인합니다.',
+       bodyEn:'We assess oiliness, flakes, and sensitivity using a scalp analysis device.',
+       bodyZh:'使用头皮诊断仪确认油脂、角质、敏感度等当前状态。',
+       bodyJa:'頭皮診断器で皮脂・角質・敏感さなど現在の状態を確認します。'},
+      {ko:'두피 브러싱', en:'Scalp Brushing', zh:'头皮梳理', ja:'頭皮ブラッシング',
+       body:'부드러운 빗질로 모발을 정돈하고 두피 관리를 준비합니다.',
+       bodyEn:'Gentle brushing detangles the hair and prepares the scalp for care.',
+       bodyZh:'用柔软的梳子梳理头发，为头皮护理做准备。',
+       bodyJa:'やさしいブラッシングで髪を整え、頭皮ケアの準備をします。'},
+      {ko:'아로마 오일 케어', en:'Aroma Oil Care', zh:'香薰精油护理', ja:'アロマオイルケア',
+       body:'아로마 오일의 향과 함께 릴랙싱 케어를 시작합니다.',
+       bodyEn:'We begin with relaxing aromatic oil care.',
+       bodyZh:'伴随香薰精油的香气，开始放松护理。',
+       bodyJa:'アロマオイルの香りとともにリラックスケアを始めます。'},
+      {ko:'온열 석션 릴랙싱 마사지', en:'Warm Suction Relaxation Massage', zh:'温热吸引放松按摩', ja:'温熱サクションリラックスマッサージ',
+       body:'석션 기기로 어깨와 승모근 주변을 부드럽게 관리합니다.',
+       bodyEn:'Gentle suction care is applied around the shoulders and upper trapezius.',
+       bodyZh:'使用吸引仪器轻柔护理肩部与斜方肌周围。',
+       bodyJa:'サクション機器で肩と僧帽筋まわりをやさしくケアします。',
+       notice:SI, noticeEn:SI_EN, noticeZh:SI_ZH, noticeJa:SI_JA},
+      {ko:'스팀 케어', en:'Steam Care', zh:'蒸汽护理', ja:'スチームケア',
+       body:'따뜻한 스팀으로 두피와 각질을 부드럽게 관리합니다.',
+       bodyEn:'Warm steam gently softens the scalp and buildup.',
+       bodyZh:'用温暖的蒸汽轻柔软化头皮与角质。',
+       bodyJa:'温かいスチームで頭皮と角質をやさしくほぐします。',
+       notice:ST, noticeEn:ST_EN, noticeZh:ST_ZH, noticeJa:ST_JA},
+      {ko:'두피 스케일링', en:'Scalp Scaling', zh:'头皮去角质', ja:'頭皮スケーリング',
+       body:'스케일링 제품을 도포하여 묵은 각질과 피지를 섬세하게 정돈하고 제거합니다.',
+       bodyEn:'A scalp scaling product is applied to gently loosen and remove accumulated flakes and excess sebum.',
+       bodyZh:'涂抹去角质产品，细致地整理并清除堆积的角质与皮脂。',
+       bodyJa:'スケーリング剤を塗布し、溜まった角質と皮脂を丁寧に整えて除去します。'},
+      {ko:'샴푸 · 기기케어 · 테크닉 케어', en:'Shampoo · Device Care · Cleansing Technique', zh:'洗发 · 仪器护理 · 手法护理', ja:'シャンプー・機器ケア・テクニックケア',
+       body:'샴푸로 두피를 깨끗하게 세정하고 기기 케어와 클렌징 테크닉을 진행합니다.',
+       bodyEn:'We cleanse the scalp with shampoo, followed by device-assisted care and a specialized cleansing technique.',
+       bodyZh:'用洗发产品清洁头皮，随后进行仪器护理与专业清洁手法。',
+       bodyJa:'シャンプーで頭皮をきれいに洗い、機器ケアとクレンジングテクニックを行います。',
+       notice:DV, noticeEn:DV_EN, noticeZh:DV_ZH, noticeJa:DV_JA},
+      {ko:'두피팩 · 마사지', en:'Scalp Mask · Massage', zh:'头皮面膜 · 按摩', ja:'頭皮パック・マッサージ',
+       body:'두피 전용 팩을 도포하고 부드러운 마사지로 보습과 컨디셔닝을 돕습니다.',
+       bodyEn:'We apply a scalp mask and use gentle massage for hydration and conditioning.',
+       bodyZh:'涂抹头皮专用面膜，配合轻柔按摩帮助保湿与调理。',
+       bodyJa:'頭皮専用パックを塗布し、やさしいマッサージで保湿とコンディショニングを促します。'},
+      {ko:'핫타월 · 헹굼', en:'Hot Towel · Rinse', zh:'热毛巾 · 冲洗', ja:'ホットタオル・すすぎ',
+       body:'따뜻한 타월로 편안함을 더하고 남은 제품을 깨끗하게 헹굽니다.',
+       bodyEn:'A warm towel adds comfort before we thoroughly rinse away remaining products.',
+       bodyZh:'用温热毛巾增加舒适感，并彻底冲洗残留产品。',
+       bodyJa:'温かいタオルで心地よさを加え、残った製品をきれいにすすぐ。'},
+      {ko:'맞춤 앰플 케어', en:'Customized Ampoule Care', zh:'定制安瓶护理', ja:'カスタムアンプルケア',
+       body:'두피 상태에 맞는 앰플을 도포해 필요한 컨디셔닝을 제공합니다.',
+       bodyEn:'We apply an ampoule selected for your scalp condition.',
+       bodyZh:'涂抹适合头皮状态的安瓶，提供所需的调理。',
+       bodyJa:'頭皮状態に合ったアンプルを塗布し、必要なコンディショニングを行います。'},
+      {ko:'두피 토닉 · 드라이 마무리', en:'Scalp Tonic · Blow-Dry Finish', zh:'头皮精华 · 吹干收尾', ja:'頭皮トニック・ドライ仕上げ',
+       body:'드라이로 가볍게 말린 후 두피 상태에 맞는 토닉을 도포하여 흡수를 돕고 진정 케어로 마무리합니다.',
+       bodyEn:'We gently blow-dry the hair, then apply a scalp-appropriate tonic and gently work it in for a soothing finish.',
+       bodyZh:TDB, bodyJa:TDJ},
+      {ko:'홈케어 컨설팅', en:'Home-Care Consultation', zh:'居家护理建议', ja:'ホームケア提案',
+       body:'두피 상태에 맞는 제품과 일상 관리 방법을 안내합니다.',
+       bodyEn:'We recommend suitable products and an everyday scalp-care routine.',
+       bodyZh:'介绍适合头皮状态的产品与日常护理方法。',
+       bodyJa:'頭皮状態に合った製品と日常のケア方法をご案内します。'}],
+     rec:'클렌징, 보습, 릴랙싱을 함께 경험하고 싶은 고객',
+     recEn:'Recommended for those seeking cleansing, hydration, and relaxation.',
+     recZh:'希望同时体验清洁、保湿与放松的顾客',
+     recJa:'クレンジング・保湿・リラックスを一緒に体験したい方',
+     note:'두피 상태와 민감도에 따라 제품 · 기기 사용 및 강도를 조절합니다. 불편함이 있으면 즉시 말씀해 주세요.',
+     noteEn:'Products, device use, and intensity may be adjusted to your scalp condition. Please tell us immediately if you feel discomfort.',
+     noteZh:'产品 · 仪器的使用及强度会根据头皮状态与敏感度调整。如有不适，请立即告知。',
+     noteJa:'頭皮状態と敏感さに合わせて製品・機器の使用や強さを調整します。不快な場合はすぐにお知らせください。'},
+
+    {id:'hydrating', name:'Scalp Hydrating Half Care', ko:'보습 · 진정 · 6단계',
+     subZh:'保湿 · 舒缓 · 6步', subJa:'保湿・鎮静・6ステップ',
+     tag:'건조하고 민감한 두피를 위한 보습 · 진정 프로그램',
+     tagEn:'A hydrating and soothing program for dry or sensitive scalps.',
+     tagZh:'为干燥敏感头皮准备的保湿 · 舒缓项目。',
+     tagJa:'乾燥して敏感な頭皮のための保湿・鎮静プログラム。',
+     steps:[
+      {ko:'두피 샴푸', en:'Scalp Shampoo', zh:'头皮洗发', ja:'頭皮シャンプー',
+       body:'두피와 모발을 부드럽게 세정해 보습 관리를 준비합니다.',
+       bodyEn:'We gently cleanse the scalp and hair to prepare for hydrating care.',
+       bodyZh:'轻柔清洁头皮与头发，为保湿护理做准备。',
+       bodyJa:'頭皮と髪をやさしく洗い、保湿ケアの準備をします。'},
+      {ko:'아로마 오일 케어', en:'Aroma Oil Care', zh:'香薰精油护理', ja:'アロマオイルケア',
+       body:'아로마 오일의 향과 함께 편안한 릴랙싱 케어를 시작합니다.',
+       bodyEn:'We begin with relaxing aromatic oil care.',
+       bodyZh:'伴随香薰精油的香气，开始舒适的放松护理。',
+       bodyJa:'アロマオイルの香りとともに心地よいリラックスケアを始めます。'},
+      {ko:'온열 석션 릴랙싱 마사지', en:'Warm Suction Relaxation Massage', zh:'温热吸引放松按摩', ja:'温熱サクションリラックスマッサージ',
+       body:'석션 기기로 어깨와 승모근 주변을 부드럽게 관리합니다.',
+       bodyEn:'Gentle suction care is applied around the shoulders and upper trapezius.',
+       bodyZh:'使用吸引仪器轻柔护理肩部与斜方肌周围。',
+       bodyJa:'サクション機器で肩と僧帽筋まわりをやさしくケアします。',
+       notice:SI, noticeEn:SI_EN, noticeZh:SI_ZH, noticeJa:SI_JA},
+      {ko:'두피 보습팩 · 갈바닉', en:'Hydrating Scalp Mask · Galvanic Care', zh:'头皮保湿面膜 · 电流护理', ja:'頭皮保湿パック・ガルバニック',
+       body:'두피 전용 보습팩을 도포하고 갈바닉 기기로 컨디셔닝 케어를 진행합니다.',
+       bodyEn:'We apply a hydrating scalp mask and provide conditioning care using a galvanic device.',
+       bodyZh:'涂抹头皮专用保湿面膜，并使用电流仪器进行调理护理。',
+       bodyJa:'頭皮専用の保湿パックを塗布し、ガルバニック機器でコンディショニングケアを行います。',
+       notice:GB, noticeEn:GB_EN, noticeZh:GB_ZH, noticeJa:GB_JA},
+      {ko:'스팀 · 지압 마사지', en:'Steam · Pressure-Point Massage', zh:'蒸汽 · 指压按摩', ja:'スチーム・指圧マッサージ',
+       body:'따뜻한 스팀과 부드러운 지압으로 편안함을 더합니다.',
+       bodyEn:'Warm steam and gentle pressure-point massage enhance comfort.',
+       bodyZh:'用温暖的蒸汽与轻柔指压增加舒适感。',
+       bodyJa:'温かいスチームとやさしい指圧で心地よさを加えます。',
+       notice:ST, noticeEn:ST_EN, noticeZh:ST_ZH, noticeJa:ST_JA},
+      {ko:'두피 토닉 · 드라이 건조', en:'Scalp Tonic · Blow-Drying', zh:'头皮精华 · 吹干', ja:'頭皮トニック・ドライ',
+       body:'드라이로 가볍게 말린 후 두피 상태에 맞는 토닉을 도포하여 흡수를 돕고 진정 케어로 마무리합니다.',
+       bodyEn:TD.split('|')[1], bodyZh:TDB, bodyJa:TDJ}],
+     rec:'건조, 당김, 민감함이 고민인 고객',
+     recEn:'Recommended for dryness, tightness, or scalp sensitivity.',
+     recZh:'有干燥、紧绷、敏感困扰的顾客',
+     recJa:'乾燥・つっぱり・敏感さが気になる方',
+     note:'두피 상태와 민감도에 따라 제품 · 기기 사용 및 강도를 조절합니다. 불편함이 있으면 즉시 말씀해 주세요.',
+     noteEn:'Products, device use, and intensity may be adjusted to your scalp condition. Please tell us immediately if you feel discomfort.',
+     noteZh:'产品 · 仪器的使用及强度会根据头皮状态与敏感度调整。如有不适，请立即告知。',
+     noteJa:'頭皮状態と敏感さに合わせて製品・機器の使用や強さを調整します。不快な場合はすぐにお知らせください。'},
+
+    {id:'purifying', name:'Scalp Purifying Half Care', ko:'클렌징 · 7단계',
+     subZh:'清洁 · 7步', subJa:'クレンジング・7ステップ',
+     tag:'각질 · 피지 · 노폐물을 집중적으로 정돈하는 두피 클렌징 프로그램',
+     tagEn:'A cleansing program to help remove excess oil, flakes, and scalp buildup.',
+     tagZh:'集中整理角质 · 皮脂 · 代谢废物的头皮清洁项目。',
+     tagJa:'角質・皮脂・老廃物を集中的に整える頭皮クレンジングプログラム。',
+     steps:[
+      {ko:'두피 브러싱', en:'Scalp Brushing', zh:'头皮梳理', ja:'頭皮ブラッシング',
+       body:'부드러운 빗질로 모발을 정돈하고 두피 관리 준비를 합니다.',
+       bodyEn:'Gentle brushing detangles the hair and prepares the scalp for care.',
+       bodyZh:'用柔软的梳子梳理头发，为头皮护理做准备。',
+       bodyJa:'やさしいブラッシングで髪を整え、頭皮ケアの準備をします。'},
+      {ko:'아로마 오일 케어', en:'Aroma Oil Care', zh:'香薰精油护理', ja:'アロマオイルケア',
+       body:'아로마 오일의 향과 함께 편안한 릴랙싱 케어를 시작합니다.',
+       bodyEn:'We begin with relaxing aromatic oil care.',
+       bodyZh:'伴随香薰精油的香气，开始舒适的放松护理。',
+       bodyJa:'アロマオイルの香りとともに心地よいリラックスケアを始めます。'},
+      {ko:'온열 석션 릴랙싱 마사지', en:'Warm Suction Relaxation Massage', zh:'温热吸引放松按摩', ja:'温熱サクションリラックスマッサージ',
+       body:'석션 기기로 어깨와 승모근 주변을 부드럽게 관리합니다.',
+       bodyEn:'Gentle suction care is applied around the shoulders and upper trapezius.',
+       bodyZh:'使用吸引仪器轻柔护理肩部与斜方肌周围。',
+       bodyJa:'サクション機器で肩と僧帽筋まわりをやさしくケアします。',
+       notice:SI, noticeEn:SI_EN, noticeZh:SI_ZH, noticeJa:SI_JA},
+      {ko:'스팀 케어', en:'Steam Care', zh:'蒸汽护理', ja:'スチームケア',
+       body:'따뜻한 스팀으로 두피와 각질을 부드럽게 관리합니다.',
+       bodyEn:'Warm steam gently softens the scalp and buildup.',
+       bodyZh:'用温暖的蒸汽轻柔软化头皮与角质。',
+       bodyJa:'温かいスチームで頭皮と角質をやさしくほぐします。',
+       notice:ST, noticeEn:ST_EN, noticeZh:ST_ZH, noticeJa:ST_JA},
+      {ko:'두피 스케일링', en:'Scalp Scaling', zh:'头皮去角质', ja:'頭皮スケーリング',
+       body:'스케일링 제품을 도포하여 묵은 각질과 피지를 섬세하게 정돈하고 제거합니다.',
+       bodyEn:'A scalp scaling product is applied to gently loosen and remove accumulated flakes and excess sebum.',
+       bodyZh:'涂抹去角质产品，细致地整理并清除堆积的角质与皮脂。',
+       bodyJa:'スケーリング剤を塗布し、溜まった角質と皮脂を丁寧に整えて除去します。'},
+      {ko:'샴푸 · 기기케어 · 테크닉 마사지 케어', en:'Shampoo · Device Care · Technique Massage', zh:'洗发 · 仪器护理 · 手法按摩', ja:'シャンプー・機器ケア・テクニックマッサージ',
+       body:'샴푸로 두피를 깨끗하게 세정하고 기기 케어와 테크닉 마사지를 진행합니다.',
+       bodyEn:'We cleanse the scalp with shampoo, followed by device-assisted care and a technique-based massage.',
+       bodyZh:'用洗发产品清洁头皮，随后进行仪器护理与手法按摩。',
+       bodyJa:'シャンプーで頭皮をきれいに洗い、機器ケアとテクニックマッサージを行います。',
+       notice:DV, noticeEn:DV_EN, noticeZh:DV_ZH, noticeJa:DV_JA},
+      {ko:'두피 토닉 · 드라이 건조', en:'Scalp Tonic · Blow-Drying', zh:'头皮精华 · 吹干', ja:'頭皮トニック・ドライ',
+       body:'드라이로 가볍게 말린 후 두피 상태에 맞는 토닉을 도포하여 흡수를 돕고 진정 케어로 마무리합니다.',
+       bodyEn:TD.split('|')[1], bodyZh:TDB, bodyJa:TDJ}],
+     rec:'유분, 각질, 두피의 답답함이 고민인 고객',
+     recEn:'Recommended for excess oil, flakes, or a feeling of scalp buildup.',
+     recZh:'有出油、角质、头皮闷胀困扰的顾客',
+     recJa:'皮脂・角質・頭皮の重さが気になる方',
+     note:'두피 상태와 민감도에 따라 제품 · 기기 사용 및 강도를 조절합니다. 불편함이 있으면 즉시 말씀해 주세요.',
+     noteEn:'Products, device use, and intensity may be adjusted to your scalp condition. Please tell us immediately if you feel discomfort.',
+     noteZh:'产品 · 仪器的使用及强度会根据头皮状态与敏感度调整。如有不适，请立即告知。',
+     noteJa:'頭皮状態と敏感さに合わせて製品・機器の使用や強さを調整します。不快な場合はすぐにお知らせください。'},
+
+    {id:'histemo', name:'두피 스케일링 · 보습 케어', ko:'히스테모 기본 코스 · 7단계',
+     subZh:'Histemo 基础护理 · 7步', subJa:'ヒステモ ベーシックコース・7ステップ',
+     tag:'두피 상태에 맞춰 각질과 유분을 정돈하고, 두피와 모발에 보습을 더하는 케어입니다.',
+     tagEn:'A care that settles flakes and oil to match the scalp and adds moisture to scalp and hair.',
+     tagZh:'根据头皮状态整理角质与油脂，并为头皮和头发补充水分的护理。',
+     tagJa:'頭皮状態に合わせて角質と皮脂を整え、頭皮と髪に保湿を加えるケアです。',
+     steps:[
+      {ko:'두피 체크', en:'Scalp Check', zh:'头皮检查', ja:'頭皮チェック',
+       body:'유분, 각질, 건조감과 민감도를 살펴보고 제품과 관리 강도를 정합니다.',
+       bodyEn:'We check oiliness, flakes, dryness, and sensitivity to choose the products and intensity.',
+       bodyZh:'确认油脂、角质、干燥与敏感度，决定产品与护理强度。',
+       bodyJa:'皮脂・角質・乾燥・敏感さを確認し、製品とケアの強さを決めます。'},
+      {ko:'아로마 오일 케어', en:'Aroma Oil Care', zh:'香薰精油护理', ja:'アロマオイルケア',
+       body:'히스테모 이온토 O 아로마오일의 향과 함께 케어를 시작합니다.',
+       bodyEn:'We begin with Histemo Ionto O aroma oil.',
+       bodyZh:'以 Histemo Ionto O 香薰精油开始护理。',
+       bodyJa:'ヒステモ イオントO アロマオイルの香りとともにケアを始めます。'},
+      {ko:'두피 스케일링', en:'Scalp Scaling', zh:'头皮去角质', ja:'頭皮スケーリング',
+       body:'스케일링 솔루션과 이온토 S 두피클렌저로 유분과 각질을 정돈합니다. 두피 상태에 따라 스케일링 강도를 조절하거나 생략합니다.',
+       bodyEn:'Scaling solution and Ionto S scalp cleanser settle oil and flakes. Intensity is adjusted, or the step is skipped, according to the scalp condition.',
+       bodyZh:'使用去角质溶液与 Ionto S 头皮清洁剂整理油脂与角质。根据头皮状态调整强度或省略该步骤。',
+       bodyJa:'スケーリングソリューションとイオントS頭皮クレンザーで皮脂と角質を整えます。頭皮状態により強さを調整、または省略します。'},
+      {ko:'두피 샴푸', en:'Scalp Shampoo', zh:'头皮洗发', ja:'頭皮シャンプー',
+       body:'울트라스칼프케어 샴푸로 두피와 모발을 부드럽게 세정하고 헹굽니다.',
+       bodyEn:'Ultra Scalp Care shampoo gently cleanses the scalp and hair, then we rinse.',
+       bodyZh:'使用 Ultra Scalp Care 洗发产品轻柔清洁头皮与头发后冲洗。',
+       bodyJa:'ウルトラスカルプケア シャンプーで頭皮と髪をやさしく洗い、すすぐ。'},
+      {ko:'두피와 모발 보습팩', en:'Scalp & Hair Moisture Pack', zh:'头皮与头发保湿护理', ja:'頭皮と髪の保湿パック',
+       body:'울트라스칼프케어 뉴트리셔너를 두피와 모발에 바른 뒤 헹굽니다.',
+       bodyEn:'Ultra Scalp Care conditioner is applied to the scalp and hair, then rinsed.',
+       bodyZh:'将 Ultra Scalp Care 护发素涂抹于头皮与头发后冲洗。',
+       bodyJa:'ウルトラスカルプケア ニュートリショナーを頭皮と髪に塗布し、すすぐ。'},
+      {ko:'맞춤 세럼과 토닉', en:'Custom Serum & Tonic', zh:'定制精华与头皮水', ja:'カスタムセラムとトニック',
+       body:'두피 상태에 맞춰 마무리 제품을 선택합니다. 이온토 T 포르테 · 건성 두피 및 탈모 증상 완화 케어용 토닉 / 이온토 C 카밍세럼 · 민감성, 아토피성, 건선 두피의 진정 케어용 세럼. 추가 비용 · 솔루션 앰플: 이온토 G · 성장인자 함유 두피 앰플, 탈모 증상 완화 케어 / 울트라그로잉 1st 파우더 포르테 · 전문가용 두피 및 모발 관리 파우더. 민감하거나 상처가 있는 두피에는 이온토 T를 사용하지 않습니다.',
+       bodyEn:'Finishing products are chosen for the scalp: Ionto T Forte — tonic for dry scalp and alleviating hair-loss symptoms; Ionto C Calming Serum — soothing serum for sensitive, atopic, or psoriasis scalp. Extra cost · solution ampoule: Ionto G — scalp ampoule with growth factors for hair-loss symptoms; Ultra Growing 1st Powder Forte — professional scalp and hair powder. Ionto T is not used on sensitive or wounded scalps.',
+       bodyZh:'根据头皮状态选择收尾产品。Ionto T Forte · 干性头皮及缓解脱发症状的头皮水／Ionto C Calming Serum · 敏感、异位性、干癣头皮的舒缓精华。另计费用 · 解决方案安瓶：Ionto G · 含生长因子的头皮安瓶，缓解脱发症状／Ultra Growing 1st Powder Forte · 专业头皮与头发护理粉末。敏感或有伤口的头皮不使用 Ionto T。',
+       bodyJa:'頭皮状態に合わせて仕上げ製品を選びます。イオントTフォルテ・乾性頭皮および脱毛症状緩和ケア用トニック／イオントCカーミングセラム・敏感・アトピー・乾癬頭皮の鎮静ケア用セラム。別途費用・ソリューションアンプル：イオントG・成長因子含有頭皮アンプル、脱毛症状緩和ケア／ウルトラグロウイング1stパウダーフォルテ・専門家用頭皮・毛髪管理パウダー。敏感な頭皮や傷のある頭皮にはイオントTを使用しません。'},
+      {ko:'드라이 마무리', en:'Blow-Dry Finish', zh:'吹干收尾', ja:'ドライ仕上げ',
+       body:'두피와 모발을 말리고 가볍게 정돈합니다.',
+       bodyEn:'We dry the scalp and hair and tidy the finish.',
+       bodyZh:'吹干头皮与头发并轻轻整理。',
+       bodyJa:'頭皮と髪を乾かし、軽く整えます。'}],
+     rec:'두피 유분이나 각질이 신경 쓰이거나, 세정 후 보습까지 원하시는 분',
+     recEn:'Recommended if oil or flakes bother you, or if you want moisture after cleansing.',
+     recZh:'在意头皮油脂或角质，或希望清洁后补水保湿的顾客',
+     recJa:'頭皮の皮脂や角質が気になる方、洗浄後の保湿もご希望の方',
+     note:'두피에 상처가 있거나 평소 제품에 자극을 느끼셨다면 미리 말씀해 주세요. 관리 중 따갑거나 불편하면 바로 알려주세요.',
+     noteEn:'Please tell us beforehand if your scalp has wounds or if products usually irritate you. Tell us right away if you feel stinging or discomfort during care.',
+     noteZh:'如头皮有伤口或平时对产品感到刺激，请提前告知。护理中如有刺痛或不适，请立即说明。',
+     noteJa:'頭皮に傷がある、または普段製品で刺激を感じる場合は事前にお知らせください。ケア中にヒリヒリ・不快な場合はすぐにお伝えください。'},
   ];
-  const NOTICE = {title:"두피관리 진행 전 안내드립니다", titleEn:"Before Your Scalp Treatment", sub:"고객님의 안전하고 편안한 관리를 위해 아래 사항을 확인해 주세요.", subEn:"To ensure your safety and comfort, please review the following information before your treatment.", items:[{no:"01", ko:"임신 여부 확인", en:"Pregnancy", body:"안전한 관리를 위해 임신 중에는 두피관리 시 사용하는 기기 관리를 진행하지 않습니다. 임신 중이신 경우 관리 전 반드시 말씀해 주세요.", bodyEn:"For safety reasons, we do not provide device-based scalp treatments during pregnancy. If you are pregnant, please inform us before your appointment."}, {no:"02", ko:"어깨 마사지 및 석션 기기 사용 안내", en:"Shoulder Massage & Suction Device", body:"어깨 마사지 시 사용하는 석션 기기는 흡입 압력으로 인해 일시적인 붓어짐이나 멍이 생길 수 있으며, 개인의 피부 상태에 따라 부항 자국과 유사한 흔적이 남을 수 있습니다. 평소 멍이 쉽게 들거나 피부가 예민한 편이라면 반드시 사전에 말씀해 주세요. 혈액응고 관련 질환이 있거나 항응고제를 복용 중인 경우에도 미리 알려주시기 바랍니다.", bodyEn:"The suction device used during the shoulder massage may cause temporary redness or bruising due to suction pressure. Depending on your skin condition, marks similar to cupping marks may also appear. If you bruise easily or have sensitive skin, please let us know in advance. Please also inform us if you have a blood-clotting disorder or are taking blood-thinning medication."}, {no:"03", ko:"두피 염증 및 피부 상태 확인", en:"Scalp Inflammation & Skin Conditions", body:"두피에 심한 염증이나 진물, 통증이 있는 경우에는 추가적인 자극을 줄 수 있는 두피관리보다 의료기관에서 진료 및 염증 치료를 먼저 받으시는 것을 권장합니다. 두피 상태가 충분히 회복된 후 관리를 진행해 주세요.", bodyEn:"If you have severe scalp inflammation, discharge, or pain, we recommend seeking medical evaluation and treatment before proceeding with scalp care, as further irritation may worsen the condition. Scalp treatments can be resumed once your scalp condition has sufficiently recovered."}, {no:"04", ko:"관리 중 불편함 안내", en:"During Your Treatment", body:"관리 중 통증이나 불편함, 과도한 자극이 느껴지시면 언제든 편하게 말씀해 주세요. 고객님의 상태에 맞춰 즉시 관리 강도를 조절하거나 필요한 경우 관리를 중단하겠습니다.", bodyEn:"If you experience any pain, discomfort, or excessive irritation during the treatment, please let us know at any time. We will immediately adjust the treatment intensity or discontinue the treatment if necessary."}], foot:"고객님의 안전과 편안함을 최우선으로 생각합니다.", footEn:"Your safety and comfort are our top priorities.", agree:"위 안내 사항을 확인하고 설명을 들었습니다.", agreeEn:"I have read and understood the information above."};
+
+  const NOTICE = {
+    title:'두피관리 진행 전 안내드립니다',
+    titleEn:'Before Your Scalp Treatment',
+    titleZh:'头皮护理前的注意事项',
+    titleJa:'頭皮ケアを行う前のご案内',
+    sub:'고객님의 안전하고 편안한 관리를 위해 아래 사항을 확인해 주세요.',
+    subEn:'To ensure your safety and comfort, please review the following information before your treatment.',
+    subZh:'为了给您安全舒适的护理，请确认以下事项。',
+    subJa:'安全で心地よいケアのため、以下の内容をご確認ください。',
+    items:[
+      {no:'01', ko:'임신 여부 확인', en:'Pregnancy', zh:'确认是否怀孕', ja:'妊娠の有無の確認',
+       body:'안전한 관리를 위해 임신 중에는 두피관리 시 사용하는 기기 관리를 진행하지 않습니다. 임신 중이신 경우 관리 전 반드시 말씀해 주세요.',
+       bodyEn:'For safety reasons, we do not provide device-based scalp treatments during pregnancy. If you are pregnant, please inform us before your appointment.',
+       bodyZh:'为了安全，怀孕期间不进行头皮护理中使用的仪器护理。如您怀孕，请在护理前务必告知。',
+       bodyJa:'安全のため、妊娠中は頭皮ケアで使用する機器の施術を行いません。妊娠中の方はケアの前に必ずお知らせください。'},
+      {no:'02', ko:'어깨 마사지 및 석션 기기 사용 안내', en:'Shoulder Massage & Suction Device', zh:'肩部按摩与吸引仪器说明', ja:'肩マッサージ・サクション機器のご案内',
+       body:'어깨 마사지 시 사용하는 석션 기기는 흡입 압력으로 인해 일시적인 붓어짐이나 멍이 생길 수 있으며, 개인의 피부 상태에 따라 부항 자국과 유사한 흔적이 남을 수 있습니다. 평소 멍이 쉽게 들거나 피부가 예민한 편이라면 반드시 사전에 말씀해 주세요. 혈액응고 관련 질환이 있거나 항응고제를 복용 중인 경우에도 미리 알려주시기 바랍니다.',
+       bodyEn:'The suction device used during the shoulder massage may cause temporary redness or bruising due to suction pressure. Depending on your skin condition, marks similar to cupping marks may also appear. If you bruise easily or have sensitive skin, please let us know in advance. Please also inform us if you have a blood-clotting disorder or are taking blood-thinning medication.',
+       bodyZh:'肩部按摩使用的吸引仪器因吸引压力可能造成暂时性肿胀或瘀青，依个人皮肤状态也可能留下类似拔罐的痕迹。若您平时容易瘀青或皮肤敏感，请务必提前告知。如有凝血相关疾病或正在服用抗凝血药物，也请事先告知。',
+       bodyJa:'肩マッサージで使用するサクション機器は、吸引圧により一時的なむくみやあざが生じることがあり、個人の皮膚状態によって吸い玉に似た跡が残る場合があります。あざになりやすい方や皮膚が敏感な方は必ず事前にお知らせください。血液凝固に関わる疾患がある方、抗凝固薬を服用中の方も事前にお伝えください。'},
+      {no:'03', ko:'두피 염증 및 피부 상태 확인', en:'Scalp Inflammation & Skin Conditions', zh:'头皮炎症与皮肤状态确认', ja:'頭皮の炎症・皮膚状態の確認',
+       body:'두피에 심한 염증이나 진물, 통증이 있는 경우에는 추가적인 자극을 줄 수 있는 두피관리보다 의료기관에서 진료 및 염증 치료를 먼저 받으시는 것을 권장합니다. 두피 상태가 충분히 회복된 후 관리를 진행해 주세요.',
+       bodyEn:'If you have severe scalp inflammation, discharge, or pain, we recommend seeking medical evaluation and treatment before proceeding with scalp care, as further irritation may worsen the condition. Scalp treatments can be resumed once your scalp condition has sufficiently recovered.',
+       bodyZh:'若头皮有严重炎症、渗液或疼痛，建议先到医疗机构就诊治疗，而不是进行可能增加刺激的头皮护理。请在头皮充分恢复后再进行护理。',
+       bodyJa:'頭皮に強い炎症・浸出液・痛みがある場合は、追加の刺激となる頭皮ケアよりも、医療機関での診察・炎症治療を先に受けることをおすすめします。頭皮状態が十分に回復してからケアを行ってください。'},
+      {no:'04', ko:'관리 중 불편함 안내', en:'During Your Treatment', zh:'护理中的不适说明', ja:'ケア中の不調について',
+       body:'관리 중 통증이나 불편함, 과도한 자극이 느껴지시면 언제든 편하게 말씀해 주세요. 고객님의 상태에 맞춰 즉시 관리 강도를 조절하거나 필요한 경우 관리를 중단하겠습니다.',
+       bodyEn:'If you experience any pain, discomfort, or excessive irritation during the treatment, please let us know at any time. We will immediately adjust the treatment intensity or discontinue the treatment if necessary.',
+       bodyZh:'护理过程中如有疼痛、不适或过度刺激，请随时告知。我们会根据您的状态立即调整护理强度，必要时停止护理。',
+       bodyJa:'ケア中に痛み・不快感・過度な刺激を感じたらいつでもお知らせください。お客様の状態に合わせてすぐに強さを調整し、必要に応じてケアを中止します。'}],
+    foot:'고객님의 안전과 편안함을 최우선으로 생각합니다.',
+    footEn:'Your safety and comfort are our top priorities.',
+    footZh:'我们以您的安全与舒适为首要考虑。',
+    footJa:'お客様の安全と心地よさを最優先に考えています。',
+    agree:'위 안내 사항을 확인하고 설명을 들었습니다.',
+    agreeEn:'I have read and understood the information above.',
+    agreeZh:'我已确认上述内容并听取了说明。',
+    agreeJa:'上記の内容を確認し、説明を受けました。'
+  };
+
   return {SURVEY, DIAG, CARE, COURSES, NOTICE};
 })();
 </script>
@@ -2247,7 +2848,7 @@ window.DATA = (function(){
   B.scalpSymptom = {t:'q', id:'scalpSymptom', q:'증상', opts:['가려움','냄새','열감','따가움','모공 막힘','유분','상처','당김']};
   B.scalpMap = {t:'scalp'};
   B.shampooFreq = {t:'q', id:'shampooFreq', q:'샴푸', cols:3, opts:['하루 1회','하루 2회 이상','이틀에 1회']};
-  B.waterTemp = {t:'q', id:'waterTemp', q:'물 온도', cols:2, opts:['미온수','뜨거운 물']};
+  B.waterTemp = {t:'q', id:'waterTemp', q:'물 온도', cols:3, opts:['미온수','시원한 물','뜨거운 물']};
   B.scalpIrritation = {t:'q', id:'scalpIrritation', q:'시술 자극', cols:2, opts:['펌·염색 후 자극 있음','없음']};
   B.scalpProduct = {t:'q', id:'scalpProduct', q:'두피 제품', cols:2, opts:['사용 중','사용 안 함']};
   B.season = {t:'q', id:'season', q:'계절 요인', opts:['겨울 건조','실내 난방','미세먼지','자외선']};
@@ -2263,12 +2864,15 @@ window.DATA = (function(){
       {v:'손상', svg: ILLO.cuticleSVG('damaged'), sub:'큐티클이 들떠 있음'},
       {v:'극손상', svg: ILLO.cuticleSVG('extreme'), sub:'끊어지고 갈라짐'}
     ]};
-  B.surface = {t:'q', id:'surface', q:'모발 표면', opts:['모표피 들뜸','뻣뻣함','푸석함','광택 없음']};
+  B.surface = {t:'q', id:'surface', q:'모발 표면', opts:['큐티클 들뜸','뻣뻣함','푸석함','광택 없음']};
   B.ends = {t:'q', id:'ends', q:'모발 끝', opts:['갈라짐','끊어짐','가늘어짐','엉킴']};
-  B.absorb = {t:'q', id:'absorb', q:'흡수 테스트', opts:['물이 빠르게 스밈','제품이 겉돎','정상']};
+  B.absorb = {t:'q', id:'absorb', q:'흡수 테스트', hint:'모발의 흡수 성질을 골라 주세요', cols:2,
+    opts:['다공성모 (수분·약제 흡수 빠름)','보통모 (정상 흡수)','발수성모 (수분·제품 흡수 안 됨 · 겉돎)','친수성 극손상 (과흡수 · 유지력 저하)']};
   B.damageCause = {t:'memo', id:'damageCause', q:'손상 원인 메모', ph:'탈색 · 열기구 · 마찰 등'};
   B.bleachCount = {t:'q', id:'bleachCount', q:'탈색', opts:['없음','1회','2회','3회 이상']};
   B.dyeCount = {t:'q', id:'dyeCount', q:'염색 · 펌', cols:3, opts:['없음','1~2회','3회 이상']};
+  B.dyeSpecial = {t:'q', id:'dyeSpecial', q:'잔류 색소 · 특수 시술 이력', hint:'해당 시 모두 선택 · 다음 컬러 설계에 중요합니다', cols:2,
+    opts:['다운염색','오징어먹물','헤나','블랙염색']};
   B.heatTools = {t:'q', id:'heatTools', q:'열기구', opts:['매일','주 2~3회','가끔','사용 안 함']};
   B.clinicMenu = {t:'q', id:'clinicMenu', q:'오늘의 클리닉', opts:['단백질(케라틴)','수분(보습)','결합·본딩','산성 케어','LPP','실크 단백질','열 케어']};
   B.intensity = {t:'q', id:'intensity', q:'강도', cols:3, opts:['라이트','스탠다드','인텐시브']};
@@ -2291,13 +2895,18 @@ window.DATA = (function(){
   /* ---------- 두피 · 헤드스파 ---------- */
   const SP = window.SCALP;
   B.scalpConsent = {t:'notice', id:'scalpConsent', q:SP.NOTICE.title};
+  /* 한국어 원문 + 고른 언어가 함께 나오도록 4개 언어를 그대로 넘긴다 */
+  const L4 = (o) => ({ko:o.ko, en:o.en, zh:o.zh, ja:o.ja});
   B.scalpQ = SP.SURVEY.map(q => ({
-    t:'q', id:'scalp' + q.no, no:q.no, q:q.ko, en:q.en, hint:q.hint, note:q.note, noteEn:q.noteEn,
-    sec:q.sec, cols:q.cols, opts:q.opts, optsEn:q.optsEn
+    t:'q', id:'scalp' + q.no, no:q.no, q:L4(q), hintL:q.hint,
+    note:q.note ? L4({ko:q.note, en:q.noteEn, zh:q.noteZh, ja:q.noteJa}) : null,
+    sec:q.sec, cols:q.cols, opts:q.opts.map(o => o.ko), optsL:q.opts
   }));
-  B.scalpDiag = SP.DIAG.map(d => ({t:'q', id:d.id, q:d.ko, en:d.en, cols:d.cols, opts:d.opts, optsEn:d.optsEn}));
-  B.scalpCareToday = {t:'q', id:'scalpCareToday', q:'오늘의 관리', en:'Today’s care', cols:3,
-    opts:SP.CARE.map(c => c.ko), optsEn:SP.CARE.map(c => c.en)};
+  B.scalpDiag = SP.DIAG.map(d => ({t:'q', id:d.id, q:L4(d), cols:d.cols,
+    opts:d.opts.map(o => o.ko), optsL:d.opts}));
+  B.scalpCareToday = {t:'q', id:'scalpCareToday',
+    q:{ko:'오늘의 관리', en:'Today’s care', zh:'今日护理', ja:'本日のケア'}, cols:3,
+    opts:SP.CARE.map(c => c.ko), optsL:SP.CARE};
   B.scalpCourses = {t:'course', id:'scalpCourses', q:'코스 순서 안내',
     hint:'코스를 골라 고객님께 순서대로 설명하고, 진행한 단계를 체크하세요'};
   B.scalpMemo = {t:'memo', id:'scalpMemo', q:'두피 · 헤드스파 메모', ph:'두피 반응, 사용한 제품, 다음 방문 계획'};
@@ -2313,70 +2922,92 @@ window.DATA = (function(){
     modes:['wide'], guide:'section',
     hint:'두상은 왼쪽 · 오른쪽 넓은 여백에 모발 단면과 뿌리/중간/끝 약제 구분 · 화살표를 그리세요'};
 
-  /* ---------- categories ---------- */
-  const S = (no, title, blocks) => ({no, title, blocks});
-  const SOL = {no:'STEP 4', title:'Solution — Today’s Note', solution:true};
+  /* ---------- categories ----------
+     nav = 상단 알약 버튼에 그대로 보이는 목록 이름
+     고객이 보는 단계 → 디자이너 진단 · 도해도 단계 순서로 나눈다 */
+  const S = (no, title, blocks, nav) => ({no, title, blocks, nav});
+  const SOL = {no:'', title:'Solution — Today’s Note', nav:'오늘의 처방', solution:true};
 
   const CATS = [
     {id:'new', label:'신규고객 체크리스트', kicker:'NEW CUSTOMER', steps:[
-      S('STEP 1','헤어 컨설테이션을 위한 헤어 루틴과 고민',[B.gender,B.shampoo,B.dry,B.styling,B.fashion,B.visitCycle,B.lastColor,B.lastPerm,B.concerns,B.interest]),
-      S('STEP 2','얼굴형/두상, 목/어깨 밸런스 및 모발 파악',[B.face,B.head,B.side,B.neckLen,B.neckThick,B.shoulderW,B.shoulderShape,
-        {group:'현재 모발 상태', blocks:[B.hairLevel,B.hairChroma,B.damage,B.hairVolume,B.texture,B.thickness]}]),
-      S('STEP 3','디자이너 진단 솔루션',[B.bangs,B.cut,B.volumePos,B.length,B.careMenu,B.cutMemo,
-        {acc:'컬러 상담 상세', id:'accColor', open:false, blocks:[B.personalTone,B.skinTone,B.skinTexture,B.eyeColor,B.toneScale,B.targetLevel,B.targetChroma,B.toneDir,B.naturalColor,B.grayHair,B.colorType,B.colorMenu,B.colorFormula,B.colorCaution,B.colorProducts,B.colorProductName,B.colorCycle,B.colorMemo]},
-        {acc:'펌 상담 상세', id:'accPerm', open:false, blocks:[B.elasticity,B.permType,B.curlType,B.curlStart,B.curlSize,B.permFormula,B.permCaution,B.permCycle,B.permMemo]},
-        {acc:'두피 크리닉 상세', id:'accScalp', open:false, blocks:[B.scalpType,B.scalpSymptom,B.scalpMap,B.shampooFreq,B.waterTemp,B.scalpIrritation,B.scalpProduct,B.season,B.scalpCare,B.scalpRules,B.scalpProducts,B.scalpCycle]},
-        {acc:'모발 크리닉 상세', id:'accHair', open:false, blocks:[B.cuticle,B.surface,B.ends,B.absorb,B.damageCause,B.bleachCount,B.dyeCount,B.heatTools,B.clinicMenu,B.intensity,B.clinicFields,B.maintainRules,B.clinicProducts,B.clinicProductName,B.clinicCycle,B.clinicMemo]}
-      ]),
+      S('','헤어 컨설테이션을 위한 헤어 루틴과 고민',
+        [B.gender,B.shampoo,B.dry,B.styling,B.fashion,B.visitCycle,B.lastColor,B.lastPerm,B.concerns,B.interest],
+        '헤어 루틴·고민'),
+      S('','얼굴형/두상, 목/어깨 밸런스 및 모발 파악',
+        [B.face,B.head,B.side,B.neckLen,B.neckThick,B.shoulderW,B.shoulderShape,
+         {group:'현재 모발 상태', blocks:[B.hairLevel,B.hairChroma,B.damage,B.hairVolume,B.texture,B.thickness]}],
+        '얼굴형·두상'),
+      S('','스타일 선택 — 앞머리 · 커트 · 볼륨 · 길이 · 케어',
+        [B.bangs,B.cut,B.volumePos,B.length,B.careMenu],
+        '스타일 선택'),
+      S('','디자이너 진단 상세 · 컬러/펌/두피/모발 크리닉',
+        [B.cutMemo,
+         {acc:'컬러 상담 상세', id:'accColor', open:false, blocks:[B.personalTone,B.skinTone,B.skinTexture,B.eyeColor,B.toneScale,B.targetLevel,B.targetChroma,B.toneDir,B.naturalColor,B.grayHair,B.colorType,B.colorMenu,B.colorFormula,B.colorCaution,B.colorProducts,B.colorProductName,B.colorCycle,B.colorMemo]},
+         {acc:'펌 상담 상세', id:'accPerm', open:false, blocks:[B.elasticity,B.permType,B.curlType,B.curlStart,B.curlSize,B.permFormula,B.permCaution,B.permCycle,B.permMemo]},
+         {acc:'두피 크리닉 상세', id:'accScalp', open:false, blocks:[B.scalpType,B.scalpSymptom,B.scalpMap,B.shampooFreq,B.waterTemp,B.scalpIrritation,B.scalpProduct,B.season,B.scalpCare,B.scalpRules,B.scalpProducts,B.scalpCycle]},
+         {acc:'모발 크리닉 상세', id:'accHair', open:false, blocks:[B.cuticle,B.surface,B.ends,B.absorb,B.damageCause,B.bleachCount,B.dyeCount,B.dyeSpecial,B.heatTools,B.clinicMenu,B.intensity,B.clinicFields,B.maintainRules,B.clinicProducts,B.clinicProductName,B.clinicCycle,B.clinicMemo]}],
+        '디자이너 진단 (디자이너)'),
       SOL
     ]},
 
     {id:'revisit', label:'재방문고객 체크리스트', kicker:'RETURNING', steps:[
-      S('STEP 1','지난 방문 기록과 연결',[{group:'지난 기록', blocks:[B.prevLink,B.changes,B.changeMemo]}]),
-      S('STEP 2','오늘의 니즈와 고민',[B.gender,B.concerns,B.hairLevel,B.hairChroma,B.damage,B.hairVolume,B.texture,B.thickness]),
-      S('STEP 3','오늘의 시술',[B.todayTreatment,B.bangs,B.cut,B.volumePos,B.length,B.careMenu,B.colorMenu,B.colorFormula,B.permType,B.permFormula,B.todayMemo]),
+      S('','지난 방문 기록과 연결',[{group:'지난 기록', blocks:[B.prevLink,B.changes,B.changeMemo]}], '지난 방문 기록'),
+      S('','오늘의 니즈와 고민',[B.gender,B.concerns,B.hairLevel,B.hairChroma,B.damage,B.hairVolume,B.texture,B.thickness], '오늘의 니즈·고민'),
+      S('','오늘의 시술',[B.todayTreatment,B.bangs,B.cut,B.volumePos,B.length,B.careMenu,B.colorMenu,B.permType], '오늘의 시술'),
+      S('','시술 설계 메모 · 레시피',[B.colorFormula,B.permFormula,B.todayMemo], '시술 메모 (디자이너)'),
       SOL
     ]},
 
     {id:'cut', label:'컷', kicker:'CUT', steps:[
-      S('STEP 1','고객 정보와 고민',[B.gender,B.visitCycle,B.lastColor,B.lastPerm,B.dry,B.styling,B.concerns]),
-      S('STEP 2','얼굴형/두상, 목/어깨 밸런스 및 모발 파악',[B.face,B.head,B.side,B.neckLen,B.neckThick,B.shoulderW,B.shoulderShape,B.damage,B.hairVolume,B.texture,B.thickness]),
-      S('STEP 3','디자이너 진단 솔루션',[B.bangs,B.cut,B.volumePos,B.length,B.cutMemo]),
-      S('STEP 4','도해도 · 디자이너 체크',[B.cutDiagram]),
+      S('','고객 정보와 고민',[B.gender,B.visitCycle,B.lastColor,B.lastPerm,B.dry,B.styling,B.concerns], '고객 정보·고민'),
+      S('','얼굴형/두상, 목/어깨 밸런스 및 모발 파악',
+        [B.face,B.head,B.side,B.neckLen,B.neckThick,B.shoulderW,B.shoulderShape,B.damage,B.hairVolume,B.texture,B.thickness],
+        '얼굴형·두상'),
+      S('','스타일 선택 — 앞머리 · 커트 · 볼륨 · 길이',[B.bangs,B.cut,B.volumePos,B.length], '스타일 선택'),
+      S('','컷 도해도 · 디자이너 체크',[B.cutDiagram,B.cutMemo], '컷 도해도 (디자이너)'),
       SOL
     ]},
 
     {id:'color', label:'염색', kicker:'COLOR', steps:[
-      S('STEP 1','컬러 워크플로우 · 사전조사부터 피드백까지',[B.colorFlow]),
-      S('STEP 2','현재 모발과 컬러 이력',[B.gender,B.lastColor,B.grayHair,B.damage,B.hairLevel,B.hairChroma,B.naturalColor,B.personalTone,B.skinTone,B.skinTexture,B.eyeColor]),
-      S('STEP 3','목표 톤 설계',[B.toneScale,B.targetLevel,B.targetChroma,B.toneDir,B.colorType,B.avoidColor]),
-      S('STEP 4','오늘의 염색 메뉴와 레시피',[B.colorMenu,B.colorFormula,B.colorCaution,B.colorProducts,B.colorProductName,B.colorCycle,B.colorMemo]),
-      S('STEP 5','도해도 · 디자이너 체크',[B.colorDiagram]),
+      S('','현재 모발과 컬러 이력',
+        [B.gender,B.lastColor,B.grayHair,B.damage,B.hairLevel,B.hairChroma,B.naturalColor,B.personalTone,B.skinTone,B.skinTexture,B.eyeColor],
+        '현재 모발·컬러 이력'),
+      S('','목표 톤 설계',[B.toneScale,B.targetLevel,B.targetChroma,B.toneDir,B.colorType,B.avoidColor], '목표 톤 설계'),
+      S('','컬러 도해도 · 디자이너 체크',
+        [B.colorDiagram,B.colorFlow,B.colorMenu,B.colorFormula,B.colorCaution,B.colorProducts,B.colorProductName,B.colorCycle,B.colorMemo],
+        '컬러 도해도 (디자이너)'),
       SOL
     ]},
 
     {id:'perm', label:'펌', kicker:'PERM', steps:[
-      S('STEP 1','모발 진단',[B.gender,B.lastPerm,B.texture,B.thickness,B.damage,B.hairVolume,B.elasticity,B.bleachCount,B.dyeCount]),
-      S('STEP 2','얼굴형/두상과 볼륨',[B.face,B.head,B.side,B.volumePos,B.length]),
-      S('STEP 3','펌 설계',[B.permType,B.curlType,B.curlStart,B.curlSize,B.permFormula,B.permCaution,B.permCycle,B.permMemo]),
-      S('STEP 4','도해도 · 디자이너 체크',[B.permDiagram]),
+      S('','모발 진단',[B.gender,B.lastPerm,B.texture,B.thickness,B.damage,B.hairVolume], '모발 진단'),
+      S('','얼굴형/두상과 볼륨',[B.face,B.head,B.side,B.volumePos,B.length], '얼굴형·볼륨'),
+      S('','펌 설계',[B.permType,B.curlType,B.curlStart,B.curlSize,B.permCaution,B.permCycle], '펌 설계'),
+      S('','펌 도해도 · 디자이너 체크',
+        [B.permDiagram,B.elasticity,B.bleachCount,B.dyeCount,B.dyeSpecial,B.permFormula,B.permMemo],
+        '펌 도해도 (디자이너)'),
       SOL
     ]},
 
     {id:'clinic', label:'클리닉', kicker:'CLINIC', steps:[
-      S('STEP 1','모발 · 두피 고민과 진단',[B.gender,B.concerns,B.damage,B.hairVolume,B.texture,B.thickness,B.cuticle,B.surface,B.ends,B.absorb,B.damageCause,B.scalpType,B.scalpSymptom,B.scalpMap]),
-      S('STEP 2','오늘의 케어',[B.careMenu,B.clinicMenu,B.intensity,B.clinicFields]),
-      S('STEP 3','홈케어와 다음 방문',[B.maintainRules,B.scalpRules,B.clinicProducts,B.clinicProductName,B.clinicCycle,B.clinicMemo]),
+      S('','모발 · 두피 고민과 진단',
+        [B.gender,B.concerns,B.damage,B.hairVolume,B.texture,B.thickness,B.scalpType,B.scalpSymptom,B.scalpMap],
+        '모발·두피 고민'),
+      S('','오늘의 케어',[B.careMenu,B.clinicMenu,B.intensity], '오늘의 케어'),
+      S('','모발 크리닉 진단 · 디자이너 체크',
+        [B.cuticle,B.surface,B.ends,B.absorb,B.damageCause,B.bleachCount,B.dyeCount,B.dyeSpecial,B.heatTools,B.clinicFields],
+        '크리닉 진단 (디자이너)'),
+      S('','홈케어와 다음 방문',[B.maintainRules,B.scalpRules,B.clinicProducts,B.clinicProductName,B.clinicCycle,B.clinicMemo], '홈케어·다음 방문'),
       SOL
     ]},
 
     {id:'scalp', label:'두피·헤드스파', kicker:'SCALP', steps:[
-      S('STEP 1','사전 안내 및 동의',[{group:'고객 정보', blocks:[B.gender]}, B.scalpConsent]),
-      S('STEP 2','두피 케어 고객 체크리스트',[{group:'01~10 · 고객 체크', blocks:B.scalpQ.slice(0, 10)},
-        {group:'CARE PREFERENCES · 11~14 · 관리 선호도', blocks:B.scalpQ.slice(10)}]),
-      S('STEP 3','디자이너 진단 & 오늘의 관리',[{group:'SCALP DIAGNOSIS · 디자이너 체크', blocks:B.scalpDiag},
-        {group:'TODAY’S CARE · 오늘의 관리', blocks:[B.scalpCareToday, B.scalpMemo]}]),
-      S('STEP 4','코스 순서 안내',[B.scalpCourses]),
+      S('','사전 안내 및 동의',[{group:'고객 정보', blocks:[B.gender]}, B.scalpConsent], '사전 안내·동의'),
+      S('','두피 케어 고객 체크리스트',[{group:'01~10 · 고객 체크', blocks:B.scalpQ.slice(0, 10)},
+        {group:'CARE PREFERENCES · 11~14 · 관리 선호도', blocks:B.scalpQ.slice(10)}], '고객 체크 01~14'),
+      S('','디자이너 진단 & 오늘의 관리',[{group:'SCALP DIAGNOSIS · 디자이너 체크', blocks:B.scalpDiag},
+        {group:'TODAY’S CARE · 오늘의 관리', blocks:[B.scalpCareToday, B.scalpMemo]}], '디자이너 진단 (디자이너)'),
+      S('','코스 순서 안내',[B.scalpCourses], '코스 순서 안내'),
       SOL
     ]}
   ];
@@ -2522,12 +3153,18 @@ window.DATA = (function(){
     redrawView();
   }
   function langSegHTML(){
-    const en = ui().lang === 'en';
-    return '<span class="seg-lab">Language</span><div class="seg" role="group" aria-label="안내 언어">' +
-      [['ko', '한국어'], ['en', 'English']].map(x => '<button type="button" class="' + ((en ? 'en' : 'ko') === x[0] ? 'on' : '') +
-        '" data-lang="' + x[0] + '" aria-pressed="' + ((en ? 'en' : 'ko') === x[0]) + '">' + x[1] + '</button>').join('') + '</div>';
+    const cur = langOf();
+    return '<span class="seg-lab">Language · 언어</span><div class="seg seg-lang" role="group" aria-label="안내 언어">' +
+      LANGS.map(x => '<button type="button" class="' + (cur === x[0] ? 'on' : '') +
+        '" data-lang="' + x[0] + '" aria-pressed="' + (cur === x[0]) + '">' + x[1] + '</button>').join('') + '</div>';
   }
-  function applyLang(){ document.body.classList.toggle('lang-en', ui().lang === 'en'); }
+  function applyLang(){
+    const l = langOf();
+    document.body.classList.toggle('lang-en', l === 'en');
+    document.body.classList.toggle('lang-zh', l === 'zh');
+    document.body.classList.toggle('lang-ja', l === 'ja');
+    document.body.setAttribute('data-lang', l);
+  }
   function redrawView(){
     const y = window.scrollY;
     renderView();
@@ -2562,26 +3199,34 @@ window.DATA = (function(){
   /* ---------- 두피 · 코스 ---------- */
   function noticeHTML(b){
     const N = window.SCALP.NOTICE;
-    const items = N.items.map(it =>
-      '<div class="ntc"><div class="ntc-head"><span class="ntc-no">' + it.no + '</span><div><b>' + esc(it.ko) + '</b>' +
-      '<span class="ent">' + esc(it.en) + '</span></div></div>' +
-      '<p class="ntc-body">' + esc(it.body) + '</p>' +
-      '<p class="ntc-body en">' + esc(it.bodyEn) + '</p></div>').join('');
+    const l = langOf();
+    const sub = l === 'ko' ? '' : (l === 'zh' ? N.titleZh : l === 'ja' ? N.titleJa : N.titleEn);
+    const items = N.items.map(it => {
+      const itSub = l === 'ko' ? '' : (l === 'zh' ? it.zh : l === 'ja' ? it.ja : it.en);
+      const bodySub = l === 'ko' ? '' : (l === 'zh' ? it.bodyZh : l === 'ja' ? it.bodyJa : it.bodyEn);
+      return '<div class="ntc"><div class="ntc-head"><span class="ntc-no">' + it.no + '</span><div><b>' + esc(it.ko) + '</b>' +
+        (itSub ? '<span class="ent">' + esc(itSub) + '</span>' : '') + '</div></div>' +
+        '<p class="ntc-body">' + esc(it.body) + '</p>' +
+        (bodySub ? '<p class="ntc-body en">' + esc(bodySub) + '</p>' : '') + '</div>';
+    }).join('');
+    const subTxt = l === 'ko' ? '' : (l === 'zh' ? N.subZh : l === 'ja' ? N.subJa : N.subEn);
+    const agreeTxt = l === 'ko' ? '' : (l === 'zh' ? N.agreeZh : l === 'ja' ? N.agreeJa : N.agreeEn);
+    const footTxt = l === 'ko' ? '' : (l === 'zh' ? N.footZh : l === 'ja' ? N.footJa : N.footEn);
     const on = isOn('scalpAgree', '확인');
     const sg = state.fields.scalpSign || {};
     return '<div class="q" id="q-' + b.id + '">' +
       '<div class="qline"><span class="qtext">' + esc(N.title) + '</span></div>' +
-      '<div class="qhint">' + esc(N.titleEn) + '</div>' +
-      '<p class="ntc-hint">' + esc(N.sub) + '</p>' +
+      (sub ? '<div class="qhint en">' + esc(sub) + '</div>' : '') +
+      '<p class="ntc-hint">' + esc(N.sub) + (subTxt ? ' · ' + esc(subTxt) : '') + '</p>' +
       '<div class="segs">' + langSegHTML() + '</div>' +
       items +
       '<div class="ntc-agree"><button type="button" class="chip' + (on ? ' on' : '') + '" data-q="scalpAgree" data-v="확인"' +
-        ' aria-pressed="' + on + '">✓ ' + esc(N.agree) + '</button></div>' +
+        ' aria-pressed="' + on + '">✓ ' + esc(N.agree) + (agreeTxt ? ' · ' + esc(agreeTxt) : '') + '</button></div>' +
       '<div class="flds">' +
         '<div class="fld"><label>고객 확인 · 성함</label><input type="text" data-f="scalpSign" data-k="name" placeholder="서명" value="' + esc(sg.name || '') + '"></div>' +
         '<div class="fld"><label>날짜</label><input type="text" data-f="scalpSign" data-k="date" placeholder="YYYY-MM-DD" value="' + esc(sg.date || '') + '"></div>' +
       '</div>' +
-      '<p class="ntc-foot">' + esc(N.foot) + ' · ' + esc(N.footEn) + '</p>' +
+      '<p class="ntc-foot">' + esc(N.foot) + (footTxt ? ' · ' + esc(footTxt) : '') + '</p>' +
     '</div>';
   }
 
@@ -2589,37 +3234,47 @@ window.DATA = (function(){
 
   function courseHTML(b){
     const S = window.SCALP;
+    const l = langOf();
     const sel = courseSel();
     const c = S.COURSES.find(x => x.id === sel) || S.COURSES[0];
+    const pick = (o, base) => l === 'ko' ? '' : (o[base + (l === 'zh' ? 'Zh' : l === 'ja' ? 'Ja' : 'En')] || '');
     const done = state.done || {};
     const steps = c.steps.map((st, i) => {
       const no = String(i + 1).padStart(2, '0');
       const key = 'scalp:' + c.id + ':' + no;
       const on = !!done[key];
-      const nt = st.notice ? st.notice.split('|') : null;
+      const t1 = l === 'ko' ? '' : (l === 'zh' ? st.zh : l === 'ja' ? st.ja : st.en);
+      const b1 = l === 'ko' ? '' : (l === 'zh' ? st.bodyZh : l === 'ja' ? st.bodyJa : st.bodyEn);
+      const n1 = l === 'ko' ? '' : (l === 'zh' ? st.noticeZh : l === 'ja' ? st.noticeJa : st.noticeEn);
       return '<li class="crs-step' + (on ? ' done' : '') + '" data-crs-item="' + key + '">' +
         '<div class="crs-no">' + no + '</div>' +
-        '<div><div class="crs-t">' + esc(st.ko) + '<span class="ent">' + esc(st.en) + '</span></div>' +
+        '<div><div class="crs-t">' + esc(st.ko) + (t1 ? '<span class="ent">' + esc(t1) + '</span>' : '') + '</div>' +
         '<p class="crs-b">' + esc(st.body) + '</p>' +
-        '<p class="crs-b en">' + esc(st.bodyEn) + '</p>' +
-        (nt ? '<p class="crs-n"><b>기기 안내</b> · ' + esc(nt[0]) + '<span class="en">Device notice · ' + esc(nt[1]) + '</span></p>' : '') +
+        (b1 ? '<p class="crs-b en">' + esc(b1) + '</p>' : '') +
+        (st.notice ? '<p class="crs-n"><b>기기 안내</b> · ' + esc(st.notice) +
+          (n1 ? '<span class="en">' + esc(n1) + '</span>' : '') + '</p>' : '') +
         '</div>' +
         '<button type="button" class="flow-check' + (on ? ' on' : '') + '" data-crs-done="' + key + '" aria-pressed="' + on + '">' +
         (on ? '✓ 완료' : '체크') + '</button></li>';
     }).join('');
     const n = Object.keys(done).filter(k => k.indexOf('scalp:' + c.id + ':') === 0 && done[k]).length;
+    const tag1 = l === 'ko' ? '' : (l === 'zh' ? c.tagZh : l === 'ja' ? c.tagJa : c.tagEn);
+    const rec1 = l === 'ko' ? '' : (l === 'zh' ? c.recZh : l === 'ja' ? c.recJa : c.recEn);
+    const note1 = l === 'ko' ? '' : (l === 'zh' ? c.noteZh : l === 'ja' ? c.noteJa : c.noteEn);
     return '<div class="q crs" id="q-' + b.id + '">' + qHead(b) +
       '<div class="segs">' + langSegHTML() + '</div>' +
       '<div class="crs-tabs">' + S.COURSES.map(x =>
         '<button type="button" class="crs-tab' + (x.id === c.id ? ' on' : '') + '" data-course="' + x.id +
-        '" aria-pressed="' + (x.id === c.id) + '"><span>' + esc(x.name) + '</span><small>' + esc(x.ko) + '</small></button>').join('') +
+        '" aria-pressed="' + (x.id === c.id) + '"><span>' + esc(x.name) + '</span><small>' + esc(x.ko) +
+        (l === 'ko' ? '' : esc(' · ' + (x['sub' + (l === 'zh' ? 'Zh' : l === 'ja' ? 'Ja' : 'En')] || ''))) +
+        '</small></button>').join('') +
       '</div>' +
       '<div class="crs-head"><div><div class="crs-name">' + esc(c.name) + '</div>' +
-        '<p class="crs-tag">' + esc(c.tag) + '</p><p class="crs-tag en">' + esc(c.tagEn) + '</p></div>' +
+        '<p class="crs-tag">' + esc(c.tag) + '</p>' + (tag1 ? '<p class="crs-tag en">' + esc(tag1) + '</p>' : '') + '</div>' +
         '<div class="crs-count"><b>' + n + '</b> / ' + c.steps.length + ' 단계 완료</div></div>' +
       '<ol class="crs-steps">' + steps + '</ol>' +
-      '<div class="crs-foot"><b>추천</b> · ' + esc(c.rec) + '<br><span class="en">' + esc(c.recEn) + '</span>' +
-        '<br><span class="crs-note">※ ' + esc(c.note) + '</span><br><span class="en">' + esc(c.noteEn) + '</span></div>' +
+      '<div class="crs-foot"><b>추천</b> · ' + esc(c.rec) + (rec1 ? '<br><span class="en">' + esc(rec1) + '</span>' : '') +
+        '<br><span class="crs-note">※ ' + esc(c.note) + '</span>' + (note1 ? '<br><span class="en">' + esc(note1) + '</span>' : '') + '</div>' +
     '</div>';
   }
 
@@ -2627,20 +3282,39 @@ window.DATA = (function(){
   function chipHTML(id, v){
     return '<button type="button" class="chip" data-q="' + id + '" data-v="' + esc(v) + '" aria-pressed="false">' + esc(v) + '</button>';
   }
-  function optsHTML(id, opts, cols, enOpts){
-    return '<div class="opts' + (cols ? ' g' + cols : '') + '">' + opts.map((o, i) =>
-      (enOpts && enOpts[i])
+  /* ---------- 4개 언어 (한국어 원문은 늘 함께) ---------- */
+  const LANGS = [['ko','한국어'],['en','English'],['zh','中文'],['ja','日本語']];
+  function langOf(){ return ui().lang || 'ko'; }
+  /* 번역문 — 한국어를 고르면 비워 둔다 (한국어 원문만 보이게) */
+  function tr(o){
+    if (!o) return '';
+    if (typeof o === 'string') return o;
+    const l = langOf();
+    return l === 'ko' ? '' : (o[l] || '');
+  }
+  function gtx(s){
+    return s ? esc(s) : '';
+  }
+  function optsHTML(id, opts, cols, optsL){
+    return '<div class="opts' + (cols ? ' g' + cols : '') + '">' + opts.map((o, i) => {
+      const t = optsL && optsL[i] ? tr(optsL[i]) : '';
+      return t
         ? '<button type="button" class="chip bi" data-q="' + id + '" data-v="' + esc(o) + '" aria-pressed="false">' +
-          '<span class="ck">' + esc(o) + '</span><span class="ce">' + esc(enOpts[i]) + '</span></button>'
-        : chipHTML(id, o)).join('') + '</div>';
+          '<span class="ck">' + esc(o) + '</span><span class="ce">' + esc(t) + '</span></button>'
+        : chipHTML(id, o);
+    }).join('') + '</div>';
   }
   function qHead(b){
-    let hint = b.hint;
+    const L = (b.q && typeof b.q === 'object') ? b.q : null;
+    const title = L ? L.ko : b.q;
+    const sub = L ? tr(L) : (b.en || '');
+    let hint = b.hint || (b.hintL ? b.hintL.ko : null);
     if (!hint && b.opts && b.opts.length > 3) hint = '복수 선택 가능';
+    const hintTr = b.hintL ? tr(b.hintL) : '';
     const no = b.no ? '<span class="qno">' + esc(b.no) + '</span>' : '<span class="qmark">Q.</span>';
-    return '<div class="qline">' + no + '<span class="qtext">' + esc(b.q) + '</span></div>' +
-      (b.en ? '<div class="qhint en">' + esc(b.en) + '</div>' : '') +
-      (hint ? '<div class="qhint">' + esc(hint) + '</div>' : '');
+    return '<div class="qline">' + no + '<span class="qtext">' + esc(title) + '</span></div>' +
+      (sub ? '<div class="qhint en">' + esc(sub) + '</div>' : '') +
+      (hint ? '<div class="qhint">' + esc(hint) + (hintTr ? ' · ' + esc(hintTr) : '') + '</div>' : '');
   }
 
   function blockHTML(b){
@@ -2656,8 +3330,10 @@ window.DATA = (function(){
         return '<div class="q" id="q-' + b.id + '">' + qHead(b) + b.groups.map(g =>
           (g.label ? '<div class="grp">' + esc(g.label) + '</div>' : '') + optsHTML(b.id, g.opts)).join('') + '</div>';
       }
-      return '<div class="q" id="q-' + b.id + '">' + qHead(b) + optsHTML(b.id, b.opts, b.cols, b.optsEn) +
-        (b.note ? '<p class="ntc-hint">' + esc(b.note) + ' · ' + esc(b.noteEn || '') + '</p>' : '') + '</div>';
+      return '<div class="q" id="q-' + b.id + '">' + qHead(b) + optsHTML(b.id, b.opts, b.cols, b.optsL || b.optsEn) +
+        (b.noteL
+          ? '<p class="ntc-hint">' + esc(b.noteL.ko) + (tr(b.noteL) ? ' · ' + esc(tr(b.noteL)) : '') + '</p>'
+          : (b.note ? '<p class="ntc-hint">' + esc(b.note) + ' · ' + esc(b.noteEn || '') + '</p>' : '')) + '</div>';
     }
     if (b.t === 'cards'){
       const wide = (svg) => { const m = svg && svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/); return m && (+m[1] / +m[2]) > 2.2; };
@@ -2737,13 +3413,13 @@ window.DATA = (function(){
   ];
   const DRAW_STYLES = [
     { k:'solid', label:'실선' },
-    { k:'dashed', label:'점선' },
-    { k:'curve', label:'곡선' }
+    { k:'dashed', label:'점선' }
   ];
   const DRAW_WIDTHS = [2.6, 5.6];
   const DRAW_TOOLS = [
     { k:'free', label:'자유' },
     { k:'line', label:'직선' },
+    { k:'curve', label:'곡선' },
     { k:'arrow', label:'화살표' }
   ];
   const DRAW_BOX = {
@@ -2776,11 +3452,19 @@ window.DATA = (function(){
     return d;
   }
   const PEN_SET = {};   /* canvas key → the pen set its block uses */
+  function zoomOf(key){ const z = (ui().zoom || {})[key]; return (z === 1.5 || z === 2) ? z : 1; }
+  function panelOn(b){ return (b.panel !== false) && (ui().panel || {})[b.zoneKey] !== false; }
+  function pendingCurve(key){
+    const st = drawState(key).strokes || [];
+    const last = st[st.length - 1];
+    return (last && last.t === 'curve' && last.cb) ? last : null;
+  }
   function drawToolbar(b, drawKey){
     const key = drawKey || b.zoneKey;
     const d = drawState(key);
     const pens = pensOf(b);
     PEN_SET[key] = pens;
+    const panOn = d.tool === 'pan';
     return '<div class="hm-tools" data-draw-ui="' + key + '">' +
       '<div class="hm-group hm-pens" role="group" aria-label="펜 색상">' +
         pens.map((p, i) => '<button type="button" class="pen' + (d.pen === i ? ' on' : '') + '"' +
@@ -2798,6 +3482,8 @@ window.DATA = (function(){
         DRAW_TOOLS.map(t => '<button type="button" class="wbtn tool' + (d.tool === t.k ? ' on' : '') + '"' +
           ' data-draw-tool="' + key + '" data-v="' + t.k + '" aria-pressed="' + (d.tool === t.k) + '">' +
           '<span>' + t.label + '</span></button>').join('') +
+        '<button type="button" class="wbtn tool' + (panOn ? ' on' : '') + '" data-draw-tool="' + key +
+          '" data-v="pan" aria-pressed="' + panOn + '"><span>이동</span></button>' +
       '</div>' : '') +
       '<div class="hm-group hm-widths" role="group" aria-label="펜 굵기">' +
         DRAW_WIDTHS.map((w, i) => '<button type="button" class="wbtn' + (d.w === i ? ' on' : '') + '"' +
@@ -2807,8 +3493,14 @@ window.DATA = (function(){
       '<div class="hm-group hm-acts">' +
         '<button type="button" class="tbtn" data-draw-act="undo" data-k="' + key + '">↩︎ 되돌리기</button>' +
         '<button type="button" class="tbtn" data-draw-act="clear" data-k="' + key + '">지우기</button>' +
-      '</div></div>';
+      '</div>' +
+      '<div class="dgx-curve' + (pendingCurve(key) ? ' on' : '') + '" data-curve-hint="' + key + '">' +
+        '<span>가운데 조절점을 끌면 곡선으로 휘어집니다</span>' +
+        '<button type="button" class="tbtn" data-curve-done="' + key + '">곡선 확정</button>' +
+      '</div>' +
+    '</div>';
   }
+
   function headmapHTML(b){
     return '<div class="q" id="q-' + b.id + '">' + qHead(b) +
       '<div class="segs">' + genderSegHTML() + '</div>' +
@@ -2829,30 +3521,45 @@ window.DATA = (function(){
     const modes = b.modes || ['two'];
     const mode = diagMode(b);
     const sex = sexOf();
+    const z = zoomOf(key + '.' + mode);
     const tabs = modes.length > 1 ? modes.map(m => {
       const n = (drawState(key + '.' + m).strokes || []).length;
       return '<button type="button" class="vtab' + (m === mode ? ' on' : '') + '" data-diag-mode="' + key +
         '" data-v="' + m + '" aria-pressed="' + (m === mode) + '">' + (MODE_LABEL[m] || m) +
         (n ? '<i>' + n + '</i>' : '') + '</button>';
     }).join('') : '<span class="seg-lab">' + (MODE_LABEL[mode] || '') + '</span>';
+    const zooms = [[1, '100%'], [1.5, '150%'], [2, '200%']].map(x =>
+      '<button type="button" class="tbtn zoom' + (z === x[0] ? ' on' : '') + '" data-diag-zoom="' + key + '.' + mode +
+      '" data-v="' + x[0] + '" aria-pressed="' + (z === x[0]) + '">' + x[1] + '</button>').join('');
     return '<div class="q dgx' + (mode === 'wide' ? ' wide' : '') + '" id="q-' + b.id + '">' + qHead(b) +
       '<div class="segs">' + genderSegHTML() + '</div>' +
       '<div class="dgx-bar">' + tabs +
         (b.guide ? '<button type="button" class="tbtn' + (guideOn(b) ? ' on' : '') + '" data-diag-guide="' + key +
           '">' + (b.guide === 'length' ? '기장 가이드' : '섹션 가이드') + '</button>' : '') +
+        (mode === 'wide' ? '<button type="button" class="tbtn' + (panelOn(b) ? ' on' : '') + '" data-diag-panel="' + key +
+          '">모발 패널 가이드</button>' : '') +
       '</div>' +
       drawToolbar(b, key + '.' + mode) +
-      '<div class="dgx-stage"><div class="dgx-fig">' + ILLO.diagramBase(mode, sex, guideOn(b) ? b.guide : '') +
-        '<canvas class="hm-canvas dgx-canvas" data-draw-canvas="' + key + '.' + mode + '" aria-label="' +
-        esc(b.q) + ' ' + (MODE_LABEL[mode] || '') + ' 도해도"></canvas>' +
-      '</div></div>' +
+      '<div class="dgx-stage" data-stage="' + key + '.' + mode + '">' +
+        '<div class="dgx-zoomtools" role="group" aria-label="확대">' +
+          '<span class="zlab">확대</span>' + zooms +
+          '<button type="button" class="tbtn zfull" data-diag-fs="' + key + '.' + mode + '">🔍 전체화면</button>' +
+          '<button type="button" class="tbtn zclose" data-diag-fsclose="1">닫기</button>' +
+        '</div>' +
+        '<div class="dgx-scroll"><div class="dgx-zoom" style="width:' + (z * 100) + '%">' +
+          '<div class="dgx-fig">' + ILLO.diagramBase(mode, sex, guideOn(b) ? b.guide : '', panelOn(b)) +
+            '<canvas class="hm-canvas dgx-canvas" data-draw-canvas="' + key + '.' + mode + '" aria-label="' +
+            esc(b.q) + ' ' + (MODE_LABEL[mode] || '') + ' 도해도"></canvas>' +
+          '</div></div></div>' +
+      '</div>' +
       '<div class="dgx-legend">' +
-        '<span><i class="ln solid"></i>실선</span><span><i class="ln dashed"></i>점선</span><span><i class="ln curve"></i>곡선</span>' +
-        '<span>자유 · 직선 · 화살표</span>' +
+        '<span><i class="ln solid"></i>실선</span><span><i class="ln dashed"></i>점선</span>' +
+        '<span>자유 · 직선 · <b>곡선</b> · 화살표</span>' +
         '<span style="color:#B5AFA5">빨강 · 초록 · 파랑 · 검정 · 노랑</span></div>' +
       '<p class="hm-note">' + (mode === 'wide'
-        ? '두상은 왼쪽에 두었습니다 · 오른쪽 넓은 여백에 모발 단면 · 뿌리/중간/끝 약제 구분 · 화살표를 그려 주세요'
+        ? '두상은 왼쪽 · 오른쪽에 탑/미들/네이프 모발 패널이 펼쳐져 있습니다 · 그 안과 주변에 뿌리/중간/끝 약제 구분과 화살표를 그리세요'
         : '머리 위아래 여백에 엘리베이션 화살표 · 컷 라인 · 섹션을 길게 그려 주세요') +
+        ' · <b>곡선</b>은 시작점에서 끝점까지 먼저 긋고, 가운데를 끌어 원하는 만큼 라운드로 휘게 만드세요' +
         ' · 애플펜슬·손가락 모두 됩니다 · 그린 선은 저장되어 리포트와 인쇄에 함께 나갑니다</p>' +
     '</div>';
   }
@@ -2921,15 +3628,34 @@ window.DATA = (function(){
       const pts = (st.p || []).map(p => [+p[0], +p[1]]);
       if (!pts.length) return;
       const col = st.c || '#1E1D1B', w = +st.w || 3, style = st.s || 'solid';
+      const isArc = (st.t === 'curve' && pts.length >= 3);
       ctx.setLineDash(style === 'dashed' ? [w * 3.4, w * 2.3] : []);
-      try { ctx.strokeStyle = col; ctx.fillStyle = col; } catch(e){}
-      if (col === '#FFFFFF'){
-        ctx.strokeStyle = 'rgba(30,29,27,.30)'; ctx.fillStyle = 'rgba(30,29,27,.30)';
-        ctx.lineWidth = w + 1.6; strokePath(ctx, pts, style);
-        ctx.strokeStyle = col; ctx.fillStyle = col;
-      }
-      ctx.lineWidth = w; strokePath(ctx, pts, style);
+      const paint = (colour, width) => {
+        ctx.strokeStyle = colour; ctx.fillStyle = colour; ctx.lineWidth = width;
+        if (isArc){
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          ctx.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]);
+          ctx.stroke();
+        } else {
+          strokePath(ctx, pts, style);
+        }
+      };
+      if (col === '#FFFFFF') paint('rgba(30,29,27,.30)', w + 1.6);
+      paint(col, w);
       if (st.ar && pts.length > 1) drawArrow(ctx, pts[pts.length - 2], pts[pts.length - 1], w);
+      if (st.cb && isArc){
+        /* 조절점 — 끌어서 라운드를 바꿀 수 있게 표시 */
+        ctx.setLineDash([6, 6]); ctx.lineWidth = 1.3;
+        ctx.strokeStyle = 'rgba(30,29,27,.42)';
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]);
+        ctx.lineTo(pts[2][0], pts[2][1]); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath(); ctx.arc(pts[1][0], pts[1][1], 7, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        ctx.lineWidth = 2.2; ctx.strokeStyle = '#1E1D1B'; ctx.stroke();
+      }
     });
     ctx.setLineDash([]);
   }
@@ -2957,13 +3683,14 @@ window.DATA = (function(){
       const on = b.dataset.v === d.tool;
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    $$('[data-curve-hint="' + key + '"]').forEach(el => el.classList.toggle('on', !!pendingCurve(key)));
   }
   function bindCanvas(cv, key){
-    let drawing = false, cur = null;
+    let drawing = false, cur = null, phase = null, panFrom = null;
     const vb = drawBox(key);
+    const scroller = () => cv.closest('.dgx-scroll');
     const toVB = e => {
       const r = cv.getBoundingClientRect();
-      const p = cv.ownerSVGElement ? null : null;
       const x = (e.clientX - r.left) / r.width * vb.w;
       const y = (e.clientY - r.top) / r.height * vb.h;
       return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
@@ -2972,25 +3699,63 @@ window.DATA = (function(){
       if (e.button !== undefined && e.button > 0) return;
       e.preventDefault();
       const d = drawState(key);
-      pushDrawHistory(key);
-      drawing = true;
-      try { cv.setPointerCapture(e.pointerId); } catch(err){}
       const pens = PEN_SET[key] || PENS_CLASSIC;
+      /* 이동 — 확대했을 때 화면을 끌어 옮긴다 */
+      if (d.tool === 'pan'){
+        const sc = scroller();
+        if (!sc) return;
+        panFrom = { x: e.clientX, y: e.clientY, l: sc.scrollLeft, t: sc.scrollTop };
+        drawing = true; phase = 'pan';
+        try { cv.setPointerCapture(e.pointerId); } catch(err){}
+        cv.classList.add('panning');
+        return;
+      }
+      try { cv.setPointerCapture(e.pointerId); } catch(err){}
       const start = toVB(e);
+      /* 곡선 ② — 이미 그은 직선의 가운데를 끌어 라운드 만들기 */
+      const pend = pendingCurve(key);
+      if (pend && (d.tool === 'curve' || d.tool === 'free')){
+        pushDrawHistory(key);
+        drawing = true; phase = 'bow'; cur = pend;
+        cv.classList.add('drawing');
+        return;
+      }
+      pushDrawHistory(key);
+      drawing = true; phase = 'draw';
       cur = { c: (d.pen < pens.length ? pens[d.pen].c : '#1E1D1B'),
         w: DRAW_WIDTHS[d.w], s: d.style || 'solid', t: d.tool || 'free', p: [start] };
       if (cur.t !== 'free') cur.p.push([start[0], start[1]]);
+      if (cur.t === 'curve') cur.p.push([start[0], start[1]]);
       d.strokes.push(cur);
       cv.classList.add('drawing');
       paintCanvas(cv, d.strokes, key);
     }, { passive:false });
     cv.addEventListener('pointermove', e => {
-      if (!drawing || !cur) return;
+      if (!drawing) return;
       e.preventDefault();
+      if (phase === 'pan' && panFrom){
+        const sc = scroller();
+        if (!sc) return;
+        sc.scrollLeft = panFrom.l - (e.clientX - panFrom.x);
+        sc.scrollTop = panFrom.t - (e.clientY - panFrom.y);
+        return;
+      }
+      if (!cur) return;
       const evs = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
       evs.forEach(ev => {
         const p = toVB(ev);
-        if (cur.t && cur.t !== 'free'){ cur.p[1] = p; return; }
+        if (phase === 'bow'){
+          const A = cur.p[0], B = cur.p[2];
+          cur.p[1] = [2 * p[0] - (A[0] + B[0]) / 2, 2 * p[1] - (A[1] + B[1]) / 2];
+          return;
+        }
+        if (cur.t === 'curve'){
+          const A = cur.p[0];
+          cur.p[2] = p;
+          cur.p[1] = [(A[0] + p[0]) / 2, (A[1] + p[1]) / 2];
+          return;
+        }
+        if (cur.t !== 'free'){ cur.p[1] = p; return; }
         const q = cur.p[cur.p.length - 1];
         if (Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) < 0.6) return;
         cur.p.push(p);
@@ -2999,13 +3764,24 @@ window.DATA = (function(){
     }, { passive:false });
     const end = e => {
       if (!drawing) return;
-      drawing = false; cv.classList.remove('drawing');
+      drawing = false;
+      cv.classList.remove('drawing'); cv.classList.remove('panning');
       const d = drawState(key);
-      if (cur){
-        if (cur.t && cur.t !== 'free'){
+      if (phase === 'pan'){ phase = null; panFrom = null; return; }
+      if (cur && phase === 'draw'){
+        if (cur.t === 'curve'){
+          const A = cur.p[0], B = cur.p[2];
+          if (Math.hypot(B[0] - A[0], B[1] - A[1]) < 14){
+            const i = d.strokes.indexOf(cur);
+            if (i > -1) d.strokes.splice(i, 1);
+          } else {
+            cur.p[1] = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+            cur.cb = 1;
+            toast('직선을 그렸습니다 · 가운데를 끌어 곡선으로 휘게 만드세요');
+          }
+        } else if (cur.t && cur.t !== 'free'){
           const a = cur.p[0], b = cur.p[cur.p.length - 1];
-          const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-          if (len < 4){
+          if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 4){
             const i = d.strokes.indexOf(cur);
             if (i > -1) d.strokes.splice(i, 1);
           } else if (cur.t === 'arrow'){
@@ -3015,14 +3791,15 @@ window.DATA = (function(){
           cur.p.push([cur.p[0][0] + 0.01, cur.p[0][1] + 0.01]);
         }
       }
-      cur = null;
+      cur = null; phase = null;
       paintCanvas(cv, d.strokes, key);
+      syncDrawButtons(key);
       changed();
     };
     cv.addEventListener('pointerup', end);
     cv.addEventListener('pointercancel', end);
     cv.addEventListener('lostpointercapture', end);
-    cv.addEventListener('pointerleave', e => { if (drawing && !e.buttons) end(e); });
+    cv.addEventListener('pointerleave', e => { if (drawing && !e.buttons && phase !== 'pan') end(e); });
   }
   function initDraw(){
     $$('[data-draw-canvas]').forEach(cv => {
@@ -3048,15 +3825,45 @@ window.DATA = (function(){
     const h = drawHistory[key] || [];
     if (!h.length){ toast(d.strokes.length ? '여러 번 되돌리면 처음 상태가 됩니다' : '되돌릴 표시가 없어요'); return; }
     d.strokes = h.pop();
-    repaintDraw(key); changed();
+    repaintDraw(key); changed(); syncDrawButtons(key);
   }
   function clearDraw(key){
     const d = drawState(key);
     if (!d.strokes.length){ toast('지울 표시가 없어요'); return; }
     pushDrawHistory(key);
     d.strokes = [];
-    repaintDraw(key); changed();
+    repaintDraw(key); changed(); syncDrawButtons(key);
     toast('그린 선을 지웠습니다 · 되돌리기로 살릴 수 있어요');
+  }
+  function finishCurve(key){
+    const p = pendingCurve(key);
+    if (!p){ return; }
+    p.cb = 0;
+    repaintDraw(key); syncDrawButtons(key); saveDraft();
+    toast('곡선을 확정했습니다');
+  }
+  function setDiagZoom(fullKey, z){
+    ui().zoom = ui().zoom || {};
+    ui().zoom[fullKey] = z;
+    const stage = $('[data-stage="' + fullKey + '"]');
+    if (stage){
+      const zz = stage.querySelector('.dgx-zoom');
+      if (zz) zz.style.width = (z * 100) + '%';
+    }
+    $$('[data-diag-zoom="' + fullKey + '"]').forEach(b => {
+      const on = +b.dataset.v === z;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    saveDraft();
+    setTimeout(() => repaintDraw(fullKey), 60);
+  }
+  function toggleDiagFs(fullKey){
+    const stage = $('[data-stage="' + fullKey + '"]');
+    if (!stage) return;
+    const on = !stage.classList.contains('fs');
+    stage.classList.toggle('fs', on);
+    document.body.classList.toggle('dgx-fs-open', on);
+    setTimeout(() => repaintDraw(fullKey), 90);
   }
 
   /* ---------- 컬러 워크플로우 ---------- */
@@ -3196,6 +4003,7 @@ window.DATA = (function(){
     if (vol.length) out.push('모량: ' + vol.join(', '));
     put('모질','texture');
     put('모발 굵기','thickness');
+    put('잔류 색소 · 특수 시술','dyeSpecial');
     return out;
   }
   function recChips(){
@@ -3208,7 +4016,7 @@ window.DATA = (function(){
   }
 
   function designCards(list, sex){
-    if (!list.length) return '<div class="auto-empty">STEP 2에서 선택하면 자동으로 채워집니다.</div>';
+    if (!list.length) return '<div class="auto-empty">얼굴형·두상에서 선택하면 자동으로 채워집니다.</div>';
     return '<div class="auto-grid">' + list.map(o =>
       '<div class="auto-card"><div class="fig">' +
       (o.kind === 'face' ? ILLO.faceSVG(o.v) : o.kind === 'head' ? ILLO.headSVG(o.v, sex) : ILLO.sideSVG(o.v, sex)) +
@@ -3277,11 +4085,11 @@ window.DATA = (function(){
   }
   function hairPills(){
     const c = hairChips();
-    return c.length ? c.map(x => '<span class="pill">' + esc(x) + '</span>').join('') : '<span class="auto-empty">STEP 2에서 모발 상태를 선택하면 자동으로 채워집니다.</span>';
+    return c.length ? c.map(x => '<span class="pill">' + esc(x) + '</span>').join('') : '<span class="auto-empty">모발 상태를 선택하면 자동으로 채워집니다.</span>';
   }
   function recPills(){
     const c = recChips();
-    return c.length ? c.map(x => '<span class="pill">' + esc(x) + '</span>').join('') : '<span class="auto-empty">STEP 3에서 시술을 선택하면 자동으로 채워집니다.</span>';
+    return c.length ? c.map(x => '<span class="pill">' + esc(x) + '</span>').join('') : '<span class="auto-empty">시술을 선택하면 자동으로 채워집니다.</span>';
   }
 
   function updateAuto(){
@@ -3309,12 +4117,16 @@ window.DATA = (function(){
   function renderView(){
     const c = cat();
     $('#stepNav').innerHTML = c.steps.map((s, i) =>
-      '<a href="#sec-' + c.id + '-' + i + '">' + esc(s.solution ? 'Solution' : s.no) + '</a>').join('');
+      '<a href="#sec-' + c.id + '-' + i + '" title="' + esc(s.title) + '">' + esc(s.nav || s.title) + '</a>').join('');
     let html = '';
     c.steps.forEach((s, i) => {
       if (s.solution){ html += '<section class="sol-section' + (c.id === 'scalp' ? ' sol-scalp' : '') + '" id="sec-' + c.id + '-' + i + '">' + solutionHTML() + '</section>'; return; }
-      html += '<section class="step-sec" id="sec-' + c.id + '-' + i + '">' +
-        '<div class="step-head"><span class="no">' + esc(s.no) + '</span><h2>' + esc(s.title) + '</h2></div>' +
+      const des = /디자이너/.test(s.nav || '');
+      const ownLang = (c.id === 'scalp') && (i === 0 || i === 3);
+      html += '<section class="step-sec' + (des ? ' designer' : '') + '" id="sec-' + c.id + '-' + i + '">' +
+        '<div class="step-head"><span class="no">' + String(i + 1).padStart(2, '0') + '</span><h2>' + esc(s.title) + '</h2>' +
+        (des ? '<span class="step-tag">디자이너 작성</span>' : '') + '</div>' +
+        (c.id === 'scalp' && !ownLang ? '<div class="segs lang-bar">' + langSegHTML() + '</div>' : '') +
         s.blocks.map(blockHTML).join('') + '</section>';
     });
     $('#steps').innerHTML = html;
@@ -3434,6 +4246,7 @@ window.DATA = (function(){
     const vol = arrOf2(ans.hairVolume);
     if (vol.length) hair.push('모량: ' + vol.join(', '));
     put('모질','texture'); put('모발 굵기','thickness');
+    put('잔류 색소 · 특수 시술','dyeSpecial');
     const rec = [];
     const push = (lab, id) => { const a = arrOf2(ans[id]); if (a.length) rec.push(lab + ': ' + a.join(', ')); };
     push('앞머리','bangs'); push('길이','length'); push('볼륨','volumePos'); push('커트','cut');
@@ -3466,7 +4279,7 @@ window.DATA = (function(){
         const st = (d[k + '.' + m] || {}).strokes || [];
         if (!st.length) return;
         parts.push('<figure class="r-draw' + (m === 'wide' ? ' wide' : '') + '">' +
-          ILLO.diagramSVG(m, st, sex, '') +
+          ILLO.diagramSVG(m, st, sex, '', true) +
           '<figcaption>' + label + ' 도해도 · ' + ({ two:'옆면 · 뒷면', five:'5면', wide:'옆면' }[m] || m) +
           '</figcaption></figure>');
       });
@@ -3573,7 +4386,7 @@ window.DATA = (function(){
         (sol.nextVisit ? '<p class="r-date">' + esc(sol.nextVisit) + '</p>' : '') +
         (sol.naverLink ? '<a class="r-book" href="' + esc(sol.naverLink) + '" target="_blank" rel="noopener">지금 네이버 예약하기</a>' : '') + '</section>');
     }
-    const empty = '<p class="r-empty">아직 작성된 내용이 없습니다. STEP을 채운 뒤 다시 열어 주세요.</p>';
+    const empty = '<p class="r-empty">아직 작성된 내용이 없습니다. 목록을 채운 뒤 다시 열어 주세요.</p>';
     return '<div class="report">' +
       '<div class="r-top"><div class="r-name">' + esc(rec.name || '고객') + '님 헤어 컨설테이션</div>' +
       '<div class="r-meta">' + esc(rec.date || '') + ' · ' + esc(catLabel(rec.cat)) + '</div></div>' +
@@ -3741,6 +4554,28 @@ window.DATA = (function(){
       if (dView){ setDiagMode(dView.dataset.diagMode, dView.dataset.v); return; }
       const dGuide = e.target.closest('[data-diag-guide]');
       if (dGuide){ toggleGuide(dGuide.dataset.diagGuide); return; }
+      const dPanel = e.target.closest('[data-diag-panel]');
+      if (dPanel){
+        const k = dPanel.dataset.diagPanel;
+        ui().panel = ui().panel || {};
+        ui().panel[k] = ui().panel[k] === false ? true : false;
+        const b = DIAG_BLOCKS[k];
+        if (b) rebuildBlock(b.id);
+        saveDraft();
+        return;
+      }
+      const zBtn = e.target.closest('[data-diag-zoom]');
+      if (zBtn){ setDiagZoom(zBtn.dataset.diagZoom, +zBtn.dataset.v); return; }
+      const fsBtn = e.target.closest('[data-diag-fs]');
+      if (fsBtn){ toggleDiagFs(fsBtn.dataset.diagFs); return; }
+      const fsClose = e.target.closest('[data-diag-fsclose]');
+      if (fsClose){
+        const stage = fsClose.closest('.dgx-stage');
+        if (stage && stage.dataset.stage) toggleDiagFs(stage.dataset.stage);
+        return;
+      }
+      const curveDone = e.target.closest('[data-curve-done]');
+      if (curveDone){ finishCurve(curveDone.dataset.curveDone); return; }
       const cTab = e.target.closest('[data-course]');
       if (cTab){
         state.answers.scalpCourse = [cTab.dataset.course];
@@ -3762,10 +4597,12 @@ window.DATA = (function(){
       const lBtn = e.target.closest('[data-lang]');
       if (lBtn){
         ui().lang = lBtn.dataset.lang;
+        const y = window.scrollY;
         applyLang();
         saveDraft();
-        rebuildBlock('scalpConsent');
-        rebuildBlock('scalpCourses');
+        renderView();
+        applyLang();
+        window.scrollTo(0, y);
         return;
       }
       const doneBtn = e.target.closest('[data-flow-done]');
