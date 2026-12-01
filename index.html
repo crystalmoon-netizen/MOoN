@@ -187,31 +187,49 @@ button{cursor:pointer;}
   box-shadow:0 4px 14px -6px rgba(30,29,27,.5);
 }
 
-/* ---------- wide colour swatches: one bar across the whole card ---------- */
+/* ---------- colour rows: a full-width bar per tone, filled edge to edge ---------- */
+.swlist{display:flex;flex-direction:column;gap:9px;margin-top:16px;}
+.srow{
+  position:relative;display:flex;align-items:center;gap:13px;width:100%;
+  min-height:62px;padding:0 18px;border:1px solid rgba(30,29,27,.14);border-radius:15px;
+  background-image:linear-gradient(102deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,0) 46%,rgba(30,29,27,.07) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(30,29,27,.05);
+  font-size:15.5px;font-weight:600;letter-spacing:-.03em;line-height:1.25;text-align:left;
+  transition:box-shadow .16s ease,transform .12s ease;
+}
+.srow:active{transform:scale(.995);}
+.srow .srow-n{
+  flex:0 0 auto;width:27px;height:27px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid currentColor;font:italic 12.5px/1 var(--serif);opacity:.88;
+}
+.srow .srow-lab{flex:1 1 auto;min-width:0;word-break:keep-all;}
+.srow .srow-tick{
+  flex:0 0 auto;width:25px;height:25px;border-radius:50%;display:none;
+  align-items:center;justify-content:center;font-size:12px;font-weight:800;line-height:1;
+  background:var(--tick-bg,#1E1D1B);color:var(--tick-fg,#fff);
+}
+.srow.on{box-shadow:inset 0 0 0 3px var(--ring,#1E1D1B),0 10px 22px -18px rgba(30,29,27,.9);}
+.srow.on .srow-tick{display:inline-flex;}
+.srow:hover{box-shadow:inset 0 0 0 2px var(--ring,rgba(30,29,27,.5));}
+.srow.on:hover{box-shadow:inset 0 0 0 3px var(--ring,#1E1D1B),0 10px 22px -18px rgba(30,29,27,.9);}
+
+/* tone scale: one continuous ladder to hold a strand of hair against */
 .swbar{
-  display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;margin-top:16px;
-  border:1px solid rgba(30,29,27,.12);border-radius:13px;overflow:hidden;background:var(--paper-2);
+  display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:16px;
+  border:1px solid rgba(30,29,27,.14);border-radius:14px;overflow:hidden;
 }
-.sw{
-  position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:3px;
-  min-height:104px;padding:9px 6px 10px;border:0;border-radius:0;
-  text-align:left;font-size:10.2px;font-weight:600;letter-spacing:-.04em;line-height:1.3;
-  transition:box-shadow .18s ease;
+.swbar .sw{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  min-height:76px;padding:10px 2px;border:0;border-radius:0;
+  font:italic 17px/1 var(--serif);letter-spacing:0;
+  transition:box-shadow .16s ease;
 }
-.sw:hover{box-shadow:inset 0 0 0 2px rgba(30,29,27,.22);}
-.sw:active{box-shadow:inset 0 0 0 2px rgba(30,29,27,.34);}
-.sw .sw-n{position:absolute;top:9px;left:7px;font:italic 12px/1 var(--serif);opacity:.82;}
-.sw .sw-lab{display:flex;align-items:flex-end;min-height:2.55em;word-break:keep-all;line-height:1.28;}
-.sw .sw-tick{
-  position:absolute;top:6px;right:6px;width:21px;height:21px;border-radius:50%;
-  display:none;align-items:center;justify-content:center;font-size:11px;font-weight:800;line-height:1;
-  background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(30,29,27,.28);
+.swbar .sw.on{box-shadow:inset 0 0 0 3px var(--ring,#1E1D1B);z-index:2;}
+.swbar .sw.on::after{
+  content:'✓';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
+  font:800 9px/1 sans-serif;color:var(--ring,#1E1D1B);
 }
-.sw.on{box-shadow:inset 0 0 0 3px var(--ink);z-index:2;}
-.sw.on .sw-tick{display:flex;}
-.swbar.tonebar .sw{align-items:center;justify-content:center;min-height:88px;padding:8px 2px;}
-.swbar.tonebar .sw .sw-lab{font:italic 17px/1 var(--serif);letter-spacing:0;}
-.swbar.tonebar .sw .sw-tick{width:16px;height:16px;top:4px;right:4px;font-size:9px;}
 
 /* illustration cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px;}
@@ -444,10 +462,40 @@ body.report-mode .wrap{max-width:820px;padding-top:0;}
 /* ---------- 두상도 · 모량 / 새치 ---------- */
 .hm{margin-top:18px;}
 .hm-map{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:10px 6px 4px;}
+.hm-fig{position:relative;}
 .hm-svg{width:100%;height:auto;display:block;}
-.hmz{cursor:pointer;transition:fill .16s ease;}
-.hmz:hover{fill:rgba(160,126,92,.10);}
-.hmz.on{fill:rgba(160,126,92,.26);stroke:#A07E5C;stroke-width:1.6;}
+.hm-canvas{
+  position:absolute;left:0;top:0;width:100%;height:100%;
+  touch-action:none;-ms-touch-action:none;cursor:crosshair;border-radius:10px;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+.hm-canvas.drawing{cursor:crosshair;}
+.hm-tools{
+  display:flex;align-items:center;gap:9px 10px;flex-wrap:wrap;margin:0 0 12px;
+  padding:7px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);
+  box-shadow:0 1px 2px rgba(30,29,27,.04);
+}
+.hm-group{display:flex;align-items:center;gap:6px;}
+.hm-pens{display:flex;gap:7px;}
+.pen{
+  width:36px;height:36px;padding:0;border:1px solid var(--line-2);border-radius:50%;background:#fff;
+  display:inline-flex;align-items:center;justify-content:center;transition:border-color .15s ease,box-shadow .15s ease;
+}
+.pen span{width:21px;height:21px;border-radius:50%;background:var(--pc);border:1px solid rgba(30,29,27,.22);}
+.pen.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);}
+.hm-widths{display:flex;gap:6px;}
+.wbtn{
+  display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;
+  border:1px solid var(--line-2);border-radius:999px;background:#fff;font-size:12.5px;color:var(--muted);
+}
+.wbtn i{display:block;width:15px;background:currentColor;border-radius:2px;}
+.wbtn.on{color:var(--ink);border-color:var(--ink);}
+.tbtn{
+  display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 13px;
+  border:1px solid var(--line-2);border-radius:999px;background:#fff;font-size:12.5px;color:var(--ink-2);
+}
+.tbtn:active{background:var(--paper-2);}
+.hm-tools .tbtn[disabled]{opacity:.4;}
 .hm-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:20px;}
 .hm-feel .grp{margin-top:0;}
 .hm-feel .opts{grid-template-columns:repeat(auto-fit,minmax(104px,1fr));margin-top:10px;}
@@ -455,8 +503,15 @@ body.report-mode .wrap{max-width:820px;padding-top:0;}
 .hm-sum{font-size:13px;line-height:1.7;color:var(--muted);padding-bottom:4px;}
 .hm-sum b{color:var(--ink);font-weight:600;}
 .hm-note{margin:14px 0 0;font-size:11.5px;color:#B5AFA5;line-height:1.6;}
-.hm-zones{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);}
-.hmchip{font-size:12.5px;min-height:42px;padding:8px 14px;border-radius:999px;}
+
+/* drawings on the report */
+.r-draws{display:grid;grid-template-columns:1fr;gap:14px;}
+.r-draw{margin:0;border:1px solid var(--line);border-radius:14px;padding:8px 8px 2px;background:var(--paper-2);}
+.r-draw svg{width:100%;height:auto;display:block;}
+.r-draw figcaption{
+  font:10px/1 var(--serif);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  text-align:center;padding:9px 0 8px;
+}
 
 /* ---------- 컬러 워크플로우 ---------- */
 .flow-progress{display:flex;align-items:center;gap:14px;margin:18px 0 2px;font-size:12.5px;color:var(--muted);letter-spacing:-.01em;}
@@ -516,6 +571,9 @@ body.report-mode .wrap{max-width:820px;padding-top:0;}
   .r-end{margin-top:10mm;font-size:9.5pt;}
   .r-photos{gap:4mm;}
   .r-photos img{border-radius:2mm;height:62mm;}
+  .r-draw{border:1px solid #ddd;background:#fff;page-break-inside:avoid;width:100%;max-width:140mm;justify-self:center;}
+  .r-draw figcaption{font-size:8pt;letter-spacing:.14em;}
+  .toast{display:none !important;}
   a{color:#111;text-decoration:none;}
   @page{size:A4;margin:14mm 13mm;}
 }
@@ -556,8 +614,10 @@ body.report-mode .wrap{max-width:820px;padding-top:0;}
   .scalp{grid-template-columns:1fr;}
   .hm-foot{grid-template-columns:1fr;gap:14px;}
   .hm-feel .opts{grid-template-columns:repeat(3,1fr);}
-  .sw{min-height:92px;padding:8px 7px 10px;font-size:10.5px;}
-  .swbar.tonebar .sw{min-height:80px;}
+  .swbar .sw{min-height:64px;font-size:15px;}
+  .srow{min-height:58px;font-size:14.5px;padding:0 16px;}
+  .hm-tools{gap:8px;padding:7px 9px;}
+  .hm-group .wbtn{padding:0 10px;}
   .auto-grid{grid-template-columns:1fr;}
   .scalp-map{max-width:240px;margin:0 auto;}
   .zone{grid-template-columns:1fr;}
@@ -573,8 +633,9 @@ body.report-mode .wrap{max-width:820px;padding-top:0;}
   .opts,.opts.g2,.opts.g3{grid-template-columns:1fr 1fr;}
   .fields{grid-template-columns:1fr;}
   .photo-grid,.r-photos,.r-grid{grid-template-columns:1fr;}
-  .sw .sw-lab{font-size:9.5px;line-height:1.22;}
-  .swbar.tonebar .sw .sw-lab{font-size:15px;}
+  .srow{min-height:54px;font-size:14px;padding:0 14px;gap:10px;}
+  .srow .srow-n{width:24px;height:24px;font-size:11.5px;}
+  .swbar .sw{min-height:58px;font-size:13px;padding:8px 0;}
   .flow-item{grid-template-columns:26px minmax(0,1fr);gap:10px;}
   .brand{min-width:0;}
 }
@@ -1699,62 +1760,52 @@ window.HEAD_ANN = {
       '</svg>';
   }
 
-  /* ---------- 두상도 · 모량 / 새치 (앞면 · 옆면 zones) ----------
+  /* ---------- 두상도 · 모량 / 새치 (앞면 · 옆면, directly drawn on) ----------
      Uses the very same 두상 / 사이드 drawings as the cards above, so the
-     chart speaks one line style. Every area is a touch target:
-     앞머리·이마라인 / 정수리·탑 / 양옆·사이드 / 백·후두부 / 네이프·목덜미.
-     Drawings and silhouettes come from window.HEAD_ANN.                    */
+     chart speaks one line style. No fixed zones any more: the designer draws
+     freely on the two heads, and those strokes are kept in viewBox units so
+     they reappear identically in the report and on paper.                  */
   const MAP_VIEWS = [
     { k:'front', label:'앞면', base:'SIDE_BASE', view:'side', x:10 },
     { k:'side', label:'옆면', base:'HEAD_BASE', view:'head', x:330 }
   ];
-  const MAP_ZONES = {
-    side: [
-      { v:'정수리·탑', x:118, y:42, w:144, h:64 },
-      { v:'앞머리·이마라인', x:140, y:106, w:100, h:48 },
-      { v:'양옆·사이드', x:98, y:106, w:42, h:66 },
-      { v:'양옆·사이드', x:240, y:106, w:42, h:66 }
-    ],
-    head: [
-      { v:'정수리·탑', x:128, y:18, w:120, h:62 },
-      { v:'앞머리·이마라인', x:86, y:40, w:42, h:68 },
-      { v:'양옆·사이드', x:150, y:82, w:94, h:60 },
-      { v:'백·후두부', x:250, y:66, w:70, h:124 },
-      { v:'네이프·목덜미', x:212, y:186, w:74, h:68 }
-    ]
-  };
 
-  function headMapSVG(q){
+  /* one stroke = one pen path in the 650×368 map space */
+  function strokeSVG(strokes){
+    return (strokes || []).map(st => {
+      const pts = (st.p || []).map(pt => (+pt[0]).toFixed(1) + ',' + (+pt[1]).toFixed(1)).join(' ');
+      if (!st.p || !st.p.length) return '';
+      const col = st.c || '#1E1D1B', w = +st.w || 3;
+      if (st.p.length === 1){
+        const d = st.p[0];
+        return (col === '#FFFFFF' ? '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="' + (w / 2 + 1.1) + '" fill="rgba(30,29,27,.30)"/>' : '') +
+          '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="' + (w / 2) + '" fill="' + col + '"/>';
+      }
+      const base = 'points="' + pts + '" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+      return (col === '#FFFFFF' ? '<polyline ' + base + ' stroke="rgba(30,29,27,.30)" stroke-width="' + (w + 1.6) + '"/>' : '') +
+        '<polyline ' + base + ' stroke="' + col + '" stroke-width="' + w + '"/>';
+    }).join('');
+  }
+
+  function headMapSVG(strokes){
     const ann = window.HEAD_ANN || {};
     const s = 300 / 380;
-    const out = ['<defs>'];
-    MAP_VIEWS.forEach(v => {
-      const g = ann[v.view];
-      if (!g) return;
-      const pts = (g.poly || []).map(p => p[0] + ',' + p[1]).join(' ');
-      out.push('<clipPath id="hmc-' + v.k + '" clipPathUnits="userSpaceOnUse"><polygon points="' + pts + '"/></clipPath>');
-    });
-    out.push('</defs>');
-
+    const out = [];
     MAP_VIEWS.forEach(v => {
       const g = ann[v.view];
       const src = window[v.base];
       if (!g || !src) return;
       out.push('<g transform="translate(' + v.x + ',6) scale(' + s.toFixed(4) + ')">');
       out.push('<image href="' + src + '" x="0" y="0" width="' + g.w + '" height="' + g.h + '"/>');
-      out.push('<g clip-path="url(#hmc-' + v.k + ')">');
-      (MAP_ZONES[v.view] || []).forEach(z => {
-        out.push('<rect class="hmz" data-q="' + q + '" data-v="' + z.v + '" x="' + z.x + '" y="' + z.y +
-          '" width="' + z.w + '" height="' + z.h + '" rx="14" fill="transparent"/>');
-      });
-      out.push('</g></g>');
+      out.push('</g>');
       out.push('<text x="' + (v.x + 150) + '" y="352" text-anchor="middle" font-size="15" ' +
         'letter-spacing=".16em" fill="#8B857D">' + v.label + '</text>');
     });
+    out.push(strokeSVG(strokes));
     return '<svg class="hm-svg" viewBox="0 0 650 368" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + out.join('') + '</svg>';
   }
 
-  window.ILLO = {faceSVG, headSVG, sideSVG, curlSVG, cuticleSVG, scalpSVG, headMapSVG};
+  window.ILLO = {faceSVG, headSVG, sideSVG, curlSVG, cuticleSVG, scalpSVG, headMapSVG, strokeSVG};
 })();
 
 </script>
@@ -1862,7 +1913,7 @@ window.DATA = (function(){
   B.hairLevel = {t:'swatch', id:'hairLevel', q:'(버진)헤어 명도', hint:'모발을 대 보고 가까운 톤을 눌러 주세요', opts:LEVELS};
   B.hairChroma = {t:'swatch', id:'hairChroma', q:'(버진)헤어 채도', hint:'모발에 도는 색을 함께 골라도 됩니다', opts:CHROMAS};
   B.damage = {t:'q', id:'damage', q:'모발 손상도', opts:['보통','건강','손상','극손상']};
-  B.hairVolume = {t:'headmap', id:'hairVolume', q:'모량', hint:'부위를 눌러 표시하고, 아래에서 전체 느낌을 골라 주세요',
+  B.hairVolume = {t:'headmap', id:'hairVolume', q:'모량', hint:'두상 위에 모량이 적거나 많은 부위를 직접 그려 보세요',
     diag:'volume', zoneKey:'volZone', opts:['보통','많음','적음']};
   B.texture = {t:'q', id:'texture', q:'모질', cols:3, opts:['반곱슬','곱슬','직모']};
   B.thickness = {t:'q', id:'thickness', q:'모발 굵기', cols:3, opts:['보통','굵음','얇음']};
@@ -1885,7 +1936,7 @@ window.DATA = (function(){
   B.targetChroma = {t:'swatch', id:'targetChroma', q:'목표 채도', hint:'오늘 도달할 색의 선명도', opts:TARGET_CHROMAS};
   B.toneDir = {t:'q', id:'toneDir', q:'톤 방향', cols:3, opts:['톤다운','톤업','유지']};
   B.naturalColor = {t:'swatch', id:'naturalColor', q:'자연모 색', opts:LEVELS};
-  B.grayHair = {t:'headmap', id:'grayHair', q:'새치', hint:'새치가 있는 부위를 눌러 표시하고, 아래에서 범위를 골라 주세요',
+  B.grayHair = {t:'headmap', id:'grayHair', q:'새치', hint:'새치가 있는 부위를 두상 위에 직접 그려 표시해 주세요',
     diag:'gray', zoneKey:'grayZone', opts:['없음','부분(앞·옆)','부분(정수리)','전체']};
   B.colorType = {t:'q', id:'colorType', q:'희망 컬러', opts:['애쉬','카키','베이지','브라운','레드','오렌지','골드','그레이','바이올렛']};
   B.avoidColor = {t:'fields', id:'avoidColor', label:'피하고 싶은 색', fields:[{k:'text', label:'색상 · 이유', ph:'예: 붉은 기, 노란 기'}]};
@@ -2069,7 +2120,7 @@ window.DATA = (function(){
 
   function todayISO(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
   function fresh(cat){
-    return {id:null, cat:cat, name:'', phone:'', date:todayISO(), answers:{}, text:{}, fields:{}, photos:{}, done:{}, prevId:null, createdAt:null, updatedAt:null};
+    return {id:null, cat:cat, name:'', phone:'', date:todayISO(), answers:{}, text:{}, fields:{}, photos:{}, done:{}, draw:{}, prevId:null, createdAt:null, updatedAt:null};
   }
   function cat(){ return D.CATS.find(c => c.id === catId) || D.CATS[0]; }
 
@@ -2090,6 +2141,7 @@ window.DATA = (function(){
     if (!r.done) r.done = {};
     if (!r.photos) r.photos = {};
     if (!r.answers) r.answers = {};
+    if (!r.draw || typeof r.draw !== 'object') r.draw = {};
     return r;
   }
   function writeRecords(list){
@@ -2154,12 +2206,6 @@ window.DATA = (function(){
       const t = textOf(el.dataset.t);
       el.classList.toggle('on', t.indexOf(el.dataset.v) > -1);
     });
-    $$('[data-hm-sum]').forEach(el => {
-      const a = arrOf(el.dataset.hmSum);
-      el.innerHTML = a.length
-        ? '표시한 부위 · <b>' + esc(a.join(', ')) + '</b>'
-        : '두상도에서 부위를 눌러 표시할 수 있어요';
-    });
   }
 
   /* ---------- block renderers ---------- */
@@ -2203,15 +2249,29 @@ window.DATA = (function(){
       return '<div class="q" id="q-' + b.id + '">' + qHead(b) + '<div class="cards c' + (b.cols || 4) + (many ? ' many' : '') + (b.tall ? ' tall' : '') + '">' + cards + '</div></div>';
     }
     if (b.t === 'swatch'){
-      const tone = b.id === 'toneScale';
-      const cells = b.opts.map(o => {
-        const dark = luminance(o.c) < 0.52;
-        return '<button type="button" class="sw' + (tone ? ' tone' : '') + '" data-q="' + b.id + '" data-v="' + esc(o.v) + '"' +
-          ' style="background:' + o.c + ';color:' + (dark ? '#FFFFFF' : '#1E1D1B') + '">' +
-          (o.n ? '<span class="sw-n">' + esc(o.n) + '</span>' : '') +
-          '<span class="sw-lab">' + esc(o.v) + '</span><span class="sw-tick">✓</span></button>';
+      /* one full-width rounded bar per colour, the whole bar filled with it */
+      if (b.id === 'toneScale'){
+        const cells = b.opts.map(o => {
+          const dark = luminance(o.c) < 0.5;
+          return '<button type="button" class="sw" data-q="' + b.id + '" data-v="' + esc(o.v) + '"' +
+            ' style="background-color:' + o.c + ';color:' + (dark ? '#FFFFFF' : '#1E1D1B') +
+            ';--ring:' + (dark ? '#FFFFFF' : '#1E1D1B') + '">' + esc(o.v) + '</button>';
+        }).join('');
+        return '<div class="q" id="q-' + b.id + '">' + qHead(b) + '<div class="swbar tonebar">' + cells + '</div></div>';
+      }
+      const rows = b.opts.map(o => {
+        const dark = luminance(o.c) < 0.5;
+        const fg = dark ? '#FFFFFF' : '#1E1D1B';
+        return '<button type="button" class="srow" data-q="' + b.id + '" data-v="' + esc(o.v) + '"' +
+          ' style="background-color:' + o.c + ';color:' + fg +
+          ';--ring:' + (dark ? 'rgba(255,255,255,.94)' : 'rgba(30,29,27,.92)') +
+          ';--tick-bg:' + (dark ? 'rgba(255,255,255,.95)' : '#1E1D1B') +
+          ';--tick-fg:' + (dark ? '#1E1D1B' : '#FFFFFF') + '">' +
+          (o.n ? '<span class="srow-n">' + esc(o.n) + '</span>' : '') +
+          '<span class="srow-lab">' + esc(o.v) + '</span>' +
+          '<span class="srow-tick">✓</span></button>';
       }).join('');
-      return '<div class="q" id="q-' + b.id + '">' + qHead(b) + '<div class="swbar' + (tone ? ' tonebar' : '') + '">' + cells + '</div></div>';
+      return '<div class="q" id="q-' + b.id + '">' + qHead(b) + '<div class="swlist">' + rows + '</div></div>';
     }
     if (b.t === 'memo'){
       return '<div class="q" id="q-' + b.id + '">' + (b.plain ? '<div class="qline"><span class="qtext">' + esc(b.q) + '</span></div>' : qHead(b)) +
@@ -2232,19 +2292,191 @@ window.DATA = (function(){
       '" placeholder="' + esc(f.ph || '') + '" value="' + esc(fd[f.k] || '') + '"></div>').join('') + '</div>';
   }
 
-  /* ---------- 모량 / 새치 두상도 ---------- */
+  /* ---------- 모량 / 새치 두상도 — draw on the heads ---------- */
+  const DRAW_PENS = [
+    { k:'코퍼', c:'#A87A4E' },
+    { k:'블랙', c:'#1E1D1B' },
+    { k:'화이트', c:'#FFFFFF' }
+  ];
+  const DRAW_WIDTHS = [2.6, 5.6];
+  const DRAW_VB = { w:650, h:368 };
+
+  function drawState(key){
+    state.draw = state.draw || {};
+    const d = state.draw[key] || (state.draw[key] = { pen:0, w:1, strokes:[] });
+    if (!Array.isArray(d.strokes)) d.strokes = [];
+    if (typeof d.pen !== 'number') d.pen = 0;
+    if (typeof d.w !== 'number') d.w = 1;
+    return d;
+  }
+  function drawToolbar(b){
+    const d = drawState(b.zoneKey);
+    return '<div class="hm-tools" data-draw-ui="' + b.zoneKey + '">' +
+      '<div class="hm-group hm-pens" role="group" aria-label="펜 색상">' +
+        DRAW_PENS.map((p, i) => '<button type="button" class="pen' + (d.pen === i ? ' on' : '') + '"' +
+          ' data-draw-pen="' + b.zoneKey + '" data-v="' + i + '" style="--pc:' + p.c + '"' +
+          ' aria-label="' + p.k + ' 펜" aria-pressed="' + (d.pen === i) + '"><span></span></button>').join('') +
+      '</div>' +
+      '<div class="hm-group hm-widths" role="group" aria-label="펜 굵기">' +
+        DRAW_WIDTHS.map((w, i) => '<button type="button" class="wbtn' + (d.w === i ? ' on' : '') + '"' +
+          ' data-draw-w="' + b.zoneKey + '" data-v="' + i + '" aria-pressed="' + (d.w === i) + '">' +
+          '<i style="height:' + (i ? 3.2 : 1.7) + 'px"></i><span>' + (i ? '굵은선' : '가는선') + '</span></button>').join('') +
+      '</div>' +
+      '<div class="hm-group hm-acts">' +
+        '<button type="button" class="tbtn" data-draw-act="undo" data-k="' + b.zoneKey + '">↩︎ 되돌리기</button>' +
+        '<button type="button" class="tbtn" data-draw-act="clear" data-k="' + b.zoneKey + '">지우기</button>' +
+      '</div>' +
+      '</div>';
+  }
   function headmapHTML(b){
     return '<div class="q" id="q-' + b.id + '">' + qHead(b) +
       '<div class="hm">' +
-        '<div class="hm-map">' + ILLO.headMapSVG(b.zoneKey) + '</div>' +
-        '<div class="hm-foot">' +
-          '<div class="hm-feel"><div class="grp">전체 느낌</div><div class="opts">' + b.opts.map(v => chipHTML(b.id, v)).join('') + '</div></div>' +
-          '<div class="hm-sum" data-hm-sum="' + b.zoneKey + '"></div>' +
-        '</div>' +
-        '<div class="hm-zones">' + D.ZONES5.map(z =>
-          '<button type="button" class="chip zchip hmchip" data-q="' + b.zoneKey + '" data-v="' + esc(z) + '">' + esc(z) + '</button>').join('') + '</div>' +
-        '<p class="hm-note">그림의 부위를 눌러도 체크됩니다 · 여러 부위를 함께 선택할 수 있어요</p>' +
+        drawToolbar(b) +
+        '<div class="hm-map"><div class="hm-fig">' + ILLO.headMapSVG() +
+          '<canvas class="hm-canvas" data-draw-canvas="' + b.zoneKey + '" aria-label="' + esc(b.q) + ' 두상에 직접 그리는 영역"></canvas></div></div>' +
+        '<div class="hm-foot"><div class="hm-feel"><div class="grp">전체 느낌</div>' +
+          '<div class="opts">' + b.opts.map(v => chipHTML(b.id, v)).join('') + '</div></div></div>' +
+        '<p class="hm-note">두상 위에 직접 그려 주세요 · 애플펜슬도 손가락도 됩니다 · 그린 표시는 저장되어 리포트에도 함께 나갑니다</p>' +
       '</div></div>';
+  }
+
+  /* ---------- drawing engine (canvas over the two heads) ---------- */
+  const drawHistory = {};
+  function pushDrawHistory(key){
+    const d = drawState(key);
+    const h = drawHistory[key] || (drawHistory[key] = []);
+    h.push(JSON.parse(JSON.stringify(d.strokes)));
+    if (h.length > 30) h.shift();
+  }
+  function clearDrawHistory(){ Object.keys(drawHistory).forEach(k => delete drawHistory[k]); }
+
+  function sizeCanvas(cv){
+    const r = cv.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+    if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; }
+    return true;
+  }
+  function strokePath(ctx, pts){
+    ctx.beginPath();
+    if (pts.length === 1){
+      ctx.arc(pts[0][0], pts[0][1], ctx.lineWidth / 2, 0, Math.PI * 2);
+      ctx.fillStyle = ctx.strokeStyle; ctx.fill();
+      return;
+    }
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.stroke();
+  }
+  function paintCanvas(cv, strokes){
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    if (!cv.width || !cv.height) return;
+    ctx.setTransform(cv.width / DRAW_VB.w, 0, 0, cv.height / DRAW_VB.h, 0, 0);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    (strokes || []).forEach(st => {
+      const pts = (st.p || []).map(p => [+p[0], +p[1]]);
+      if (!pts.length) return;
+      const col = st.c || '#1E1D1B', w = +st.w || 3;
+      if (col === '#FFFFFF'){ ctx.strokeStyle = 'rgba(30,29,27,.30)'; ctx.lineWidth = w + 1.6; strokePath(ctx, pts); }
+      ctx.strokeStyle = col; ctx.lineWidth = w; strokePath(ctx, pts);
+    });
+  }
+  function repaintDraw(key){
+    const cv = $('[data-draw-canvas="' + key + '"]');
+    if (!cv) return;
+    sizeCanvas(cv);
+    paintCanvas(cv, drawState(key).strokes);
+  }
+  function syncDrawButtons(key){
+    const d = drawState(key);
+    $$('[data-draw-pen="' + key + '"]').forEach(b => {
+      const on = +b.dataset.v === d.pen;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('[data-draw-w="' + key + '"]').forEach(b => {
+      const on = +b.dataset.v === d.w;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function bindCanvas(cv, key){
+    let drawing = false, cur = null, lastSize = '';
+    const toVB = e => {
+      const r = cv.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width * DRAW_VB.w;
+      const y = (e.clientY - r.top) / r.height * DRAW_VB.h;
+      return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+    };
+    cv.addEventListener('pointerdown', e => {
+      if (e.button !== undefined && e.button > 0) return;
+      e.preventDefault();
+      const d = drawState(key);
+      pushDrawHistory(key);
+      drawing = true; lastSize = '';
+      try { cv.setPointerCapture(e.pointerId); } catch(err){}
+      cur = { c: DRAW_PENS[d.pen].c, w: DRAW_WIDTHS[d.w], p: [toVB(e)] };
+      d.strokes.push(cur);
+      cv.classList.add('drawing');
+      paintCanvas(cv, d.strokes);
+    }, { passive:false });
+    cv.addEventListener('pointermove', e => {
+      if (!drawing || !cur) return;
+      e.preventDefault();
+      const evs = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
+      evs.forEach(ev => {
+        const p = toVB(ev);
+        const q = cur.p[cur.p.length - 1];
+        if (Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) < 0.6) return;
+        cur.p.push(p);
+      });
+      paintCanvas(cv, drawState(key).strokes);
+    }, { passive:false });
+    const end = e => {
+      if (!drawing) return;
+      drawing = false; cv.classList.remove('drawing');
+      if (cur && cur.p.length === 1) cur.p.push([cur.p[0][0] + 0.01, cur.p[0][1] + 0.01]);
+      cur = null;
+      paintCanvas(cv, drawState(key).strokes);
+      changed();
+    };
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', end);
+    cv.addEventListener('lostpointercapture', end);
+    cv.addEventListener('pointerleave', e => { if (drawing && !e.buttons) end(e); });
+  }
+  function initDraw(){
+    $$('[data-draw-canvas]').forEach(cv => {
+      const key = cv.dataset.drawCanvas;
+      if (!cv.dataset.bound){
+        cv.dataset.bound = '1';
+        bindCanvas(cv, key);
+        if ('ResizeObserver' in window){
+          const ro = new ResizeObserver(() => { sizeCanvas(cv); paintCanvas(cv, drawState(key).strokes); });
+          ro.observe(cv);
+        }
+      }
+      sizeCanvas(cv);
+      paintCanvas(cv, drawState(key).strokes);
+      syncDrawButtons(key);
+    });
+  }
+  function undoDraw(key){
+    const d = drawState(key);
+    const h = drawHistory[key] || [];
+    if (!h.length){ toast(d.strokes.length ? '여러 번 되돌리면 처음 상태가 됩니다' : '되돌릴 표시가 없어요'); return; }
+    d.strokes = h.pop();
+    repaintDraw(key); changed();
+  }
+  function clearDraw(key){
+    const d = drawState(key);
+    if (!d.strokes.length){ toast('지울 표시가 없어요'); return; }
+    pushDrawHistory(key);
+    d.strokes = [];
+    repaintDraw(key); changed();
+    toast('두상 표시를 지웠습니다 · 되돌리기로 살릴 수 있어요');
   }
 
   /* ---------- 컬러 워크플로우 ---------- */
@@ -2380,8 +2612,8 @@ window.DATA = (function(){
     const out = [];
     const put = (label, id) => { const a = arrOf(id); if (a.length) out.push(label + ': ' + a.join(', ')); };
     put('손상도','damage');
-    const vol = arrOf('hairVolume'), vz = arrOf('volZone');
-    if (vol.length) out.push('모량: ' + vol.join(', ') + (vz.length ? ' (' + vz.join(', ') + ')' : ''));
+    const vol = arrOf('hairVolume');
+    if (vol.length) out.push('모량: ' + vol.join(', '));
     put('모질','texture');
     put('모발 굵기','thickness');
     return out;
@@ -2391,8 +2623,7 @@ window.DATA = (function(){
     const put = (label, id) => { const a = arrOf(id); if (a.length) out.push(label + ': ' + a.join(', ')); };
     put('앞머리','bangs'); put('길이','length'); put('볼륨','volumePos'); put('커트','cut');
     put('염색','colorMenu'); put('펌','permType'); put('케어','careMenu');
-    const gz = arrOf('grayZone');
-    if (gz.length) out.push('새치 부위: ' + gz.join(', '));
+    if (arrOf('grayHair').length) out.push('새치: ' + arrOf('grayHair').join(', '));
     return out;
   }
 
@@ -2507,6 +2738,7 @@ window.DATA = (function(){
     refreshChips();
     updateAuto();
     updateFlow();
+    initDraw();
     watchSteps();
   }
 
@@ -2566,6 +2798,7 @@ window.DATA = (function(){
     state = normalize(JSON.parse(JSON.stringify(rec)));
     catId = rec.cat || 'new';
     if (!state.text) state.text = {}; if (!state.fields) state.fields = {};
+    clearDrawHistory();
     $('#fName').value = state.name || ''; $('#fPhone').value = state.phone || ''; $('#fDate').value = state.date || todayISO();
     renderNav(); renderView(); show('main');
     toast('불러왔습니다 · ' + (state.name || '이름 없음'));
@@ -2573,6 +2806,7 @@ window.DATA = (function(){
   function reset(){
     if (!confirm('작성 중인 내용을 모두 지울까요?\n저장한 기록은 고객 기록함에 그대로 남습니다.')) return;
     state = fresh(catId);
+    clearDrawHistory();
     $('#fName').value = ''; $('#fPhone').value = ''; $('#fDate').value = todayISO();
     saveDraft(); renderView(); show('main'); toast('새 상담을 시작합니다');
   }
@@ -2614,15 +2848,15 @@ window.DATA = (function(){
     const hair = [];
     const put = (label, id) => { const a = arrOf2(ans[id]); if (a.length) hair.push(label + ': ' + a.join(', ')); };
     put('손상도','damage');
-    const vol = arrOf2(ans.hairVolume), vz = arrOf2(ans.volZone);
-    if (vol.length) hair.push('모량: ' + vol.join(', ') + (vz.length ? ' (' + vz.join(', ') + ')' : ''));
+    const vol = arrOf2(ans.hairVolume);
+    if (vol.length) hair.push('모량: ' + vol.join(', '));
     put('모질','texture'); put('모발 굵기','thickness');
     const rec = [];
     const push = (lab, id) => { const a = arrOf2(ans[id]); if (a.length) rec.push(lab + ': ' + a.join(', ')); };
     push('앞머리','bangs'); push('길이','length'); push('볼륨','volumePos'); push('커트','cut');
     push('염색','colorMenu'); push('펌','permType'); push('케어','careMenu');
-    const gz = arrOf2(ans.grayZone), gh = arrOf2(ans.grayHair);
-    if (gh.length || gz.length) rec.push('새치: ' + (gh.length ? gh.join(', ') : '') + (gz.length ? (gh.length ? ' · ' : '') + gz.join(', ') : ''));
+    const gh = arrOf2(ans.grayHair);
+    if (gh.length) rec.push('새치: ' + gh.join(', '));
     return {ans, txt, flds, face, head, side, hair, rec};
   }
   function faceCards(list){
@@ -2631,6 +2865,18 @@ window.DATA = (function(){
   }
   function headCards(list, kind){
     return list.map(o => '<div class="auto-card"><div class="fig">' + (kind === 'head' ? ILLO.headSVG(o.v) : ILLO.sideSVG(o.v)) + '</div><div class="ac-body"><b>' + esc(o.v) + '</b><p>' + esc(o.d) + '</p></div></div>').join('');
+  }
+  function drawReport(rec){
+    const d = rec.draw || {};
+    const parts = [];
+    [['volZone', '모량'], ['grayZone', '새치']].forEach(([k, label]) => {
+      const st = (d[k] || {}).strokes || [];
+      if (!st.length) return;
+      parts.push('<figure class="r-draw">' + ILLO.headMapSVG(st) +
+        '<figcaption>' + label + ' · 두상 표시</figcaption></figure>');
+    });
+    if (!parts.length) return '';
+    return '<section class="r-sec"><h3>두상 표시</h3><div class="r-draws">' + parts.join('') + '</div></section>';
   }
   function reportHTML(rec){
     const r = reportData(rec);
@@ -2642,6 +2888,8 @@ window.DATA = (function(){
       headCards(r.head, 'head') + headCards(r.side, 'side') +
       '</div>' + (r.txt.solHead ? '<p class="r-text">' + esc(r.txt.solHead) + '</p>' : '') + '</section>');
     if (r.hair.length || r.txt.solHair) sec.push('<section class="r-sec"><h3>모발 상태</h3>' + (r.hair.length ? '<div class="r-pills">' + r.hair.map(x => '<span class="pill">' + esc(x) + '</span>').join('') + '</div>' : '') + (r.txt.solHair ? '<p class="r-text">' + esc(r.txt.solHair) + '</p>' : '') + '</section>');
+    const dsec = drawReport(rec);
+    if (dsec) sec.push(dsec);
     const simple = [['니즈','solNeeds'],['오늘 헤어 시술 포인트','solPoint'],['관리 방법','solCare'],['스타일링 방법','solStyling'],['주의사항','solCaution']];
     simple.forEach(([label, key]) => {
       if (r.txt[key]) sec.push('<section class="r-sec"><h3>' + label + '</h3><p class="r-text">' + esc(r.txt[key]).replace(/\n/g, '<br>') + '</p></section>');
@@ -2783,6 +3031,32 @@ window.DATA = (function(){
   /* ---------- events ---------- */
   function bind(){
     document.addEventListener('click', (e) => {
+      const penBtn = e.target.closest('[data-draw-pen]');
+      if (penBtn){
+        const k = penBtn.dataset.drawPen;
+        ['volZone', 'grayZone'].forEach(key => {
+          drawState(key).pen = +penBtn.dataset.v;
+          syncDrawButtons(key);
+        });
+        changed();
+        return;
+      }
+      const wBtn = e.target.closest('[data-draw-w]');
+      if (wBtn){
+        ['volZone', 'grayZone'].forEach(key => {
+          drawState(key).w = +wBtn.dataset.v;
+          syncDrawButtons(key);
+        });
+        changed();
+        return;
+      }
+      const dAct = e.target.closest('[data-draw-act]');
+      if (dAct){
+        const k = dAct.dataset.k;
+        if (dAct.dataset.drawAct === 'undo') undoDraw(k);
+        if (dAct.dataset.drawAct === 'clear') clearDraw(k);
+        return;
+      }
       const doneBtn = e.target.closest('[data-flow-done]');
       if (doneBtn){
         const key = doneBtn.dataset.flowDone;
@@ -2933,14 +3207,27 @@ window.DATA = (function(){
     });
 
     $('#recSearch').addEventListener('input', (e) => renderRecords(e.target.value));
+    window.addEventListener('resize', () => initDraw());
+    window.addEventListener('orientationchange', () => setTimeout(initDraw, 260));
+    document.addEventListener('toggle', (e) => { if (e.target && e.target.tagName === 'DETAILS' && e.target.open) setTimeout(initDraw, 60); }, true);
     $('#importFile').addEventListener('change', (e) => { if (e.target.files && e.target.files[0]) importJSON(e.target.files[0]); e.target.value = ''; });
   }
 
   function prefillFrom(p){
-    const keys = ['face','head','side','damage','hairVolume','volZone','texture','thickness','hairLevel','hairChroma','concerns','scalpType','elasticity','lastColor','lastPerm','grayHair','grayZone'];
+    const keys = ['face','head','side','damage','hairVolume','texture','thickness','hairLevel','hairChroma','concerns','scalpType','elasticity','lastColor','lastPerm','grayHair'];
     keys.forEach(k => { if (!state.answers[k] && p.answers && p.answers[k]) state.answers[k] = JSON.parse(JSON.stringify(p.answers[k])); });
+    if (p.draw){
+      state.draw = state.draw || {};
+      ['volZone','grayZone'].forEach(k => {
+        const src = (p.draw || {})[k];
+        const cur = state.draw[k];
+        if (src && src.strokes && src.strokes.length && (!cur || !cur.strokes || !cur.strokes.length)){
+          state.draw[k] = JSON.parse(JSON.stringify(src));
+        }
+      });
+    }
     if (!state.name && p.name) { state.name = p.name; $('#fName').value = p.name; }
-    refreshChips(); updateAuto(); changed();
+    refreshChips(); updateAuto(); changed(); initDraw();
     toast('지난 진단을 채웠습니다');
   }
 
