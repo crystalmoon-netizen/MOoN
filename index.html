@@ -751,6 +751,7 @@ body.lang-zh .crs-b.en,body.lang-ja .crs-b.en{font-size:13.5px;color:var(--ink-2
 body.lang-zh .crs-tag,body.lang-ja .crs-tag{font-size:12px;}
 body.lang-zh .crs-tag.en,body.lang-ja .crs-tag.en{font-size:13.5px;color:var(--ink-2);}
 .seg.seg-lang button{padding:0 12px;font-size:12.5px;}
+.segs.lang-bar{margin:18px 0 0;}
 @media (max-width:900px){
   .seg.seg-lang{flex-wrap:wrap;border-radius:14px;}
   .seg.seg-lang button{min-height:32px;padding:0 11px;font-size:12.5px;}
@@ -3714,7 +3715,7 @@ window.DATA = (function(){
       const start = toVB(e);
       /* 곡선 ② — 이미 그은 직선의 가운데를 끌어 라운드 만들기 */
       const pend = pendingCurve(key);
-      if (pend && (d.tool === 'curve' || d.tool === 'free')){
+      if (pend && d.tool === 'curve'){
         pushDrawHistory(key);
         drawing = true; phase = 'bow'; cur = pend;
         cv.classList.add('drawing');

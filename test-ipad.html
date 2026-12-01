@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>iPad view test</title>
+<style>
+  html,body{margin:0;height:100%;background:#2b2b2b;font:12px/1.5 -apple-system,"Apple SD Gothic Neo",sans-serif;}
+  #bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#000c;color:#7CFC7C;padding:6px 10px;max-height:96px;overflow:auto;white-space:pre-wrap;}
+  #frame{border:0;background:#fff;display:block;}
+</style>
+</head>
+<body>
+<iframe id="frame" width="1194" height="834" src="https://crystalmoon-netizen.github.io/MOoN/index.html"></iframe>
+<div id="bar">errors: none</div>
+<script>
+  var q = new URLSearchParams(location.search);
+  var w = +(q.get('w') || 1194), h = +(q.get('h') || 834);
+  var f = document.getElementById('frame');
+  f.width = w; f.height = h;
+  var bar = document.getElementById('bar'), msgs = [];
+  function add(m){ msgs.push(m); bar.textContent = 'errors(' + msgs.length + '): ' + msgs.join(' | '); }
+  f.onload = function(){
+    try {
+      var win = f.contentWindow;
+      win.addEventListener('error', function(e){ add((e.message || 'error') + ' @' + (e.filename||'').split('/').pop() + ':' + e.lineno); });
+      win.addEventListener('unhandledrejection', function(e){ add('rejection: ' + e.reason); });
+      var origErr = win.console.error;
+      win.console.error = function(){ add('console.error: ' + Array.prototype.join.call(arguments, ' ')); origErr && origErr.apply(win.console, arguments); };
+      bar.textContent = 'errors: none · loaded ' + w + 'x' + h;
+    } catch(e){ bar.textContent = 'probe failed: ' + e.message; }
+  };
+</script>
+</body>
+</html>
