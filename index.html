@@ -1866,7 +1866,8 @@ window.HEAD_ANN = window.HEAD_ANN_SEX;
 
   /* ---------- 볼륨 / 플랫 — 두상 하나에 터치로 아웃라인 표시 ----------
      parts: [{k:'앞이마', dash:['front'], zones:[[x,y,w,h],...]}] */
-  function partsSVG(view, sex, onKeys, parts){
+  function partsSVG(view, sex, onKeys, parts, opts){
+    const showZones = !(opts && opts.zones === false);
     const ann = ((window.HEAD_ANN || {})[view] || {})[sex || 'f'];
     const src = (window[view === 'side' ? 'SIDE_IMG' : 'HEAD_IMG'] || {})[sex || 'f'];
     if (!ann || !src) return '';
@@ -1874,7 +1875,7 @@ window.HEAD_ANN = window.HEAD_ANN_SEX;
     let zones = '', dashes = '';
     (parts || []).forEach(p => {
       const active = on.indexOf(p.k) > -1;
-      (p.zones || []).forEach(z => {
+      if (showZones) (p.zones || []).forEach(z => {
         zones += '<ellipse class="pvz' + (active ? ' on' : '') + '" cx="' + z[0] + '" cy="' + z[1] + '" rx="' +
           z[2] + '" ry="' + z[3] + '" fill="' + (active ? '#EFE4D2' : '#F7F2E9') +
           '" fill-opacity="' + (active ? '.85' : '.55') + '" stroke="#D9C7AA" stroke-width="1.2"' +
@@ -4115,7 +4116,7 @@ window.DATA = (function(){
     return '<div class="auto-grid">' + list.map(o =>
       '<div class="auto-card"><div class="fig">' +
       (o.kind === 'face' ? ILLO.faceSVG(o.v)
-        : o.kind === 'parts' ? ILLO.partsSVG(o.view, sex, o.on, (D.PARTS || {})[o.view])
+        : o.kind === 'parts' ? ILLO.partsSVG(o.view, sex, o.on, (D.PARTS || {})[o.view], {zones:false})
         : o.kind === 'head' ? ILLO.headSVG(o.v, sex) : ILLO.sideSVG(o.v, sex)) +
       '</div><div class="ac-body"><b>' + esc(o.v) + '</b><p>' + esc(o.d) + '</p></div></div>').join('') + '</div>';
   }
@@ -4464,9 +4465,9 @@ window.DATA = (function(){
     const sec = [];
     if (r.face.length || r.txt.solFace) sec.push('<section class="r-sec"><h3>얼굴형 특징</h3><div class="r-grid">' + faceCards(r.face) + '</div>' + (r.txt.solFace ? '<p class="r-text">' + esc(r.txt.solFace) + '</p>' : '') + '</section>');
     if (r.head.length || r.side.length || r.txt.solHead) sec.push('<section class="r-sec"><h3>두상 특징</h3><div class="r-grid">' +
-      (r.head.length ? '<div class="auto-card"><div class="fig">' + ILLO.partsSVG('head', sexOf(rec), r.head, D.PARTS.head) +
+      (r.head.length ? '<div class="auto-card"><div class="fig">' + ILLO.partsSVG('head', sexOf(rec), r.head, D.PARTS.head, {zones:false}) +
         '</div><div class="ac-body"><b>옆모습 두상</b><p>' + esc(r.headText) + '</p></div></div>' : '') +
-      (r.side.length ? '<div class="auto-card"><div class="fig">' + ILLO.partsSVG('side', sexOf(rec), r.side, D.PARTS.side) +
+      (r.side.length ? '<div class="auto-card"><div class="fig">' + ILLO.partsSVG('side', sexOf(rec), r.side, D.PARTS.side, {zones:false}) +
         '</div><div class="ac-body"><b>앞모습 두상</b><p>' + esc(r.sideText) + '</p></div></div>' : '') +
       '</div>' + (r.txt.solHead ? '<p class="r-text">' + esc(r.txt.solHead) + '</p>' : '') + '</section>');
     if (r.hair.length || r.txt.solHair) sec.push('<section class="r-sec"><h3>모발 상태</h3>' + (r.hair.length ? '<div class="r-pills">' + r.hair.map(x => '<span class="pill">' + esc(x) + '</span>').join('') + '</div>' : '') + (r.txt.solHair ? '<p class="r-text">' + esc(r.txt.solHair) + '</p>' : '') + '</section>');
