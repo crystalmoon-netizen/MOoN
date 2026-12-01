@@ -2943,7 +2943,7 @@ window.DATA = (function(){
   const L4 = (o) => ({ko:o.ko, en:o.en, zh:o.zh, ja:o.ja});
   B.scalpQ = SP.SURVEY.map(q => ({
     t:'q', id:'scalp' + q.no, no:q.no, q:L4(q), hintL:q.hint,
-    note:q.note ? L4({ko:q.note, en:q.noteEn, zh:q.noteZh, ja:q.noteJa}) : null,
+    noteL:q.note ? L4({ko:q.note, en:q.noteEn, zh:q.noteZh, ja:q.noteJa}) : null,
     sec:q.sec, cols:q.cols, opts:q.opts.map(o => o.ko), optsL:q.opts
   }));
   B.scalpDiag = SP.DIAG.map(d => ({t:'q', id:d.id, q:L4(d), cols:d.cols,
@@ -3309,7 +3309,7 @@ window.DATA = (function(){
       '<div class="crs-tabs">' + S.COURSES.map(x =>
         '<button type="button" class="crs-tab' + (x.id === c.id ? ' on' : '') + '" data-course="' + x.id +
         '" aria-pressed="' + (x.id === c.id) + '"><span>' + esc(x.name) + '</span><small>' + esc(x.ko) +
-        (l === 'ko' ? '' : esc(' · ' + (x['sub' + (l === 'zh' ? 'Zh' : l === 'ja' ? 'Ja' : 'En')] || ''))) +
+        (l === 'ko' || !x['sub' + (l === 'zh' ? 'Zh' : l === 'ja' ? 'Ja' : 'En')] ? '' : esc(' · ' + x['sub' + (l === 'zh' ? 'Zh' : l === 'ja' ? 'Ja' : 'En')])) +
         '</small></button>').join('') +
       '</div>' +
       '<div class="crs-head"><div><div class="crs-name">' + esc(c.name) + '</div>' +
@@ -4666,6 +4666,12 @@ window.DATA = (function(){
     const r = reportData(rec);
     const sol = r.flds.sol || {};
     const designer = designerName(rec);
+    /* 리포트를 화면 밖에 한 번 그려 두고 그 DOM을 그대로 캔버스로 옮긴다 */
+    const host = document.createElement('div');
+    host.className = 'report';
+    host.setAttribute('style', 'position:fixed;left:-12000px;top:0;width:900px;background:#fff;');
+    document.body.appendChild(host);
+    host.innerHTML = reportHTML(rec);
     const pages = [];
     let P = exPage(); pages.push(P);
     const c = () => P.c;
@@ -4729,8 +4735,7 @@ window.DATA = (function(){
     text((rec.date || '') + ' · ' + catLabel(rec.cat), 15, 400, EX_MUTED, null, 24, 10);
     rule(24);
 
-    const body = $('#reportBody');
-    const secs = body ? Array.from(body.querySelectorAll('.r-sec')) : [];
+    const secs = Array.from(host.querySelectorAll('.r-sec'));
     for (const sec of secs){
       const h3 = sec.querySelector('h3');
       if (h3) heading(h3.textContent);
@@ -4787,7 +4792,9 @@ window.DATA = (function(){
     P.y += 10; rule(16);
     text('다음 예약에 뵙겠습니다. 감사합니다.', 14, 400, EX_MUTED, null, 24, 2);
     text(designer + ' 드림.', 15, 600, EX_INK, null, 24, 0);
-    return pages.map(p => p.cv);
+    const out = pages.map(p => p.cv);
+    if (host.parentNode) host.parentNode.removeChild(host);
+    return out;
   }
 
   function canvasToBlob(cv, type, q){
