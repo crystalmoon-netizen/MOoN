@@ -4117,6 +4117,7 @@ window.DATA = (function(){
   }
 
   function renderView(){
+    (window.__dbg = window.__dbg || []).push('render:' + catId);
     const c = cat();
     $('#stepNav').innerHTML = c.steps.map((s, i) =>
       '<a href="#sec-' + c.id + '-' + i + '" title="' + esc(s.title) + '">' + esc(s.nav || s.title) + '</a>').join('');
@@ -4511,6 +4512,7 @@ window.DATA = (function(){
   /* ---------- events ---------- */
   function bind(){
     document.addEventListener('click', (e) => {
+      (window.__dbg = window.__dbg || []).push('click:' + (e.target.dataset && (e.target.dataset.q || e.target.dataset.act || e.target.dataset.lang) || e.target.tagName));
       const penBtn = e.target.closest('[data-draw-pen]');
       if (penBtn){
         const key = penBtn.dataset.drawPen;
