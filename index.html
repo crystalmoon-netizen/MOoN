@@ -1876,7 +1876,9 @@ window.HEAD_ANN = window.HEAD_ANN_SEX;
       const active = on.indexOf(p.k) > -1;
       (p.zones || []).forEach(z => {
         zones += '<ellipse class="pvz' + (active ? ' on' : '') + '" cx="' + z[0] + '" cy="' + z[1] + '" rx="' +
-          z[2] + '" ry="' + z[3] + '" data-pvzone="' + view + '" data-k="' + p.k + '"/>';
+          z[2] + '" ry="' + z[3] + '" fill="' + (active ? '#EFE4D2' : '#F7F2E9') +
+          '" fill-opacity="' + (active ? '.85' : '.55') + '" stroke="#D9C7AA" stroke-width="1.2"' +
+          ' data-pvzone="' + view + '" data-k="' + p.k + '"/>';
       });
       if (active) (p.dash || []).forEach(k => { if (ann.paths[k]) dashes += dash(ann.paths[k]); });
     });
@@ -4762,8 +4764,8 @@ window.DATA = (function(){
             const p = card.querySelector('.ac-body p');
             if (b) text(b.textContent, 15, 600, EX_INK, null, 24, 2);
             if (p) text(p.textContent, 13.5, 400, EX_MUTED, null, 21, 6);
-            if (fig && fig.firstElementChild){ await picture(fig.firstElementChild, EX_W - EX_PAD * 2, null); }
-            else if (svg){ await picture(svg, EX_W - EX_PAD * 2, null); }
+            if (fig && fig.firstElementChild){ await picture(fig.firstElementChild, Math.min(560, EX_W - EX_PAD * 2), null); }
+            else if (svg){ await picture(svg, Math.min(560, EX_W - EX_PAD * 2), null); }
           }
         }
         else if (el.matches('.r-draws')){
