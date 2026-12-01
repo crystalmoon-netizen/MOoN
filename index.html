@@ -743,6 +743,21 @@ body.dgx-fs-open{overflow:hidden;}
 .step-tag{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid #E4D8C6;border-radius:999px;padding:3px 9px;margin-left:auto;background:#FCF8F2;}
 .step-sec.designer .step-head{border-bottom-color:#C9B99B;}
 .hm-note b{color:var(--ink-2);font-weight:600;}
+
+/* ---------- 두상 · 사이드 볼륨/플랫 ---------- */
+.pv-wrap{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:18px;align-items:start;margin-top:10px;}
+.pv-fig{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:10px 12px;}
+.pv-svg{width:100%;height:auto;display:block;max-height:420px;}
+.pvz{fill:rgba(160,126,92,.05);stroke:rgba(160,126,92,.20);stroke-width:1.2;cursor:pointer;transition:fill .16s ease,stroke .16s ease;}
+.pvz:hover{fill:rgba(160,126,92,.10);}
+.pvz.on{fill:rgba(160,126,92,.13);stroke:rgba(160,126,92,.42);}
+.pv-side{padding-top:2px;}
+.pv-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);}
+.pv-row:first-child{border-top:0;}
+.pv-lab{font-size:14.5px;font-weight:600;letter-spacing:-.02em;}
+.pv-seg button{min-height:32px;min-width:56px;padding:0 12px;font-size:12.5px;}
+.pv-sum{margin:12px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6;}
+@media (max-width:760px){.pv-wrap{grid-template-columns:1fr;}}
 body.lang-zh .chip.bi .ce,body.lang-ja .chip.bi .ce{font-size:13px;font-weight:500;opacity:.96;letter-spacing:0;}
 body.lang-zh .chip.bi .ck,body.lang-ja .chip.bi .ck{font-size:11px;opacity:.55;}
 body.lang-zh .ntc-body,body.lang-ja .ntc-body{font-size:12.5px;color:var(--muted);}
@@ -854,7 +869,8 @@ body.lang-zh .crs-tag.en,body.lang-ja .crs-tag.en{font-size:13.5px;color:var(--i
           <span class="bar-gap"></span>
           <button type="button" class="btn solid" data-act="copyKakao">카톡용 텍스트 복사</button>
           <button type="button" class="btn" data-act="copyHomecare">홈케어 · 추천제품만</button>
-          <button type="button" class="btn" data-act="share">공유 · PDF 저장</button>
+          <button type="button" class="btn solid" data-act="png">이미지 저장 (PNG)</button>
+          <button type="button" class="btn" data-act="pdf">PDF 저장</button>
           <button type="button" class="btn ghost" data-act="print">인쇄</button>
         </div>
         <div id="reportBody"></div>
@@ -1848,6 +1864,28 @@ window.HEAD_ANN = window.HEAD_ANN_SEX;
   /* ---------- 사이드 (front view, 4 variants) ---------- */
   function sideSVG(v, sex){ return illo('SIDE_IMG', 'side', SIDE_KEYS[v] || [], v + ' 사이드 일러스트', sex); }
 
+  /* ---------- 볼륨 / 플랫 — 두상 하나에 터치로 아웃라인 표시 ----------
+     parts: [{k:'앞이마', dash:['front'], zones:[[x,y,w,h],...]}] */
+  function partsSVG(view, sex, onKeys, parts){
+    const ann = ((window.HEAD_ANN || {})[view] || {})[sex || 'f'];
+    const src = (window[view === 'side' ? 'SIDE_IMG' : 'HEAD_IMG'] || {})[sex || 'f'];
+    if (!ann || !src) return '';
+    const on = onKeys || [];
+    let zones = '', dashes = '';
+    (parts || []).forEach(p => {
+      const active = on.indexOf(p.k) > -1;
+      (p.zones || []).forEach(z => {
+        zones += '<rect class="pvz' + (active ? ' on' : '') + '" x="' + z[0] + '" y="' + z[1] + '" width="' +
+          z[2] + '" height="' + z[3] + '" rx="28" data-pvzone="' + view + '" data-k="' + p.k + '"/>';
+      });
+      if (active) (p.dash || []).forEach(k => { if (ann.paths[k]) dashes += dash(ann.paths[k]); });
+    });
+    return '<svg class="pv-svg" viewBox="0 0 ' + ann.w + ' ' + ann.h + '" role="img" aria-label="' +
+      (view === 'side' ? '앞모습' : '옆모습') + ' 두상 · 볼륨 부위 표시">' +
+      '<image href="' + src + '" x="0" y="0" width="' + ann.w + '" height="' + ann.h + '"/>' +
+      zones + dashes + '</svg>';
+  }
+
   /* ---------- 뒷면 (back view) ---------- */
   function backSVG(sex){
     const src = (window.BACK_IMG || {})[sex || 'f'];
@@ -2152,7 +2190,7 @@ window.HEAD_ANN = window.HEAD_ANN_SEX;
       (guide && mode !== 'wide' ? guideSVG(guide, L) : '') + strokeSVG(strokes) + '</svg>';
   }
 
-  window.ILLO = {faceSVG, headSVG, sideSVG, backSVG, curlSVG, cuticleSVG, scalpSVG, headMapSVG,
+  window.ILLO = {faceSVG, headSVG, sideSVG, partsSVG, backSVG, curlSVG, cuticleSVG, scalpSVG, headMapSVG,
     blankHead, hairPanels, strokeSVG, diagramBase, diagramSVG, LAYOUTS, DIAG_LABEL};
 })();
 
@@ -2759,12 +2797,16 @@ window.DATA = (function(){
   /* STEP 2 */
   B.face = {t:'cards', id:'face', q:'얼굴형', hint:'해당하는 그림을 모두 선택해 주세요', cols:4,
     items: FACE_ORDER.map(v => ({v, svg: ILLO.faceSVG(v)}))};
-  B.head = {t:'cards', id:'head', q:'두상', hint:'옆모습 · 점선 아웃라인 = 볼륨이 필요한 부위 (왼쪽 앞이마 · 오른쪽 뒷통수)', cols:4,
-    gender:true,
-    items: HEAD_VARIANTS.map(h => { const p = h.v.split(' · '); return {v:h.v, a:p[0], b:p[1], svg: ILLO.headSVG(h.v, 'f'), fn: sex => ILLO.headSVG(h.v, sex)}; })};
-  B.side = {t:'cards', id:'side', q:'사이드', hint:'앞모습 · 점선 아웃라인 = 볼륨이 필요한 부위 (위 탑 · 양옆 사이드)', cols:4,
-    gender:true,
-    items: SIDE_VARIANTS.map(s => { const p = s.v.split(' · '); return {v:s.v, a:p[0], b:p[1], svg: ILLO.sideSVG(s.v, 'f'), fn: sex => ILLO.sideSVG(s.v, sex)}; })};
+  B.head = {t:'parts', id:'head', q:'두상', view:'head',
+    hint:'볼륨이 필요한 부위를 두상에서 직접 눌러 주세요 · 볼륨은 아웃라인(점선)으로 표시됩니다',
+    note:'볼륨 = 아웃라인으로 볼륨을 더하는 부위 · 플랫 = 볼륨 없이 밀착되는 부위',
+    parts:[{k:'앞이마', dash:['front'], zones:[[70,26,122,182]]},
+      {k:'뒷통수', dash:['back'], zones:[[200,26,132,190]]}]};
+  B.side = {t:'parts', id:'side', q:'사이드', view:'side',
+    hint:'볼륨이 필요한 부위를 앞모습 두상에서 직접 눌러 주세요 · 볼륨은 아웃라인(점선)으로 표시됩니다',
+    note:'볼륨 = 아웃라인으로 볼륨을 더하는 부위 · 플랫 = 볼륨 없이 밀착되는 부위',
+    parts:[{k:'탑', dash:['top'], zones:[[98,22,184,98]]},
+      {k:'사이드', dash:['sideL','sideR'], zones:[[44,112,86,172],[250,112,86,172]]}]};
   B.neckLen = {t:'q', id:'neckLen', q:'목 길이', cols:3, opts:['중간','길다','짧다']};
   B.neckThick = {t:'q', id:'neckThick', q:'목 두께', cols:3, opts:['중간','굵다','얇다']};
   B.shoulderW = {t:'q', id:'shoulderW', q:'어깨 너비', cols:3, opts:['중간','넓다','좁다']};
@@ -3014,7 +3056,7 @@ window.DATA = (function(){
     ]}
   ];
 
-  return {CATS, FACE_ORDER, FACE_DESC, HEAD_VARIANTS, SIDE_VARIANTS, LEVELS, CHROMAS, TONE_SCALE,
+  return {CATS, FACE_ORDER, FACE_DESC, HEAD_VARIANTS, SIDE_VARIANTS, PARTS:{head:B.head.parts, side:B.side.parts}, LEVELS, CHROMAS, TONE_SCALE,
     TARGET_LEVELS, TARGET_CHROMAS, ZONES5, SCALP: SP,
     NEEDS, CARE_TIPS, STYLE_TIPS, CAUTION_TIPS, HAIR_EXTRA, CARE_PRODUCTS, B};
 })();
@@ -3279,6 +3321,47 @@ window.DATA = (function(){
     '</div>';
   }
 
+  /* ---------- 두상 · 사이드 — 볼륨/플랫 (두상 하나에 터치로 표시) ---------- */
+  function partOn(id, k){
+    const a = arrOf(id);
+    const legacy = (k === '사이드') ? '옆' : k;
+    return a.some(v => v === k || (typeof v === 'string' && v.indexOf(legacy + ' 곡선') > -1));
+  }
+  function setPart(id, k, vol){
+    const keep = arrOf(id).filter(v => {
+      if (typeof v !== 'string') return false;
+      if (v === k) return false;
+      if (v.indexOf('곡선') > -1 || v.indexOf('직선') > -1) return false;  /* 옛 4분류 값 정리 */
+      return true;
+    });
+    if (vol) keep.push(k);
+    state.answers[id] = keep.length ? keep : null;
+    changed();
+    rebuildBlock(id);
+  }
+  function partsSummary(id){
+    const parts = (D.PARTS || {})[id] || [];
+    return parts.map(p => p.k + ' ' + (partOn(id, p.k) ? '볼륨' : '플랫')).join(' · ');
+  }
+  function partsHTML(b){
+    const sex = sexOf();
+    const on = (b.parts || []).filter(p => partOn(b.id, p.k)).map(p => p.k);
+    const rows = (b.parts || []).map(p => {
+      const vol = on.indexOf(p.k) > -1;
+      return '<div class="pv-row"><span class="pv-lab">' + esc(p.k) + '</span>' +
+        '<div class="seg pv-seg" role="group" aria-label="' + esc(p.k) + ' 볼륨">' +
+        ['볼륨', '플랫'].map(v => '<button type="button" class="' + (((v === '볼륨') === vol) ? 'on' : '') +
+          '" data-pv="' + b.id + '" data-k="' + esc(p.k) + '" data-v="' + v + '" aria-pressed="' +
+          ((v === '볼륨') === vol) + '">' + v + '</button>').join('') + '</div></div>';
+    }).join('');
+    return '<div class="q pv" id="q-' + b.id + '">' + qHead(b) +
+      '<div class="segs">' + genderSegHTML() + '</div>' +
+      '<div class="pv-wrap"><div class="pv-fig">' + ILLO.partsSVG(b.view, sex, on, b.parts) + '</div>' +
+      '<div class="pv-side"><div class="pv-chips">' + rows + '</div>' +
+      '<p class="pv-sum">' + esc((b.parts || []).map(p => p.k + ' ' + (on.indexOf(p.k) > -1 ? '볼륨' : '플랫')).join(' · ')) + '</p></div></div>' +
+      (b.note ? '<p class="ntc-hint">' + esc(b.note) + '</p>' : '') + '</div>';
+  }
+
   /* ---------- block renderers ---------- */
   function chipHTML(id, v){
     return '<button type="button" class="chip" data-q="' + id + '" data-v="' + esc(v) + '" aria-pressed="false">' + esc(v) + '</button>';
@@ -3381,6 +3464,7 @@ window.DATA = (function(){
         '<div class="memo-wrap"><textarea class="memo" data-t="' + b.id + '" placeholder="' + esc(b.ph || '') + '">' + esc(textOf(b.id)) + '</textarea></div></div>';
     }
     if (b.t === 'fields') return '<div class="q" id="q-' + b.id + '"><div class="qline"><span class="qtext">' + esc(b.label) + '</span></div>' + fieldsHTML(b.id, b.fields) + '</div>';
+    if (b.t === 'parts') return partsHTML(b);
     if (b.t === 'scalp') return scalpHTML();
     if (b.t === 'prev') return prevHTML();
     if (b.t === 'flow') return flowHTML(b);
@@ -3993,8 +4077,16 @@ window.DATA = (function(){
 
   /* ---------- solution ---------- */
   function autoFace(){ return arrOf('face').map(v => ({v:v, d:D.FACE_DESC[v] || '', kind:'face'})); }
-  function autoHead(){ return arrOf('head').map(v => ({v:v, d:(D.HEAD_VARIANTS.find(x => x.v === v) || {}).d || '', kind:'head'})); }
-  function autoSide(){ return arrOf('side').map(v => ({v:v, d:(D.SIDE_VARIANTS.find(x => x.v === v) || {}).d || '', kind:'side'})); }
+  /* 두상 · 사이드는 한 장의 두상 + 볼륨/플랫 요약으로 */
+  function autoParts(id, view, title){
+    const parts = (D.PARTS || {})[id] || [];
+    const on = parts.filter(p => partOn(id, p.k)).map(p => p.k);
+    if (!arrOf(id).length && !on.length) return [];
+    return [{v:title, d:parts.map(p => p.k + ' ' + (on.indexOf(p.k) > -1 ? '볼륨' : '플랫')).join(' · '),
+      kind:'parts', view:view, on:on}];
+  }
+  function autoHead(){ return autoParts('head', 'head', '옆모습 · 앞이마/뒷통수'); }
+  function autoSide(){ return autoParts('side', 'side', '앞모습 · 탑/사이드'); }
 
   function hairChips(){
     const out = [];
@@ -4020,7 +4112,9 @@ window.DATA = (function(){
     if (!list.length) return '<div class="auto-empty">얼굴형·두상에서 선택하면 자동으로 채워집니다.</div>';
     return '<div class="auto-grid">' + list.map(o =>
       '<div class="auto-card"><div class="fig">' +
-      (o.kind === 'face' ? ILLO.faceSVG(o.v) : o.kind === 'head' ? ILLO.headSVG(o.v, sex) : ILLO.sideSVG(o.v, sex)) +
+      (o.kind === 'face' ? ILLO.faceSVG(o.v)
+        : o.kind === 'parts' ? ILLO.partsSVG(o.view, sex, o.on, (D.PARTS || {})[o.view])
+        : o.kind === 'head' ? ILLO.headSVG(o.v, sex) : ILLO.sideSVG(o.v, sex)) +
       '</div><div class="ac-body"><b>' + esc(o.v) + '</b><p>' + esc(o.d) + '</p></div></div>').join('') + '</div>';
   }
 
@@ -4239,8 +4333,14 @@ window.DATA = (function(){
   function reportData(src){
     const ans = src.answers || {}, txt = src.text || {}, flds = src.fields || {};
     const face = arrOf2(ans.face).map(v => ({v, d:D.FACE_DESC[v] || ''}));
-    const head = arrOf2(ans.head).map(v => ({v, d:(D.HEAD_VARIANTS.find(x => x.v === v) || {}).d || ''}));
-    const side = arrOf2(ans.side).map(v => ({v, d:(D.SIDE_VARIANTS.find(x => x.v === v) || {}).d || ''}));
+    const partsText = (id) => ((D.PARTS || {})[id] || []).map(p => {
+      const a = arrOf2(ans[id]);
+      const legacy = (p.k === '사이드') ? '옆' : p.k;
+      const vol = a.some(v => v === p.k || (typeof v === 'string' && v.indexOf(legacy + ' 곡선') > -1));
+      return p.k + ' ' + (vol ? '볼륨' : '플랫');
+    }).join(' · ');
+    const head = arrOf2(ans.head), side = arrOf2(ans.side);
+    const headText = partsText('head'), sideText = partsText('side');
     const hair = [];
     const put = (label, id) => { const a = arrOf2(ans[id]); if (a.length) hair.push(label + ': ' + a.join(', ')); };
     put('손상도','damage');
@@ -4362,7 +4462,10 @@ window.DATA = (function(){
     const sec = [];
     if (r.face.length || r.txt.solFace) sec.push('<section class="r-sec"><h3>얼굴형 특징</h3><div class="r-grid">' + faceCards(r.face) + '</div>' + (r.txt.solFace ? '<p class="r-text">' + esc(r.txt.solFace) + '</p>' : '') + '</section>');
     if (r.head.length || r.side.length || r.txt.solHead) sec.push('<section class="r-sec"><h3>두상 특징</h3><div class="r-grid">' +
-      headCards(r.head, 'head', sexOf(rec)) + headCards(r.side, 'side', sexOf(rec)) +
+      (r.head.length ? '<div class="auto-card"><div class="fig">' + ILLO.partsSVG('head', sexOf(rec), r.head, D.PARTS.head) +
+        '</div><div class="ac-body"><b>옆모습 두상</b><p>' + esc(r.headText) + '</p></div></div>' : '') +
+      (r.side.length ? '<div class="auto-card"><div class="fig">' + ILLO.partsSVG('side', sexOf(rec), r.side, D.PARTS.side) +
+        '</div><div class="ac-body"><b>앞모습 두상</b><p>' + esc(r.sideText) + '</p></div></div>' : '') +
       '</div>' + (r.txt.solHead ? '<p class="r-text">' + esc(r.txt.solHead) + '</p>' : '') + '</section>');
     if (r.hair.length || r.txt.solHair) sec.push('<section class="r-sec"><h3>모발 상태</h3>' + (r.hair.length ? '<div class="r-pills">' + r.hair.map(x => '<span class="pill">' + esc(x) + '</span>').join('') + '</div>' : '') + (r.txt.solHair ? '<p class="r-text">' + esc(r.txt.solHair) + '</p>' : '') + '</section>');
     const dsec = drawReport(rec);
@@ -4414,8 +4517,8 @@ window.DATA = (function(){
     if (r.face.length){ L.push('▪ 얼굴형 특징'); L.push(lineList(r.face)); }
     if (r.txt.solFace) L.push(r.txt.solFace);
     if (r.head.length || r.side.length){ L.push(''); L.push('▪ 두상 특징'); }
-    if (r.head.length) L.push('두상: ' + lineList(r.head));
-    if (r.side.length) L.push('사이드: ' + lineList(r.side));
+    if (r.head.length) L.push('두상: ' + r.headText);
+    if (r.side.length) L.push('사이드: ' + r.sideText);
     if (r.txt.solHead) L.push(r.txt.solHead);
     if (r.hair.length || r.txt.solHair){ L.push(''); L.push('▪ 모발 상태'); if (r.hair.length) L.push(r.hair.join(' / ')); if (r.txt.solHair) L.push(r.txt.solHair); }
     const simple = [['니즈','solNeeds'],['오늘 헤어 시술 포인트','solPoint'],['관리 방법','solCare'],['스타일링 방법','solStyling'],['주의사항','solCaution']];
@@ -4505,6 +4608,321 @@ window.DATA = (function(){
       } catch(e){ toast('파일을 읽을 수 없어요 (JSON 형식 확인)'); }
     };
     fr.readAsText(file);
+  }
+
+  /* ---------- 리포트 → 이미지(PNG) · PDF 파일로 저장 ---------- */
+  const EX_W = 1240, EX_PAD = 84, EX_H = 1754;
+  const EX_FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+  const EX_INK = '#1E1D1B', EX_MUTED = '#8B857D', EX_LINE = '#E2DDD4', EX_PAPER = '#FBFAF7';
+
+  function exPage(){
+    const cv = document.createElement('canvas');
+    cv.width = EX_W; cv.height = EX_H;
+    const c = cv.getContext('2d');
+    c.fillStyle = EX_PAPER; c.fillRect(0, 0, EX_W, EX_H);
+    c.textBaseline = 'top';
+    return { cv: cv, c: c, y: EX_PAD };
+  }
+  function exWrap(c, text, maxW, size, weight){
+    c.font = (weight || 400) + ' ' + size + 'px ' + EX_FONT;
+    const out = [];
+    String(text == null ? '' : text).split('\n').forEach(par => {
+      let line = '';
+      const chars = Array.from(par);
+      for (let i = 0; i < chars.length; i++){
+        const t = line + chars[i];
+        if (c.measureText(t).width > maxW && line){ out.push(line); line = chars[i]; }
+        else line = t;
+      }
+      out.push(line);
+    });
+    return out;
+  }
+  function exImage(el){
+    return new Promise(resolve => {
+      if (!el) return resolve(null);
+      if (el.tagName === 'IMG'){
+        if (el.complete && el.naturalWidth){ return resolve(el); }
+        const im = new Image();
+        im.onload = () => resolve(im); im.onerror = () => resolve(null);
+        im.src = el.src; return;
+      }
+      const box = el.viewBox && el.viewBox.baseVal ? el.viewBox.baseVal : null;
+      let ratio = 0.72;
+      if (box && box.width && box.height) ratio = box.width / box.height;
+      let src = new XMLSerializer().serializeToString(el);
+      if (src.indexOf('xmlns=') < 0) src = src.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+      const im = new Image();
+      im.onload = () => {
+        im._ratio = (im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : ratio;
+        resolve(im);
+      };
+      im.onerror = () => resolve(null);
+      im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src);
+    });
+  }
+
+  async function reportCanvases(rec, withImages){
+    const r = reportData(rec);
+    const sol = r.flds.sol || {};
+    const designer = designerName(rec);
+    const pages = [];
+    let P = exPage(); pages.push(P);
+    const c = () => P.c;
+    const ensure = h => { if (P.y + h > EX_H - EX_PAD){ P = exPage(); pages.push(P); } };
+    const text = (str, size, weight, color, maxW, lineH, gap) => {
+      const lines = exWrap(c(), str, maxW || (EX_W - EX_PAD * 2), size, weight);
+      const lh = lineH || Math.round(size * 1.62);
+      ensure(lines.length * lh + (gap || 0));
+      c().fillStyle = color || EX_INK;
+      c().font = (weight || 400) + ' ' + size + 'px ' + EX_FONT;
+      lines.forEach(ln => { c().fillText(ln, EX_PAD, P.y); P.y += lh; });
+      P.y += (gap || 0);
+    };
+    const rule = (gap) => {
+      ensure(2);
+      c().fillStyle = EX_LINE; c().fillRect(EX_PAD, P.y, EX_W - EX_PAD * 2, 1); P.y += (gap || 18);
+    };
+    const heading = (str) => {
+      ensure(64);
+      P.y += 8;
+      c().fillStyle = EX_INK; c().font = '700 22px ' + EX_FONT;
+      c().fillText(str, EX_PAD, P.y); P.y += 34;
+      c().fillStyle = EX_INK; c().fillRect(EX_PAD, P.y - 8, 44, 2);
+      P.y += 10;
+    };
+    const pills = (items) => {
+      const size = 15, padX = 14, padY = 9, maxW = EX_W - EX_PAD * 2;
+      let x = EX_PAD;
+      ensure(46);
+      c().font = '500 ' + size + 'px ' + EX_FONT;
+      items.forEach(t => {
+        const w = c().measureText(t).width + padX * 2, h = size + padY * 2;
+        if (x + w > EX_PAD + maxW){ x = EX_PAD; P.y += h + 8; ensure(h + 8); }
+        c().fillStyle = '#F1EEE7'; c().beginPath();
+        const rr = 10;
+        c().moveTo(x + rr, P.y); c().arcTo(x + w, P.y, x + w, P.y + h, rr);
+        c().arcTo(x + w, P.y + h, x, P.y + h, rr); c().arcTo(x, P.y + h, x, P.y, rr);
+        c().arcTo(x, P.y, x + w, P.y, rr); c().closePath(); c().fill();
+        c().fillStyle = EX_INK; c().fillText(t, x + padX, P.y + padY);
+        x += w + 8;
+      });
+      P.y += size + padY * 2 + 14;
+    };
+    const picture = async (el, w, caption) => {
+      ensure(120);
+      const im = withImages ? await exImage(el) : null;
+      if (!im){ return; }
+      const ratio = im._ratio || (im.naturalWidth / im.naturalHeight) || 1.4;
+      let h = Math.min(w / ratio, EX_H - EX_PAD * 2 - 80);
+      ensure(h + (caption ? 40 : 12));
+      try { c().drawImage(im, EX_PAD, P.y, w, h); } catch(e){ return; }
+      P.y += h + 8;
+      if (caption){ c().fillStyle = EX_MUTED; c().font = '400 13px ' + EX_FONT; c().fillText(caption, EX_PAD, P.y); P.y += 26; }
+      P.y += 6;
+    };
+
+    /* header */
+    c().fillStyle = EX_MUTED; c().font = '400 13px ' + EX_FONT;
+    c().fillText('HAIR CONSULTATION', EX_PAD, P.y); P.y += 22;
+    text((rec.name || '고객') + '님 헤어 컨설테이션', 32, 700, EX_INK, null, 44, 4);
+    text((rec.date || '') + ' · ' + catLabel(rec.cat), 15, 400, EX_MUTED, null, 24, 10);
+    rule(24);
+
+    const body = $('#reportBody');
+    const secs = body ? Array.from(body.querySelectorAll('.r-sec')) : [];
+    for (const sec of secs){
+      const h3 = sec.querySelector('h3');
+      if (h3) heading(h3.textContent);
+      for (const el of Array.from(sec.children)){
+        if (el.tagName === 'H3') continue;
+        const cls = el.className || '';
+        if (el.matches('p.r-text')){ text(el.textContent, 15.5, 400, '#45423D', null, 27, 8); }
+        else if (el.matches('p.r-date')){ text(el.textContent, 20, 600, EX_INK, null, 30, 8); }
+        else if (el.matches('a.r-book')){ text(el.textContent, 16, 600, '#A07E5C', null, 26, 8); }
+        else if (el.matches('a')){ text(el.textContent, 13, 400, '#A07E5C', null, 22, 8); }
+        else if (el.matches('.r-pills')){ pills(Array.from(el.querySelectorAll('.pill')).map(x => x.textContent)); }
+        else if (el.matches('.r-qas')){
+          Array.from(el.querySelectorAll('.r-qa')).forEach(q => {
+            text(q.querySelector('b') ? q.querySelector('b').textContent : '', 13, 600, EX_MUTED, null, 22, 2);
+            text(q.querySelector('span') ? q.querySelector('span').textContent : '', 15, 400, EX_INK, null, 24, 10);
+          });
+        }
+        else if (el.matches('.r-grid')){
+          const cards = Array.from(el.querySelectorAll('.auto-card'));
+          for (const card of cards){
+            const svg = card.querySelector('svg');
+            const fig = card.querySelector('.fig');
+            const b = card.querySelector('.ac-body b');
+            const p = card.querySelector('.ac-body p');
+            if (b) text(b.textContent, 15, 600, EX_INK, null, 24, 2);
+            if (p) text(p.textContent, 13.5, 400, EX_MUTED, null, 21, 6);
+            if (fig && fig.firstElementChild){ await picture(fig.firstElementChild, EX_W - EX_PAD * 2, null); }
+            else if (svg){ await picture(svg, EX_W - EX_PAD * 2, null); }
+          }
+        }
+        else if (el.matches('.r-draws')){
+          for (const fig of Array.from(el.querySelectorAll('figure'))){
+            const svg = fig.querySelector('svg');
+            const cap = fig.querySelector('figcaption');
+            await picture(svg, EX_W - EX_PAD * 2, cap ? cap.textContent : null);
+          }
+        }
+        else if (el.matches('.r-photos')){
+          for (const fig of Array.from(el.querySelectorAll('figure'))){
+            const img = fig.querySelector('img');
+            const cap = fig.querySelector('figcaption');
+            await picture(img, Math.min(620, EX_W - EX_PAD * 2), cap ? cap.textContent : null);
+          }
+        }
+        else if (el.matches('figure')){
+          const svg = el.querySelector('svg') || el.querySelector('img');
+          const cap = el.querySelector('figcaption');
+          await picture(svg, EX_W - EX_PAD * 2, cap ? cap.textContent : null);
+        }
+      }
+    }
+    /* footer */
+    ensure(70);
+    P.y += 10; rule(16);
+    text('다음 예약에 뵙겠습니다. 감사합니다.', 14, 400, EX_MUTED, null, 24, 2);
+    text(designer + ' 드림.', 15, 600, EX_INK, null, 24, 0);
+    return pages.map(p => p.cv);
+  }
+
+  function canvasToBlob(cv, type, q){
+    return new Promise((resolve, reject) => {
+      try {
+        cv.toBlob(b => b ? resolve(b) : reject(new Error('empty')), type, q);
+      } catch(e){ reject(e); }
+    });
+  }
+  function downloadBlob(blob, filename){
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+  async function shareOrSave(blob, filename, mime, fallbackOpen){
+    const file = (function(){ try { return new File([blob], filename, {type: mime}); } catch(e){ return null; } })();
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })){
+      try { await navigator.share({ files: [file], title: filename }); return 'shared'; }
+      catch(e){ if (e && (e.name === 'AbortError' || e.name === 'NotAllowedError')) return 'cancelled'; }
+    }
+    try { downloadBlob(blob, filename); return 'downloaded'; }
+    catch(e){
+      if (fallbackOpen){
+        const url = URL.createObjectURL(blob);
+        const w = window.open(url, '_blank');
+        if (!w) toast('이미지를 새 탭에서 열었습니다 · 길게 눌러 사진에 저장하세요');
+      }
+      return 'opened';
+    }
+  }
+
+  /* --- 아주 작은 PDF 작성기 (JPEG 페이지를 그대로 담는다) --- */
+  function b64ToBytes(b64){
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function buildPDF(pages, ptW, ptH){
+    const enc = new TextEncoder();
+    const chunks = [], offsets = [];
+    let len = 0;
+    const push = (u8) => { chunks.push(u8); len += u8.length; };
+    const put = (txt) => push(enc.encode(txt));
+    const objOffsets = {};
+    let objNo = 0;
+    const startObj = () => { objNo++; offsets.push(len); return objNo; };
+    const objCount = 1 + 1 + pages.length * 3;
+
+    put('%PDF-1.4\n');
+    push(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+    startObj();
+    put('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+    startObj();
+    const kids = pages.map((p, i) => (3 + i * 3) + ' 0 R').join(' ');
+    put('2 0 obj\n<< /Type /Pages /Kids [' + kids + '] /Count ' + pages.length + ' >>\nendobj\n');
+
+    pages.forEach((pg, i) => {
+      const pageNo = 3 + i * 3, contentNo = pageNo + 1, imgNo = pageNo + 2;
+      startObj();
+      put(pageNo + ' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + ptW + ' ' + ptH +
+        '] /Resources << /XObject << /Im0 ' + imgNo + ' 0 R >> >> /Contents ' + contentNo + ' 0 R >>\nendobj\n');
+      const stream = 'q\n' + ptW + ' 0 0 ' + ptH + ' 0 0 cm\n/Im0 Do\nQ\n';
+      startObj();
+      put(contentNo + ' 0 obj\n<< /Length ' + stream.length + ' >>\nstream\n' + stream + 'endstream\nendobj\n');
+      startObj();
+      put(imgNo + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + pg.w + ' /Height ' + pg.h +
+        ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + pg.bytes.length + ' >>\nstream\n');
+      push(pg.bytes);
+      put('\nendstream\nendobj\n');
+    });
+
+    const xrefPos = len;
+    let xref = 'xref\n0 ' + (objNo + 1) + '\n0000000000 65535 f \n';
+    offsets.forEach(o => { xref += String(o).padStart(10, '0') + ' 00000 n \n'; });
+    put(xref);
+    put('trailer\n<< /Size ' + (objNo + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF\n');
+    return new Blob(chunks, { type: 'application/pdf' });
+  }
+
+  let exporting = false;
+  async function exportImage(){
+    if (exporting) return;
+    const rec = (!$('#viewReport').hidden && reportRec) ? reportRec : (gather(), state);
+    exporting = true; toast('이미지를 만드는 중입니다…');
+    try {
+      let canvases = await reportCanvases(rec, true);
+      let cv = null;
+      try {
+        cv = joinCanvases(canvases);
+        await canvasToBlob(cv, 'image/png');           /* taint 확인 */
+      } catch(err){
+        canvases = await reportCanvases(rec, false);    /* 이미지 없이 다시 */
+        cv = joinCanvases(canvases);
+      }
+      const blob = await canvasToBlob(cv, 'image/png');
+      const name = ((rec.name || '고객') + '_헤어컨설테이션_' + (rec.date || todayISO()) + '.png').replace(/\s+/g, '');
+      const how = await shareOrSave(blob, name, 'image/png', true);
+      toast(how === 'shared' ? '공유 시트에서 [이미지 저장]을 눌러 주세요' : '이미지를 저장했습니다');
+    } catch(e){
+      toast('이미지를 만들지 못했어요 · 인쇄로 PDF 저장을 이용해 주세요');
+    } finally { exporting = false; }
+  }
+  function joinCanvases(list){
+    if (list.length === 1) return list[0];
+    const cv = document.createElement('canvas');
+    cv.width = EX_W; cv.height = EX_H * list.length;
+    const c = cv.getContext('2d');
+    c.fillStyle = EX_PAPER; c.fillRect(0, 0, cv.width, cv.height);
+    list.forEach((p, i) => c.drawImage(p, 0, i * EX_H));
+    return cv;
+  }
+  async function exportPDF(){
+    if (exporting) return;
+    const rec = (!$('#viewReport').hidden && reportRec) ? reportRec : (gather(), state);
+    exporting = true; toast('PDF를 만드는 중입니다…');
+    try {
+      const canvases = await reportCanvases(rec, true);
+      const pages = [];
+      for (const cv of canvases){
+        const blob = await canvasToBlob(cv, 'image/jpeg', 0.9);
+        const b64 = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.readAsDataURL(blob); });
+        pages.push({ w: cv.width, h: cv.height, bytes: b64ToBytes(b64) });
+      }
+      const pdf = buildPDF(pages, 595.28, 841.89);
+      const name = ((rec.name || '고객') + '_헤어컨설테이션_' + (rec.date || todayISO()) + '.pdf').replace(/\s+/g, '');
+      const how = await shareOrSave(pdf, name, 'application/pdf', false);
+      toast(how === 'shared' ? '공유 시트에서 [파일에 저장]을 눌러 주세요' : 'PDF 파일을 저장했습니다');
+    } catch(e){
+      toast('PDF를 만들지 못했어요 · 인쇄에서 PDF 저장을 이용해 주세요');
+    } finally { exporting = false; }
   }
 
   /* ---------- events ---------- */
@@ -4618,6 +5036,10 @@ window.DATA = (function(){
         changed();
         return;
       }
+      const pz = e.target.closest('[data-pvzone]');
+      if (pz){ const id = pz.dataset.pvzone; setPart(id, pz.dataset.k, !partOn(id, pz.dataset.k)); return; }
+      const pv = e.target.closest('[data-pv]');
+      if (pv){ setPart(pv.dataset.pv, pv.dataset.k, pv.dataset.v === '볼륨'); return; }
       const chip = e.target.closest('[data-q]');
       if (chip && !chip.classList.contains('appendchip')){
         if (chip.dataset.q === 'gender'){ setGender(chip.dataset.v); return; }
@@ -4655,6 +5077,8 @@ window.DATA = (function(){
           copyText(kakaoText(rec));
         }
         if (a === 'share'){ gather(); shareReport((!$('#viewReport').hidden && reportRec) ? reportRec : state); }
+        if (a === 'png'){ exportImage(); }
+        if (a === 'pdf'){ exportPDF(); }
         if (a === 'copyHomecare'){
           const rec = (!$('#viewReport').hidden && reportRec) ? reportRec : (gather(), state);
           copyText(homecareText(rec), '홈케어·추천제품을 복사했습니다');
