@@ -1875,8 +1875,8 @@ window.HEAD_ANN = window.HEAD_ANN_SEX;
     (parts || []).forEach(p => {
       const active = on.indexOf(p.k) > -1;
       (p.zones || []).forEach(z => {
-        zones += '<rect class="pvz' + (active ? ' on' : '') + '" x="' + z[0] + '" y="' + z[1] + '" width="' +
-          z[2] + '" height="' + z[3] + '" rx="28" data-pvzone="' + view + '" data-k="' + p.k + '"/>';
+        zones += '<ellipse class="pvz' + (active ? ' on' : '') + '" cx="' + z[0] + '" cy="' + z[1] + '" rx="' +
+          z[2] + '" ry="' + z[3] + '" data-pvzone="' + view + '" data-k="' + p.k + '"/>';
       });
       if (active) (p.dash || []).forEach(k => { if (ann.paths[k]) dashes += dash(ann.paths[k]); });
     });
@@ -2800,13 +2800,13 @@ window.DATA = (function(){
   B.head = {t:'parts', id:'head', q:'두상', view:'head',
     hint:'볼륨이 필요한 부위를 두상에서 직접 눌러 주세요 · 볼륨은 아웃라인(점선)으로 표시됩니다',
     note:'볼륨 = 아웃라인으로 볼륨을 더하는 부위 · 플랫 = 볼륨 없이 밀착되는 부위',
-    parts:[{k:'앞이마', dash:['front'], zones:[[70,26,122,182]]},
-      {k:'뒷통수', dash:['back'], zones:[[200,26,132,190]]}]};
+    parts:[{k:'앞이마', dash:['front'], zones:[[152,112,64,80]]},
+      {k:'뒷통수', dash:['back'], zones:[[258,120,66,84]]}]};
   B.side = {t:'parts', id:'side', q:'사이드', view:'side',
     hint:'볼륨이 필요한 부위를 앞모습 두상에서 직접 눌러 주세요 · 볼륨은 아웃라인(점선)으로 표시됩니다',
     note:'볼륨 = 아웃라인으로 볼륨을 더하는 부위 · 플랫 = 볼륨 없이 밀착되는 부위',
-    parts:[{k:'탑', dash:['top'], zones:[[98,22,184,98]]},
-      {k:'사이드', dash:['sideL','sideR'], zones:[[44,112,86,172],[250,112,86,172]]}]};
+    parts:[{k:'탑', dash:['top'], zones:[[190,86,92,56]]},
+      {k:'사이드', dash:['sideL','sideR'], zones:[[106,196,44,80],[274,196,44,80]]}]};
   B.neckLen = {t:'q', id:'neckLen', q:'목 길이', cols:3, opts:['중간','길다','짧다']};
   B.neckThick = {t:'q', id:'neckThick', q:'목 두께', cols:3, opts:['중간','굵다','얇다']};
   B.shoulderW = {t:'q', id:'shoulderW', q:'어깨 너비', cols:3, opts:['중간','넓다','좁다']};
