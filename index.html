@@ -4354,7 +4354,7 @@ window.DATA = (function(){
     push('염색','colorMenu'); push('펌','permType'); push('케어','careMenu');
     const gh = arrOf2(ans.grayHair);
     if (gh.length) rec.push('새치: ' + gh.join(', '));
-    return {ans, txt, flds, face, head, side, hair, rec};
+    return {ans, txt, flds, face, head, side, headText, sideText, hair, rec};
   }
   function faceCards(list){
     if (!list.length) return '';
@@ -4811,19 +4811,24 @@ window.DATA = (function(){
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
-  async function shareOrSave(blob, filename, mime, fallbackOpen){
-    const file = (function(){ try { return new File([blob], filename, {type: mime}); } catch(e){ return null; } })();
-    if (file && navigator.canShare && navigator.canShare({ files: [file] })){
-      try { await navigator.share({ files: [file], title: filename }); return 'shared'; }
-      catch(e){ if (e && (e.name === 'AbortError' || e.name === 'NotAllowedError')) return 'cancelled'; }
+  function isIOS(){
+    const ua = navigator.userAgent || '';
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    return (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  /* iOS/iPadOS: 공유 시트([이미지 저장]·[파일에 저장]) → 실패하면 다운로드
+     그 밖의 브라우저: 파일로 바로 다운로드 → 실패하면 새 탭에 열기 */
+  async function shareOrSave(blob, filename, mime, wantShare){
+    let file = null;
+    try { file = new File([blob], filename, { type: mime }); } catch(e){ file = null; }
+    if (wantShare && file && isIOS() && navigator.canShare && navigator.canShare({ files: [file] })){
+      try { await navigator.share({ files: [file], title: filename }); return 'shared'; } catch(e){}
     }
     try { downloadBlob(blob, filename); return 'downloaded'; }
     catch(e){
-      if (fallbackOpen){
-        const url = URL.createObjectURL(blob);
-        const w = window.open(url, '_blank');
-        if (!w) toast('이미지를 새 탭에서 열었습니다 · 길게 눌러 사진에 저장하세요');
-      }
+      const url = URL.createObjectURL(blob);
+      const w = window.open(url, '_blank');
+      if (!w) toast('파일을 열지 못했어요 · 브라우저 다운로드를 확인해 주세요');
       return 'opened';
     }
   }
@@ -4897,7 +4902,7 @@ window.DATA = (function(){
       const blob = await canvasToBlob(cv, 'image/png');
       const name = ((rec.name || '고객') + '_헤어컨설테이션_' + (rec.date || todayISO()) + '.png').replace(/\s+/g, '');
       const how = await shareOrSave(blob, name, 'image/png', true);
-      toast(how === 'shared' ? '공유 시트에서 [이미지 저장]을 눌러 주세요' : '이미지를 저장했습니다');
+      toast(how === 'shared' ? '공유 시트에서 [이미지 저장]을 눌러 주세요' : (how === 'opened' ? '이미지를 새 탭에서 열었습니다 · 길게 눌러 저장하세요' : 'PNG 파일을 저장했습니다'));
     } catch(e){
       toast('이미지를 만들지 못했어요 · 인쇄로 PDF 저장을 이용해 주세요');
     } finally { exporting = false; }
@@ -4925,8 +4930,8 @@ window.DATA = (function(){
       }
       const pdf = buildPDF(pages, 595.28, 841.89);
       const name = ((rec.name || '고객') + '_헤어컨설테이션_' + (rec.date || todayISO()) + '.pdf').replace(/\s+/g, '');
-      const how = await shareOrSave(pdf, name, 'application/pdf', false);
-      toast(how === 'shared' ? '공유 시트에서 [파일에 저장]을 눌러 주세요' : 'PDF 파일을 저장했습니다');
+      const how = await shareOrSave(pdf, name, 'application/pdf', true);
+      toast(how === 'shared' ? '공유 시트에서 [파일에 저장]을 눌러 주세요' : (how === 'opened' ? 'PDF를 새 탭에서 열었습니다 · 공유로 저장하세요' : 'PDF 파일을 저장했습니다'));
     } catch(e){
       toast('PDF를 만들지 못했어요 · 인쇄에서 PDF 저장을 이용해 주세요');
     } finally { exporting = false; }
