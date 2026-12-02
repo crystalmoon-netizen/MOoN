@@ -3240,6 +3240,12 @@ window.DATA = (function(){
     return 0.2126*r + 0.7152*g + 0.0722*b;
   }
 
+  /* 진단 모드 — ?diag=1 이면 오류를 모아 둔다 (콘솔 오류 검증용) */
+  if (location.search.indexOf('diag=1') > -1){
+    window.__errs = [];
+    window.addEventListener('error', e => window.__errs.push(String(e.message || e.type)));
+    window.addEventListener('unhandledrejection', e => window.__errs.push('promise: ' + ((e.reason && e.reason.message) || e.reason)));
+  }
   let STORAGE_OK = true;
   try { localStorage.setItem('__hc_probe', '1'); localStorage.removeItem('__hc_probe'); } catch(e){ STORAGE_OK = false; }
 
@@ -3602,8 +3608,7 @@ window.DATA = (function(){
         return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-dcheck="' + b.id + '" data-v="' +
           esc(v) + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '') + esc(v) + '</button>';
       }).join('') + '</div>' +
-      '<div class="memo-wrap"><textarea class="memo" data-t="' + b.id + '" placeholder="' + esc(b.ph || '') + '">' +
-      esc(textOf(b.id)) + '</textarea></div></div>';
+      '</div>';
   }
   function dcardHTML(b){
     return '<div class="dcard"><div class="dcard-head"><b>' + esc(b.title) + '</b><span>' + esc(b.en || '') +
@@ -4306,7 +4311,7 @@ window.DATA = (function(){
     const opts = ['<option value="">지난 기록 선택…</option>'].concat(list.slice(0, 60).map(r =>
       '<option value="' + r.id + '"' + (state.prevId === r.id ? ' selected' : '') + '>' + esc((r.name || '이름 없음') + ' · ' + (r.date || '') + ' · ' + recordLabel(r)) + '</option>')).join('');
     const p = state.prevId ? list.find(r => r.id === state.prevId) : null;
-    let summary = '<div class="prev-empty">저장된 지난 기록이 없습니다. 고객 기록함에서 먼저 기록을 저장해 주세요.</div>';
+    let summary = '<div class="prev-empty">' + (list.length ? '지난 기록을 골라 [연결]을 누르면 지난 진단을 한 번에 불러옵니다.' : '저장된 지난 기록이 없습니다. 고객 기록함에서 먼저 기록을 저장해 주세요.') + '</div>';
     if (p){
       const bits = [];
       if (p.answers){
