@@ -908,6 +908,26 @@ body.lang-zh .ntc-head .ent,body.lang-ja .ntc-head .ent{overflow-wrap:anywhere;}
 
 /* ---------- 도해도 여백 ---------- */
 .dgx-stage{padding:6px 6px 2px;}
+
+/* ---------- 디자이너 카드 ---------- */
+.dcard{
+  border:1px solid var(--line);border-radius:18px;background:var(--surface);
+  padding:0 20px 18px;margin-top:18px;box-shadow:0 1px 2px rgba(30,29,27,.04);
+}
+.dcard-head{display:flex;align-items:baseline;gap:10px;padding:17px 2px 13px;border-bottom:1px solid var(--ink);margin-bottom:4px;}
+.dcard-head b{font-size:18px;font-weight:600;letter-spacing:-.03em;}
+.dcard-head span{font:10.5px/1 var(--serif);letter-spacing:.18em;color:var(--muted);text-transform:uppercase;}
+.dcard .grp-title{margin-top:20px;}
+.dcard .q{border-color:var(--line);background:var(--paper-2);box-shadow:none;margin-top:14px;}
+.dcard .q .q{padding:0;}
+.dcard .dnote{margin-top:16px;padding:0 2px;}
+.dcard-empty{padding:22px 20px;border:1px dashed var(--line-2);border-radius:16px;background:var(--paper-2);}
+@media (max-width:620px){.dcard{padding:0 14px 14px;}}
+
+/* ---------- 리포트 — 테크닉 표 ---------- */
+.r-tech{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px;}
+.r-tech th{width:36%;text-align:left;padding:8px 10px;border:1px solid #E7E4DE;background:#FBFAF7;font-weight:600;color:#45423D;}
+.r-tech td{padding:8px 10px;border:1px solid #E7E4DE;color:#1E1D1B;word-break:break-word;}
 </style>
 </head>
 <body>
@@ -2290,7 +2310,7 @@ window.SCALP = (function(){
      hint:M, cols:3, opts:[
       {ko:'탈모 · 빠지는 모발 증가', en:'Hair loss / Increased shedding', zh:'脱发 · 掉发增多', ja:'脱毛・抜け毛の増加'},
       {ko:'모발이 가늘어짐', en:'Thinning hair', zh:'头发变细', ja:'髪が細くなる'},
-      {ko:'유분 · 금방 기름짐', en:'Excess oiliness', zh:'出油 · 很快变油', ja:'皮脂・すぐ脂っぽくなる'},
+      {ko:'유분 · 금방 기름짐', en:'Excess oiliness', zh:'出油 · 容易油腻', ja:'皮脂・すぐベタつく'},
       {ko:'비듬 · 각질', en:'Dandruff / Flaking', zh:'头屑 · 角质', ja:'フケ・角質'},
       {ko:'가려움', en:'Itching', zh:'瘙痒', ja:'かゆみ'},
       {ko:'붉음 · 열감', en:'Redness / Heat', zh:'发红 · 发热', ja:'赤み・熱感'},
@@ -2512,7 +2532,7 @@ window.SCALP = (function(){
   const TDJ = 'ドライで軽く乾かした後、頭皮状態に合ったトニックを塗布し、浸透を助けながら鎮静ケアで仕上げます。';
 
   const COURSES = [
-    {id:'full', name:'Scalp Care Full Course', ko:'풀 코스 · 12단계',
+    {id:'full', name:'Scalp Care Full Course', nameZh:'头皮护理全套课程', nameJa:'スカルプケア フルコース', ko:'풀 코스 · 12단계',
      subZh:'全套护理 · 12步', subJa:'フルコース・12ステップ',
      tag:'클렌징 · 보습 · 릴랙싱을 함께 경험하는 토털 두피관리 프로그램',
      tagEn:'A complete scalp-care program combining cleansing, hydration, and relaxation.',
@@ -2590,7 +2610,7 @@ window.SCALP = (function(){
      noteZh:'产品 · 仪器的使用及强度会根据头皮状态与敏感度调整。如有不适，请立即告知。',
      noteJa:'頭皮状態と敏感さに合わせて製品・機器の使用や強さを調整します。不快な場合はすぐにお知らせください。'},
 
-    {id:'hydrating', name:'Scalp Hydrating Half Care', ko:'보습 · 진정 · 6단계',
+    {id:'hydrating', name:'Scalp Hydrating Half Care', nameZh:'保湿舒缓护理 · 半套', nameJa:'スカルプ ハイドレーティング ハーフ', ko:'보습 · 진정 · 6단계',
      subZh:'保湿 · 舒缓 · 6步', subJa:'保湿・鎮静・6ステップ',
      tag:'건조하고 민감한 두피를 위한 보습 · 진정 프로그램',
      tagEn:'A hydrating and soothing program for dry or sensitive scalps.',
@@ -2637,7 +2657,7 @@ window.SCALP = (function(){
      noteZh:'产品 · 仪器的使用及强度会根据头皮状态与敏感度调整。如有不适，请立即告知。',
      noteJa:'頭皮状態と敏感さに合わせて製品・機器の使用や強さを調整します。不快な場合はすぐにお知らせください。'},
 
-    {id:'purifying', name:'Scalp Purifying Half Care', ko:'클렌징 · 7단계',
+    {id:'purifying', name:'Scalp Purifying Half Care', nameZh:'清洁净化护理 · 半套', nameJa:'スカルプ ピュリファイング ハーフ', ko:'클렌징 · 7단계',
      subZh:'清洁 · 7步', subJa:'クレンジング・7ステップ',
      tag:'각질 · 피지 · 노폐물을 집중적으로 정돈하는 두피 클렌징 프로그램',
      tagEn:'A cleansing program to help remove excess oil, flakes, and scalp buildup.',
@@ -2689,7 +2709,7 @@ window.SCALP = (function(){
      noteZh:'产品 · 仪器的使用及强度会根据头皮状态与敏感度调整。如有不适，请立即告知。',
      noteJa:'頭皮状態と敏感さに合わせて製品・機器の使用や強さを調整します。不快な場合はすぐにお知らせください。'},
 
-    {id:'histemo', name:'두피 스케일링 · 보습 케어', ko:'히스테모 기본 코스 · 7단계',
+    {id:'histemo', name:'두피 스케일링 · 보습 케어', nameZh:'Histemo 基础护理', nameJa:'ヒステモ ベーシックコース', ko:'히스테모 기본 코스 · 7단계',
      subZh:'Histemo 基础护理 · 7步', subJa:'ヒステモ ベーシックコース・7ステップ',
      tag:'두피 상태에 맞춰 각질과 유분을 정돈하고, 두피와 모발에 보습을 더하는 케어입니다.',
      tagEn:'A care that settles flakes and oil to match the scalp and adds moisture to scalp and hair.',
@@ -3403,7 +3423,6 @@ window.DATA = (function(){
       '<div class="qline"><span class="qtext">' + esc(N.title) + '</span></div>' +
       (sub ? '<div class="qhint en">' + esc(sub) + '</div>' : '') +
       '<p class="ntc-hint">' + esc(N.sub) + (subTxt ? ' · ' + esc(subTxt) : '') + '</p>' +
-      '<div class="segs">' + langSegHTML() + '</div>' +
       items +
       '<div class="ntc-agree"><button type="button" class="chip' + (on ? ' on' : '') + '" data-q="scalpAgree" data-v="확인"' +
         ' aria-pressed="' + on + '">✓ ' + esc(N.agree) + (agreeTxt ? ' · ' + esc(agreeTxt) : '') + '</button></div>' +
@@ -3447,14 +3466,15 @@ window.DATA = (function(){
     const rec1 = l === 'ko' ? '' : (l === 'zh' ? c.recZh : l === 'ja' ? c.recJa : c.recEn);
     const note1 = l === 'ko' ? '' : (l === 'zh' ? c.noteZh : l === 'ja' ? c.noteJa : c.noteEn);
     return '<div class="q crs" id="q-' + b.id + '">' + qHead(b) +
-      '<div class="segs">' + langSegHTML() + '</div>' +
-      '<div class="crs-tabs">' + S.COURSES.map(x =>
-        '<button type="button" class="crs-tab' + (x.id === c.id ? ' on' : '') + '" data-course="' + x.id +
-        '" aria-pressed="' + (x.id === c.id) + '"><span>' + esc(x.name) + '</span><small>' + esc(x.ko) +
-        (l === 'ko' || !x['sub' + (l === 'zh' ? 'Zh' : l === 'ja' ? 'Ja' : 'En')] ? '' : esc(' · ' + x['sub' + (l === 'zh' ? 'Zh' : l === 'ja' ? 'Ja' : 'En')])) +
-        '</small></button>').join('') +
+      '<div class="crs-tabs">' + S.COURSES.map(x => {
+        const xl = l === 'zh' ? 'Zh' : l === 'ja' ? 'Ja' : 'En';
+        const nm = (l !== 'ko' && x['name' + xl]) ? x['name' + xl] : x.name;
+        const sb = (l !== 'ko' && x['sub' + xl]) ? ' · ' + x['sub' + xl] : '';
+        return '<button type="button" class="crs-tab' + (x.id === c.id ? ' on' : '') + '" data-course="' + x.id +
+        '" aria-pressed="' + (x.id === c.id) + '"><span>' + esc(nm) + '</span><small>' + esc(x.ko + sb) +
+        '</small></button>'; }).join('') +
       '</div>' +
-      '<div class="crs-head"><div><div class="crs-name">' + esc(c.name) + '</div>' +
+      '<div class="crs-head"><div><div class="crs-name">' + esc(l !== 'ko' && c['name' + (l === 'zh' ? 'Zh' : l === 'ja' ? 'Ja' : 'En')] ? c['name' + (l === 'zh' ? 'Zh' : l === 'ja' ? 'Ja' : 'En')] : c.name) + '</div>' +
         '<p class="crs-tag">' + esc(c.tag) + '</p>' + (tag1 ? '<p class="crs-tag en">' + esc(tag1) + '</p>' : '') + '</div>' +
         '<div class="crs-count"><b>' + n + '</b> / ' + c.steps.length + ' 단계 완료</div></div>' +
       '<ol class="crs-steps">' + steps + '</ol>' +
@@ -4568,14 +4588,57 @@ window.DATA = (function(){
     const vol = arrOf2(ans.hairVolume);
     if (vol.length) hair.push('모량: ' + vol.join(', '));
     put('모질','texture'); put('모발 굵기','thickness');
-    put('잔류 색소 · 특수 시술','dyeSpecial');
+    put('모발 명도','hairLevel'); put('모발 채도','hairChroma');
+    put('톤다운 · 잔류 색소','dyeSpecial');
     const rec = [];
     const push = (lab, id) => { const a = arrOf2(ans[id]); if (a.length) rec.push(lab + ': ' + a.join(', ')); };
     push('앞머리','bangs'); push('길이','length'); push('볼륨','volumePos'); push('커트','cut');
     push('염색','colorMenu'); push('펌','permType'); push('케어','careMenu');
     const gh = arrOf2(ans.grayHair);
     if (gh.length) rec.push('새치: ' + gh.join(', '));
-    return {ans, txt, flds, face, head, side, headText, sideText, hair, rec};
+    return {ans, txt, flds, face, head, side, headText, sideText, hair, rec,
+      treats:(src.treats || []).map(D.treatLabel).filter(Boolean)};
+  }
+  const DESIGN_ROWS = {
+    cut:['bangs','cut','volumePos','length'],
+    color:['personalTone','targetLevel','targetChroma','toneDir','colorType','colorMenu'],
+    perm:['permType','curlType','curlStart','curlSize'],
+    clinic:['careMenu','clinicMenu','intensity','cuticle','surface','ends','absorb'],
+    scalp:['scalpCareToday']
+  };
+  const FIELD_LABELS = {base:'베이스', main:'메인', sub:'보조', oxy:'옥시', time:'방치', agent:'약제', t1:'1제',
+    neutral:'중화', rod:'컬 직경', product:'사용 제품', heat:'열처리', done:'시술 여부', when:'시기', build:'누적',
+    text:'내용'};
+  function designRows(rec){
+    const ans = rec.answers || {}, flds = rec.fields || {}, ids = [], rows = [];
+    (rec.treats || []).forEach(t => (DESIGN_ROWS[t] || []).forEach(id => { if (ids.indexOf(id) < 0) ids.push(id); }));
+    ids.forEach(id => {
+      const b = D.B[id];
+      const v = ans[id];
+      const a = Array.isArray(v) ? v : (v == null || v === '' ? [] : [v]);
+      if (!b || !a.length) return;
+      const q = (b.q && typeof b.q === 'object') ? b.q.ko : b.q;
+      rows.push('<div class="r-qa"><b>' + esc(q) + '</b><span>' + esc(a.join(' · ')) + '</span></div>');
+    });
+    const one = (gid, label) => {
+      const g = flds[gid] || {};
+      const vals = Object.keys(g).filter(k => String(g[k] || '').trim())
+        .map(k => (FIELD_LABELS[k] ? FIELD_LABELS[k] + ' ' : '') + g[k]);
+      if (vals.length) rows.push('<div class="r-qa"><b>' + esc(label) + '</b><span>' + esc(vals.join(' · ')) + '</span></div>');
+    };
+    one('magicHistory', '매직 시술 이력');
+    one('keratinHistory', '케라틴 단백질 트리트먼트 이력');
+    one('colorFormula', '컬러 배합');
+    one('permFormula', '펌 약제 · 로드');
+    one('clinicFields', '클리닉 시술 기록');
+    return rows;
+  }
+  function techReport(rec){
+    const f = (rec.fields || {}).cutTech || {};
+    const rows = TECH_ROWS.map(r => [r.label, f[r.k]]).filter(x => String(x[1] || '').trim());
+    if (!rows.length) return '';
+    return '<section class="r-sec"><h3>컷 테크닉</h3><table class="r-tech"><tbody>' + rows.map(x =>
+      '<tr><th>' + esc(x[0]) + '</th><td>' + esc(x[1]) + '</td></tr>').join('') + '</tbody></table></section>';
   }
   function faceCards(list){
     if (!list.length) return '';
@@ -4688,9 +4751,21 @@ window.DATA = (function(){
       (r.side.length ? '<div class="auto-card"><div class="fig">' + ILLO.partsSVG('side', sexOf(rec), r.side, D.PARTS.side, {zones:false}) +
         '</div><div class="ac-body"><b>앞모습 두상</b><p>' + esc(r.sideText) + '</p></div></div>' : '') +
       '</div>' + (r.txt.solHead ? '<p class="r-text">' + esc(r.txt.solHead) + '</p>' : '') + '</section>');
+    const drows = designRows(rec);
+    if (r.treats.length || drows.length) sec.push('<section class="r-sec"><h3>오늘의 시술</h3>' +
+      (r.treats.length ? '<div class="r-pills">' + r.treats.map(t => '<span class="pill">' + esc(t) + '</span>').join('') + '</div>' : '') +
+      (drows.length ? '<div class="r-qas">' + drows.join('') + '</div>' : '') + '</section>');
     if (r.hair.length || r.txt.solHair) sec.push('<section class="r-sec"><h3>모발 상태</h3>' + (r.hair.length ? '<div class="r-pills">' + r.hair.map(x => '<span class="pill">' + esc(x) + '</span>').join('') + '</div>' : '') + (r.txt.solHair ? '<p class="r-text">' + esc(r.txt.solHair) + '</p>' : '') + '</section>');
     const dsec = drawReport(rec);
     if (dsec) sec.push(dsec);
+    const tsec = techReport(rec);
+    if (tsec) sec.push(tsec);
+    const dnotes = [];
+    [['컷','cutMemo'],['컬러','colorMemo'],['펌','permMemo'],['클리닉','clinicMemo'],['두피','scalpMemo']].forEach(function(m){
+      const v = r.txt[m[1]];
+      if (v && String(v).trim()) dnotes.push('<div class="r-qa"><b>' + m[0] + ' 메모</b><span>' + esc(v).replace(/\n/g, '<br>') + '</span></div>');
+    });
+    if (dnotes.length) sec.push('<section class="r-sec"><h3>시술 메모</h3><div class="r-qas">' + dnotes.join('') + '</div></section>');
     scalpSections(rec).forEach(x => sec.push(x));
     const simple = [['니즈','solNeeds'],['오늘 헤어 시술 포인트','solPoint'],['관리 방법','solCare'],['스타일링 방법','solStyling'],['주의사항','solCaution']];
     simple.forEach(([label, key]) => {
@@ -4734,6 +4809,8 @@ window.DATA = (function(){
     const L = [];
     L.push('[헤어 컨설테이션] ' + (rec.name || '') + '님');
     if (rec.date) L.push(rec.date + ' · ' + recordLabel(rec));
+    const tl = (rec.treats || []).map(D.treatLabel).filter(Boolean);
+    if (tl.length) L.push('오늘 시술: ' + tl.join(' · '));
     L.push('');
     if (r.face.length){ L.push('▪ 얼굴형 특징'); L.push(lineList(r.face)); }
     if (r.txt.solFace) L.push(r.txt.solFace);
