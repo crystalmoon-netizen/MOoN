@@ -3259,7 +3259,7 @@ window.DATA = (function(){
   function flow(){ return D.flowSteps(state.cust, state.treats || []); }
   function chartTitle(){
     const cust = state.cust === 'return' ? '재방고객' : state.cust === 'new' ? '신규고객' : '';
-    const ts = (state.treats || []).map(D.treatLabel).filter(Boolean);
+    const ts = (state.treats || []).map(D.treatLabel).filter(Boolean).sort((a, b) => D.TREATS.map(t => t.label).indexOf(a) - D.TREATS.map(t => t.label).indexOf(b));
     if (!cust && !ts.length) return '헤어 컨설테이션';
     return [cust || '고객', ts.join(' · ')].filter(Boolean).join(' · ') + ' 체크리스트';
   }
@@ -3575,7 +3575,7 @@ window.DATA = (function(){
         '<button type="button" class="pick' + (T.indexOf(t.id) > -1 ? ' on' : '') + '" data-treat="' + t.id +
         '" aria-pressed="' + (T.indexOf(t.id) > -1) + '"><em>' + t.en + '</em><b>' + t.label + '</b><span>' +
         esc(t.desc) + '</span><span class="tick">✓</span></button>').join('') + '</div>' +
-      (T.length ? '<p class="ntc-hint">' + esc(T.map(D.treatLabel).join(' · ')) + ' — 이 순서로 상담이 이어집니다</p>'
+      (T.length ? '<p class="ntc-hint">' + esc(T.map(D.treatLabel).sort((a, b) => D.TREATS.map(t => t.label).indexOf(a) - D.TREATS.map(t => t.label).indexOf(b)).join(' · ')) + ' — 이 순서로 상담이 이어집니다</p>'
                 : '<p class="ntc-hint">시술을 고르면 그에 맞는 상담 항목이 나타납니다</p>') +
       '</div>';
   }
