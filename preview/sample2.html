@@ -941,6 +941,11 @@ body.lang-en .qtext,body.lang-zh .qtext,body.lang-ja .qtext{font-size:15.5px;}
 .crs-b.ko{margin-top:4px;font-size:12px;color:var(--muted);}
 .crs-tag.main{margin-top:8px;font-size:13.5px;color:var(--ink-2);}
 .crs-tag.ko{margin-top:4px;font-size:12px;color:var(--muted);}
+
+/* ---------- 리포트 QA 간격 ---------- */
+.r-qa{padding:9px 0;gap:2px;}
+.r-qa b{font-size:12px;letter-spacing:-.01em;}
+.r-qa span{font-size:13.5px;line-height:1.6;}
 </style>
 </head>
 <body>
@@ -3084,15 +3089,15 @@ window.DATA = (function(){
 
   B.cutTech = {t:'tech', id:'cutTech', q:'컷 테크닉',
     hint:'컷 도해도 아래에 기법 · 각도 · 오버디렉션 · 파팅 · 섹션 · 컬러를 적어 두세요'};
-  B.cutDNote = {t:'dnote', id:'cutDNote', q:'컷 시술 메모 · 체크', ph:'오늘 컷에서 신경 쓴 부분, 사용한 툴, 다음 방문 계획',
+  B.cutDNote = {t:'dnote', id:'cutDNote', q:'컷 시술 체크', ph:'오늘 컷에서 신경 쓴 부분, 사용한 툴, 다음 방문 계획',
     opts:['사진 촬영','두상 확인','레이어 확인','홈케어 안내','다음 방문 안내']};
-  B.colorDNote = {t:'dnote', id:'colorDNote', q:'컬러 시술 메모 · 체크', ph:'모발 반응, 발색, 얼룩, 다음 배합 아이디어',
+  B.colorDNote = {t:'dnote', id:'colorDNote', q:'컬러 시술 체크', ph:'모발 반응, 발색, 얼룩, 다음 배합 아이디어',
     opts:['사진 촬영','발색 기록','배합 기록','두피 반응 확인','다음 방문 안내']};
-  B.permDNote = {t:'dnote', id:'permDNote', q:'펌 시술 메모 · 체크', ph:'약제 · 로드 · 중화, 모발 반응',
+  B.permDNote = {t:'dnote', id:'permDNote', q:'펌 시술 체크', ph:'약제 · 로드 · 중화, 모발 반응',
     opts:['사진 촬영','약제 기록','로드 기록','중화 확인','다음 방문 안내']};
-  B.clinicDNote = {t:'dnote', id:'clinicDNote', q:'클리닉 시술 메모 · 체크', ph:'사용 제품, 방치 시간, 열처리, 모발 반응',
+  B.clinicDNote = {t:'dnote', id:'clinicDNote', q:'클리닉 시술 체크', ph:'사용 제품, 방치 시간, 열처리, 모발 반응',
     opts:['사진 촬영','제품 기록','방치 시간','열처리 여부','홈케어 안내']};
-  B.scalpDNote = {t:'dnote', id:'scalpDNote', q:'두피 시술 메모 · 체크', ph:'두피 반응, 사용한 제품, 다음 방문 계획',
+  B.scalpDNote = {t:'dnote', id:'scalpDNote', q:'두피 시술 체크', ph:'두피 반응, 사용한 제품, 다음 방문 계획',
     opts:['코스 진행','두피 반응 확인','사용 제품 기록','홈케어 안내','다음 방문 안내']};
 
   /* ---------- 도해도 (컷 · 펌 · 컬러) ---------- */
@@ -3235,6 +3240,12 @@ window.DATA = (function(){
     return 0.2126*r + 0.7152*g + 0.0722*b;
   }
 
+  /* 진단 모드 — ?diag=1 이면 오류를 모아 둔다 (콘솔 오류 검증용) */
+  if (location.search.indexOf('diag=1') > -1){
+    window.__errs = [];
+    window.addEventListener('error', e => window.__errs.push(String(e.message || e.type)));
+    window.addEventListener('unhandledrejection', e => window.__errs.push('promise: ' + ((e.reason && e.reason.message) || e.reason)));
+  }
   let STORAGE_OK = true;
   try { localStorage.setItem('__hc_probe', '1'); localStorage.removeItem('__hc_probe'); } catch(e){ STORAGE_OK = false; }
 
@@ -3597,8 +3608,7 @@ window.DATA = (function(){
         return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-dcheck="' + b.id + '" data-v="' +
           esc(v) + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '') + esc(v) + '</button>';
       }).join('') + '</div>' +
-      '<div class="memo-wrap"><textarea class="memo" data-t="' + b.id + '" placeholder="' + esc(b.ph || '') + '">' +
-      esc(textOf(b.id)) + '</textarea></div></div>';
+      '</div>';
   }
   function dcardHTML(b){
     return '<div class="dcard"><div class="dcard-head"><b>' + esc(b.title) + '</b><span>' + esc(b.en || '') +
@@ -4301,7 +4311,7 @@ window.DATA = (function(){
     const opts = ['<option value="">지난 기록 선택…</option>'].concat(list.slice(0, 60).map(r =>
       '<option value="' + r.id + '"' + (state.prevId === r.id ? ' selected' : '') + '>' + esc((r.name || '이름 없음') + ' · ' + (r.date || '') + ' · ' + recordLabel(r)) + '</option>')).join('');
     const p = state.prevId ? list.find(r => r.id === state.prevId) : null;
-    let summary = '<div class="prev-empty">저장된 지난 기록이 없습니다. 고객 기록함에서 먼저 기록을 저장해 주세요.</div>';
+    let summary = '<div class="prev-empty">' + (list.length ? '지난 기록을 골라 [연결]을 누르면 지난 진단을 한 번에 불러옵니다.' : '저장된 지난 기록이 없습니다. 고객 기록함에서 먼저 기록을 저장해 주세요.') + '</div>';
     if (p){
       const bits = [];
       if (p.answers){
@@ -4779,7 +4789,7 @@ window.DATA = (function(){
       const v = r.txt[m[1]];
       if (v && String(v).trim()) dnotes.push('<div class="r-qa"><b>' + m[0] + ' 메모</b><span>' + esc(v).replace(/\n/g, '<br>') + '</span></div>');
     });
-    if (dnotes.length) sec.push('<section class="r-sec"><h3>시술 메모</h3><div class="r-qas">' + dnotes.join('') + '</div></section>');
+    if (dnotes.length) sec.push('<section class="r-sec"><h3>시술 메모 · 체크</h3><div class="r-qas">' + dnotes.join('') + '</div></section>');
     scalpSections(rec).forEach(x => sec.push(x));
     const simple = [['니즈','solNeeds'],['오늘 헤어 시술 포인트','solPoint'],['관리 방법','solCare'],['스타일링 방법','solStyling'],['주의사항','solCaution']];
     simple.forEach(([label, key]) => {
@@ -5583,86 +5593,9 @@ window.DATA = (function(){
   }
   document.addEventListener('DOMContentLoaded', init);
   window.__app = {get state(){ return state; }, save, reset, openReport, kakaoText, reportHTML, loadRecord,
-    snap: reportSnapshot, pages: snapPages, svg: snapSVG, render: snapPageCanvas };
+    snap: reportSnapshot, pages: snapPages, svg: snapSVG, render: snapPageCanvas, refresh: refreshFlow, ui: ui };
 })();
 
-</script>
-<script>
-/* 검증용 샘플 (미리보기 전용) */
-(function(){
-  function go(){
-    const A = window.__app; if (!A) return;
-    const S = A.state;
-    S.name='김민지'; S.phone='010-2345-6789'; S.date='2026-12-02';
-    S.cust='new'; S.treats=['cut','color','perm','clinic','scalp'];
-    S.answers = {
-      gender:['여성'], shampoo:['샴푸','두피샴푸','트리트먼트/팩'], dry:['예'], styling:['에센스','스프레이'],
-      fashion:['모던시크'], visitCycle:['1개월 1회'], lastColor:['0~3개월'], lastPerm:['6~12개월'],
-      concerns:['볼륨 적음','손상 모발','새치','두피 가려움'], interest:['커트','염색','클리닉'],
-      face:['계란형'], head:['앞이마'], side:['탑'], neckLen:['길다'], neckThick:['중간'], shoulderW:['좁다'],
-      shoulderShape:['승모근 높음'], hairLevel:['6'], hairChroma:['빨강색'], damage:['손상'],
-      hairVolume:['적음'], texture:['반곱슬'], thickness:['얇음'],
-      bangs:['시스루뱅'], cut:['레이어(라운드)'], volumePos:['탑 볼륨','크라운 볼륨'], length:['미디움(어깨선)'],
-      personalTone:['쿨'], skinTone:['밝음'], skinTexture:['중성'], eyeColor:['흑갈색'], naturalColor:['3'],
-      grayHair:['부분(앞·옆)'], toneScale:['7'], targetLevel:['7~8'], targetChroma:['중채도'], toneDir:['톤업'],
-      colorType:['애쉬','브라운'], colorMenu:['전체 염색','새치 뿌리'], colorCaution:['미온수','자외선 차단'],
-      colorProducts:['컬러 유지 샴푸','산성 트리트먼트'], colorCycle:['새치 3~4주'],
-      elasticity:['약함'], permType:['S컬','뿌리볼륨펌'], curlType:['S컬'], curlStart:['광대'], curlSize:['중간'],
-      permCaution:['디퓨저 사용','미온수'], permCycle:['펌 3~4개월'],
-      careMenu:['두피+트리트먼트'], bleachCount:['없음'], dyeCount:['3회 이상'],
-      cuticle:['손상'], surface:['결이 거칠음'], ends:['갈라짐'], absorb:['다공성모 (수분·약제 흡수 빠름)'],
-      heatTools:['주 2~3회'], clinicMenu:['단백질(케라틴)'], intensity:['스탠다드'],
-      maintainRules:['열기구 180도 이하','열보호제 사용'], clinicCycle:['4주'],
-      scalp07:['염색'], scalp10:['수분 · 보습'], scalp11:['보통'], scalp01:['건조함 · 당김','가려움'],
-      scalp03:['자연건조'], scalpCareToday:['Scalp Hydrating','헤드스파'], scalpDiag:['건성'],
-      scalpType:['건성'], scalpFlake:['중'], scalpSebum:['부족'], scalpSensitive:['약'],
-      scalpFollicle:['양호'], scalpDensity:['보통'], scalpThickness:['가느다움'],
-      scalpCourse:['hydrating']
-    };
-    S.text = {
-      solNeeds:'상한 머리 끝 정리 + 톤업, 얼굴이 밝아 보이게',
-      solHair:'중간~끝 손상, 탄력 약함 — 클리닉과 톤업을 함께',
-      solPoint:'뿌리 볼륨과 얼굴선을 살리는 컷, 애쉬 브라운 7레벨 목표',
-      solCare:'샴푸 후 5분 내 뿌리 건조, 주 2회 단백질 트리트먼트',
-      solProducts:'산성 트리트먼트는 중간~끝에만, 두피 쿨링 스프레이는 세정 후',
-      solStyling:'뿌리는 아래에서 위로, 끝은 안쪽으로 말아 마무리',
-      solCaution:'3일간 미온수 샴푸, 열기구 180도 이하',
-      cutMemo:'레이어 라인을 턱선 아래로, 앞머리는 얇게',
-      colorMemo:'발색 25분, 뿌리 이염 없음', permMemo:'1제 12분 · 중화 8분, 탄력 약해 강도 낮춤',
-      clinicMemo:'단백질 10분 방치 후 열처리', scalpMemo:'보습 코스로 진행, 두피 당김 완화'
-    };
-    S.fields = {
-      cutTech:{technique1:'슬라이스 커트', shape:'라운드 레이어', technique2:'포인트 컷', angle:'90° · 45°',
-        over:'앞머리 15° 오버', parting:'가운데 · 지그재그', sections:'수직 4섹션', color:'샴푸실 토닝 — 노블그레이 + C/00 (7:3), 6%, 5분'},
-      colorFormula:{base:'7NB', main:'9GB', sub:'10B', oxy:'6%', time:'25'},
-      permFormula:{agent:'A사 1제', t1:'12', neutral:'8', rod:'22mm'},
-      clinicFields:{product:'단백질 트리트먼트', time:'10', heat:'예'},
-      magicHistory:{done:'있음', when:'6개월 전', build:'중간~끝 누적'},
-      keratinHistory:{done:'있음', when:'3주 전', build:'겉만 코팅'},
-      sol:{designer:'채원', productNames:'약산성 샴푸 + 단백질 트리트먼트 (주 2회)', nextVisit:'2026-12-30'}
-    };
-    S.done = {'cutDNote:사진 촬영':1,'colorDNote:사진 촬영':1,'scalp:hydrating:01':1,'scalp:hydrating:02':1};
-    S.draw = {
-      volZone:{pen:0,w:1,style:'solid',tool:'free',strokes:[{c:'#A87A4E',w:2.6,s:'solid',t:'free',p:[[300,120],[320,150],[330,190]]}]},
-      'cutDiagram.two':{pen:0,w:1,style:'solid',tool:'free',strokes:[
-        {c:'#C0392B',w:5.6,s:'solid',t:'free',p:[[250,190],[290,250],[310,320]]},
-        {c:'#1F63B8',w:2.6,s:'dashed',t:'arrow',ar:1,p:[[300,300],[380,120]]}]},
-      'colorDiagram.wide':{pen:0,w:1,style:'solid',tool:'free',strokes:[
-        {c:'#2E8B57',w:2.6,s:'solid',t:'arrow',ar:1,p:[[200,470],[300,470]]}]}
-    };
-    S.ui = S.ui || {}; S.ui.lang = 'zh';
-  }
-  if (document.readyState === 'complete') setTimeout(go, 400);
-  else window.addEventListener('load', function(){ setTimeout(go, 400); });
-})();
 </script>
 </body>
-</html>
-
-</html>
-
-</html>
-
-</html>
-
 </html>
