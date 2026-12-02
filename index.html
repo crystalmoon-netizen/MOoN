@@ -3656,7 +3656,7 @@ window.DATA = (function(){
     const no = b.no ? '<span class="qno">' + esc(b.no) + '</span>' : '<span class="qmark">Q.</span>';
     return '<div class="qline">' + no + '<span class="qtext">' + esc(sub || title) + '</span></div>' +
       (sub ? '<div class="qko">' + esc(title) + '</div>' : '') +
-      (hint ? '<div class="qhint">' + (hintTr ? esc(hintTr) + ' · ' + esc(hint) : esc(hint)) + '</div>' : '');
+      (hint ? '<div class="qhint">' + (hintTr && hintTr !== hint ? esc(hintTr) + ' · ' + esc(hint) : esc(hint)) + '</div>' : '');
   }
 
   function blockHTML(b){
