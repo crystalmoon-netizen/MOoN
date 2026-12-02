@@ -928,6 +928,19 @@ body.lang-zh .ntc-head .ent,body.lang-ja .ntc-head .ent{overflow-wrap:anywhere;}
 .r-tech{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px;}
 .r-tech th{width:36%;text-align:left;padding:8px 10px;border:1px solid #E7E4DE;background:#FBFAF7;font-weight:600;color:#45423D;}
 .r-tech td{padding:8px 10px;border:1px solid #E7E4DE;color:#1E1D1B;word-break:break-word;}
+
+/* ---------- 번역 우선 표시 (번역 위 · 한글 아래) ---------- */
+.qko{margin:4px 0 0 21px;font-size:12.5px;color:var(--muted);letter-spacing:-.01em;line-height:1.5;overflow-wrap:anywhere;}
+body.lang-en .qtext,body.lang-zh .qtext,body.lang-ja .qtext{font-size:15.5px;}
+.ntc-head b{display:block;}
+.ntc-head .ent.ko{margin-top:3px;font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0;overflow-wrap:anywhere;}
+.ntc-body.main{margin-top:10px;font-size:14px;color:var(--ink-2);}
+.ntc-body.ko{margin-top:6px;font-size:12.5px;color:var(--muted);}
+.crs-t .ent.ko{font-size:12px;color:var(--muted);}
+.crs-b.main{margin-top:6px;font-size:13.5px;color:var(--ink-2);}
+.crs-b.ko{margin-top:4px;font-size:12px;color:var(--muted);}
+.crs-tag.main{margin-top:8px;font-size:13.5px;color:var(--ink-2);}
+.crs-tag.ko{margin-top:4px;font-size:12px;color:var(--muted);}
 </style>
 </head>
 <body>
@@ -3409,10 +3422,10 @@ window.DATA = (function(){
     const items = N.items.map(it => {
       const itSub = l === 'ko' ? '' : (l === 'zh' ? it.zh : l === 'ja' ? it.ja : it.en);
       const bodySub = l === 'ko' ? '' : (l === 'zh' ? it.bodyZh : l === 'ja' ? it.bodyJa : it.bodyEn);
-      return '<div class="ntc"><div class="ntc-head"><span class="ntc-no">' + it.no + '</span><div><b>' + esc(it.ko) + '</b>' +
-        (itSub ? '<span class="ent">' + esc(itSub) + '</span>' : '') + '</div></div>' +
-        '<p class="ntc-body">' + esc(it.body) + '</p>' +
-        (bodySub ? '<p class="ntc-body en">' + esc(bodySub) + '</p>' : '') + '</div>';
+      return '<div class="ntc"><div class="ntc-head"><span class="ntc-no">' + it.no + '</span><div>' +
+        (itSub ? '<b>' + esc(itSub) + '</b><span class="ent ko">' + esc(it.ko) + '</span>' : '<b>' + esc(it.ko) + '</b>') + '</div></div>' +
+        (bodySub ? '<p class="ntc-body main">' + esc(bodySub) + '</p><p class="ntc-body ko">' + esc(it.body) + '</p>'
+          : '<p class="ntc-body">' + esc(it.body) + '</p>') + '</div>';
     }).join('');
     const subTxt = l === 'ko' ? '' : (l === 'zh' ? N.subZh : l === 'ja' ? N.subJa : N.subEn);
     const agreeTxt = l === 'ko' ? '' : (l === 'zh' ? N.agreeZh : l === 'ja' ? N.agreeJa : N.agreeEn);
@@ -3422,15 +3435,15 @@ window.DATA = (function(){
     return '<div class="q" id="q-' + b.id + '">' +
       '<div class="qline"><span class="qtext">' + esc(N.title) + '</span></div>' +
       (sub ? '<div class="qhint en">' + esc(sub) + '</div>' : '') +
-      '<p class="ntc-hint">' + esc(N.sub) + (subTxt ? ' · ' + esc(subTxt) : '') + '</p>' +
+      '<p class="ntc-hint">' + (subTxt ? esc(subTxt) + ' · ' + esc(N.sub) : esc(N.sub)) + '</p>' +
       items +
       '<div class="ntc-agree"><button type="button" class="chip' + (on ? ' on' : '') + '" data-q="scalpAgree" data-v="확인"' +
-        ' aria-pressed="' + on + '">✓ ' + esc(N.agree) + (agreeTxt ? ' · ' + esc(agreeTxt) : '') + '</button></div>' +
+        ' aria-pressed="' + on + '">✓ ' + (agreeTxt ? esc(agreeTxt) + ' · ' + esc(N.agree) : esc(N.agree)) + '</button></div>' +
       '<div class="flds">' +
         '<div class="fld"><label>고객 확인 · 성함</label><input type="text" data-f="scalpSign" data-k="name" placeholder="서명" value="' + esc(sg.name || '') + '"></div>' +
         '<div class="fld"><label>날짜</label><input type="text" data-f="scalpSign" data-k="date" placeholder="YYYY-MM-DD" value="' + esc(sg.date || '') + '"></div>' +
       '</div>' +
-      '<p class="ntc-foot">' + esc(N.foot) + (footTxt ? ' · ' + esc(footTxt) : '') + '</p>' +
+      '<p class="ntc-foot">' + (footTxt ? esc(footTxt) + ' · ' + esc(N.foot) : esc(N.foot)) + '</p>' +
     '</div>';
   }
 
@@ -3452,9 +3465,9 @@ window.DATA = (function(){
       const n1 = l === 'ko' ? '' : (l === 'zh' ? st.noticeZh : l === 'ja' ? st.noticeJa : st.noticeEn);
       return '<li class="crs-step' + (on ? ' done' : '') + '" data-crs-item="' + key + '">' +
         '<div class="crs-no">' + no + '</div>' +
-        '<div><div class="crs-t">' + esc(st.ko) + (t1 ? '<span class="ent">' + esc(t1) + '</span>' : '') + '</div>' +
-        '<p class="crs-b">' + esc(st.body) + '</p>' +
-        (b1 ? '<p class="crs-b en">' + esc(b1) + '</p>' : '') +
+        '<div><div class="crs-t">' + (t1 ? esc(t1) + '<span class="ent ko">' + esc(st.ko) + '</span>' : esc(st.ko)) + '</div>' +
+        (b1 ? '<p class="crs-b main">' + esc(b1) + '</p><p class="crs-b ko">' + esc(st.body) + '</p>'
+          : '<p class="crs-b">' + esc(st.body) + '</p>') +
         (st.notice ? '<p class="crs-n"><b>기기 안내</b> · ' + esc(st.notice) +
           (n1 ? '<span class="en">' + esc(n1) + '</span>' : '') + '</p>' : '') +
         '</div>' +
@@ -3475,7 +3488,8 @@ window.DATA = (function(){
         '</small></button>'; }).join('') +
       '</div>' +
       '<div class="crs-head"><div><div class="crs-name">' + esc(l !== 'ko' && c['name' + (l === 'zh' ? 'Zh' : l === 'ja' ? 'Ja' : 'En')] ? c['name' + (l === 'zh' ? 'Zh' : l === 'ja' ? 'Ja' : 'En')] : c.name) + '</div>' +
-        '<p class="crs-tag">' + esc(c.tag) + '</p>' + (tag1 ? '<p class="crs-tag en">' + esc(tag1) + '</p>' : '') + '</div>' +
+        (tag1 ? '<p class="crs-tag main">' + esc(tag1) + '</p><p class="crs-tag ko">' + esc(c.tag) + '</p>'
+          : '<p class="crs-tag">' + esc(c.tag) + '</p>') + '</div>' +
         '<div class="crs-count"><b>' + n + '</b> / ' + c.steps.length + ' 단계 완료</div></div>' +
       '<ol class="crs-steps">' + steps + '</ol>' +
       '<div class="crs-foot"><b>추천</b> · ' + esc(c.rec) + (rec1 ? '<br><span class="en">' + esc(rec1) + '</span>' : '') +
@@ -3625,8 +3639,8 @@ window.DATA = (function(){
     if (!hint && b.opts && b.opts.length > 3) hint = '복수 선택 가능';
     const hintTr = b.hintL ? tr(b.hintL) : '';
     const no = b.no ? '<span class="qno">' + esc(b.no) + '</span>' : '<span class="qmark">Q.</span>';
-    return '<div class="qline">' + no + '<span class="qtext">' + esc(title) + '</span></div>' +
-      (sub ? '<div class="qhint en">' + esc(sub) + '</div>' : '') +
+    return '<div class="qline">' + no + '<span class="qtext">' + esc(sub || title) + '</span></div>' +
+      (sub ? '<div class="qko">' + esc(title) + '</div>' : '') +
       (hint ? '<div class="qhint">' + esc(hint) + (hintTr ? ' · ' + esc(hintTr) : '') + '</div>' : '');
   }
 
@@ -5636,13 +5650,15 @@ window.DATA = (function(){
       'colorDiagram.wide':{pen:0,w:1,style:'solid',tool:'free',strokes:[
         {c:'#2E8B57',w:2.6,s:'solid',t:'arrow',ar:1,p:[[200,470],[300,470]]}]}
     };
-    A.state.ui = A.state.ui || {}; A.state.ui.lang = 'zh'; location.hash = '#sec-scalp'; window.dispatchEvent(new Event('resize'));
+    S.ui = S.ui || {}; S.ui.lang = 'zh';
   }
   if (document.readyState === 'complete') setTimeout(go, 400);
   else window.addEventListener('load', function(){ setTimeout(go, 400); });
 })();
 </script>
 </body>
+</html>
+
 </html>
 
 </html>
