@@ -5001,7 +5001,7 @@ window.DATA = (function(){
           if (!lineTxt.trim() || !lineRect) return;
           const t = lineTxt.replace(/\s+$/, '');
           const anchor = align === 'center' ? 'middle' : (align === 'right' || align === 'end') ? 'end' : 'start';
-          const x = anchor === 'middle' ? lineRect.left + lineRect.width / 2 - box.left
+          const x = anchor === 'middle' ? (lineRect.left + lineRect.right) / 2 - box.left
             : anchor === 'end' ? lineRect.right - box.left : lineRect.left - box.left;
           const baseline = (lineRect.top - box.top) + (lineRect.height + fs * 0.7) / 2;
           texts.push('<text x="' + rcNum(x) + '" y="' + rcNum(baseline) + '" font-size="' + rcNum(fs) +
