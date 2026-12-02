@@ -4977,49 +4977,55 @@ window.DATA = (function(){
             if (br > 0) boxes.push('<rect x="' + rcNum(g.x + g.w - br) + '" y="' + rcNum(g.y) + '" width="' + rcNum(br) + '" height="' + rcNum(g.h) + '" fill="' + rcEsc(cs.borderRightColor) + '"/>');
           }
         }
-        /* 글자 — 같은 text node 안에서 줄마다 나눠 그린다 */
+      });
+
+
+      /* 글자 — text node 마다 한 번만, 줄 단위로 나눠 그린다 */
+      const tw = document.createTreeWalker(host, NodeFilter.SHOW_TEXT, null, false);
+      let tn;
+      while ((tn = tw.nextNode())){
+        const raw = tn.textContent;
+        if (!raw || !raw.trim()) continue;
+        const parent = tn.parentElement;
+        if (!parent || parent.closest('svg')) continue;
+        const cs = getComputedStyle(parent);
         const fs = parseFloat(cs.fontSize) || 14;
         const lh = parseFloat(cs.lineHeight) || fs * 1.6;
         const color = rcColor(cs.color) || '#1E1D1B';
         const weight = cs.fontWeight || '400';
         const ls = (parseFloat(cs.letterSpacing) || 0);
         const align = cs.textAlign || 'left';
-        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
-        let tn;
-        while ((tn = walker.nextNode())){
-          const raw = tn.textContent;
-          if (!raw || !raw.trim()) continue;
-          const parent = tn.parentElement;
-          if (!parent) continue;
-          if (parent.closest('svg')) continue;
-          const range = document.createRange();
-          let lineTxt = '', lineRect = null;
-          const flush = () => {
-            if (!lineTxt.trim() || !lineRect) return;
-            const t = lineTxt.replace(/\s+$/, '');
-            const anchor = align === 'center' ? 'middle' : (align === 'right' || align === 'end') ? 'end' : 'start';
-            const x = anchor === 'middle' ? lineRect.left + lineRect.width / 2 - box.left
-              : anchor === 'end' ? lineRect.right - box.left : lineRect.left - box.left;
-            const baseline = (lineRect.top - box.top) + (lineRect.height + fs * 0.7) / 2;
-            texts.push('<text x="' + rcNum(x) + '" y="' + rcNum(baseline) + '" font-size="' + rcNum(fs) +
-              '" font-weight="' + rcEsc(weight) + '" fill="' + rcEsc(color) + '" font-family=\'' + FONT + '\'' +
-              (ls ? ' letter-spacing="' + rcNum(ls) + '"' : '') +
-              (anchor !== 'start' ? ' text-anchor="' + anchor + '"' : '') + ' xml:space="preserve">' + rcEsc(t) + '</text>');
-          };
-          for (let i = 0; i < raw.length; i++){
-            range.setStart(tn, i); range.setEnd(tn, i + 1);
-            const r = range.getBoundingClientRect();
-            if (!r || (!r.width && !r.height && raw[i] !== ' ')) continue;
-            if (lineRect && Math.abs(r.top - lineRect.top) > Math.max(2, lh * 0.45)){
-              flush(); lineTxt = ''; lineRect = null;
-            }
-            if (!lineRect) lineRect = { left: r.left, right: r.right, top: r.top, height: r.height || lh };
-            else { lineRect.left = Math.min(lineRect.left, r.left); lineRect.right = Math.max(lineRect.right, r.right); }
-            lineTxt += raw[i];
+        const range = document.createRange();
+        let lineTxt = '', lineRect = null;
+        const flush = () => {
+          if (!lineTxt.trim() || !lineRect) return;
+          const t = lineTxt.replace(/\s+$/, '');
+          const anchor = align === 'center' ? 'middle' : (align === 'right' || align === 'end') ? 'end' : 'start';
+          const x = anchor === 'middle' ? lineRect.left + lineRect.width / 2 - box.left
+            : anchor === 'end' ? lineRect.right - box.left : lineRect.left - box.left;
+          const baseline = (lineRect.top - box.top) + (lineRect.height + fs * 0.7) / 2;
+          texts.push('<text x="' + rcNum(x) + '" y="' + rcNum(baseline) + '" font-size="' + rcNum(fs) +
+            '" font-weight="' + rcEsc(weight) + '" fill="' + rcEsc(color) + '" font-family=\'' + FONT + '\'' +
+            (ls ? ' letter-spacing="' + rcNum(ls) + '"' : '') +
+            (anchor !== 'start' ? ' text-anchor="' + anchor + '"' : '') + ' xml:space="preserve">' + rcEsc(t) + '</text>');
+        };
+        for (let i = 0; i < raw.length; i++){
+          range.setStart(tn, i); range.setEnd(tn, i + 1);
+          const r = range.getBoundingClientRect();
+          if (!r) continue;
+          if (!r.width && !r.height){
+            if (raw[i] === ' ' && lineTxt) lineTxt += ' ';
+            continue;
           }
-          flush();
+          if (lineRect && Math.abs(r.top - lineRect.top) > Math.max(2, lh * 0.45)){
+            flush(); lineTxt = ''; lineRect = null;
+          }
+          if (!lineRect) lineRect = { left: r.left, right: r.right, top: r.top, height: r.height || lh };
+          else { lineRect.left = Math.min(lineRect.left, r.left); lineRect.right = Math.max(lineRect.right, r.right); }
+          lineTxt += raw[i];
         }
-      });
+        flush();
+      }
 
       /* 그림 — 사진과 인라인 SVG(도해도 · 두상 · 큐티클) */
       Array.from(host.querySelectorAll('img')).forEach(im => {
