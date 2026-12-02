@@ -941,6 +941,11 @@ body.lang-en .qtext,body.lang-zh .qtext,body.lang-ja .qtext{font-size:15.5px;}
 .crs-b.ko{margin-top:4px;font-size:12px;color:var(--muted);}
 .crs-tag.main{margin-top:8px;font-size:13.5px;color:var(--ink-2);}
 .crs-tag.ko{margin-top:4px;font-size:12px;color:var(--muted);}
+
+/* ---------- 리포트 QA 간격 ---------- */
+.r-qa{padding:9px 0;gap:2px;}
+.r-qa b{font-size:12px;letter-spacing:-.01em;}
+.r-qa span{font-size:13.5px;line-height:1.6;}
 </style>
 </head>
 <body>
@@ -3084,15 +3089,15 @@ window.DATA = (function(){
 
   B.cutTech = {t:'tech', id:'cutTech', q:'컷 테크닉',
     hint:'컷 도해도 아래에 기법 · 각도 · 오버디렉션 · 파팅 · 섹션 · 컬러를 적어 두세요'};
-  B.cutDNote = {t:'dnote', id:'cutDNote', q:'컷 시술 메모 · 체크', ph:'오늘 컷에서 신경 쓴 부분, 사용한 툴, 다음 방문 계획',
+  B.cutDNote = {t:'dnote', id:'cutDNote', q:'컷 시술 체크', ph:'오늘 컷에서 신경 쓴 부분, 사용한 툴, 다음 방문 계획',
     opts:['사진 촬영','두상 확인','레이어 확인','홈케어 안내','다음 방문 안내']};
-  B.colorDNote = {t:'dnote', id:'colorDNote', q:'컬러 시술 메모 · 체크', ph:'모발 반응, 발색, 얼룩, 다음 배합 아이디어',
+  B.colorDNote = {t:'dnote', id:'colorDNote', q:'컬러 시술 체크', ph:'모발 반응, 발색, 얼룩, 다음 배합 아이디어',
     opts:['사진 촬영','발색 기록','배합 기록','두피 반응 확인','다음 방문 안내']};
-  B.permDNote = {t:'dnote', id:'permDNote', q:'펌 시술 메모 · 체크', ph:'약제 · 로드 · 중화, 모발 반응',
+  B.permDNote = {t:'dnote', id:'permDNote', q:'펌 시술 체크', ph:'약제 · 로드 · 중화, 모발 반응',
     opts:['사진 촬영','약제 기록','로드 기록','중화 확인','다음 방문 안내']};
-  B.clinicDNote = {t:'dnote', id:'clinicDNote', q:'클리닉 시술 메모 · 체크', ph:'사용 제품, 방치 시간, 열처리, 모발 반응',
+  B.clinicDNote = {t:'dnote', id:'clinicDNote', q:'클리닉 시술 체크', ph:'사용 제품, 방치 시간, 열처리, 모발 반응',
     opts:['사진 촬영','제품 기록','방치 시간','열처리 여부','홈케어 안내']};
-  B.scalpDNote = {t:'dnote', id:'scalpDNote', q:'두피 시술 메모 · 체크', ph:'두피 반응, 사용한 제품, 다음 방문 계획',
+  B.scalpDNote = {t:'dnote', id:'scalpDNote', q:'두피 시술 체크', ph:'두피 반응, 사용한 제품, 다음 방문 계획',
     opts:['코스 진행','두피 반응 확인','사용 제품 기록','홈케어 안내','다음 방문 안내']};
 
   /* ---------- 도해도 (컷 · 펌 · 컬러) ---------- */
@@ -4779,7 +4784,7 @@ window.DATA = (function(){
       const v = r.txt[m[1]];
       if (v && String(v).trim()) dnotes.push('<div class="r-qa"><b>' + m[0] + ' 메모</b><span>' + esc(v).replace(/\n/g, '<br>') + '</span></div>');
     });
-    if (dnotes.length) sec.push('<section class="r-sec"><h3>시술 메모</h3><div class="r-qas">' + dnotes.join('') + '</div></section>');
+    if (dnotes.length) sec.push('<section class="r-sec"><h3>시술 메모 · 체크</h3><div class="r-qas">' + dnotes.join('') + '</div></section>');
     scalpSections(rec).forEach(x => sec.push(x));
     const simple = [['니즈','solNeeds'],['오늘 헤어 시술 포인트','solPoint'],['관리 방법','solCare'],['스타일링 방법','solStyling'],['주의사항','solCaution']];
     simple.forEach(([label, key]) => {
@@ -5583,7 +5588,7 @@ window.DATA = (function(){
   }
   document.addEventListener('DOMContentLoaded', init);
   window.__app = {get state(){ return state; }, save, reset, openReport, kakaoText, reportHTML, loadRecord,
-    snap: reportSnapshot, pages: snapPages, svg: snapSVG, render: snapPageCanvas };
+    snap: reportSnapshot, pages: snapPages, svg: snapSVG, render: snapPageCanvas, refresh: refreshFlow, ui: ui };
 })();
 
 </script>
@@ -5657,6 +5662,8 @@ window.DATA = (function(){
 })();
 </script>
 </body>
+</html>
+
 </html>
 
 </html>
