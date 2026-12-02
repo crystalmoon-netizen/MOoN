@@ -5550,6 +5550,7 @@ window.DATA = (function(){
     applyLang();
     bind();
     renderRecords('');
+    if (location.search.indexOf('report=1') > -1) setTimeout(function(){ gather(); openReport(state); }, 260);
     if (draftHasContent(d)) toast('작성 중이던 내용을 이어서 불러왔어요');
     if (!STORAGE_OK){
       const n = document.createElement('div');
@@ -5559,7 +5560,8 @@ window.DATA = (function(){
     }
   }
   document.addEventListener('DOMContentLoaded', init);
-  window.__app = {get state(){ return state; }, save, reset, openReport, kakaoText, reportHTML, loadRecord};
+  window.__app = {get state(){ return state; }, save, reset, openReport, kakaoText, reportHTML, loadRecord,
+    snap: reportSnapshot, pages: snapPages, svg: snapSVG, render: snapPageCanvas };
 })();
 
 </script>
