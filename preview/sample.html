@@ -5555,6 +5555,8 @@ window.DATA = (function(){
     renderNav(); renderView(); show('main');
     applyLang();
     bind();
+    const ql = (location.search.match(/[?&]lang=(ko|en|zh|ja)/) || [])[1];
+    if (ql){ ui().lang = ql; applyLang(); renderView(); }
     renderRecords('');
     if (location.search.indexOf('report=1') > -1) setTimeout(function(){ gather(); openReport(state); }, 260);
     if (draftHasContent(d)) toast('작성 중이던 내용을 이어서 불러왔어요');
@@ -5641,6 +5643,8 @@ window.DATA = (function(){
 })();
 </script>
 </body>
+</html>
+
 </html>
 
 </html>
