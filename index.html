@@ -4018,7 +4018,7 @@ window.DATA = (function(){
     const all = [].concat(D.CLINIC.hair, D.CLINIC.scalp).reduce((a, br) => a.concat(br.lines.map(x => Object.assign({ brand: br.brand }, x))), []);
     const cur = all.filter(x => x.brand + ' · ' + x.name === f.line)[0] || (f.lineId ? all.filter(x => x.id === f.lineId)[0] : null) || all.filter(x => x.id === 'repairlity')[0] || all[0];
     const count = +f.count || (cur ? cur.steps : 3);
-    const opts = [3, 4, 5, 6, 7, 12];
+    const opts = [3, 4, 5, 6, 7, 9, 12];
     const rows = [];
     for (let i = 1; i <= count; i++){
       rows.push('<div class="cl-row">' +
@@ -4039,7 +4039,7 @@ window.DATA = (function(){
         '</select></div>' +
       '</div>' +
       '<div class="cl-rows">' + rows.join('') + '</div>' +
-      '<p class="pf-note">각 단계마다 제품 · 방치 시간 · 미스트 · 열처리를 기록합니다. 라인을 고르면 단계 수가 자동으로 맞춰집니다.</p></div>';
+      '<p class="pf-note">각 단계마다 제품 · 방치 시간 · 미스트 · 열처리를 기록합니다. 라인을 고르면 단계 수가 자동으로 맞춰지고, 브랜드 공식 메뉴와 다르면 직접 조정할 수 있습니다.</p></div>';
   }
   function dnoteHTML(b){
     const done = state.done || {};
