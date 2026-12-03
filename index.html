@@ -4016,7 +4016,7 @@ window.DATA = (function(){
     const D = window.DATA;
     const f = state.fields[b.id] || {};
     const all = [].concat(D.CLINIC.hair, D.CLINIC.scalp).reduce((a, br) => a.concat(br.lines.map(x => Object.assign({ brand: br.brand }, x))), []);
-    const cur = all.filter(x => x.brand + ' · ' + x.name === f.line)[0] || (f.lineId ? all.filter(x => x.id === f.lineId)[0] : null) || all.filter(x => x.id === 'repairlity')[0] || all[0];
+    const cur = all.filter(x => x.brand + ' · ' + x.name === f.line)[0] || (f.lineId ? all.filter(x => x.id === f.lineId)[0] : null) || null;
     const count = +f.count || (cur ? cur.steps : 3);
     const opts = [3, 4, 5, 6, 7, 9, 12];
     const rows = [];
@@ -4032,6 +4032,7 @@ window.DATA = (function(){
     return '<div class="q cl-rec" id="q-' + b.id + '">' + qHead(b) +
       '<div class="cl-recbar">' +
         '<div class="fld"><label>사용 라인</label><select data-crline="' + b.id + '">' +
+          '<option value=""' + (cur ? '' : ' selected') + '>라인을 선택하세요</option>' +
           all.map(x => '<option value="' + x.brand + ' · ' + x.name + '"' + (cur && x.brand + ' · ' + x.name === cur.brand + ' · ' + cur.name ? ' selected' : '') + '>' + esc(x.brand + ' · ' + x.name) + '</option>').join('') +
         '</select></div>' +
         '<div class="fld"><label>단계 수</label><select data-crcount="' + b.id + '">' +
