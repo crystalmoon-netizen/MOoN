@@ -2386,11 +2386,11 @@ window.CUT_IMG = {
   }
 
   const LAYOUTS = {
-    wide: { vbW: 900, vbH: 820, cells: [
+    wide: { vbW: 900, vbH: 800, cells: [
       { v:'side', x:40, y:290, w:340, h:374 } ] },
     two:  { vbW: 1240, vbH: 1040, cells: [
-      { v:'side', x:130, y:60,  w:400, h:440 },
-      { v:'back', x:760, y:540, w:400, h:440 } ] },
+      { v:'side', x:130, y:40,  w:400, h:420 },
+      { v:'back', x:760, y:516, w:400, h:420 } ] },
     diamond: { vbW: 1040, vbH: 930, cells: [
       { v:'front', x:365, y:6,   w:310, h:286 },
       { v:'right', x:90,  y:292, w:310, h:286 },
@@ -4272,7 +4272,7 @@ window.DATA = (function(){
     volZone: { w:650, h:368 }, grayZone: { w:650, h:368 },
     'cutDiagram.two': { w:1240, h:1040 }, 'cutDiagram.five': { w:1100, h:1000 },
     'permDiagram.diamond': { w:1040, h:930 }, 'permDiagram.five': { w:1100, h:1000 },
-    'colorDiagram.wide': { w:900, h:820 }
+    'colorDiagram.wide': { w:900, h:800 }
   };
   const MODE_LABEL = { two:'2면 (옆·뒤)', diamond:'4면 (앞·좌·우·뒤)', five:'5면 (좌·탑·우·뒤·앞)', wide:'옆면' };
   const DIAG_VIEWS = [
