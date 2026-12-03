@@ -3046,14 +3046,14 @@ window.DATA = (function(){
   ]};
 
   /* STEP 2 */
-  B.face = {t:'cards', id:'face', q:'얼굴형', hint:'해당하는 그림을 모두 선택해 주세요', cols:4,
+  B.face = {t:'cards', id:'face', q:'얼굴형은 어떤 편인가요?', hint:'해당하는 그림을 모두 선택해 주세요', cols:4,
     items: FACE_ORDER.map(v => ({v, svg: ILLO.faceSVG(v)}))};
-  B.head = {t:'parts', id:'head', q:'두상', view:'head',
+  B.head = {t:'parts', id:'head', q:'두상은 어떤 편인가요?', view:'head',
     hint:'볼륨이 필요한 부위를 두상에서 직접 눌러 주세요 · 볼륨은 아웃라인(점선)으로 표시됩니다',
     note:'볼륨 = 아웃라인으로 볼륨을 더하는 부위 · 플랫 = 볼륨 없이 밀착되는 부위',
     parts:[{k:'앞이마', dash:['front'], zones:[[152,112,64,80]]},
       {k:'뒷통수', dash:['back'], zones:[[258,120,66,84]]}]};
-  B.side = {t:'parts', id:'side', q:'사이드', view:'side',
+  B.side = {t:'parts', id:'side', q:'옆머리는 어떤 편인가요?', view:'side',
     hint:'볼륨이 필요한 부위를 앞모습 두상에서 직접 눌러 주세요 · 볼륨은 아웃라인(점선)으로 표시됩니다',
     note:'볼륨 = 아웃라인으로 볼륨을 더하는 부위 · 플랫 = 볼륨 없이 밀착되는 부위',
     parts:[{k:'탑', dash:['top'], zones:[[190,86,92,56]]},
@@ -3065,7 +3065,7 @@ window.DATA = (function(){
   B.hairLevel = {t:'swatch', id:'hairLevel', q:'현재 모발의 명도는 어느 정도인가요?', hint:'모발을 대 보고 가까운 톤을 눌러 주세요', opts:LEVELS};
   B.hairChroma = {t:'swatch', id:'hairChroma', q:'현재 모발에 도는 색은 어떤 편인가요?', hint:'모발에 도는 색을 함께 골라도 됩니다', opts:CHROMAS};
   B.damage = {t:'q', id:'damage', q:'현재 모발 손상도는 어느 정도인가요?', opts:['보통','건강','손상','극손상']};
-  B.hairVolume = {t:'headmap', id:'hairVolume', q:'모량', hint:'두상 위에 모량이 적거나 많은 부위를 직접 그려 보세요',
+  B.hairVolume = {t:'headmap', id:'hairVolume', q:'모량은 어느 부위가 신경 쓰이시나요?', hint:'두상 위에 모량이 적거나 많은 부위를 직접 그려 보세요',
     diag:'volume', zoneKey:'volZone', opts:['보통','많음','적음']};
   B.texture = {t:'q', id:'texture', q:'모질은 어떤 편인가요?', cols:3, opts:['반곱슬','곱슬','직모']};
   B.thickness = {t:'q', id:'thickness', q:'모발 굵기는 어떤 편인가요?', cols:3, opts:['보통','굵음','얇음']};
@@ -3089,7 +3089,7 @@ window.DATA = (function(){
   B.targetChroma = {t:'swatch', id:'targetChroma', q:'오늘 목표로 하는 채도는 어느 정도인가요?', hint:'오늘 도달할 색의 선명도', opts:TARGET_CHROMAS};
   B.toneDir = {t:'q', id:'toneDir', q:'오늘 톤 방향은 어떻게 잡을까요?', cols:2, opts:['톤다운','톤업','톤온톤 · 토닝','현재 모발색 유지']};
   B.naturalColor = {t:'swatch', id:'naturalColor', q:'자연모 색은 어느 정도인가요?', opts:LEVELS};
-  B.grayHair = {t:'headmap', id:'grayHair', q:'새치', hint:'새치가 있는 부위를 두상 위에 직접 그려 표시해 주세요',
+  B.grayHair = {t:'headmap', id:'grayHair', q:'새치는 어느 부위에 있으신가요?', hint:'새치가 있는 부위를 두상 위에 직접 그려 표시해 주세요',
     diag:'gray', zoneKey:'grayZone', opts:['없음','부분(앞·옆)','부분(정수리)','전체']};
   B.colorType = {t:'q', id:'colorType', q:'원하시는 컬러는 어떤 계열인가요?', opts:['애쉬','카키','베이지','브라운','레드','오렌지','골드','그레이','바이올렛']};
   B.avoidColor = {t:'fields', id:'avoidColor', label:'피하고 싶은 색', fields:[{k:'text', label:'색상 · 이유', ph:'예: 붉은 기, 노란 기'}]};
@@ -3150,15 +3150,15 @@ window.DATA = (function(){
   B.waterTemp = {t:'q', id:'waterTemp', q:'샴푸할 때 물 온도는 어느 정도인가요?', cols:3, opts:['미온수','시원한 물','뜨거운 물']};
   B.scalpIrritation = {t:'q', id:'scalpIrritation', q:'펌·염색 후 두피 자극이 있으신가요?', cols:2, opts:['펌·염색 후 자극 있음','없음']};
   B.scalpProduct = {t:'q', id:'scalpProduct', q:'두피 제품을 사용하고 계신가요?', cols:2, opts:['사용 중','사용 안 함']};
-  B.scalpCare = {t:'q', id:'scalpCare', q:'오늘의 두피 케어', hint:'두피케어 라인 · 코스에서 고르고, 헤드스파는 따로 체크하세요', cols:3,
+  B.scalpCare = {t:'q', id:'scalpCare', q:'오늘 두피는 어떤 케어를 원하시나요?', hint:'두피케어 라인 · 코스에서 고르고, 헤드스파는 따로 체크하세요', cols:3,
     opts:['Scalp Hydrating','Scalp Purifying','Scalp Care Full','히스테모 기본 코스','헤드스파']};
   B.scalpRules = {t:'q', id:'scalpRules', q:'집에서 지켜 주시면 좋은 수칙을 골라 주세요', hint:'홈케어에서 지켜 주세요', cols:2,
     opts:['두피·모발 완전 건조','두피 냉풍 건조','샴푸 후 5분 내 건조','지문 세정 (손톱 금지)','고온수 세정 금지']};
   B.scalpProducts = {t:'q', id:'scalpProducts', q:'추천 제품', opts:['지성·민감 두피 샴푸','각질 케어 샴푸','건성 두피 샴푸','두피 팩 주 1~2회','두피 세럼·토닉','두피 쿨링 스프레이']};
-  B.scalpCycle = {t:'q', id:'scalpCycle', q:'권장 주기', cols:3, opts:['2주','4주','6주']};
+  B.scalpCycle = {t:'q', id:'scalpCycle', q:'다음 두피 관리는 언제쯤 하면 좋을까요?', cols:3, opts:['2주','4주','6주']};
 
   /* hair clinic */
-  B.cuticle = {t:'cards', id:'cuticle', q:'손상 체크', hint:'눈으로 보이는 증상 — 단계를 선택해 주세요', cols:3,
+  B.cuticle = {t:'cards', id:'cuticle', q:'눈으로 보이는 모발 손상은 어느 단계인가요?', hint:'눈으로 보이는 증상 — 단계를 선택해 주세요', cols:3,
     items:[
       {v:'건강', svg: ILLO.cuticleSVG('healthy'), sub:'큐티클이 닫혀 있음'},
       {v:'손상', svg: ILLO.cuticleSVG('damaged'), sub:'큐티클이 들떠 있음'},
@@ -3446,7 +3446,7 @@ window.DATA = (function(){
   };
   function clinicLines(zone){ return (CLINIC[zone] || CLINIC.hair).reduce((a, b) => a.concat(b.lines.map(l => Object.assign({brand:b.brand, zone:zone}, l))), []); }
   B.clinicPick = {t:'clinic', id:'clinicPick', q:'오늘 어떤 케어를 원하시나요?', hint:'브랜드를 고르고, 그 안에서 오늘의 세부 라인을 선택하세요',
-    explain:['브랜드 → 세부 라인 순서로 고르면 추천 모발과 이유, 단계별 안내가 열립니다.','라인을 고르면 CLINIC RECORD의 단계 수가 자동으로 맞춰집니다.']};
+    explain:['브랜드 → 세부 라인 순서로 고르면 추천 모발과 이유, 단계별 안내가 열립니다.','수분 부족 → 퀜치 · 모이스트 / 열손상 → 필멜로우 / 곱슬 → 인메트리 · 에어리 플로우 / 극손상 → 리페어리티 · 앱솔루트 리페어 몰큘러 / 염색모 → 루미노포스 · 메탈DX / 두피·모근 → 히스테모 · 아데노바이탈 · 그로우시브.','새치 커버는 전용 클리닉 라인이 따로 없어 컬러 시술과 함께 설계하는 것이 좋습니다.']};
   B.clinicScalpPick = {t:'clinic', id:'clinicScalpPick', q:'두피 라인을 함께 골라 주세요', zone:'scalp', compact:true};
   B.clinicRecord = {t:'clinicrec', id:'clinicRecord', q:'CLINIC RECORD · 시술 기록'};
 
