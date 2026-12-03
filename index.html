@@ -2391,11 +2391,11 @@ window.CUT_IMG = {
     two:  { vbW: 1240, vbH: 1040, cells: [
       { v:'side', x:130, y:60,  w:400, h:440 },
       { v:'back', x:760, y:540, w:400, h:440 } ] },
-    diamond: { vbW: 1040, vbH: 1300, cells: [
-      { v:'front', x:355, y:26,  w:330, h:363 },
-      { v:'right', x:80,  y:430, w:330, h:363 },
-      { v:'left',  x:630, y:430, w:330, h:363 },
-      { v:'back',  x:355, y:834, w:330, h:363 } ] },
+    diamond: { vbW: 1040, vbH: 1060, cells: [
+      { v:'front', x:355, y:8,   w:330, h:340 },
+      { v:'right', x:80,  y:330, w:330, h:340 },
+      { v:'left',  x:630, y:330, w:330, h:340 },
+      { v:'back',  x:355, y:652, w:330, h:340 } ] },
     five: { vbW: 1100, vbH: 1000, cells: [
       { v:'side',  x:80,  y:110, w:250, h:266 },
       { v:'top',   x:425, y:110, w:250, h:266 },
@@ -4271,7 +4271,7 @@ window.DATA = (function(){
   const DRAW_BOX = {
     volZone: { w:650, h:368 }, grayZone: { w:650, h:368 },
     'cutDiagram.two': { w:1240, h:1040 }, 'cutDiagram.five': { w:1100, h:1000 },
-    'permDiagram.diamond': { w:1040, h:1300 }, 'permDiagram.five': { w:1100, h:1000 },
+    'permDiagram.diamond': { w:1040, h:1060 }, 'permDiagram.five': { w:1100, h:1000 },
     'colorDiagram.wide': { w:900, h:820 }
   };
   const MODE_LABEL = { two:'2면 (옆·뒤)', diamond:'4면 (앞·좌·우·뒤)', five:'5면 (좌·탑·우·뒤·앞)', wide:'옆면' };
