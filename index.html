@@ -3476,7 +3476,54 @@ window.DATA = (function(){
     consultHair:{ko:'모발 손상도와 탄력, 수분 상태를 확인합니다.',en:'Check hair damage, elasticity and moisture.',zh:'确认头发受损度、弹性与水分状态。',ja:'髪のダメージ・弾力・水分状態を確認します。'},
     cleanseHair:{ko:'약산성 샴푸로 모발을 세정합니다.',en:'Cleanse the hair with a mildly acidic shampoo.',zh:'用弱酸性洗发水清洁头发。',ja:'弱酸性シャンプーで髪を洗います。'},
     scaleHair:{ko:'모발에 남은 잔여물과 들뜬 큐티클을 정돈합니다.',en:'Clear residue and settle lifted cuticles for a smoother finish.',zh:'清除残留物，整理翘起的毛鳞片。',ja:'残留物を取り除き、浮いたキューティクルを整えます。'},
-    finishHair:{ko:'모발을 건조하고 홈케어를 안내합니다.',en:'Dry the hair and explain home care.',zh:'吹干头发并说明居家护理。',ja:'髪を乾かし、ホームケアをご案内します。'}
+    finishHair:{ko:'모발을 건조하고 홈케어를 안내합니다.',en:'Dry the hair and explain home care.',zh:'吹干头发并说明居家护理。',ja:'髪を乾かし、ホームケアをご案内します。'},
+    /* 시세이도 살롱솔루션 — PDF 케어 빌지 단계 설명 (0번~5번) */
+    ss_peel:{ko:'0번 — 모발에 쌓여있는 금속 성분 및 노폐물 등을 제거해주는 필링 샴푸 단계입니다. 마른 상태의 두피에 샴푸를 도포해 쌓여있는 불순물을 불려줍니다.',
+      en:'Step 0: A peeling shampoo step that removes heavy metals and waste accumulated on the scalp. (Removes metal ions embedded in the scalp and hair cuticles.)',
+      zh:'第0步：去除头发上堆积的金属成分与老废物的剥离洗发步骤。（在干燥的头皮上涂抹洗发水，让堆积的杂质浮出。）',
+      ja:'ステップ0：髪に蓄積した金属成分や老廃物などを除去するピーリングシャンプーの段階です。（乾いた頭皮にシャンプーを塗布し、蓄積した不純物を浮かせます。）'},
+    ss_detox:{ko:'1번 — 모발의 칼슘 이온을 제거하고 재축적을 예방해 엉킨 모발을 풀어주는 단계입니다. 빗질이 수월해져 다음 제품을 흡수시키기 용이한 상태가 됩니다. 2번 — 모발에 단백질, 수분 CMC를 채워 손상모를 균일하고 매끈하게 재형성시키는 단계입니다. 고른 핸들링 작업으로 표면에 엔젤링이 형성됩니다.',
+      en:'Step 1: Removes calcium ions and softens the hair to prevent reaccumulation. (This process enhances shine and helps the next products absorb better.) Step 2: Reconstructs damaged hair by balancing protein and moisture (CMC), making the hair smoother and healthier. (Manual handling helps create a smooth, glassy texture on the surface.)',
+      zh:'第1步：去除头发中的钙离子并防止再次堆积，解开打结的头发，使梳理顺畅、更利于后续产品吸收。第2步：为头发补充蛋白质与水分（CMC），将受损发均匀顺滑地重塑，以均匀的梳理操作在表面形成光泽膜。',
+      ja:'ステップ1：髪のカルシウムイオンを除去し、再蓄積を防いで絡んだ髪をほどく段階です。ブラッシングがしやすくなり、次の製品がなじみやすい状態になります。ステップ2：髪にタンパク質と水分（CMC）を補い、ダメージ毛を均一でなめらかに再形成する段階です。均一なハンドリングで表面にツヤの膜が形成されます。'},
+    ss_repair:{ko:'3번 — 손상 원인에 맞는 리페어 성분을 주입해 모발을 단단하게 만들어주는 단계입니다. 4번 — 모발 표면에 소수성 보호막을 형성해 케어 효과가 유실되지 않도록 보호해주는 단계입니다.',
+      en:'Step 3: Strengthens hair by supplying tailored repair ingredients for the cause of damage. Step 4: Forms a moisture shield on the hair to maintain care effects longer.',
+      zh:'第3步：按受损原因注入修护成分，使头发变得强韧。第4步：在头发表面形成疏水保护膜，防止护理效果流失。',
+      ja:'ステップ3：ダメージの原因に合わせたリペア成分を注入し、髪を丈夫にする段階です。ステップ4：髪の表面に疎水性の保護膜を形成し、ケア効果が失われないよう保護する段階です。'},
+    ss_coat:{ko:'5번 — 모발에 트리플 레이어 코팅막을 형성해 탄력을 주고 케어 효과를 오랫동안 지속되도록 해주는 마지막 단계입니다.',
+      en:'Step 5: The final step — creates a triple-layer coating to give elasticity and ensure long-lasting care results.',
+      zh:'第5步：在头发上形成三层涂层膜，赋予弹性并让护理效果长久持续的最后一步。',
+      ja:'ステップ5：髪にトリプルレイヤーのコーティング膜を形成し、弾力を与えてケア効果を長く持続させる最後の段階です。'},
+    /* 로레알 메탈 DX 케어 */
+    mdx_pre:{ko:'금속 성분을 비활성화시켜주는 전처리제입니다.',
+      en:'Neutralizing treatment to deactivate metal particles.',
+      zh:'中和金属成分的预处理剂。',
+      ja:'金属成分を不活性化させる前処理剤です。'},
+    mdx_shampoo:{ko:'모발 내, 외부의 금속 제거를 위한 클렌징 샴푸입니다.',
+      en:'Cleansing shampoo that removes metal buildup inside and outside the hair.',
+      zh:'清除头发内外金属堆积的清洁洗发水。',
+      ja:'髪の内側・外側の金属除去のためのクレンジングシャンプーです。'},
+    mdx_care:{ko:'금속 재누적 방지를 위한 마스크입니다. 얇은 모발에 추천합니다.',
+      en:'Mask treatment to prevent reaccumulation of metal. (Recommended for fine hair.)',
+      zh:'防止金属再次堆积的发膜。推荐细软发使用。',
+      ja:'金属の再蓄積を防ぐマスクです。細い髪におすすめです。'},
+    mdx_mask:{ko:'금속 재누적을 막고 모발을 단단하게 하는 딥 마스크입니다. 중간·굵은 모발에 추천합니다.',
+      en:'Deep mask to block metal re-entry and strengthen hair. (Recommended for medium to thick hair.)',
+      zh:'阻挡金属再次进入并强化头发的深层发膜。推荐中等至粗硬发使用。',
+      ja:'金属の再侵入を防ぎ、髪を丈夫にするディープマスクです。中間〜太い髪におすすめです。'},
+    /* 마데나 딥클렌징 케어 */
+    mc_peel:{ko:'“모발 안쪽부터 길 열어주기” 미세 파우더가 모발 속 산화된 단백질, 피지 등을 제거하고, 큐티클을 부드럽게 열어 수분과 트리트먼트 흡수를 돕습니다.',
+      en:'“Opening the path from deep within the hair” — fine powder removes oxidized proteins, sebum and buildup, and gently opens the cuticles to enhance moisture and treatment absorption.',
+      zh:'“从头发内侧打开通道”——微细粉末去除发内氧化蛋白质与皮脂等，并温和打开毛鳞片，帮助水分与护理吸收。',
+      ja:'「髪の内側から道を開く」— 微粉末が髪の内部の酸化したタンパク質や皮脂などを除去し、キューティクルをやわらかく開いて水分とトリートメントの浸透を助けます。'},
+    mc_alkali:{ko:'“펌·염색 전에 꼭 필요한 전처리 단계” 스타일링 잔여물과 실리콘 성분을 제거해 염색 발색력과 펌 웨이브 표현력을 높입니다.',
+      en:'“Essential pre-step before perm & color” — removes silicone and styling residue, improving color uptake and perm wave definition.',
+      zh:'“烫染前必不可少的预处理步骤”——去除造型残留与硅油成分，提升染发显色与烫发卷度表现。',
+      ja:'「パーマ・カラー前に欠かせない前処理ステップ」— スタイリング残留物やシリコン成分を除去し、カラーの発色とパーマのウェーブ表現力を高めます。'},
+    mc_remove:{ko:'“수돗물 속 구리까지 깨끗하게” 염색 얼룩을 방지하고 컬러 유지력을 높입니다. 탈색·염색 전 필수 관리 루틴입니다.',
+      en:'“Deep cleanse down to the root” — prevents color blotchiness and improves color longevity. A pre-treatment routine for coloring or lightening.',
+      zh:'“连自来水中的铜也清洁干净”——防止染色不均，提升固色力。漂发·染发前必备的管理流程。',
+      ja:'「水道水の銅までしっかり洗浄」— カラーのムラを防ぎ、色持ちを高めます。ブリーチ・カラー前の必須ケアルーティンです。'}
   };
   const CL_STEPS = {
     3: [
@@ -3575,20 +3622,22 @@ window.DATA = (function(){
         {id:'equal', name:'에퀴알', en:'EQUAL', steps:3, for:'뿌리 볼륨 · 형태가 무너지는 모발', why:'모발 내 밀도 균형을 케어해 뿌리부터 실루엣을 정돈합니다.'},
         {id:'altiel', name:'알티엘', en:'ALTIELL', steps:5, for:'성숙기 · 브리치 모발', why:'성숙모와 브리치 손상을 함께 케어해 광채와 균형을 회복합니다.'}
       ]},
-      {brand:'시세이도 서브리믹', en:'SHISEIDO SUBLIMIC', note:'모발 고민별 처방형 라인 · 살롱 트리트먼트와 홈케어', lines:[
-        {id:'aquaw', name:'아쿠아 인텐시브 W', en:'AQUA INTENSIVE W', steps:3, for:'가늘고 힘없는 손상모', why:'수분과 단백질 더블 리페어로 약한 모발에 탄력을 줍니다.'},
-        {id:'aquad', name:'아쿠아 인텐시브 D', en:'AQUA INTENSIVE D', steps:3, for:'건조하고 손상된 모발', why:'수분을 가두어 유연하고 촉촉한 결로 만듭니다.'},
-        {id:'luminoforce', name:'루미노포스', en:'LUMINOFORCE', steps:3, for:'염색모의 윤기 · 컬러 유지', why:'컬러 모발의 윤기와 지속력을 케어합니다.'},
-        {id:'airyflow', name:'에어리 플로우', en:'AIRY FLOW', steps:3, for:'부스스한 곱슬모', why:'써말 플로우 모션으로 곱슬을 안쪽부터 부드럽게 정돈합니다.'},
-        {id:'adenovital', name:'아데노바이탈', en:'ADENOVITAL', steps:4, for:'힘없는 모발 · 두피', why:'모근과 두피에 탄력과 볼륨을 부여합니다.'},
-        {id:'wondershield', name:'원더 쉴드', en:'WONDER SHIELD', steps:3, for:'외부 자극 · 건조로 푸석한 모발', why:'얇은 보호막으로 열 · 자외선 · 습도 자극을 막아줍니다.'}
+      {brand:'시세이도', en:'SHISEIDO', note:'프리미엄 살롱 케어 · 0번~5번을 4단계로 진행', lines:[
+        {id:'salonsolution', name:'살롱솔루션', en:'Shiseido Salon Solution', steps:4, for:'금속 성분 · 노폐물이 쌓인 모발', why:'필링부터 코팅까지 4단계로 금속과 노폐물을 걷어내고 단백질·수분을 채워 코팅막으로 마무리합니다.',
+         st:[
+          {ko:'샴푸 *필링', en:'Shampoo (Peeling)', zh:'洗发（剥离）', ja:'シャンプー（ピーリング）', p:'ss_peel'},
+          {ko:'디톡스 & 리포밍', en:'Detox & Re-forming', zh:'解毒 & 重塑', ja:'デトックス＆リフォーミング', p:'ss_detox'},
+          {ko:'리페어 & 쉴드', en:'Repair & Shield', zh:'修护 & 防护', ja:'リペア＆シールド', p:'ss_repair'},
+          {ko:'코팅', en:'Coating', zh:'涂层', ja:'コーティング', p:'ss_coat'}
+         ]}
       ]},
       {brand:'로레알 프로페셔널', en:'L’ORÉAL PRO', note:'염색 전후 · 극손상 모발 집중 케어', lines:[
-        {id:'metaldx', name:'메탈DX', en:'METAL DETOX', steps:3, for:'염색 · 탈색 전후 모발', why:'모발 속 금속 이온을 비활성화해 발색 편차와 끊김을 줄입니다.',
+        {id:'metaldx', name:'메탈 DX 케어', en:"L'Oréal Metal DX Care", steps:4, for:'금속 성분이 쌓인 모발 · 염색 전후', why:'글리코아민이 모발 속 금속 성분을 비활성화·제거합니다. 금속은 모발 손상의 주요 원인이자 컬러 시술의 방해 요소로, 컬러 시 모발 끊어짐을 87% 줄여줍니다.',
          st:[
-          {ko:'프리 트리트먼트', en:'Pre-treatment', zh:'预处理', ja:'プレトリートメント', p:'premetal'},
-          {ko:'컬러 · 탈색 시술', en:'Color / lightening', zh:'染发 · 漂发', ja:'カラー・ブリーチ', p:'color'},
-          {ko:'샴푸 · 마스크', en:'Shampoo & mask', zh:'洗发 · 发膜', ja:'シャンプー・マスク', p:'shampoo'}
+          {ko:'프리 *트리트먼트', en:'Pre-treatment', zh:'预处理', ja:'プレトリートメント', p:'mdx_pre'},
+          {ko:'메탈 DX 샴푸', en:'Metal DX Shampoo', zh:'Metal DX 洗发水', ja:'メタルDXシャンプー', p:'mdx_shampoo'},
+          {ko:'메탈 DX 케어', en:'Metal DX Care', zh:'Metal DX 护理', ja:'メタルDXケア', p:'mdx_care'},
+          {ko:'메탈 DX 마스크', en:'Metal DX Mask', zh:'Metal DX 发膜', ja:'メタルDXマスク', p:'mdx_mask'}
          ]},
         {id:'absolutemolecular', name:'앱솔루트 리페어 몰큘러', en:'ABSOLUT REPAIR MOLECULAR', steps:4, for:'2년 손상 · 펩타이드 결손 모발', why:'펩타이드와 5가지 아미노산으로 모발 분자 구조부터 복구합니다.',
          st:[
@@ -3616,19 +3665,19 @@ window.DATA = (function(){
         {id:'growsive', name:'그로우시브', en:'GROWSIVE', steps:3, for:'힘없는 모발 · 두피', why:'모근을 깨우는 스칼프 케어로 볼륨과 힘을 돕습니다.'},
         {id:'oathenam', name:'오세남', en:'OATHENAM', steps:3, for:'지성 · 냄새 고민 두피', why:'피지와 냄새의 원인이 되는 노폐물을 정돈합니다.'}
       ]},
-      {brand:'마데나', en:'MADENA', note:'pH 리셋 · 두피 잔류물 제거', lines:[
-        {id:'madena_reset', name:'pH 리셋 케어', en:'pH RESET', steps:3, for:'잔류물 · pH 불균형 두피', why:'리무브 · 알칼리 · 필로 두피와 모발의 잔류물과 pH를 리셋합니다.',
+      {brand:'마데나', en:'MADENA', note:'딥클렌징 · 모발과 두피의 잔류물 제거', lines:[
+        {id:'madena_reset', name:'딥클렌징 케어', en:'MADENA Deep Cleansing Care', steps:3, for:'푸석푸석하고 끈적한 모발 · 산뜻하지 않은 두피', why:'샴푸로 해결되지 않는 모발과 두피를 위한 3단계 집중 딥 클렌징입니다. 두피는 시원하게, 모발은 가볍고 촉촉하게 정돈합니다.',
          st:[
-          {ko:'진단 · pH 설계', en:'Diagnosis & pH plan', zh:'诊断 · pH 方案', ja:'診断・pH設計', p:'ph'},
-          {ko:'리무브 · 알칼리 · 필', en:'Remove · Alkali · Peel', zh:'去除 · 碱剂 · 剥离', ja:'リムーブ・アルカリ・ピール', p:'phapply'},
-          {ko:'세정 · 마무리', en:'Rinse & finish', zh:'冲洗 · 收尾', ja:'洗い流し・仕上げ', p:'finish'}
+          {ko:'Peel *필 — 첫 세정', en:'Peel · First Cleanse', zh:'Peel · 首次清洁', ja:'ピール・ファーストクレンジング', p:'mc_peel'},
+          {ko:'Alkali *알칼리 — 실리콘 OUT', en:'Alkali · Pre-Treatment (Alkaline)', zh:'Alkali · 预处理（碱性）', ja:'アルカリ・プレトリートメント（アルカリ性）', p:'mc_alkali'},
+          {ko:'Remove *리무브 — 미세 금속 제거', en:'Remove · Micro Metal Removal', zh:'Remove · 去除微量金属', ja:'リムーブ・微量金属除去', p:'mc_remove'}
          ]}
       ]}
     ]
   };
   function clinicLines(zone){ return (CLINIC[zone] || CLINIC.hair).reduce((a, b) => a.concat(b.lines.map(l => Object.assign({brand:b.brand, zone:zone}, l))), []); }
   B.clinicPick = {t:'clinic', id:'clinicPick', q:'오늘 어떤 케어를 원하시나요?', hint:'브랜드를 고르고, 그 안에서 오늘의 세부 라인을 선택하세요',
-    explain:['브랜드 → 세부 라인 순서로 고르면 추천 모발과 이유, 단계별 안내가 열립니다.','수분 부족 → 퀜치 · 모이스트 / 열손상 → 필멜로우 / 곱슬 → 인메트리 · 에어리 플로우 / 극손상 → 리페어리티 · 앱솔루트 리페어 몰큘러 / 염색모 → 루미노포스 · 메탈DX / 두피·모근 → 히스테모 · 아데노바이탈 · 그로우시브.','새치 커버는 전용 클리닉 라인이 따로 없어 컬러 시술과 함께 설계하는 것이 좋습니다.']};
+    explain:['브랜드 → 세부 라인 순서로 고르면 추천 모발과 이유, 단계별 안내가 열립니다.','수분 부족 → 퀜치 · 모이스트 / 열손상 → 필멜로우 / 곱슬 → 인메트리 / 극손상 → 리페어리티 · 앱솔루트 리페어 몰큘러 / 금속 · 염색모 → 살롱솔루션 · 메탈 DX 케어 / 푸석 · 잔류물 → 마데나 딥클렌징 케어 / 두피·모근 → 히스테모 · 그로우시브.','새치 커버는 전용 클리닉 라인이 따로 없어 컬러 시술과 함께 설계하는 것이 좋습니다.']};
   B.clinicScalpPick = {t:'clinic', id:'clinicScalpPick', q:'두피 라인을 함께 골라 주세요', zone:'scalp', compact:true};
   B.clinicRecord = {t:'clinicrec', id:'clinicRecord', q:'CLINIC RECORD · 시술 기록'};
 
@@ -3864,8 +3913,10 @@ window.DATA = (function(){
       'Gives resilience and volume to the roots and scalp.', '为发根与头皮赋予弹性与蓬松感。', '根元と頭皮に弾力とボリュームを与えます。'],
     wondershield:['Hair stressed by external damage and dryness', '因外界刺激 · 干燥而毛躁的头发', '外部刺激・乾燥でパサつく髪',
       'A light protective veil against heat, UV, and humidity.', '以轻薄保护膜阻挡热 · 紫外线 · 湿度的刺激。', '薄い保護膜で熱・紫外線・湿度の刺激を防ぎます。'],
-    metaldx:['Hair before or after color or bleach', '染发 · 漂发前后的头发', 'カラー・ブリーチ前後の髪',
-      'Neutralizes metal ions in hair to reduce color variance and breakage.', '中和发内金属离子，减少上色差异与断发。', '髪内部の金属イオンを不活性化し、発色のムラと切れ毛を減らします。'],
+    salonsolution:['Hair with metal and product buildup', '金属 · 残留物堆积的头发', '金属・残留物が蓄積した髪',
+      'Four stages, from peeling (step 0) to coating (step 5), clear metals and waste, rebuild protein and moisture, and seal with a triple-layer coating.', '从第0步剥离到第5步涂层，以4个阶段清除金属与残留物，补充蛋白质与水分，最后以涂层收尾。', '0番のピーリングから5番のコーティングまで4ステップで金属と老廃物を取り除き、タンパク質と水分を補ってコーティングで仕上げます。'],
+    metaldx:['Hair with metal buildup, before or after color', '金属堆积的头发 · 染发前后', '金属が蓄積した髪・カラー前後',
+      'A care line with Glucoamine that deactivates and removes metal particles from hair. Heavy metals are a major cause of hair damage and color fading — 87% less hair breakage during color treatment.', '含葡萄糖胺的护理系列，中和并去除发内金属成分。金属是发质受损与影响染发的主要因素，染发时断发减少87%。', 'グルコサミン配合のケアラインで、髪の金属成分を不活性化・除去します。金属は髪のダメージとカラーの妨げになる主な原因で、カラー時の切れ毛を87%軽減します。'],
     absolutemolecular:['Long-term damage with peptide loss', '长期受损 · 肽流失的头发', '長期ダメージ・ペプチド欠損毛',
       'Peptides and five amino acids rebuild hair from its molecular structure.', '以肽与5种氨基酸从分子结构修复头发。', 'ペプチドと5種のアミノ酸で、髪の分子構造から修復します。'],
     zerokeratin:['Straightening for damaged or curly hair', '受损发 · 卷发的拉直', 'ダメージ毛・くせ毛の縮毛矯正',
@@ -3888,8 +3939,8 @@ window.DATA = (function(){
       'Scalp care that wakes the roots, supporting volume and strength.', '唤醒发根的头皮护理，帮助提升蓬松与强韧。', '毛根を目覚めさせるスカルプケアで、ボリュームと力強さを助けます。'],
     oathenam:['Oily scalp with odor concerns', '油性 · 有异味困扰的头皮', '脂性・においが気になる頭皮',
       'Clears the waste products behind excess oil and odor.', '清理导致皮脂与异味的残留物。', '皮脂とにおいの原因となる老廃物を整えます。'],
-    madena_reset:['Residue and pH imbalance', '残留物 · pH失衡的头皮', '残留物・pHバランスの乱れた頭皮',
-      'Remove, alkalize and peel to reset residue and pH on scalp and hair.', '通过去除 · 碱剂 · 剥离，重置头皮与头发的残留物和pH。', 'リムーブ・アルカリ・ピールで頭皮と髪の残留物とpHをリセットします。']
+    madena_reset:['Coarse, sticky hair and a scalp that never feels fresh', '毛躁黏腻的头发 · 怎么洗也不清爽的头皮', 'ごわつき・べたつく髪、洗ってもすっきりしない頭皮',
+      'A 3-step intensive deep cleansing for hair and scalp that shampoo cannot fix. Leaves the scalp refreshed and the hair light and moisturized.', '针对洗发水无法解决的发质与头皮的3步集中深层清洁，令头皮清爽、头发轻盈水润。', 'シャンプーでは解決できない髪と頭皮のための3ステップ集中ディープクレンジングです。頭皮は爽快に、髪は軽やかでしっとりと整えます。']
   };
   [].concat(CLINIC.hair, CLINIC.scalp).forEach(br => br.lines.forEach(x => {
     const t = LINE_TR[x.id];
@@ -3899,12 +3950,12 @@ window.DATA = (function(){
   }));
   const BRAND_TR = {
     'MILBON AUJUA': ['11 lines by hair concern · 3–7 step salon treatment', '针对不同发质困扰的11个系列 · 3~7步沙龙护理', '髪の悩み別11ライン・3〜7ステップのサロントリートメント'],
-    'SHISEIDO SUBLIMIC': ['Prescriptive lines by hair concern · salon treatment and home care', '针对发质困扰的处方型系列 · 沙龙护理与居家护理', '髪の悩み別の処方ライン・サロントリートメントとホームケア'],
+    'SHISEIDO': ['Premium salon care · steps 0–5 in four stages', '高端沙龙护理 · 0~5步分为4个阶段', 'プレミアムサロンケア・0〜5番を4ステップで'],
     'L’ORÉAL PRO': ['Intensive care around color and for severe damage', '染发前后 · 严重受损发的集中护理', 'カラー前後の集中ケア・重度ダメージ毛'],
     'ARCOCT': ['Zero Keratin · New Keratin repair care', 'Zero Keratin · New Keratin 修复护理', 'ゼロケラチン・ニューケラチンの修復ケア'],
     'HISTEMO': ['Scalp scaling · hydration · root care', '头皮去角质 · 保湿 · 发根护理', '頭皮スケーリング・保湿・毛根ケア'],
     'MILBON AUJUA SCALP': ['Scalp lines by scalp concern', '针对头皮困扰的头皮系列', '頭皮の悩み別スカルプライン'],
-    'MADENA': ['pH reset · residue removal', 'pH重置 · 去除头皮残留物', 'pHリセット・頭皮の残留物除去']
+    'MADENA': ['Deep cleansing · residue removal for hair and scalp', '深层清洁 · 去除头发与头皮残留物', 'ディープクレンジング・髪と頭皮の残留物除去']
   };
   [].concat(CLINIC.hair, CLINIC.scalp).forEach(br => {
     const t = BRAND_TR[br.en];
