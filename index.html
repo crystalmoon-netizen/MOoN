@@ -4749,7 +4749,7 @@ window.DATA = (function(){
       return '<div class="q" id="q-' + b.id + '">' + qHead(b) + '<div class="swlist">' + rows + '</div></div>';
     }
     if (b.t === 'memo'){
-      return '<div class="q" id="q-' + b.id + '">' + (b.plain ? '<div class="qline"><span class="qtext">' + esc(tr(b.q) || b.q) + '</span></div>' : qHead(b)) +
+      return '<div class="q" id="q-' + b.id + '">' + (b.plain ? '<div class="qline"><span class="qtext">' + esc(tr(b.q) || (b.q && b.q.ko) || b.q) + '</span></div>' : qHead(b)) +
         '<div class="memo-wrap"><textarea class="memo" data-t="' + b.id + '" placeholder="' + esc(tr(b.phL) || b.ph || '') + '">' + esc(textOf(b.id)) + '</textarea></div></div>';
     }
     if (b.t === 'fields') return '<div class="q" id="q-' + b.id + '"><div class="qline"><span class="qtext">' + esc(tr(b.labelL) || b.label) + '</span></div>' +
