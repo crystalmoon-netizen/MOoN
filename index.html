@@ -327,6 +327,7 @@ p.main{display:block;min-height:0;background:none;flex:none;}
   background:var(--paper-2);width:100%;min-width:0;transition:border-color .16s ease,background .16s ease;
 }
 .fld input:focus{outline:none;border-color:var(--ink);background:#fff;}
+.fld.wide{grid-column:1 / -1;}
 .fld .chkrow{display:flex;align-items:center;gap:6px;}
 .fld .chkrow input[type=text]{flex:1 1 auto;min-width:0;}
 .fld .cb{display:inline-flex;align-items:center;gap:4px;padding:0 8px 0 7px;height:34px;border:1px solid var(--line-2);border-radius:10px;background:#fff;font-size:10.5px;color:var(--muted);white-space:nowrap;letter-spacing:0;text-transform:none;}
@@ -3253,8 +3254,8 @@ window.DATA = (function(){
   B.curlStart = {t:'q', id:'curlStart', q:'컬은 어디서부터 시작하면 좋을까요?', opts:['눈썹','광대','입술','턱선','어깨']};
   B.permFormula = {t:'fields', id:'permFormula', label:'시술 포인트', fields:[{k:'agent', label:'약제', ph:'예: A사 1제'},{k:'t1', label:'1제(분)', ph:'예: 15'},
       {k:'heat1', label:'열처리 (분)', ph:'예: 10', chk:true},{k:'neutral', label:'중화(분)', ph:'예: 8'},
-      {k:'rodEnd', label:'롯드 · 마지막', ph:'예: 22mm'},{k:'rodMid', label:'롯드 · 중간', ph:'예: 20mm'},
-      {k:'rodDesign', label:'롯드 · 디자인', ph:'예: 18mm'},{k:'heat2', label:'열처리 (분)', ph:'예: 10', chk:true}]};
+      {k:'midDesign', label:'중간 디자인 체크', ph:'예: 중간 레이어 살리고 끝은 C컬 · 옆 라인 자연스럽게', wide:true},
+      {k:'rod', label:'컬 직경', ph:'예: 22mm'},{k:'heat2', label:'열처리 (분)', ph:'예: 10', chk:true}]};
   B.permCaution = {t:'q', id:'permCaution', q:'펌 후 2~7일 동안 어떤 점을 조심하면 좋을까요?', groups:[
     {label:'샴푸', opts:['72시간 후 첫 샴푸','미온수','시원한 물 마무리 헹굼','샴푸 후 물기 제거']},
     {label:'생활', opts:['모자·머리끈 금지','손으로 만지지 않기','잠잘 때 뒤로 넘기기','사우나·찜질방 금지','수영 금지']},
@@ -3406,8 +3407,8 @@ window.DATA = (function(){
       {k:'history', t:'모발이력', kind:'auto', auto:'hair.history', ph:'추가로 기억할 이력'},
       {k:'design', t:'펌 설계', kind:'fields', autoFields:'perm', store:'permFormula', fields:[{k:'agent', label:'약제', ph:'예: A사 1제'},{k:'t1', label:'1제(분)', ph:'예: 15'},
       {k:'heat1', label:'열처리 (분)', ph:'예: 10', chk:true},{k:'neutral', label:'중화(분)', ph:'예: 8'},
-      {k:'rodEnd', label:'롯드 · 마지막', ph:'예: 22mm'},{k:'rodMid', label:'롯드 · 중간', ph:'예: 20mm'},
-      {k:'rodDesign', label:'롯드 · 디자인', ph:'예: 18mm'},{k:'heat2', label:'열처리 (분)', ph:'예: 10', chk:true}]},
+      {k:'midDesign', label:'중간 디자인 체크', ph:'예: 중간 레이어 살리고 끝은 C컬 · 옆 라인 자연스럽게', wide:true},
+      {k:'rod', label:'컬 직경', ph:'예: 22mm'},{k:'heat2', label:'열처리 (분)', ph:'예: 10', chk:true}]},
       {k:'after', t:'에프터사진', kind:'photo', photo:'permAfter'},
       {k:'process', t:'과정 느낀점', kind:'memo', ph:'와인딩 · 로드 · 중화 과정에서 본 모발 반응'},
       {k:'result', t:'결과 느낀점', kind:'memo', ph:'컬 탄력 · 볼륨 · 손질 편함'},
@@ -4378,7 +4379,7 @@ window.DATA = (function(){
   function fieldsHTML(gid, fields){
     const fd = state.fields[gid] || {};
     return '<div class="flds">' + fields.map(f =>
-      '<div class="fld' + (f.chk ? ' haschk' : '') + '"><label>' + esc(f.label) + '</label>' +
+      '<div class="fld' + (f.chk ? ' haschk' : '') + (f.wide ? ' wide' : '') + '"><label>' + esc(f.label) + '</label>' +
       fieldInputHTML(gid, f, fd[f.k], fd[f.k + '.on']) + '</div>').join('') + '</div>';
   }
 
@@ -4914,7 +4915,7 @@ window.DATA = (function(){
     const fd = state.fields[gid] || {};
     return '<div class="flds">' + fields.map(f => {
       const v = fd[f.k] !== undefined ? fd[f.k] : ((pre && pre[f.k]) || '');
-      return '<div class="fld' + (f.chk ? ' haschk' : '') + '"><label>' + esc(f.label) + '</label>' +
+      return '<div class="fld' + (f.chk ? ' haschk' : '') + (f.wide ? ' wide' : '') + '"><label>' + esc(f.label) + '</label>' +
         fieldInputHTML(gid, f, v, fd[f.k + '.on']) + '</div>';
     }).join('') + '</div>';
   }
@@ -5354,8 +5355,8 @@ window.DATA = (function(){
     scalp:['scalpCareToday']
   };
   const FIELD_LABELS = {base:'베이스', main:'메인', sub:'보조', oxy:'옥시', time:'방치', agent:'약제', t1:'1제',
-    neutral:'중화', rod:'컬 직경', rodEnd:'롯드 마지막', rodMid:'롯드 중간', rodDesign:'롯드 디자인',
-    heat1:'1제 열처리', heat2:'롯드 열처리', product:'사용 제품', heat:'열처리', done:'시술 여부', when:'시기', build:'누적',
+    neutral:'중화', rod:'컬 직경', midDesign:'중간 디자인', heat1:'1제 열처리', heat2:'컬 직경 열처리',
+    product:'사용 제품', heat:'열처리', done:'시술 여부', when:'시기', build:'누적',
     text:'내용'};
   function designRows(rec){
     const ans = rec.answers || {}, flds = rec.fields || {}, ids = [], rows = [];
