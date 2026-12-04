@@ -327,6 +327,11 @@ p.main{display:block;min-height:0;background:none;flex:none;}
   background:var(--paper-2);width:100%;min-width:0;transition:border-color .16s ease,background .16s ease;
 }
 .fld input:focus{outline:none;border-color:var(--ink);background:#fff;}
+.fld .chkrow{display:flex;align-items:center;gap:6px;}
+.fld .chkrow input[type=text]{flex:1 1 auto;min-width:0;}
+.fld .cb{display:inline-flex;align-items:center;gap:4px;padding:0 8px 0 7px;height:34px;border:1px solid var(--line-2);border-radius:10px;background:#fff;font-size:10.5px;color:var(--muted);white-space:nowrap;letter-spacing:0;text-transform:none;}
+.fld .cb input{width:13px;height:13px;margin:0;accent-color:#1E1D1B;}
+.fld .cb:has(input:checked){border-color:var(--ink);color:var(--ink);}
 .inline-note{font-size:12.5px;color:var(--muted);margin-top:12px;}
 
 /* accordions */
@@ -3246,9 +3251,10 @@ window.DATA = (function(){
   B.curlType = {t:'cards', id:'curlType', q:'원하시는 컬 라인을 모두 골라 주세요', hint:'카드를 눌러 선택 · 복수 선택 가능', tall:true,
     items:[{v:'C컬', svg: ILLO.curlSVG('C컬'), sub:'끝만 부드럽게'},{v:'S컬', svg: ILLO.curlSVG('S컬'), sub:'중간부터 웨이브'},{v:'웨이브', svg: ILLO.curlSVG('웨이브'), sub:'전체 흐름'},{v:'스파이럴', svg: ILLO.curlSVG('스파이럴'), sub:'히피 · 빈티지'}]};
   B.curlStart = {t:'q', id:'curlStart', q:'컬은 어디서부터 시작하면 좋을까요?', opts:['눈썹','광대','입술','턱선','어깨']};
-  B.permFormula = {t:'fields', id:'permFormula', label:'시술 포인트', fields:[
-    {k:'agent', label:'약제', ph:'예: A사 1제'},{k:'t1', label:'1제(분)', ph:'예: 15'},
-    {k:'neutral', label:'중화(분)', ph:'예: 8'},{k:'rod', label:'컬 직경', ph:'예: 22mm'}]};
+  B.permFormula = {t:'fields', id:'permFormula', label:'시술 포인트', fields:[{k:'agent', label:'약제', ph:'예: A사 1제'},{k:'t1', label:'1제(분)', ph:'예: 15'},
+      {k:'heat1', label:'열처리 (분)', ph:'예: 10', chk:true},{k:'neutral', label:'중화(분)', ph:'예: 8'},
+      {k:'rodEnd', label:'롯드 · 마지막', ph:'예: 22mm'},{k:'rodMid', label:'롯드 · 중간', ph:'예: 20mm'},
+      {k:'rodDesign', label:'롯드 · 디자인', ph:'예: 18mm'},{k:'heat2', label:'열처리 (분)', ph:'예: 10', chk:true}]};
   B.permCaution = {t:'q', id:'permCaution', q:'펌 후 2~7일 동안 어떤 점을 조심하면 좋을까요?', groups:[
     {label:'샴푸', opts:['72시간 후 첫 샴푸','미온수','시원한 물 마무리 헹굼','샴푸 후 물기 제거']},
     {label:'생활', opts:['모자·머리끈 금지','손으로 만지지 않기','잠잘 때 뒤로 넘기기','사우나·찜질방 금지','수영 금지']},
@@ -3398,9 +3404,10 @@ window.DATA = (function(){
       {k:'goal', t:'목표 컬', kind:'memo', auto:'perm.goal', ref:'레퍼런스 사진', ph:'예: 광대부터 S컬 · 볼륨은 자연스럽게'},
       {k:'before', t:'비포사진', kind:'photo', photo:'permBefore'},
       {k:'history', t:'모발이력', kind:'auto', auto:'hair.history', ph:'추가로 기억할 이력'},
-      {k:'design', t:'펌 설계', kind:'fields', autoFields:'perm', store:'permFormula', fields:[
-        {k:'agent', label:'약제', ph:'예: A사 1제'},{k:'t1', label:'1제(분)', ph:'예: 15'},
-        {k:'neutral', label:'중화(분)', ph:'예: 8'},{k:'rod', label:'컬 직경', ph:'예: 22mm'}]},
+      {k:'design', t:'펌 설계', kind:'fields', autoFields:'perm', store:'permFormula', fields:[{k:'agent', label:'약제', ph:'예: A사 1제'},{k:'t1', label:'1제(분)', ph:'예: 15'},
+      {k:'heat1', label:'열처리 (분)', ph:'예: 10', chk:true},{k:'neutral', label:'중화(분)', ph:'예: 8'},
+      {k:'rodEnd', label:'롯드 · 마지막', ph:'예: 22mm'},{k:'rodMid', label:'롯드 · 중간', ph:'예: 20mm'},
+      {k:'rodDesign', label:'롯드 · 디자인', ph:'예: 18mm'},{k:'heat2', label:'열처리 (분)', ph:'예: 10', chk:true}]},
       {k:'after', t:'에프터사진', kind:'photo', photo:'permAfter'},
       {k:'process', t:'과정 느낀점', kind:'memo', ph:'와인딩 · 로드 · 중화 과정에서 본 모발 반응'},
       {k:'result', t:'결과 느낀점', kind:'memo', ph:'컬 탄력 · 볼륨 · 손질 편함'},
@@ -4361,11 +4368,18 @@ window.DATA = (function(){
     return '';
   }
 
+  function fieldInputHTML(gid, f, v, on){
+    const box = '<input type="text" data-f="' + gid + '" data-k="' + f.k + '" placeholder="' + esc(f.ph || '') +
+      '" value="' + esc(v || '') + '">';
+    if (!f.chk) return box;
+    return '<div class="chkrow"><label class="cb"><input type="checkbox" data-f="' + gid + '" data-k="' + f.k +
+      '.on"' + (on ? ' checked' : '') + '><span>체크</span></label>' + box + '</div>';
+  }
   function fieldsHTML(gid, fields){
     const fd = state.fields[gid] || {};
     return '<div class="flds">' + fields.map(f =>
-      '<div class="fld"><label>' + esc(f.label) + '</label><input type="text" data-f="' + gid + '" data-k="' + f.k +
-      '" placeholder="' + esc(f.ph || '') + '" value="' + esc(fd[f.k] || '') + '"></div>').join('') + '</div>';
+      '<div class="fld' + (f.chk ? ' haschk' : '') + '"><label>' + esc(f.label) + '</label>' +
+      fieldInputHTML(gid, f, fd[f.k], fd[f.k + '.on']) + '</div>').join('') + '</div>';
   }
 
   /* ---------- 두상도 · 도해도 — draw on the heads ---------- */
@@ -4900,8 +4914,8 @@ window.DATA = (function(){
     const fd = state.fields[gid] || {};
     return '<div class="flds">' + fields.map(f => {
       const v = fd[f.k] !== undefined ? fd[f.k] : ((pre && pre[f.k]) || '');
-      return '<div class="fld"><label>' + esc(f.label) + '</label><input type="text" data-f="' + gid + '" data-k="' + f.k +
-        '" placeholder="' + esc(f.ph || '') + '" value="' + esc(v) + '"></div>';
+      return '<div class="fld' + (f.chk ? ' haschk' : '') + '"><label>' + esc(f.label) + '</label>' +
+        fieldInputHTML(gid, f, v, fd[f.k + '.on']) + '</div>';
     }).join('') + '</div>';
   }
 
@@ -5340,7 +5354,8 @@ window.DATA = (function(){
     scalp:['scalpCareToday']
   };
   const FIELD_LABELS = {base:'베이스', main:'메인', sub:'보조', oxy:'옥시', time:'방치', agent:'약제', t1:'1제',
-    neutral:'중화', rod:'컬 직경', product:'사용 제품', heat:'열처리', done:'시술 여부', when:'시기', build:'누적',
+    neutral:'중화', rod:'컬 직경', rodEnd:'롯드 마지막', rodMid:'롯드 중간', rodDesign:'롯드 디자인',
+    heat1:'1제 열처리', heat2:'롯드 열처리', product:'사용 제품', heat:'열처리', done:'시술 여부', when:'시기', build:'누적',
     text:'내용'};
   function designRows(rec){
     const ans = rec.answers || {}, flds = rec.fields || {}, ids = [], rows = [];
@@ -5355,8 +5370,8 @@ window.DATA = (function(){
     });
     const one = (gid, label) => {
       const g = flds[gid] || {};
-      const vals = Object.keys(g).filter(k => String(g[k] || '').trim())
-        .map(k => (FIELD_LABELS[k] ? FIELD_LABELS[k] + ' ' : '') + g[k]);
+      const vals = Object.keys(g).filter(k => String(g[k] || '').trim() && !/\.on$/.test(k))
+        .map(k => (g[k + '.on'] === '1' ? '✓ ' : '') + (FIELD_LABELS[k] ? FIELD_LABELS[k] + ' ' : '') + g[k]);
       if (vals.length) rows.push('<div class="r-qa"><b>' + esc(label) + '</b><span>' + esc(vals.join(' · ')) + '</span></div>');
     };
     one('magicHistory', '매직 시술 이력');
@@ -6362,7 +6377,7 @@ window.DATA = (function(){
         const g = inp.dataset.f, k = inp.dataset.k;
         state.fields[g] = state.fields[g] || {};
         state.fields[g][k] = inp.type === 'checkbox' ? (inp.checked ? '1' : '') : inp.value;
-        if (g === 'cutTech' || g === 'permFormula'){
+        if ((g === 'cutTech' || g === 'permFormula') && inp.type !== 'checkbox'){
           $$('input[data-f="' + g + '"][data-k="' + k + '"]').forEach(el => { if (el !== inp) el.value = inp.value; });
         }
         changed();
