@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- MOoN · 헤어 컨설테이션 v12 · 2026-12-05 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -1137,6 +1138,31 @@ body.lang-en .cl-lines,body.lang-zh .cl-lines,body.lang-ja .cl-lines{grid-templa
 .auto-lines b{color:var(--ink);font-weight:600;}
 .auto-lines .tag{display:inline-block;margin:0 6px 2px 0;padding:2px 8px;border-radius:999px;background:#F1E9DC;font-size:11px;color:#7A6440;}
 .auto-lines .cap{display:block;margin-bottom:4px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#A99C86;}
+
+/* ==== 2026-12-05 · v=12 — 일본어·중국어 카드 넘침 방지 · 디자이너 상담 결과 ==== */
+/* 긴 번역문이 카드 오른쪽 밖으로 나가지 않도록 그리드 칸과 카드에 최소 폭 0을 준다 */
+.cl-detail,.cl-name,.cl-sub,.cl-for,.cl-for dt,.cl-for dd,
+.cl-line,.cl-line b,.cl-line small,.cl-tabs,.cl-tab,
+.crs-head,.crs-tabs,.crs-tab,.crs-tag,.crs-t,.crs-b,.crs-n,.crs-foot,
+.ntc,.ntc-head,.ntc-head > div,.ntc-body{min-width:0;}
+.cl-for{grid-template-columns:78px minmax(0,1fr);}
+.cl-for dd{word-break:keep-all;overflow-wrap:anywhere;}
+.cl-for dt{overflow-wrap:anywhere;}
+.cl-for dt .tr{display:block;overflow-wrap:anywhere;}
+.cl-line b,.cl-line small,.cl-t,.cl-b,.cl-name,.cl-sub{overflow-wrap:anywhere;}
+.crs-tag,.crs-t,.crs-b,.crs-n,.crs-foot{overflow-wrap:anywhere;}
+body.lang-ja .cl-for dd,body.lang-zh .cl-for dd,
+body.lang-ja .cl-t,body.lang-jp .cl-t,
+body.lang-ja .crs-tag,body.lang-ja .crs-b,
+body.lang-zh .crs-tag,body.lang-zh .crs-b,
+body.lang-ja .ntc-body,body.lang-zh .ntc-body{word-break:normal;overflow-wrap:anywhere;}
+body.lang-ja .cl-for{grid-template-columns:74px minmax(0,1fr);}
+.dcard-note{padding:14px 0;}
+.dcard-note .ntc-hint{margin:0;}
+@media (max-width:560px){
+  .cl-for{grid-template-columns:66px minmax(0,1fr);gap:5px 9px;}
+  .cl-detail{padding:14px 13px;}
+}
 
 </style>
 </head>
@@ -2503,30 +2529,40 @@ window.CUT_IMG = {
       cells: [ { v:p.v, x:SHEET.x, y:SHEET.y, w:SHEET.w, h:SHEET.h } ] };
   }
 
+  /* 도해도 두상 배치 — 한 페이지 도해도는 두상을 10% 줄이고 옆면을 좌/우로 옮긴다 */
+  function cellGeom(c, single){
+    const shrink = single ? 0.90 : 1;
+    const w = c.w * shrink, h = c.h * shrink;
+    const dir = (c.v === 'side' || c.v === 'left') ? -1 : (c.v === 'right' ? 1 : 0);
+    const nudge = single ? c.w * 0.10 * dir : 0;
+    return { x:c.x + (c.w - w) / 2 + nudge, y:c.y + (c.h - h) / 2 - (single ? c.h * 0.015 : 0), w:w, h:h };
+  }
+
   function guideSVG(kind, L){
     const g = 'stroke="#D2CBBE" stroke-width="1" stroke-dasharray="6 7" fill="none"';
     if (kind === 'length') return '';   /* 턱선 · 어깨선 · 쇄골선 표시는 쓰지 않습니다 (2026-12-04) */
     if (kind === 'section'){
-      const c = L.cells[0];
-      const v = f => '<line x1="' + Math.round(c.x + c.w * f) + '" y1="' + (c.y - 34) + '" x2="' +
+      const c = cellGeom(L.cells[0], L.single);
+      const v = f => '<line x1="' + Math.round(c.x + c.w * f) + '" y1="' + Math.round(c.y - 34) + '" x2="' +
         Math.round(c.x + c.w * f) + '" y2="' + Math.round(c.y + c.h * 0.96) + '" ' + g + '/>';
-      const hz = f => '<line x1="' + (c.x - 40) + '" y1="' + Math.round(c.y + c.h * f) + '" x2="' +
-        (c.x + c.w + 40) + '" y2="' + Math.round(c.y + c.h * f) + '" ' + g + '/>';
+      const hz = f => '<line x1="' + Math.round(c.x - 40) + '" y1="' + Math.round(c.y + c.h * f) + '" x2="' +
+        Math.round(c.x + c.w + 40) + '" y2="' + Math.round(c.y + c.h * f) + '" ' + g + '/>';
       return v(0.5) + v(0.2) + v(0.8) + hz(0.32) + hz(0.7);
     }
     return '';
   }
 
-  function cellSVG(c, sex){
-    const s = c.w / HVB_W;
+  function cellSVG(c, sex, single){
+    const G = cellGeom(c, single), ox = G.x, oy = G.y, drawW = G.w;
+    const s = drawW / HVB_W;
     const flip = (c.v === 'right') && !HEAD_ART.right;
     const art = blankHead(flip ? 'side' : c.v, sex);
     const label = '<text x="' + Math.round(c.x + c.w / 2) + '" y="' + Math.round(c.y + c.h + 30) +
       '" text-anchor="middle" font-size="14" letter-spacing=".16em" fill="#8B857D" font-family="inherit">' +
       (DIAG_LABEL[c.v] || '') + '</text>';
     const tf = flip
-      ? 'translate(' + (c.x + c.w) + ',' + c.y + ') scale(' + (-s).toFixed(4) + ',' + s.toFixed(4) + ')'
-      : 'translate(' + c.x + ',' + c.y + ') scale(' + s.toFixed(4) + ')';
+      ? 'translate(' + (ox + drawW).toFixed(1) + ',' + oy.toFixed(1) + ') scale(' + (-s).toFixed(4) + ',' + s.toFixed(4) + ')'
+      : 'translate(' + ox.toFixed(1) + ',' + oy.toFixed(1) + ') scale(' + s.toFixed(4) + ')';
     return '<g transform="' + tf + '">' + art + '</g>' + label;
   }
 
@@ -2534,7 +2570,7 @@ window.CUT_IMG = {
     const L = layoutOf(mode, page);
     const panelOn = (mode === 'wide') && panel !== false;
     return '<svg class="dgx-svg" viewBox="0 0 ' + L.vbW + ' ' + L.vbH + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
-      L.cells.map(c => cellSVG(c, sex)).join('') +
+      L.cells.map(c => cellSVG(c, sex, L.single)).join('') +
       (panelOn ? hairPanels(L.cells[0]) : '') +
       (guide && mode !== 'wide' ? guideSVG(guide, L) : '') + '</svg>';
   }
@@ -2543,7 +2579,7 @@ window.CUT_IMG = {
     const L = layoutOf(mode, page);
     const panelOn = (mode === 'wide') && panel !== false;
     return '<svg class="dgx-svg" viewBox="0 0 ' + L.vbW + ' ' + L.vbH + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
-      L.cells.map(c => cellSVG(c, sex)).join('') +
+      L.cells.map(c => cellSVG(c, sex, L.single)).join('') +
       (panelOn ? hairPanels(L.cells[0]) : '') +
       (guide && mode !== 'wide' ? guideSVG(guide, L) : '') + strokeSVG(strokes) + '</svg>';
   }
@@ -3289,18 +3325,19 @@ window.DATA = (function(){
   B.permMemo = {t:'memo', id:'permMemo', q:'펌 시술 메모', ph:'약제 · 로드 · 중화, 모발 반응'};
 
   /* scalp */
-  B.scalpType = {t:'q', id:'scalpType', q:'두피 타입은 어떻게 보이시나요?', opts:['건성','지성','민감·붉음','각질','비듬(건성)','비듬(지성)','탈모 진행','정상']};
-  B.scalpSymptom = {t:'q', id:'scalpSymptom', q:'평소 두피에 어떤 증상이 있으신가요?', opts:['가려움','냄새','열감','따가움','모공 막힘','유분','상처','당김']};
+  /* 고객이 직접 고르는 두피 체크 — 디자이너 진단(SCALP DIAGNOSIS)과 답이 섞이지 않도록 id를 나눈다 */
+  B.scalpType = {t:'q', id:'scalpTypeC', q:'지금 두피 타입은 어떻게 보이시나요?', opts:['건성','지성','민감·붉음','각질','비듬(건성)','비듬(지성)','탈모 진행','정상']};
+  B.scalpSymptom = {t:'q', id:'scalpSymptomC', q:'평소 두피에 어떤 증상이 있으신가요?', opts:['가려움','냄새','열감','따가움','모공 막힘','유분','상처','당김']};
   B.scalpMap = {t:'scalp'};
   B.shampooFreq = {t:'q', id:'shampooFreq', q:'샴푸는 얼마나 자주 하시나요?', cols:3, opts:['하루 1회','하루 2회 이상','이틀에 1회']};
   B.waterTemp = {t:'q', id:'waterTemp', q:'샴푸할 때 물 온도는 어느 정도인가요?', cols:3, opts:['미온수','시원한 물','뜨거운 물']};
-  B.scalpIrritation = {t:'q', id:'scalpIrritation', q:'펌·염색 후 두피 자극이 있으신가요?', cols:2, opts:['펌·염색 후 자극 있음','없음']};
+  B.scalpIrritation = {t:'q', id:'scalpIrritationC', q:'펌·염색 후 두피 자극이 있으신가요?', cols:2, opts:['펌·염색 후 자극 있음','없음']};
   B.scalpProduct = {t:'q', id:'scalpProduct', q:'두피 제품을 사용하고 계신가요?', cols:2, opts:['사용 중','사용 안 함']};
   B.scalpCare = {t:'q', id:'scalpCare', q:'오늘 두피는 어떤 케어를 원하시나요?', hint:'두피케어 라인 · 코스에서 고르고, 헤드스파는 따로 체크하세요', cols:3,
     opts:['Scalp Hydrating','Scalp Purifying','Scalp Care Full','히스테모 기본 코스','헤드스파']};
   B.scalpRules = {t:'q', id:'scalpRules', q:'집에서 지켜 주시면 좋은 수칙을 골라 주세요', hint:'홈케어에서 지켜 주세요', cols:2,
     opts:['두피·모발 완전 건조','두피 냉풍 건조','샴푸 후 5분 내 건조','지문 세정 (손톱 금지)','고온수 세정 금지']};
-  B.scalpProducts = {t:'q', id:'scalpProducts', q:'추천 제품', opts:['지성·민감 두피 샴푸','각질 케어 샴푸','건성 두피 샴푸','두피 팩 주 1~2회','두피 세럼·토닉','두피 쿨링 스프레이']};
+  B.scalpProducts = {t:'q', id:'scalpProducts', q:'추천 제품', opts:['지성·민감 두피 샴푸','각질 케어 샴푸','건성 두피 샴푸','두피 팩 주 1~2회','두피 세럼·토닉','두피 쿨링 스프레이','Aujua Scalp Mask (Moistcalm · Agingspa · Fortice)','Aujua Spa Oil scalp massage']};
   B.scalpCycle = {t:'q', id:'scalpCycle', q:'다음 두피 관리는 언제쯤 하면 좋을까요?', cols:3, opts:['2주','4주','6주']};
 
   /* hair clinic */
@@ -3331,7 +3368,7 @@ window.DATA = (function(){
     {k:'product', label:'사용 제품', ph:'예: 단백질 트리트먼트'},{k:'time', label:'방치(분)', ph:'예: 10'},
     {k:'heat', label:'열처리', ph:'예 / 아니오'}]};
   B.maintainRules = {t:'q', id:'maintainRules', q:'집에서 지켜 주시면 좋은 수칙을 골라 주세요', opts:['첫날 샴푸 자제','미온수·찬물 마무리','열기구 180도 이하','열보호제 사용','젖은 모발 빗질 자제','자외선·염소 주의']};
-  B.clinicProducts = {t:'q', id:'clinicProducts', q:'추천 제품', opts:['단백질 샴푸','수분 샴푸','헤어마스크 주 1~2회','에센스·오일','헤어밤']};
+  B.clinicProducts = {t:'q', id:'clinicProducts', q:'추천 제품', opts:['단백질 샴푸','수분 샴푸','헤어마스크 주 1~2회','에센스·오일','헤어밤','Aujua Hair Treatment (Quench · Fillmellow · Repairlity)','Repairlity Superior Essence · Diorum Engage Serum','Exshield Reflect Serum']};
   B.clinicProductName = {t:'fields', id:'clinicProductName', label:'제품명', fields:[{k:'text', label:'제품명', ph:'예: 단백질 샴푸 · 헤어마스크'}]};
   B.clinicCycle = {t:'q', id:'clinicCycle', q:'다음 클리닉은 언제쯤 하면 좋을까요?', cols:3, opts:['2주','4주','6주']};
   B.clinicMemo = {t:'memo', id:'clinicMemo', q:'상담 메모', ph:'오늘의 클리닉과 홈케어, 다음 방문 계획'};
@@ -3523,7 +3560,70 @@ window.DATA = (function(){
     mc_remove:{ko:'“수돗물 속 구리까지 깨끗하게” 염색 얼룩을 방지하고 컬러 유지력을 높입니다. 탈색·염색 전 필수 관리 루틴입니다.',
       en:'“Deep cleanse down to the root” — prevents color blotchiness and improves color longevity. A pre-treatment routine for coloring or lightening.',
       zh:'“连自来水中的铜也清洁干净”——防止染色不均，提升固色力。漂发·染发前必备的管理流程。',
-      ja:'「水道水の銅までしっかり洗浄」— カラーのムラを防ぎ、色持ちを高めます。ブリーチ・カラー前の必須ケアルーティンです。'}
+      ja:'「水道水の銅までしっかり洗浄」— カラーのムラを防ぎ、色持ちを高めます。ブリーチ・カラー前の必須ケアルーティンです。'},
+    /* 아르코트 제로 케라틴 — 고객에게 보여 주는 순서 안내 (내부 작업 수치 제외) */
+    zk1:{ko:'두피와 모발을 부드럽게 샴푸하고 물기를 가볍게 닦아낸 뒤, 결을 정돈하는 제로케라틴을 모발 전체에 골고루 도포합니다.',
+      en:'We shampoo gently, towel-dry, then apply Zero Keratin evenly to smooth the hair’s texture.',
+      zh:'轻柔洗发并以毛巾拭去水分后，将Zero Keratin均匀涂抹于全部头发，整理发质。',
+      ja:'やさしくシャンプーしてタオルドライした後、毛流れを整えるゼロケラチンを全体に均一に塗布します。'},
+    zk2:{ko:'도포한 모발을 랩으로 밀착해 감싸고 따뜻하게 가온해, 성분이 모발 안쪽까지 스며들도록 합니다.',
+      en:'We wrap the hair closely and apply gentle warmth so the ingredients reach deep inside.',
+      zh:'用保鲜膜紧密包裹并温和加热，让成分深入发丝内部。',
+      ja:'ラップで密着させて温め、成分が髪の内側までなじむようにします。'},
+    zk3:{ko:'샴푸 없이 미온수만으로 제로케라틴을 완전히 헹궈냅니다.',
+      en:'We rinse Zero Keratin out completely with lukewarm water only — no shampoo.',
+      zh:'不用洗发水，仅以温水将Zero Keratin彻底冲洗干净。',
+      ja:'シャンプーを使わず、ぬるま湯だけでゼロケラチンを完全に洗い流します。'},
+    zk4:{ko:'물기를 남김없이 완전히 건조해, 다음 매직 프레스가 모발에 고르게 반응하도록 준비합니다.',
+      en:'We dry the hair completely so the press can work evenly in the next step.',
+      zh:'将水分完全吹干，为下一步的夹板压发做准备。',
+      ja:'水分を残さず完全に乾かし、次のアイロンプレスに備えます。'},
+    zk5:{ko:'모발을 한 올씩 정돈하며 아이롱(매직기)으로 결을 펴, 찰랑이는 직선 라인을 만듭니다.',
+      en:'We press the hair strand by strand with a flat iron (magic iron) for a sleek, straight line.',
+      zh:'用夹板（魔术熨）逐缕压发，打造顺直柔亮的线条。',
+      ja:'アイロン（マジックアイロン）で一束ずつ毛流れを伸ばし、さらりとしたストレートラインに仕上げます。'},
+    zk6:{ko:'마무리 제품으로 윤기와 촉감을 정돈하고, 집에서 지켜 주실 홈케어 방법을 안내합니다.',
+      en:'We finish with a product for shine and softness, and explain the home care to keep it.',
+      zh:'以收尾产品整理光泽与触感，并说明居家护理方法。',
+      ja:'仕上げ剤でツヤと手触りを整え、ご自宅でのホームケアをご案内します。'},
+    /* 아르코트 뉴 케라틴 */
+    nk1:{ko:'모발을 부드럽게 샴푸한 뒤 물기를 정돈하고, 뉴케라틴을 모발 전체에 골고루 도포합니다.',
+      en:'We shampoo gently, towel-dry, then apply New Keratin evenly through the hair.',
+      zh:'轻柔洗发并拭去水分后，将New Keratin均匀涂抹于全部头发。',
+      ja:'やさしくシャンプーして水分を整え、ニューケラチンを全体に均一に塗布します。'},
+    nk2:{ko:'비닐 랩으로 감싸 열을 더해, 케라틴 성분이 모발 깊숙이 스며들도록 합니다.',
+      en:'We wrap the hair in vinyl and add heat so the keratin penetrates deeply.',
+      zh:'以保鲜膜包裹并加热，让角蛋白成分深入发丝内部。',
+      ja:'ビニールラップで包み、熱を加えてケラチン成分を髪の奥まで浸透させます。'},
+    nk3:{ko:'헹구지 않고 남은 뉴케라틴을 정돈한 뒤, 모발을 완전히 건조합니다.',
+      en:'Without rinsing, we even out the remaining New Keratin and dry the hair completely.',
+      zh:'无需冲洗，整理残留的New Keratin后将头发完全吹干。',
+      ja:'すすがずにニューケラチンをなじませ、髪を完全に乾かします。'},
+    nk4:{ko:'모발에 루미 케라틴 미스트를 골고루 분사해 윤기와 결을 더합니다.',
+      en:'We mist Lumi Keratin evenly over the hair for added shine and definition.',
+      zh:'将Lumi Keratin喷雾均匀喷洒于头发，提升光泽与纹理。',
+      ja:'ルミケラチンミストを全体にスプレーし、ツヤと毛流れを加えます。'},
+    nk5:{ko:'아이롱(매직기)으로 모발을 한 올씩 펴, 부드럽고 자연스러운 매직 라인을 완성합니다.',
+      en:'We press the hair strand by strand with a flat iron for a soft, natural straight finish.',
+      zh:'用夹板逐缕压发，打造柔软自然的拉直效果。',
+      ja:'アイロンで一束ずつ伸ばし、柔らかく自然なストレートに仕上げます。'},
+    nk6:{ko:'마무리 제품으로 윤기와 탄력을 정돈하고, 홈케어 방법을 안내합니다.',
+      en:'We finish with a product for shine and elasticity, and explain the home care.',
+      zh:'以收尾产品整理光泽与弹性，并说明居家护理方法。',
+      ja:'仕上げ剤でツヤと弾力を整え、ホームケアをご案内します。'},
+    /* 오주아 스파 오일 — 두피 마사지 · 아로마콜로지 */
+    sp1:{ko:'두피 상태와 기호에 맞춰 스파 오일 4종 중 하나를 고르고, 향을 먼저 확인합니다.',
+      en:'We check the scalp and choose one of four spa oils, letting you try the scent first.',
+      zh:'根据头皮状态与喜好，从4款SPA油中选择一款，并先确认香气。',
+      ja:'頭皮の状態とご希望に合わせて4種のスパオイルから選び、香りを先に確かめます。'},
+    sp2:{ko:'머리 근육 릴리스 흐름을 따라 두피를 부드럽게 마사지해, 향과 함께 편안하게 이완합니다.',
+      en:'Following the head-muscle release flow, we massage the scalp gently so you can relax with the aroma.',
+      zh:'顺着头部肌肉放松的流程轻柔按摩头皮，配合香气放松身心。',
+      ja:'頭の筋肉をほぐす流れに沿って頭皮をやさしくマッサージし、香りとともにリラックスしていただきます。'},
+    sp3:{ko:'잔여 오일을 정돈하고 홈케어에서 이어 갈 두피 관리 방법을 안내합니다.',
+      en:'We tidy any remaining oil and explain how to continue the scalp care at home.',
+      zh:'整理残留精油，并说明居家延续的头皮护理方法。',
+      ja:'残ったオイルを整え、ご自宅で続ける頭皮ケアをご案内します。'}
   };
   const CL_STEPS = {
     3: [
@@ -3607,18 +3707,52 @@ window.DATA = (function(){
       {ko:'마무리 · 홈케어', en:'Finish & home care', zh:'收尾 · 居家护理', ja:'仕上げ・ホームケア', p:'finishHair'}
     ]
   };
+  /* 네 언어를 한 자리에 — 향 · 케어 포인트처럼 화면에 함께 보이는 값 */
+  const F = (ko, en, zh, ja) => ({ ko:ko, en:en, zh:zh, ja:ja });
   const CLINIC = {
     hair: [
-      {brand:'밀본 오주아', en:'MILBON AUJUA', note:'모발 고민별 11개 라인 · 3~7단계 살롱 트리트먼트', lines:[
-        {id:'quench', name:'퀜치', en:'QUENCH', steps:4, for:'수분 부족으로 푸석한 모발', why:'손상모에 수분을 충전해 끊김 없이 부드럽게 정돈합니다.'},
-        {id:'quenchm', name:'퀜치 모이스트', en:'QUENCH MOIST', steps:4, for:'고보습이 필요한 건조모', why:'수분을 붙잡아 두는 보습 성분으로 뻣뻣함과 푸석함을 완화합니다.'},
-        {id:'fillmellow', name:'필멜로우', en:'FILLMELLOW', steps:4, for:'열손상 · 열기구를 자주 쓰는 모발', why:'열로 흐트러진 모발을 부드럽고 탄력 있게 정돈합니다.'},
-        {id:'aquaveer', name:'아쿠아비어', en:'AQUAVEER', steps:4, for:'탄력과 윤기가 필요한 모발', why:'손상모에 탄력과 윤기를 함께 채워줍니다.'},
-        {id:'smooth', name:'스무스', en:'SMOOTH', steps:4, for:'엉킴 · 거친 모발', why:'결을 매끄럽게 정돈해 빗질이 쉬운 모발로 만듭니다.'},
-        {id:'repairlity', name:'리페어리티', en:'REPAIRLITY', steps:4, for:'극손상 · 탈색모', why:'단백질 밀도를 채워 손상모의 결을 근본부터 되돌립니다.'},
-        {id:'inmmetry', name:'인메트리', en:'INMMETRY', steps:7, for:'곱슬 · 구조가 흐트러진 모발', why:'모발 내부 구조를 정돈해 건조만 해도 정돈되는 결로 만듭니다.'},
+      {brand:'밀본 오주아', en:'MILBON AUJUA', note:'모발 고민별 라인 · 향과 홈케어까지 이어지는 살롱 트리트먼트', lines:[
+        {id:'quench', name:'퀜치', en:'QUENCH', steps:4, for:'수분 부족으로 푸석한 모발', why:'손상모에 수분을 충전해 끊김 없이 부드럽게 정돈합니다.',
+         frag:F('모란','Peony','牡丹','牡丹'),
+         care:F('손상으로 무너진 CMC 지질층을 보수하는 올리브 스쿠알란·모발 지질 유사 성분','Olive squalane and hair-lipid-like ingredients repair the damaged CMC lipid layer.','以橄榄角鲨烯与类发脂成分修复受损的CMC脂质层。','オリーブスクワランと毛髪脂質類似成分が、傷んだCMC脂質層を補修します。'),
+         home:'퀜치 헤어 트리트먼트 · 퀜치 세럼 / 플루이드'},
+        {id:'quenchm', name:'퀜치 모이스트', en:'QUENCH MOIST', steps:4, for:'고보습이 필요한 건조모', why:'수분을 붙잡아 두는 보습 성분으로 뻣뻣함과 푸석함을 완화합니다.',
+         frag:F('모란','Peony','牡丹','牡丹'),
+         care:F('수분 증산을 막는 모이스트 리퀴드 오일로 보습을 유지','Moist Liquid Oil limits moisture loss and keeps hair hydrated.','以Moist Liquid Oil减少水分蒸发，维持保湿。','水分の蒸散を防ぐモイストリキッドオイルで保湿を保ちます。'),
+         home:'퀜치 헤어 트리트먼트 모이스트 · 퀜치 플루이드'},
+        {id:'fillmellow', name:'필멜로우', en:'FILLMELLOW', steps:4, for:'열손상 · 열기구를 자주 쓰는 모발', why:'열로 흐트러진 모발을 부드럽고 탄력 있게 정돈합니다.',
+         frag:F('붉은 장미','Red rose','红玫瑰','赤いバラ'),
+         care:F('열로 응집한 단백질에 작용하는 유연 성분(천연보습인자 유도)','A flexible ingredient derived from natural moisturising factors works on heat-coagulated protein.','作用于受热凝聚蛋白质的柔韧成分（源自天然保湿因子）。','熱で凝集したタンパク質に働く柔軟成分（天然保湿因子由来）。'),
+         home:'필멜로우 헤어 트리트먼트 · 필멜로우 밀크'},
+        {id:'aquaveer', name:'아쿠아비어', en:'AQUAVEER', steps:4, for:'탄력과 윤기가 필요한 모발', why:'손상모에 탄력과 윤기를 함께 채워줍니다.',
+         frag:F('벚꽃','Cherry blossom','樱花','桜'),
+         care:F('수분을 붙잡는 TPG + 모발 내부까지 스며드는 아르간 오일','TPG holds moisture in balance while argan oil penetrates for flexibility.','以TPG锁住水分并均匀分布，摩洛哥坚果油深入发丝赋予柔软。','水分を抱えるTPGと、髪の内側までなじむアルガンオイル。'),
+         home:'아쿠아비어 헤어 트리트먼트 · 아쿠아비어 세럼'},
+        {id:'smooth', name:'스무스', en:'SMOOTH', steps:4, for:'엉킴 · 거친 모발', why:'결을 매끄럽게 정돈해 빗질이 쉬운 모발로 만듭니다.',
+         frag:F('흰 장미','White rose','白玫瑰','白いバラ'),
+         care:F('큐티클 위에 매끄러운 피막을 만드는 스무스 리페어링 오일','Smooth Repairing Oil forms a silky film over the cuticle.','Smooth Repairing Oil在毛鳞片表面形成顺滑保护膜。','スムースリペアリングオイルがキューティクルに滑らかな被膜を作ります。'),
+         home:'스무스 헤어 트리트먼트 · 스무스 세럼'},
+        {id:'repairlity', name:'리페어리티', en:'REPAIRLITY', steps:4, for:'극손상 · 탈색모', why:'단백질 밀도를 채워 손상모의 결을 근본부터 되돌립니다.',
+         frag:F('거베라','Gerbera','非洲菊','ガーベラ'),
+         care:F('빠져나간 단백질을 보충하는 MX-CMADK + 결합수를 늘리는 인도갈나무 추출물','MX-CMADK replenishes lost protein while Indian kino extract increases bound water.','MX-CMADK补充流失蛋白质，印度吉纳树提取物增加结合水。','MX-CMADKが流出したタンパク質を補い、インドガルナ木エキスが結合水を増やします。'),
+         home:'리페어리티 헤어 트리트먼트 · 리페어리티 수페리어 에센스'},
+        {id:'inmmetry', name:'인메트리', en:'INMMETRY', steps:7, for:'곱슬 · 구조가 흐트러진 모발', why:'모발 내부 구조를 정돈해 건조만 해도 정돈되는 결로 만듭니다.',
+         frag:F('청장미','Blue rose','蓝玫瑰','青いバラ'),
+         care:F('3D-CMADK·MX-CMADK 두 가지 케라틴으로 불균형 손상 정돈','Two keratins, 3D-CMADK and MX-CMADK, rebalance uneven damage.','以3D-CMADK与MX-CMADK两种角蛋白整理不均匀受损。','3D-CMADKとMX-CMADKの2種のケラチンで、不均一なダメージを整えます。'),
+         home:'인메트리 헤어 트리트먼트 · 인메트리 세럼 / 밀크'},
         {id:'timesurge', name:'타임서지', en:'TIMESURGE', steps:3, for:'에이징 · 수분이 빠진 모발', why:'수분과 유연함을 되돌려 탄력 있는 모발로 가꿉니다.'},
-        {id:'immurise', name:'이뮤라이즈', en:'IMMURISE', steps:3, for:'탄력 저하 · 염색모', why:'CMADK와 아르기닌으로 탄력과 컬러 모발을 함께 보호합니다.'},
+        {id:'immurise', name:'이뮤라이즈', en:'IMMURISE', steps:3, for:'탄력 저하 · 염색모', why:'CMADK와 아르기닌으로 탄력과 컬러 모발을 함께 보호합니다.',
+         frag:F('로즈 드 메이','Rose de mai','五月玫瑰','ローズ・ド・メ'),
+         care:F('CMADK + 아미노산 유도체로 끊어지기 쉬운 모발 보호','CMADK and an amino-acid derivative protect hair prone to breakage.','CMADK与氨基酸衍生物保护易断裂的头发。','CMADKとアミノ酸誘導体が切れやすい髪を守ります。'),
+         home:'이뮤라이즈 헤어 트리트먼트 · 이뮤라이즈 익스텐드 세럼'},
+        {id:'diorum', name:'디오룸', en:'DIORUM', steps:3, for:'나이 들며 힘 · 윤기가 줄어든 모발', why:'매트릭스 단백질 감소로 흐트러진 모발 내부 구조를 MX-CMADK로 정돈해 촉촉함·탄력·윤기를 되찾습니다.',
+         frag:F('이모텔','Immortelle','永久花','イモーテル'),
+         care:F('MX-CMADK — 매트릭스 단백질 유래 케라틴','MX-CMADK — keratin derived from matrix protein','MX-CMADK — 源自基质蛋白的角蛋白','MX-CMADK — マトリックスタンパク質由来のケラチン'),
+         home:'디오룸 헤어 트리트먼트 · 디오룸 인게이지 세럼'},
+        {id:'exshield', name:'익스쉴드', en:'EXSHIELD', steps:3, for:'미세먼지 · 외부 자극에 지친 모발', why:'미립자 물질이 큐티클에 남지 않도록 막고 큐티클을 보호·보습해 윤기 있는 모발로 완성합니다.',
+         frag:F('금목서','Osmanthus','桂花','金木犀'),
+         care:F('미립자 흡착 방지 성분 + 큐티클 보습 성분','Anti-adhesion ingredients for fine particles plus cuticle moisture.','防微粒附着成分与毛鳞片保湿成分。','微粒子の付着を防ぐ成分とキューティクル保湿成分。'),
+         home:'익스쉴드 클리어 젤 · 익스쉴드 리플렉트 세럼'},
         {id:'equal', name:'에퀴알', en:'EQUAL', steps:3, for:'뿌리 볼륨 · 형태가 무너지는 모발', why:'모발 내 밀도 균형을 케어해 뿌리부터 실루엣을 정돈합니다.'},
         {id:'altiel', name:'알티엘', en:'ALTIELL', steps:5, for:'성숙기 · 브리치 모발', why:'성숙모와 브리치 손상을 함께 케어해 광채와 균형을 회복합니다.'}
       ]},
@@ -3647,9 +3781,25 @@ window.DATA = (function(){
           {ko:'리브인 크림 · 마무리', en:'Leave-in & finish', zh:'免洗护理 · 收尾', ja:'リーブイン・仕上げ', p:'leavein'}
          ]}
       ]},
-      {brand:'아르코트', en:'ARCOCT', note:'제로케라틴 · 뉴케라틴 복구 케어', lines:[
-        {id:'zerokeratin', name:'제로케라틴', en:'ZERO KERATIN', steps:3, for:'손상모 · 곱슬모의 복구매직', why:'무거운 케라틴 코팅 없이 탄닌 베이스로 결을 정돈해 찰랑이는 매직을 돕습니다.'},
-        {id:'newkeratin', name:'뉴케라틴', en:'NEW KERATIN', steps:3, for:'극손상 · 매직이 어려운 모발', why:'케라틴 단백질을 보충해 부드러움과 윤기를 되돌립니다.'}
+      {brand:'아르코트', en:'ARCOCT', note:'제로케라틴 · 뉴케라틴 6단계 복구 케어', lines:[
+        {id:'zerokeratin', name:'제로케라틴', en:'ZERO KERATIN', steps:6, for:'손상모 · 곱슬모의 복구매직', why:'무거운 케라틴 코팅 없이 탄닌 베이스로 결을 정돈해 찰랑이는 매직을 돕습니다.',
+         st:[
+          {ko:'샴푸 · 타월드라이 · 도포', en:'Shampoo · Towel-dry · Apply', zh:'洗发 · 毛巾擦干 · 涂抹', ja:'シャンプー・タオルドライ・塗布', p:'zk1'},
+          {ko:'밀착 랩핑 & 가온', en:'Close wrap & gentle warmth', zh:'紧密包裹 & 温和加热', ja:'密着ラップ＆温熱', p:'zk2'},
+          {ko:'물로만 100% 헹굼', en:'Rinse with water only', zh:'仅用清水彻底冲洗', ja:'水だけで完全にすすぐ', p:'zk3'},
+          {ko:'100% 완전 건조', en:'100% complete dry', zh:'100% 完全吹干', ja:'100% 完全乾燥', p:'zk4'},
+          {ko:'아이롱 매직 프레스', en:'Flat iron press', zh:'夹板压发', ja:'アイロンプレス', p:'zk5'},
+          {ko:'피니싱', en:'Finishing', zh:'收尾', ja:'フィニッシュ', p:'zk6'}
+         ]},
+        {id:'newkeratin', name:'뉴케라틴', en:'NEW KERATIN', steps:6, for:'극손상 · 매직이 어려운 모발', why:'케라틴 단백질을 보충해 부드러움과 윤기를 되돌립니다.',
+         st:[
+          {ko:'샴푸 · 도포', en:'Shampoo · Apply', zh:'洗发 · 涂抹', ja:'シャンプー・塗布', p:'nk1'},
+          {ko:'비닐 랩핑 & 열처리', en:'Vinyl wrap & heat', zh:'保鲜膜包裹 & 加热', ja:'ビニールラップ＆加熱', p:'nk2'},
+          {ko:'노린스 & 완전 건조', en:'No rinse & complete dry', zh:'免冲 & 完全吹干', ja:'ノンリンス＆完全乾燥', p:'nk3'},
+          {ko:'루미 케라틴 미스트', en:'Lumi keratin mist', zh:'Lumi角蛋白喷雾', ja:'ルミケラチンミスト', p:'nk4'},
+          {ko:'아이롱 매직 프레스', en:'Flat iron press', zh:'夹板压发', ja:'アイロンプレス', p:'nk5'},
+          {ko:'피니싱', en:'Finishing', zh:'收尾', ja:'フィニッシュ', p:'nk6'}
+         ]}
       ]}
     ],
     scalp: [
@@ -3659,11 +3809,36 @@ window.DATA = (function(){
         {id:'histemo_purifying', name:'퍼리파잉 하프 코스', en:'PURIFYING HALF', steps:7, for:'지성 · 각질 두피', why:'피지와 각질을 정돈하는 7단계 클렌징 코스입니다.'},
         {id:'histemo_basic', name:'두피 스케일링 · 보습', en:'SCALP BASIC', steps:7, for:'모든 두피의 기본 관리', why:'스케일링과 보습을 함께 진행하는 7단계 기본 코스입니다.'}
       ]},
-      {brand:'밀본 오주아 두피', en:'MILBON AUJUA SCALP', note:'두피 고민별 스칼프 라인', lines:[
-        {id:'moistcalm', name:'모이스트캄', en:'MOISTCALM', steps:3, for:'건조 · 민감 두피', why:'수분을 공급하고 두피를 진정시킵니다.'},
-        {id:'agingspa', name:'에이징스파', en:'AGINGSPA', steps:3, for:'노화 두피 · 탄력 저하', why:'두피 탄력과 혈행을 케어해 모근 환경을 정돈합니다.'},
-        {id:'growsive', name:'그로우시브', en:'GROWSIVE', steps:3, for:'힘없는 모발 · 두피', why:'모근을 깨우는 스칼프 케어로 볼륨과 힘을 돕습니다.'},
-        {id:'oathenam', name:'오세남', en:'OATHENAM', steps:3, for:'지성 · 냄새 고민 두피', why:'피지와 냄새의 원인이 되는 노폐물을 정돈합니다.'}
+      {brand:'밀본 오주아 두피', en:'MILBON AUJUA SCALP', note:'두피 고민별 스칼프 라인 · 향과 홈케어까지', lines:[
+        {id:'moistcalm', name:'모이스트캄', en:'MOISTCALM', steps:3, for:'건조 · 민감 두피', why:'수분을 공급하고 두피를 진정시킵니다.',
+         frag:F('제비꽃','Violet','紫罗兰','すみれ'),
+         care:F('로얄젤리 모이스처(아미노산) + 구연산·글루타민산으로 염색 후 두피 pH 정돈','Royal jelly moisture (amino acids) plus citric and glutamic acid rebalance scalp pH after color.','蜂王浆保湿（氨基酸）配合柠檬酸·谷氨酸，调理染后头皮pH。','ローヤルゼリーモイスチャー（アミノ酸）とクエン酸・グルタミン酸でカラー後の頭皮pHを整えます。'),
+         home:'모이스트캄 모이스처 마스크 · 모이스트캄 모이스처 로션'},
+        {id:'agingspa', name:'에이징스파', en:'AGINGSPA', steps:3, for:'노화 두피 · 탄력 저하', why:'두피 탄력과 혈행을 케어해 모근 환경을 정돈합니다.',
+         frag:F('아이리스','Iris','鸢尾','アイリス'),
+         care:F('글루코사민·모이스트 베일·히알루론산으로 두피 각질층 보습','Glucosamine, Moist Veil and sodium hyaluronate keep the scalp’s stratum corneum hydrated.','以葡糖胺·Moist Veil·透明质酸钠保持头皮角质层水分。','グルコサミン・モイストベール・ヒアルロン酸Naで頭皮の角質層を保湿します。'),
+         home:'에이징 스파 릴랙싱 마스크 · 에이징 스파 리프팅 로션'},
+        {id:'growsive', name:'그로우시브', en:'GROWSIVE', steps:3, for:'힘없는 모발 · 두피', why:'모근을 깨우는 스칼프 케어로 볼륨과 힘을 돕습니다.',
+         frag:F('서양란','Orchid','兰花','蘭'),
+         care:F('4-BB 추출물(로즈마리 등 4종 허브)로 스캘프 플로라 밸런스','4-BB extract — four herbs including rosemary — supports scalp-flora balance.','4-BB提取物（迷迭香等4种草本）帮助头皮菌群平衡。','4-BBエキス（ローズマリーなど4種のハーブ）でスカルプフローラのバランスを整えます。'),
+         home:'그로우시브 스캘프 마스크 · 그로우시브 그로우 에센스'},
+        {id:'oathenam', name:'오세남', en:'OATHENAM', steps:3, for:'지성 · 냄새 고민 두피', why:'피지와 냄새의 원인이 되는 노폐물을 정돈합니다.',
+         frag:F('자스민 그랜디플로럼','Jasmine grandiflorum','大花茉莉','ジャスミン・グランディフローラム'),
+         care:F('안젤리카 에센스(안젤리카 아쿠티로바 뿌리 추출물)로 활성산소·카르보닐화 케어','Angelica essence — Angelica acutiloba root extract — cares for oxidative and carbonylated scalp.','当归精华（当归根提取物）护理活性氧与羰基化头皮。','アンジェリカエキス（アンジェリカ・アクチロバ根エキス）が活性酸素・カルボニル化をケアします。'),
+         home:'오세남 포밍 마스크 · 오세남 루센트 아우라'},
+        {id:'fortice', name:'포르티스', en:'FORTICE', steps:3, for:'복합 에이징이 나타나는 두피 · 모발', why:'노화균(엔테로코쿠스) 억제와 세포 노화 케어로 윤기·탄력·볼륨 있는 모발을 돕습니다.',
+         frag:F('작약','Peony (herbaceous)','芍药','芍薬'),
+         care:F('BT-클리어 Elements(노화균 증식 억제) + CT-케이 Elements(세포 노화 억제)','BT-Clear Elements suppress ageing bacteria; CT-K Elements care for cell ageing.','BT-Clear Elements抑制老化菌增殖，CT-K Elements护理细胞老化。','BT-クリアElementsが老化菌の増殖を抑え、CT-K Elementsが細胞老化をケアします。'),
+         home:'포르티스 스캘프 마스크 · 포르티스 루미너스 샷'},
+        {id:'spaoil', name:'스파 오일', en:'SPA OIL', steps:3, for:'두피 마사지 · 릴랙스 케어를 원하는 고객', why:'iDT 컴플렉스·호호바 오일·슈가 스쿠알란으로 각질층 보습을 돕고, 아로마콜로지의 향으로 릴랙스합니다.',
+         frag:F('포지티브 필 외 3종','Positive Feel & 3 others','Positive Feel等4款','ポジティブフィール他3種'),
+         care:F('iDT 컴플렉스 + 호호바 오일 + 슈가 스쿠알란 · 두피 마사지로 릴랙스','iDT complex, jojoba oil and sugar squalane with a relaxing scalp massage.','iDT复合物、霍霍巴油与糖角鲨烷，配合头皮按摩放松。','iDTコンプレックス・ホホバオイル・シュガースクワランと頭皮マッサージでリラックス。'),
+         home:'스파 오일 4종 (Positive · Fine · Calm · Balance Feel, 12mL)',
+         st:[
+          {ko:'두피 진단 · 스파 오일 선택', en:'Scalp check & choose the oil', zh:'头皮诊断 · 选择香型', ja:'頭皮診断・オイルの選択', p:'sp1'},
+          {ko:'두피 마사지', en:'Scalp massage', zh:'头皮按摩', ja:'頭皮マッサージ', p:'sp2'},
+          {ko:'마무리 · 홈케어', en:'Finish & home care', zh:'收尾 · 居家护理', ja:'仕上げ・ホームケア', p:'sp3'}
+         ]}
       ]},
       {brand:'마데나', en:'MADENA', note:'딥클렌징 · 모발과 두피의 잔류물 제거', lines:[
         {id:'madena_reset', name:'딥클렌징 케어', en:'MADENA Deep Cleansing Care', steps:3, for:'푸석푸석하고 끈적한 모발 · 산뜻하지 않은 두피', why:'샴푸로 해결되지 않는 모발과 두피를 위한 3단계 집중 딥 클렌징입니다. 두피는 시원하게, 모발은 가볍고 촉촉하게 정돈합니다.',
@@ -3677,7 +3852,7 @@ window.DATA = (function(){
   };
   function clinicLines(zone){ return (CLINIC[zone] || CLINIC.hair).reduce((a, b) => a.concat(b.lines.map(l => Object.assign({brand:b.brand, zone:zone}, l))), []); }
   B.clinicPick = {t:'clinic', id:'clinicPick', q:'오늘 어떤 케어를 원하시나요?', hint:'브랜드를 고르고, 그 안에서 오늘의 세부 라인을 선택하세요',
-    explain:['브랜드 → 세부 라인 순서로 고르면 추천 모발과 이유, 단계별 안내가 열립니다.','수분 부족 → 퀜치 · 모이스트 / 열손상 → 필멜로우 / 곱슬 → 인메트리 / 극손상 → 리페어리티 · 앱솔루트 리페어 몰큘러 / 금속 · 염색모 → 살롱솔루션 · 메탈 DX 케어 / 푸석 · 잔류물 → 마데나 딥클렌징 케어 / 두피·모근 → 히스테모 · 그로우시브.','새치 커버는 전용 클리닉 라인이 따로 없어 컬러 시술과 함께 설계하는 것이 좋습니다.']};
+    explain:['브랜드 → 세부 라인 순서로 고르면 추천 모발과 이유, 향·케어 포인트·홈케어, 단계별 안내가 열립니다.','수분 부족 → 퀜치 · 모이스트 / 열손상 → 필멜로우 / 곱슬 → 인메트리 / 극손상 → 리페어리티 · 앱솔루트 리페어 몰큘러 / 금속 · 염색모 → 살롱솔루션 · 메탈 DX 케어 / 푸석 · 잔류물 → 마데나 딥클렌징 케어 / 두피·모근 → 히스테모 · 그로우시브 / 에이징 → 디오룸 · 포르티스 / 미세먼지 · 외부 자극 → 익스쉴드 / 두피 마사지 · 릴랙스 → 스파 오일.','새치 커버는 전용 클리닉 라인이 따로 없어 컬러 시술과 함께 설계하는 것이 좋습니다.']};
   B.clinicScalpPick = {t:'clinic', id:'clinicScalpPick', q:'두피 라인을 함께 골라 주세요', zone:'scalp', compact:true};
   B.clinicRecord = {t:'clinicrec', id:'clinicRecord', q:'CLINIC RECORD · 시술 기록'};
 
@@ -3923,6 +4098,14 @@ window.DATA = (function(){
       'A tannin base settles the cuticle without heavy keratin coating for light, silky straightening.', '不含厚重角蛋白涂层，以单宁基底整理发质，打造轻盈顺直。', '重いケラチンコートなしで、タンニンベースが毛流れを整え、軽やかなストレートに仕上げます。'],
     newkeratin:['Severely damaged hair that resists straightening', '严重受损 · 难以拉直的头发', '重度ダメージ・縮毛矯正が難しい髪',
       'Replenishes keratin protein to restore softness and shine.', '补充角蛋白，恢复柔软与光泽。', 'ケラチンタンパク質を補い、柔らかさとツヤを戻します。'],
+    diorum:['Hair losing strength and shine with age', '随年龄增长而失去力量与光泽的头发', '年齢とともにハリ・ツヤが減った髪',
+      'MX-CMADK realigns the inner structure lost with age for moisture, elasticity and shine.', '以MX-CMADK整理因老化而紊乱的内部结构，恢复水润、弹性与光泽。', 'MX-CMADKが年齢とともに乱れた内部構造を整え、しっとり・ハリ・ツヤを戻します。'],
+    exshield:['Hair stressed by fine dust and external exposure', '受细颗粒物 · 外界刺激影响的头发', '微粒子・外部刺激にさらされた髪',
+      'Blocks fine particles from settling and protects and hydrates the cuticle for shiny hair.', '阻挡细颗粒物附着，保护并滋润毛鳞片，打造有光泽的头发。', '微粒子の付着を防ぎ、キューティクルを保護・保湿してツヤのある髪に整えます。'],
+    fortice:['Scalp and hair showing combined signs of ageing', '出现复合老化现象的头皮 · 头发', '複合的なエイジングが現れた頭皮・髪',
+      'Suppresses ageing bacteria and cares for cell ageing to support shine, elasticity and volume.', '抑制老化菌并护理细胞老化，帮助恢复光泽、弹性与蓬松。', '老化菌を抑え細胞老化をケアして、ツヤ・弾力・ボリュームを支えます。'],
+    spaoil:['Scalp massage and relaxing care', '头皮按摩 · 放松护理', '頭皮マッサージ・リラックスケア',
+      'iDT complex, jojoba oil and sugar squalane support moisture, while the aroma helps you relax.', 'iDT复合物、霍霍巴油与糖角鲨烷帮助保湿，芳香带来放松。', 'iDTコンプレックス・ホホバオイル・シュガースクワランが保湿を助け、アロマの香りでリラックスします。'],
     histemo_full:['Total scalp care, from scaling to cooling', '从头皮去角质到冷却的全方位护理', 'スケーリングからクーリングまでのトータル頭皮ケア',
       '12 steps covering diagnosis, cleansing, scaling, massage, heat and cooling.', '以12个步骤进行诊断 · 清洁 · 去角质 · 按摩 · 加热/冷却。', '頭皮診断・クレンジング・スケーリング・マッサージ・温冷を12ステップで行います。'],
     histemo_hydrating:['Dry, sensitive scalp', '干燥敏感的头皮', '乾燥して敏感な頭皮',
@@ -3949,12 +4132,12 @@ window.DATA = (function(){
     x.whyEn = t[3]; x.whyZh = t[4]; x.whyJa = t[5];
   }));
   const BRAND_TR = {
-    'MILBON AUJUA': ['11 lines by hair concern · 3–7 step salon treatment', '针对不同发质困扰的11个系列 · 3~7步沙龙护理', '髪の悩み別11ライン・3〜7ステップのサロントリートメント'],
+    'MILBON AUJUA': ['Lines by hair concern — fragrance and home care included', '针对不同发质困扰的系列 — 含香氛与居家护理', '髪の悩み別ライン — 香りとホームケアまで'],
     'SHISEIDO': ['Premium salon care · steps 0–5 in four stages', '高端沙龙护理 · 0~5步分为4个阶段', 'プレミアムサロンケア・0〜5番を4ステップで'],
     'L’ORÉAL PRO': ['Intensive care around color and for severe damage', '染发前后 · 严重受损发的集中护理', 'カラー前後の集中ケア・重度ダメージ毛'],
     'ARCOCT': ['Zero Keratin · New Keratin repair care', 'Zero Keratin · New Keratin 修复护理', 'ゼロケラチン・ニューケラチンの修復ケア'],
     'HISTEMO': ['Scalp scaling · hydration · root care', '头皮去角质 · 保湿 · 发根护理', '頭皮スケーリング・保湿・毛根ケア'],
-    'MILBON AUJUA SCALP': ['Scalp lines by scalp concern', '针对头皮困扰的头皮系列', '頭皮の悩み別スカルプライン'],
+    'MILBON AUJUA SCALP': ['Scalp lines by scalp concern — fragrance and home care included', '针对头皮困扰的头皮系列 — 含香氛与居家护理', '頭皮の悩み別スカルプライン — 香りとホームケアまで'],
     'MADENA': ['Deep cleansing · residue removal for hair and scalp', '深层清洁 · 去除头发与头皮残留物', 'ディープクレンジング・髪と頭皮の残留物除去']
   };
   [].concat(CLINIC.hair, CLINIC.scalp).forEach(br => {
@@ -3997,11 +4180,9 @@ window.DATA = (function(){
       {group:'CLINIC RECORD · 시술 기록', blocks:[B.clinicRecord]},
       {group:'CLINIC PHOTOS · 비포 · 애프터', blocks:[B.clinicPhotos]},
       {group:'DESIGNER NOTE · 클리닉 메모 · 체크', blocks:[B.clinicMemo, B.clinicDNote]}]},
+    /* 두피는 부위별 상태 · 디자이너 체크 · 오늘의 관리 · 메모를 「두피·헤드스파」 단계로 옮겼다 (2026-12-05) */
     scalp: {label:'두피·헤드스파', en:'SCALP', blocks:[
-      {group:'SCALP MAP · 부위별 상태', blocks:[B.scalpMap]},
-      {group:'SCALP DIAGNOSIS · 디자이너 체크', blocks:B.scalpDiag},
-      {group:'TODAY’S CARE · 오늘의 관리', blocks:[B.scalpCareToday]},
-      {group:'DESIGNER NOTE · 두피 메모 · 체크', blocks:[B.scalpMemo, B.scalpDNote]}]}
+      {t:'note', text:'부위별 두피 상태와 디자이너 체크, 오늘의 관리·메모는 「두피·헤드스파」 단계에서 고객님과 함께 체크합니다.'}]}
   };
 
   function designerList(T){
@@ -4069,14 +4250,19 @@ window.DATA = (function(){
        두피 라인 · 두피 타입 · 증상 · 자극은 모발 클리닉이 아니라 이 영역에서 묻는다. */
     if (has('scalp') || scalpFromClinic){
       const full = has('scalp');
+      /* 순서: 1~10 설문 → 고객 두피 진단 체크 → 11~14 설문 → 디자이너 상담 결과 → 두피 라인 · 코스 */
+      const check = {group:'SCALP CHECK · 고객 두피 진단 체크', blocks:[B.scalpType, B.scalpSymptom, B.scalpIrritation]};
+      const consult = {group:'DESIGNER CONSULT · 디자이너 상담 결과',
+        blocks:[].concat([B.scalpMap], B.scalpDiag, [B.scalpCareToday, B.scalpMemo, B.scalpDNote])};
       steps.push({key:'scalp',
         nav: full ? '두피·헤드스파' : '두피 클리닉',
-        title: full ? '두피 · 헤드스파 — 사전 안내와 고객 체크' : '두피 클리닉 — 두피 진단과 오늘의 케어',
+        title: full ? '두피 · 헤드스파 — 고객 체크와 디자이너 상담 결과' : '두피 클리닉 — 두피 진단과 오늘의 케어',
         blocks:[].concat(
           full ? [B.scalpConsent,
             {group:'01~10 · 고객 체크', blocks:B.scalpQ.slice(0, 10)},
-            {group:'CARE PREFERENCES · 11~14 · 관리 선호도', blocks:B.scalpQ.slice(10)}] : [],
-          [{group:'SCALP DIAGNOSIS · 두피 진단', blocks:[B.scalpType, B.scalpSymptom, B.scalpIrritation]},
+            check,
+            {group:'CARE PREFERENCES · 11~14 · 관리 선호도', blocks:B.scalpQ.slice(10)}] : [check],
+          [consult,
             {group:'SCALP LINE · 두피 라인', blocks:[B.clinicScalpPick]},
             B.scalpCourses])});
     }
@@ -4546,7 +4732,10 @@ window.DATA = (function(){
         '<div class="cl-name">' + esc(nameOf(line)) + (ko ? '' : '<span class="ko">' + esc(line.name) + '</span>') + '</div>' +
         '<div class="cl-sub">' + esc(line.en || '') + ' · ' + line.steps + ' STEPS</div>' +
         '<dl class="cl-for"><dt>' + kLabel(PICKT.rec) + '</dt><dd>' + kText(T(line, 'for'), line.for) + '</dd>' +
-          '<dt>' + kLabel(PICKT.why) + '</dt><dd>' + kText(T(line, 'why'), line.why) + '</dd></dl>' +
+          '<dt>' + kLabel(PICKT.why) + '</dt><dd>' + kText(T(line, 'why'), line.why) + '</dd>' +
+          (line.frag ? '<dt>' + kLabel(PICKT.frag) + '</dt><dd>' + kLabel(line.frag) + '</dd>' : '') +
+          (line.care ? '<dt>' + kLabel(PICKT.care) + '</dt><dd>' + kLabel(line.care) + '</dd>' : '') +
+          (line.home ? '<dt>' + kLabel(PICKT.home) + '</dt><dd>' + esc(line.home) + '</dd>' : '') + '</dl>' +
         '<ol class="cl-steps">' + st.map((x, i) => {
           const no = String(i + 1).padStart(2, '0');
           const on = !!done['clinic:' + line.id + ':' + no];
@@ -4658,6 +4847,9 @@ window.DATA = (function(){
     scalp: {ko:'두피 클리닉', en:'Scalp clinic', zh:'头皮护理', ja:'頭皮ケア'},
     rec: {ko:'추천', en:'Good for', zh:'适合', ja:'こんな方に'},
     why: {ko:'이 라인을', en:'Why', zh:'理由', ja:'理由'},
+    frag: {ko:'향', en:'Fragrance', zh:'香氛', ja:'香り'},
+    care: {ko:'케어 포인트', en:'Care point', zh:'护理要点', ja:'ケアポイント'},
+    home: {ko:'홈케어', en:'Home care', zh:'居家护理', ja:'ホームケア'},
     step: {ko:'단계', en:'steps', zh:'步', ja:'ステップ'},
     open: {ko:'라인을 고르면 추천 모발 · 이유와 01~N단계 안내가 열립니다.',
       en:'Choose a line to see who it suits, the reason, and each step.',
@@ -4823,6 +5015,7 @@ window.DATA = (function(){
     if (b.t === 'dnote') return dnoteHTML(b);
     if (b.t === 'dcard') return dcardHTML(b);
     if (b.t === 'dempty') return '<div class="q dcard-empty"><p class="ntc-hint">오늘 시술을 먼저 선택하면 시술별 디자이너 진단 · 도해도 · 레시피가 여기에 모입니다.</p></div>';
+    if (b.t === 'note') return '<div class="q dcard-note"><p class="ntc-hint">' + esc(b.text) + '</p></div>';
     return '';
   }
 
@@ -5916,6 +6109,11 @@ window.DATA = (function(){
       return '<div class="r-qa"><b>' + q.no + ' ' + esc(q.ko) + '</b><span>' + esc(a.join(' · ')) + '</span></div>';
     }).join('');
     if (rows) out.push('<section class="r-sec"><h3>두피 케어 고객 체크리스트</h3><div class="r-qas">' + rows + '</div></section>');
+    const cust = [['두피 타입','scalpTypeC'],['평소 증상','scalpSymptomC'],['자극','scalpIrritationC']].map(x => {
+      const a = A(ans[x[1]]);
+      return a.length ? '<span class="pill">' + x[0] + ' · ' + esc(a.join(', ')) + '</span>' : '';
+    }).join('');
+    if (cust) out.push('<section class="r-sec"><h3>고객 두피 진단 체크</h3><div class="r-pills">' + cust + '</div></section>');
     const diag = S.DIAG.map(d => {
       const a = A(ans[d.id]);
       return a.length ? '<span class="pill">' + esc(d.ko) + ' · ' + esc(a.join(', ')) + '</span>' : '';
