@@ -2532,10 +2532,10 @@ window.CUT_IMG = {
 
   /* 도해도 두상 배치 — 한 페이지 도해도는 두상을 10% 줄이고 옆면을 좌/우로 옮긴다 */
   function cellGeom(c, single){
-    const shrink = single ? 0.90 : 1;
+    const shrink = single ? 0.88 : 1;
     const w = c.w * shrink, h = c.h * shrink;
     const dir = (c.v === 'side' || c.v === 'left') ? -1 : (c.v === 'right' ? 1 : 0);
-    const nudge = single ? c.w * 0.10 * dir : 0;
+    const nudge = single ? c.w * 0.13 * dir : 0;
     return { x:c.x + (c.w - w) / 2 + nudge, y:c.y + (c.h - h) / 2 - (single ? c.h * 0.015 : 0), w:w, h:h };
   }
 
@@ -2558,7 +2558,7 @@ window.CUT_IMG = {
     const s = drawW / HVB_W;
     const flip = (c.v === 'right') && !HEAD_ART.right;
     const art = blankHead(flip ? 'side' : c.v, sex);
-    const label = '<text x="' + Math.round(c.x + c.w / 2) + '" y="' + Math.round(c.y + c.h + 30) +
+    const label = '<text x="' + Math.round(G.x + G.w / 2) + '" y="' + Math.round(c.y + c.h + 30) +
       '" text-anchor="middle" font-size="14" letter-spacing=".16em" fill="#8B857D" font-family="inherit">' +
       (DIAG_LABEL[c.v] || '') + '</text>';
     const tf = flip
