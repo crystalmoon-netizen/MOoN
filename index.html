@@ -826,6 +826,8 @@ body.dgx-fs-open{overflow:hidden;}
   .hm-toolsel .wbtn{padding:0 6px;font-size:11.5px;}
 }
 .dgx-canvas.panning{cursor:grabbing;}
+/* ==== 2026-12-06 · v=14 — 전체화면에서 그릴 수 있는 캔버스 경계를 은은하게 보이게 ==== */
+.dgx-stage.fs .dgx-fig{border:1px solid #E0D9CC;border-radius:14px;}
 .dgx-curve{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin-top:2px;padding:8px 12px;border:1px dashed #C9B99B;border-radius:10px;background:#FBF7F1;font-size:12.5px;color:#7A6642;width:100%;}
 .dgx-curve.on{display:flex;}
 .dgx-curve .tbtn{min-height:32px;font-size:12px;padding:0 12px;background:#fff;}
@@ -2560,13 +2562,14 @@ window.CUT_IMG = {
       cells: [ { v:p.v, x:SHEET.x, y:SHEET.y, w:SHEET.w, h:SHEET.h } ] };
   }
 
-  /* 도해도 두상 배치 (2026-12-05 · v=13)
-     한 페이지 도해도는 두상을 조금 더 줄이고(88% → 80%), 위 여백을 넓혀 긴 기장을 그릴 아래쪽 공간을 크게 둔다.
+  /* 도해도 두상 배치 (2026-12-06 · v=14)
+     두상을 한 번 더 줄이고(80% → 63%) 머리 시작선을 23.5% → 34.5%로 내려,
+     90°~180°로 모발을 위로 들어 올려 그릴 때 선이 캔버스 위쪽에 닿아 잘리지 않게 한다.
      옆모습은 보는 방향 끝으로 바짝 붙여(왼쪽 옆면은 왼쪽 끝, 오른쪽 옆면은 오른쪽 끝) 뒷머리 · 기장 · 각도를 그릴 공간을 넓힌다. */
   const HEAD_BOX = {   /* HEAD_ART 안에서 두상이 실제로 차지하는 가로 범위 (400 × 440 기준) */
     front: [99, 301], side: [65, 335], back: [88, 312], top: [85, 313], right: [65, 335]
   };
-  const DIAG_GEOM = { scale: 0.80, edge: 64, top: 235, artTop: 44 };
+  const DIAG_GEOM = { scale: 0.63, edge: 64, top: 345, artTop: 44 };
   function cellGeom(c, single){
     if (!single) return { x:c.x, y:c.y, w:c.w, h:c.h };
     const w = c.w * DIAG_GEOM.scale, h = c.h * DIAG_GEOM.scale;
