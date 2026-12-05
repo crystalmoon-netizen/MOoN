@@ -1156,11 +1156,12 @@ body.lang-ja .cl-t,body.lang-jp .cl-t,
 body.lang-ja .crs-tag,body.lang-ja .crs-b,
 body.lang-zh .crs-tag,body.lang-zh .crs-b,
 body.lang-ja .ntc-body,body.lang-zh .ntc-body{word-break:normal;overflow-wrap:anywhere;}
-body.lang-ja .cl-for{grid-template-columns:74px minmax(0,1fr);}
+body.lang-ja .cl-for,body.lang-zh .cl-for{grid-template-columns:90px minmax(0,1fr);}
+body.lang-ja .cl-for dt,body.lang-zh .cl-for dt{font-size:10px;letter-spacing:.04em;}
 .dcard-note{padding:14px 0;}
 .dcard-note .ntc-hint{margin:0;}
 @media (max-width:560px){
-  .cl-for{grid-template-columns:66px minmax(0,1fr);gap:5px 9px;}
+  .cl-for{grid-template-columns:84px minmax(0,1fr);gap:5px 9px;}
   .cl-detail{padding:14px 13px;}
 }
 
@@ -3715,44 +3716,44 @@ window.DATA = (function(){
         {id:'quench', name:'퀜치', en:'QUENCH', steps:4, for:'수분 부족으로 푸석한 모발', why:'손상모에 수분을 충전해 끊김 없이 부드럽게 정돈합니다.',
          frag:F('모란','Peony','牡丹','牡丹'),
          care:F('손상으로 무너진 CMC 지질층을 보수하는 올리브 스쿠알란·모발 지질 유사 성분','Olive squalane and hair-lipid-like ingredients repair the damaged CMC lipid layer.','以橄榄角鲨烯与类发脂成分修复受损的CMC脂质层。','オリーブスクワランと毛髪脂質類似成分が、傷んだCMC脂質層を補修します。'),
-         home:'퀜치 헤어 트리트먼트 · 퀜치 세럼 / 플루이드'},
+         home:F('퀜치 헤어 트리트먼트 · 퀜치 세럼 / 플루이드','Quench Hair Treatment · Quench Serum / Fluid','Quench 护发素 · Quench 精华 / 免洗乳','クエンチ ヘアトリートメント・クエンチ セラム／フルイド')},
         {id:'quenchm', name:'퀜치 모이스트', en:'QUENCH MOIST', steps:4, for:'고보습이 필요한 건조모', why:'수분을 붙잡아 두는 보습 성분으로 뻣뻣함과 푸석함을 완화합니다.',
          frag:F('모란','Peony','牡丹','牡丹'),
          care:F('수분 증산을 막는 모이스트 리퀴드 오일로 보습을 유지','Moist Liquid Oil limits moisture loss and keeps hair hydrated.','以Moist Liquid Oil减少水分蒸发，维持保湿。','水分の蒸散を防ぐモイストリキッドオイルで保湿を保ちます。'),
-         home:'퀜치 헤어 트리트먼트 모이스트 · 퀜치 플루이드'},
+         home:F('퀜치 헤어 트리트먼트 모이스트 · 퀜치 플루이드','Quench Hair Treatment Moist · Quench Fluid','Quench 保湿护发素 · Quench 免洗乳','クエンチ ヘアトリートメント モイスト・クエンチ フルイド')},
         {id:'fillmellow', name:'필멜로우', en:'FILLMELLOW', steps:4, for:'열손상 · 열기구를 자주 쓰는 모발', why:'열로 흐트러진 모발을 부드럽고 탄력 있게 정돈합니다.',
          frag:F('붉은 장미','Red rose','红玫瑰','赤いバラ'),
          care:F('열로 응집한 단백질에 작용하는 유연 성분(천연보습인자 유도)','A flexible ingredient derived from natural moisturising factors works on heat-coagulated protein.','作用于受热凝聚蛋白质的柔韧成分（源自天然保湿因子）。','熱で凝集したタンパク質に働く柔軟成分（天然保湿因子由来）。'),
-         home:'필멜로우 헤어 트리트먼트 · 필멜로우 밀크'},
+         home:F('필멜로우 헤어 트리트먼트 · 필멜로우 밀크','Fillmellow Hair Treatment · Fillmellow Milk','Fillmellow 护发素 · Fillmellow 免洗乳','フィルメロウ ヘアトリートメント・フィルメロウ ミルク')},
         {id:'aquaveer', name:'아쿠아비어', en:'AQUAVEER', steps:4, for:'탄력과 윤기가 필요한 모발', why:'손상모에 탄력과 윤기를 함께 채워줍니다.',
          frag:F('벚꽃','Cherry blossom','樱花','桜'),
          care:F('수분을 붙잡는 TPG + 모발 내부까지 스며드는 아르간 오일','TPG holds moisture in balance while argan oil penetrates for flexibility.','以TPG锁住水分并均匀分布，摩洛哥坚果油深入发丝赋予柔软。','水分を抱えるTPGと、髪の内側までなじむアルガンオイル。'),
-         home:'아쿠아비어 헤어 트리트먼트 · 아쿠아비어 세럼'},
+         home:F('아쿠아비어 헤어 트리트먼트 · 아쿠아비어 세럼','Aquaveer Hair Treatment · Aquaveer Serum','Aquaveer 护发素 · Aquaveer 精华','アクアヴィア ヘアトリートメント・アクアヴィア セラム')},
         {id:'smooth', name:'스무스', en:'SMOOTH', steps:4, for:'엉킴 · 거친 모발', why:'결을 매끄럽게 정돈해 빗질이 쉬운 모발로 만듭니다.',
          frag:F('흰 장미','White rose','白玫瑰','白いバラ'),
          care:F('큐티클 위에 매끄러운 피막을 만드는 스무스 리페어링 오일','Smooth Repairing Oil forms a silky film over the cuticle.','Smooth Repairing Oil在毛鳞片表面形成顺滑保护膜。','スムースリペアリングオイルがキューティクルに滑らかな被膜を作ります。'),
-         home:'스무스 헤어 트리트먼트 · 스무스 세럼'},
+         home:F('스무스 헤어 트리트먼트 · 스무스 세럼','Smooth Hair Treatment · Smooth Serum','Smooth 护发素 · Smooth 精华','スムース ヘアトリートメント・スムース セラム')},
         {id:'repairlity', name:'리페어리티', en:'REPAIRLITY', steps:4, for:'극손상 · 탈색모', why:'단백질 밀도를 채워 손상모의 결을 근본부터 되돌립니다.',
          frag:F('거베라','Gerbera','非洲菊','ガーベラ'),
          care:F('빠져나간 단백질을 보충하는 MX-CMADK + 결합수를 늘리는 인도갈나무 추출물','MX-CMADK replenishes lost protein while Indian kino extract increases bound water.','MX-CMADK补充流失蛋白质，印度吉纳树提取物增加结合水。','MX-CMADKが流出したタンパク質を補い、インドガルナ木エキスが結合水を増やします。'),
-         home:'리페어리티 헤어 트리트먼트 · 리페어리티 수페리어 에센스'},
+         home:F('리페어리티 헤어 트리트먼트 · 리페어리티 수페리어 에센스','Repairlity Hair Treatment · Repairlity Superior Essence','Repairlity 护发素 · Repairlity Superior 精华','リペアリティ ヘアトリートメント・リペアリティ スペリオールエッセンス')},
         {id:'inmmetry', name:'인메트리', en:'INMMETRY', steps:7, for:'곱슬 · 구조가 흐트러진 모발', why:'모발 내부 구조를 정돈해 건조만 해도 정돈되는 결로 만듭니다.',
          frag:F('청장미','Blue rose','蓝玫瑰','青いバラ'),
          care:F('3D-CMADK·MX-CMADK 두 가지 케라틴으로 불균형 손상 정돈','Two keratins, 3D-CMADK and MX-CMADK, rebalance uneven damage.','以3D-CMADK与MX-CMADK两种角蛋白整理不均匀受损。','3D-CMADKとMX-CMADKの2種のケラチンで、不均一なダメージを整えます。'),
-         home:'인메트리 헤어 트리트먼트 · 인메트리 세럼 / 밀크'},
+         home:F('인메트리 헤어 트리트먼트 · 인메트리 세럼 / 밀크','Inmmetry Hair Treatment · Inmmetry Serum / Milk','Inmmetry 护发素 · Inmmetry 精华 / 免洗乳','インメトリー ヘアトリートメント・インメトリー セラム／ミルク')},
         {id:'timesurge', name:'타임서지', en:'TIMESURGE', steps:3, for:'에이징 · 수분이 빠진 모발', why:'수분과 유연함을 되돌려 탄력 있는 모발로 가꿉니다.'},
         {id:'immurise', name:'이뮤라이즈', en:'IMMURISE', steps:3, for:'탄력 저하 · 염색모', why:'CMADK와 아르기닌으로 탄력과 컬러 모발을 함께 보호합니다.',
          frag:F('로즈 드 메이','Rose de mai','五月玫瑰','ローズ・ド・メ'),
          care:F('CMADK + 아미노산 유도체로 끊어지기 쉬운 모발 보호','CMADK and an amino-acid derivative protect hair prone to breakage.','CMADK与氨基酸衍生物保护易断裂的头发。','CMADKとアミノ酸誘導体が切れやすい髪を守ります。'),
-         home:'이뮤라이즈 헤어 트리트먼트 · 이뮤라이즈 익스텐드 세럼'},
+         home:F('이뮤라이즈 헤어 트리트먼트 · 이뮤라이즈 익스텐드 세럼','Immurise Hair Treatment · Immurise Extend Serum','Immurise 护发素 · Immurise Extend 精华','イミュライズ ヘアトリートメント・イミュライズ エクステンドセラム')},
         {id:'diorum', name:'디오룸', en:'DIORUM', steps:3, for:'나이 들며 힘 · 윤기가 줄어든 모발', why:'매트릭스 단백질 감소로 흐트러진 모발 내부 구조를 MX-CMADK로 정돈해 촉촉함·탄력·윤기를 되찾습니다.',
          frag:F('이모텔','Immortelle','永久花','イモーテル'),
          care:F('MX-CMADK — 매트릭스 단백질 유래 케라틴','MX-CMADK — keratin derived from matrix protein','MX-CMADK — 源自基质蛋白的角蛋白','MX-CMADK — マトリックスタンパク質由来のケラチン'),
-         home:'디오룸 헤어 트리트먼트 · 디오룸 인게이지 세럼'},
+         home:F('디오룸 헤어 트리트먼트 · 디오룸 인게이지 세럼','Diorum Hair Treatment · Diorum Engage Serum','Diorum 护发素 · Diorum Engage 精华','ディオルム ヘアトリートメント・ディオルム エンゲージセラム')},
         {id:'exshield', name:'익스쉴드', en:'EXSHIELD', steps:3, for:'미세먼지 · 외부 자극에 지친 모발', why:'미립자 물질이 큐티클에 남지 않도록 막고 큐티클을 보호·보습해 윤기 있는 모발로 완성합니다.',
          frag:F('금목서','Osmanthus','桂花','金木犀'),
          care:F('미립자 흡착 방지 성분 + 큐티클 보습 성분','Anti-adhesion ingredients for fine particles plus cuticle moisture.','防微粒附着成分与毛鳞片保湿成分。','微粒子の付着を防ぐ成分とキューティクル保湿成分。'),
-         home:'익스쉴드 클리어 젤 · 익스쉴드 리플렉트 세럼'},
+         home:F('익스쉴드 클리어 젤 · 익스쉴드 리플렉트 세럼','Exshield Clear Gel · Exshield Reflect Serum','Exshield 清透凝胶 · Exshield Reflect 精华','エクスシールド クリアジェル・エクスシールド リフレクトセラム')},
         {id:'equal', name:'에퀴알', en:'EQUAL', steps:3, for:'뿌리 볼륨 · 형태가 무너지는 모발', why:'모발 내 밀도 균형을 케어해 뿌리부터 실루엣을 정돈합니다.'},
         {id:'altiel', name:'알티엘', en:'ALTIELL', steps:5, for:'성숙기 · 브리치 모발', why:'성숙모와 브리치 손상을 함께 케어해 광채와 균형을 회복합니다.'}
       ]},
@@ -3813,27 +3814,27 @@ window.DATA = (function(){
         {id:'moistcalm', name:'모이스트캄', en:'MOISTCALM', steps:3, for:'건조 · 민감 두피', why:'수분을 공급하고 두피를 진정시킵니다.',
          frag:F('제비꽃','Violet','紫罗兰','すみれ'),
          care:F('로얄젤리 모이스처(아미노산) + 구연산·글루타민산으로 염색 후 두피 pH 정돈','Royal jelly moisture (amino acids) plus citric and glutamic acid rebalance scalp pH after color.','蜂王浆保湿（氨基酸）配合柠檬酸·谷氨酸，调理染后头皮pH。','ローヤルゼリーモイスチャー（アミノ酸）とクエン酸・グルタミン酸でカラー後の頭皮pHを整えます。'),
-         home:'모이스트캄 모이스처 마스크 · 모이스트캄 모이스처 로션'},
+         home:F('모이스트캄 모이스처 마스크 · 모이스트캄 모이스처 로션','Moistcalm Moisture Mask · Moistcalm Moisture Lotion','Moistcalm 保湿发膜 · Moistcalm 保湿精华液','モイストカーム モイスチャーマスク・モイストカーム モイスチャーローション')},
         {id:'agingspa', name:'에이징스파', en:'AGINGSPA', steps:3, for:'노화 두피 · 탄력 저하', why:'두피 탄력과 혈행을 케어해 모근 환경을 정돈합니다.',
          frag:F('아이리스','Iris','鸢尾','アイリス'),
          care:F('글루코사민·모이스트 베일·히알루론산으로 두피 각질층 보습','Glucosamine, Moist Veil and sodium hyaluronate keep the scalp’s stratum corneum hydrated.','以葡糖胺·Moist Veil·透明质酸钠保持头皮角质层水分。','グルコサミン・モイストベール・ヒアルロン酸Naで頭皮の角質層を保湿します。'),
-         home:'에이징 스파 릴랙싱 마스크 · 에이징 스파 리프팅 로션'},
+         home:F('에이징 스파 릴랙싱 마스크 · 에이징 스파 리프팅 로션','Aging Spa Relaxing Mask · Aging Spa Lifting Lotion','Aging Spa 放松发膜 · Aging Spa 提拉精华液','エイジングスパ リラクシングマスク・エイジングスパ リフティングローション')},
         {id:'growsive', name:'그로우시브', en:'GROWSIVE', steps:3, for:'힘없는 모발 · 두피', why:'모근을 깨우는 스칼프 케어로 볼륨과 힘을 돕습니다.',
          frag:F('서양란','Orchid','兰花','蘭'),
          care:F('4-BB 추출물(로즈마리 등 4종 허브)로 스캘프 플로라 밸런스','4-BB extract — four herbs including rosemary — supports scalp-flora balance.','4-BB提取物（迷迭香等4种草本）帮助头皮菌群平衡。','4-BBエキス（ローズマリーなど4種のハーブ）でスカルプフローラのバランスを整えます。'),
-         home:'그로우시브 스캘프 마스크 · 그로우시브 그로우 에센스'},
+         home:F('그로우시브 스캘프 마스크 · 그로우시브 그로우 에센스','Growsive Scalp Mask · Growsive Grow Essence','Growsive 头皮发膜 · Growsive Grow 精华','グロウシブ スカルプマスク・グロウシブ グロウエッセンス')},
         {id:'oathenam', name:'오세남', en:'OATHENAM', steps:3, for:'지성 · 냄새 고민 두피', why:'피지와 냄새의 원인이 되는 노폐물을 정돈합니다.',
          frag:F('자스민 그랜디플로럼','Jasmine grandiflorum','大花茉莉','ジャスミン・グランディフローラム'),
          care:F('안젤리카 에센스(안젤리카 아쿠티로바 뿌리 추출물)로 활성산소·카르보닐화 케어','Angelica essence — Angelica acutiloba root extract — cares for oxidative and carbonylated scalp.','当归精华（当归根提取物）护理活性氧与羰基化头皮。','アンジェリカエキス（アンジェリカ・アクチロバ根エキス）が活性酸素・カルボニル化をケアします。'),
-         home:'오세남 포밍 마스크 · 오세남 루센트 아우라'},
+         home:F('오세남 포밍 마스크 · 오세남 루센트 아우라','Oathenam Foaming Mask · Oathenam Lucent Aura','Oathenam 泡沫发膜 · Oathenam Lucent Aura','オセナム フォーミングマスク・オセナム ルーセントオーラ')},
         {id:'fortice', name:'포르티스', en:'FORTICE', steps:3, for:'복합 에이징이 나타나는 두피 · 모발', why:'노화균(엔테로코쿠스) 억제와 세포 노화 케어로 윤기·탄력·볼륨 있는 모발을 돕습니다.',
          frag:F('작약','Peony (herbaceous)','芍药','芍薬'),
          care:F('BT-클리어 Elements(노화균 증식 억제) + CT-케이 Elements(세포 노화 억제)','BT-Clear Elements suppress ageing bacteria; CT-K Elements care for cell ageing.','BT-Clear Elements抑制老化菌增殖，CT-K Elements护理细胞老化。','BT-クリアElementsが老化菌の増殖を抑え、CT-K Elementsが細胞老化をケアします。'),
-         home:'포르티스 스캘프 마스크 · 포르티스 루미너스 샷'},
+         home:F('포르티스 스캘프 마스크 · 포르티스 루미너스 샷','Fortice Scalp Mask · Fortice Luminous Shot','Fortice 头皮发膜 · Fortice Luminous 精华','フォルティス スカルプマスク・フォルティス ルミナスショット')},
         {id:'spaoil', name:'스파 오일', en:'SPA OIL', steps:3, for:'두피 마사지 · 릴랙스 케어를 원하는 고객', why:'iDT 컴플렉스·호호바 오일·슈가 스쿠알란으로 각질층 보습을 돕고, 아로마콜로지의 향으로 릴랙스합니다.',
          frag:F('포지티브 필 외 3종','Positive Feel & 3 others','Positive Feel等4款','ポジティブフィール他3種'),
          care:F('iDT 컴플렉스 + 호호바 오일 + 슈가 스쿠알란 · 두피 마사지로 릴랙스','iDT complex, jojoba oil and sugar squalane with a relaxing scalp massage.','iDT复合物、霍霍巴油与糖角鲨烷，配合头皮按摩放松。','iDTコンプレックス・ホホバオイル・シュガースクワランと頭皮マッサージでリラックス。'),
-         home:'스파 오일 4종 (Positive · Fine · Calm · Balance Feel, 12mL)',
+         home:F('스파 오일 4종 (Positive · Fine · Calm · Balance Feel, 12mL)','Spa Oil 4 types (Positive · Fine · Calm · Balance Feel, 12mL)','SPA油4款（Positive · Fine · Calm · Balance Feel，12mL）','スパオイル4種（Positive・Fine・Calm・Balance Feel、12mL）'),
          st:[
           {ko:'두피 진단 · 스파 오일 선택', en:'Scalp check & choose the oil', zh:'头皮诊断 · 选择香型', ja:'頭皮診断・オイルの選択', p:'sp1'},
           {ko:'두피 마사지', en:'Scalp massage', zh:'头皮按摩', ja:'頭皮マッサージ', p:'sp2'},
@@ -4735,7 +4736,7 @@ window.DATA = (function(){
           '<dt>' + kLabel(PICKT.why) + '</dt><dd>' + kText(T(line, 'why'), line.why) + '</dd>' +
           (line.frag ? '<dt>' + kLabel(PICKT.frag) + '</dt><dd>' + kLabel(line.frag) + '</dd>' : '') +
           (line.care ? '<dt>' + kLabel(PICKT.care) + '</dt><dd>' + kLabel(line.care) + '</dd>' : '') +
-          (line.home ? '<dt>' + kLabel(PICKT.home) + '</dt><dd>' + esc(line.home) + '</dd>' : '') + '</dl>' +
+          (line.home ? '<dt>' + kLabel(PICKT.home) + '</dt><dd>' + kLabel(line.home) + '</dd>' : '') + '</dl>' +
         '<ol class="cl-steps">' + st.map((x, i) => {
           const no = String(i + 1).padStart(2, '0');
           const on = !!done['clinic:' + line.id + ':' + no];
