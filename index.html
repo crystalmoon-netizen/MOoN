@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MOoN · 헤어 컨설테이션 v12 · 2026-12-05 -->
+<!-- MOoN · 헤어 컨설테이션 v13 · 2026-12-05 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -795,6 +795,36 @@ body.lang-en .crs-b.en{font-size:13.5px;color:var(--ink-2);}
 .dgx-stage.fs .dgx-scroll{max-height:none;flex:1 1 auto;}
 .dgx-stage.fs .zclose{display:inline-flex;margin-left:auto;}
 body.dgx-fs-open{overflow:hidden;}
+/* ==== 2026-12-05 · v=13 — 전체화면 안 펜 · 지우개 툴바 ==== */
+.dgx-ftools{display:none;}
+.dgx-stage.fs .dgx-ftools{
+  display:flex;flex-wrap:wrap;align-items:center;gap:7px 8px;
+  flex:0 0 auto;margin-top:8px;padding:8px 10px;
+  border:1px solid var(--line);border-radius:14px;background:var(--surface);
+  box-shadow:0 1px 2px rgba(30,29,27,.04);
+}
+.dgx-stage.fs .dgx-ftools .hm-group{padding-right:0;border-right:0;}
+.dgx-stage.fs .dgx-ftools .pen{width:31px;height:31px;}
+.dgx-stage.fs .dgx-ftools .pen span{width:18px;height:18px;}
+.dgx-stage.fs .dgx-ftools .wbtn,.dgx-stage.fs .dgx-ftools .tbtn{height:31px;padding:0 10px;font-size:12px;gap:5px;}
+.dgx-stage.fs .dgx-ftools .hm-toolsel{overflow:visible;}
+.dgx-stage.fs .zfull{display:none;}
+.dgx-canvas.erasing{cursor:cell;}
+@media (max-width:620px){
+  .dgx-stage.fs{inset:0;border:0;border-radius:0;
+    padding:calc(6px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom));}
+  .dgx-stage.fs .dgx-ftools{gap:6px 9px;padding:6px 8px;}
+  .dgx-stage.fs .dgx-ftools .hm-group{padding-right:0;}
+  .dgx-stage.fs .dgx-ftools .pen{width:28px;height:28px;}
+  .dgx-stage.fs .dgx-ftools .pen span{width:16px;height:16px;}
+  .dgx-stage.fs .dgx-ftools .wbtn,.dgx-stage.fs .dgx-ftools .tbtn{height:29px;padding:0 8px;font-size:11.5px;gap:4px;}
+  .dgx-stage.fs .dgx-ftools .wbtn i{width:12px;}
+}
+/* 도해도 도구가 여섯 개(자유·직선·곡선·화살·지우개·이동)가 되어도 모바일 기본 툴바에서 한 줄에 다 보이게 */
+@media (max-width:620px){
+  .hm-toolsel{gap:4px;}
+  .hm-toolsel .wbtn{padding:0 6px;font-size:11.5px;}
+}
 .dgx-canvas.panning{cursor:grabbing;}
 .dgx-curve{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin-top:2px;padding:8px 12px;border:1px dashed #C9B99B;border-radius:10px;background:#FBF7F1;font-size:12.5px;color:#7A6642;width:100%;}
 .dgx-curve.on{display:flex;}
@@ -2530,13 +2560,24 @@ window.CUT_IMG = {
       cells: [ { v:p.v, x:SHEET.x, y:SHEET.y, w:SHEET.w, h:SHEET.h } ] };
   }
 
-  /* 도해도 두상 배치 — 한 페이지 도해도는 두상을 10% 줄이고 옆면을 좌/우로 옮긴다 */
+  /* 도해도 두상 배치 (2026-12-05 · v=13)
+     한 페이지 도해도는 두상을 조금 더 줄이고(88% → 80%), 위 여백을 넓혀 긴 기장을 그릴 아래쪽 공간을 크게 둔다.
+     옆모습은 보는 방향 끝으로 바짝 붙여(왼쪽 옆면은 왼쪽 끝, 오른쪽 옆면은 오른쪽 끝) 뒷머리 · 기장 · 각도를 그릴 공간을 넓힌다. */
+  const HEAD_BOX = {   /* HEAD_ART 안에서 두상이 실제로 차지하는 가로 범위 (400 × 440 기준) */
+    front: [99, 301], side: [65, 335], back: [88, 312], top: [85, 313], right: [65, 335]
+  };
+  const DIAG_GEOM = { scale: 0.80, edge: 64, top: 235, artTop: 44 };
   function cellGeom(c, single){
-    const shrink = single ? 0.88 : 1;
-    const w = c.w * shrink, h = c.h * shrink;
-    const dir = (c.v === 'side' || c.v === 'left') ? -1 : (c.v === 'right' ? 1 : 0);
-    const nudge = single ? c.w * 0.13 * dir : 0;
-    return { x:c.x + (c.w - w) / 2 + nudge, y:c.y + (c.h - h) / 2 - (single ? c.h * 0.015 : 0), w:w, h:h };
+    if (!single) return { x:c.x, y:c.y, w:c.w, h:c.h };
+    const w = c.w * DIAG_GEOM.scale, h = c.h * DIAG_GEOM.scale;
+    const k = w / HVB_W;                                    /* 두상 좌표 → 캔버스 좌표 배율 */
+    const box = HEAD_BOX[c.v] || HEAD_BOX.side;
+    let x;
+    if (c.v === 'side' || c.v === 'left') x = DIAG_GEOM.edge - box[0] * k;      /* 왼쪽을 보므로 왼쪽 끝으로 */
+    else if (c.v === 'right') x = (SHEET.vbW - DIAG_GEOM.edge) - box[1] * k;    /* 오른쪽을 보므로 오른쪽 끝으로 */
+    else x = (SHEET.vbW - w) / 2;                                               /* 정면 · 뒷면 · 탑은 가운데 */
+    const y = DIAG_GEOM.top - DIAG_GEOM.artTop * k;
+    return { x:x, y:y, w:w, h:h };
   }
 
   function guideSVG(kind, L){
@@ -2544,10 +2585,10 @@ window.CUT_IMG = {
     if (kind === 'length') return '';   /* 턱선 · 어깨선 · 쇄골선 표시는 쓰지 않습니다 (2026-12-04) */
     if (kind === 'section'){
       const c = cellGeom(L.cells[0], L.single);
-      const v = f => '<line x1="' + Math.round(c.x + c.w * f) + '" y1="' + Math.round(c.y - 34) + '" x2="' +
-        Math.round(c.x + c.w * f) + '" y2="' + Math.round(c.y + c.h * 0.96) + '" ' + g + '/>';
-      const hz = f => '<line x1="' + Math.round(c.x - 40) + '" y1="' + Math.round(c.y + c.h * f) + '" x2="' +
-        Math.round(c.x + c.w + 40) + '" y2="' + Math.round(c.y + c.h * f) + '" ' + g + '/>';
+      const v = f => '<line x1="' + Math.round(c.x + c.w * f) + '" y1="' + Math.round(Math.max(0, c.y - 34)) + '" x2="' +
+        Math.round(c.x + c.w * f) + '" y2="' + Math.round(Math.min(L.vbH, c.y + c.h * 1.02)) + '" ' + g + '/>';
+      const hz = f => '<line x1="0" y1="' + Math.round(c.y + c.h * f) + '" x2="' + L.vbW + '" y2="' +
+        Math.round(c.y + c.h * f) + '" ' + g + '/>';
       return v(0.5) + v(0.2) + v(0.8) + hz(0.32) + hz(0.7);
     }
     return '';
@@ -2558,7 +2599,7 @@ window.CUT_IMG = {
     const s = drawW / HVB_W;
     const flip = (c.v === 'right') && !HEAD_ART.right;
     const art = blankHead(flip ? 'side' : c.v, sex);
-    const label = '<text x="' + Math.round(G.x + G.w / 2) + '" y="' + Math.round(c.y + c.h + 30) +
+    const label = '<text x="' + Math.round(G.x + G.w / 2) + '" y="' + (single ? SHEET.vbH - 16 : Math.round(c.y + c.h + 30)) +
       '" text-anchor="middle" font-size="14" letter-spacing=".16em" fill="#8B857D" font-family="inherit">' +
       (DIAG_LABEL[c.v] || '') + '</text>';
     const tf = flip
@@ -5055,10 +5096,11 @@ window.DATA = (function(){
   ];
   const DRAW_WIDTHS = [2.6, 5.6];
   const DRAW_TOOLS = [
-    { k:'free', label:'자유' },
-    { k:'line', label:'직선' },
+    { k:'free',  label:'자유' },
+    { k:'line',  label:'직선' },
     { k:'curve', label:'곡선' },
-    { k:'arrow', label:'화살표' }
+    { k:'arrow', label:'화살표', short:'화살' },
+    { k:'erase', label:'지우개' }
   ];
   const DRAW_BOX = {
     volZone: { w:650, h:368 }, grayZone: { w:650, h:368 },
@@ -5144,7 +5186,7 @@ window.DATA = (function(){
       '<div class="hm-group hm-toolsel" role="group" aria-label="그리기 도구">' +
         DRAW_TOOLS.map(t => '<button type="button" class="wbtn tool' + (d.tool === t.k ? ' on' : '') + '"' +
           ' data-draw-tool="' + key + '" data-v="' + t.k + '" aria-pressed="' + (d.tool === t.k) + '">' +
-          '<span>' + t.label + '</span></button>').join('') +
+          '<span>' + (t.short || t.label) + '</span></button>').join('') +
         '<button type="button" class="wbtn tool' + (panOn ? ' on' : '') + '" data-draw-tool="' + key +
           '" data-v="pan" aria-pressed="' + panOn + '"><span>이동</span></button>' +
       '</div>' : '') +
@@ -5155,11 +5197,48 @@ window.DATA = (function(){
       '</div>' +
       '<div class="hm-group hm-acts">' +
         '<button type="button" class="tbtn" data-draw-act="undo" data-k="' + key + '">↩︎ 되돌리기</button>' +
-        '<button type="button" class="tbtn" data-draw-act="clear" data-k="' + key + '">지우기</button>' +
+        '<button type="button" class="tbtn" data-draw-act="clear" data-k="' + key + '">전체 지우기</button>' +
       '</div>' +
       '<div class="dgx-curve' + (pendingCurve(key) ? ' on' : '') + '" data-curve-hint="' + key + '">' +
         '<span>가운데 조절점을 끌면 곡선으로 휘어집니다</span>' +
         '<button type="button" class="tbtn" data-curve-done="' + key + '">곡선 확정</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* 전체화면 안 펜 · 지우개 툴바 (2026-12-05 · v=13)
+     전체화면에서는 위쪽 기본 툴바가 화면 밖으로 나가므로, 캔버스 아래에 같은 도구를 한 번 더 둔다.
+     버튼은 data-draw-* 를 같이 쓰기 때문에 두 툴바가 항상 같은 상태로 함께 바뀐다. */
+  function diagPenBar(b, key){
+    const d = drawState(key);
+    const pens = pensOf(b);
+    PEN_SET[key] = pens;
+    return '<div class="dgx-ftools" data-draw-ui="' + key + '" role="toolbar" aria-label="펜과 지우개">' +
+      '<div class="hm-group hm-pens" role="group" aria-label="펜 색상">' +
+        pens.map((p, i) => '<button type="button" class="pen' + (d.pen === i ? ' on' : '') + '"' +
+          ' data-draw-pen="' + key + '" data-v="' + i + '" style="--pc:' + p.c + '"' +
+          ' aria-label="' + p.k + ' 펜" aria-pressed="' + (d.pen === i) + '"><span></span></button>').join('') +
+      '</div>' +
+      '<div class="hm-group hm-styles" role="group" aria-label="선 종류">' +
+        DRAW_STYLES.map(s => '<button type="button" class="wbtn style' + (d.style === s.k ? ' on' : '') + '"' +
+          ' data-draw-style="' + key + '" data-v="' + s.k + '" aria-pressed="' + (d.style === s.k) + '">' +
+          '<i class="ln ' + s.k + '"></i><span>' + s.label + '</span></button>').join('') +
+      '</div>' +
+      '<div class="hm-group hm-toolsel" role="group" aria-label="그리기 도구와 지우개">' +
+        DRAW_TOOLS.map(t => '<button type="button" class="wbtn tool' + (d.tool === t.k ? ' on' : '') + '"' +
+          ' data-draw-tool="' + key + '" data-v="' + t.k + '" aria-pressed="' + (d.tool === t.k) + '">' +
+          '<span>' + (t.short || t.label) + '</span></button>').join('') +
+        '<button type="button" class="wbtn tool' + (d.tool === 'pan' ? ' on' : '') + '" data-draw-tool="' + key +
+          '" data-v="pan" aria-pressed="' + (d.tool === 'pan') + '"><span>이동</span></button>' +
+      '</div>' +
+      '<div class="hm-group hm-widths" role="group" aria-label="펜 굵기">' +
+        DRAW_WIDTHS.map((w, i) => '<button type="button" class="wbtn' + (d.w === i ? ' on' : '') + '"' +
+          ' data-draw-w="' + key + '" data-v="' + i + '" aria-pressed="' + (d.w === i) + '">' +
+          '<i style="height:' + (i ? 3.2 : 1.7) + 'px"></i><span>' + (i ? '굵은선' : '가는선') + '</span></button>').join('') +
+      '</div>' +
+      '<div class="hm-group hm-acts">' +
+        '<button type="button" class="tbtn" data-draw-act="undo" data-k="' + key + '">↩︎ 되돌리기</button>' +
+        '<button type="button" class="tbtn" data-draw-act="clear" data-k="' + key + '">전체 지우기</button>' +
       '</div>' +
     '</div>';
   }
@@ -5230,6 +5309,7 @@ window.DATA = (function(){
             '<canvas class="hm-canvas dgx-canvas" data-draw-canvas="' + drawKey + '" aria-label="' +
             esc(b.q) + pageName + ' 도해도"></canvas>' +
           '</div></div></div>' +
+        diagPenBar(b, drawKey) +
       '</div>' +
       '<div class="dgx-legend">' +
         '<span><i class="ln solid"></i>실선</span><span><i class="ln dashed"></i>점선</span>' +
@@ -5246,6 +5326,27 @@ window.DATA = (function(){
     const h = drawHistory[key] || (drawHistory[key] = []);
     h.push(JSON.parse(JSON.stringify(d.strokes)));
     if (h.length > 30) h.shift();
+  }
+  function pushDrawHistoryState(key, strokes){
+    const h = drawHistory[key] || (drawHistory[key] = []);
+    h.push(JSON.parse(JSON.stringify(strokes)));
+    if (h.length > 30) h.shift();
+  }
+  /* 지우개 — 문지른 자리 근처를 지나가는 선을 통째로 지운다 (2026-12-05 · v=13) */
+  function segDist(p, a, b){
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const L2 = dx * dx + dy * dy;
+    if (!L2) return Math.hypot(p[0] - a[0], p[1] - a[1]);
+    let t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy));
+  }
+  function strokeHits(st, p, R){
+    const pts = (st.p || []).map(q => [+q[0], +q[1]]);
+    if (!pts.length) return false;
+    if (pts.length === 1) return Math.hypot(pts[0][0] - p[0], pts[0][1] - p[1]) <= R;
+    for (let i = 1; i < pts.length; i++) if (segDist(p, pts[i - 1], pts[i]) <= R) return true;
+    return false;
   }
   function clearDrawHistory(){ Object.keys(drawHistory).forEach(k => delete drawHistory[k]); }
 
@@ -5361,7 +5462,7 @@ window.DATA = (function(){
     $$('[data-curve-hint="' + key + '"]').forEach(el => el.classList.toggle('on', !!pendingCurve(key)));
   }
   function bindCanvas(cv, key){
-    let drawing = false, cur = null, phase = null, panFrom = null;
+    let drawing = false, cur = null, phase = null, panFrom = null, eraseFrom = null;
     const vb = drawBox(key);
     const scroller = () => cv.closest('.dgx-scroll');
     const toVB = e => {
@@ -5369,6 +5470,16 @@ window.DATA = (function(){
       const x = (e.clientX - r.left) / r.width * vb.w;
       const y = (e.clientY - r.top) / r.height * vb.h;
       return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+    };
+    const eraseTouch = p => {
+      const d = drawState(key);
+      if (!eraseFrom) eraseFrom = JSON.parse(JSON.stringify(d.strokes));
+      const R = Math.max(12, vb.w * 0.024);
+      let hit = false;
+      for (let i = d.strokes.length - 1; i >= 0; i--){
+        if (strokeHits(d.strokes[i], p, R)){ d.strokes.splice(i, 1); hit = true; }
+      }
+      return hit;
     };
     cv.addEventListener('pointerdown', e => {
       if (e.button !== undefined && e.button > 0) return;
@@ -5387,6 +5498,14 @@ window.DATA = (function(){
       }
       try { cv.setPointerCapture(e.pointerId); } catch(err){}
       const start = toVB(e);
+      /* 지우개 — 문지르면 그 자리 선이 지워진다 */
+      if (d.tool === 'erase'){
+        eraseFrom = null;
+        drawing = true; phase = 'erase';
+        cv.classList.add('erasing');
+        if (eraseTouch(start)) paintCanvas(cv, d.strokes, key);
+        return;
+      }
       /* 곡선 ② — 이미 그은 직선의 가운데를 끌어 라운드 만들기 */
       const pend = pendingCurve(key);
       if (pend && d.tool === 'curve'){
@@ -5416,6 +5535,13 @@ window.DATA = (function(){
         return;
       }
       if (!cur) return;
+      if (phase === 'erase'){
+        const evsE = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
+        let hit = false;
+        evsE.forEach(ev => { if (eraseTouch(toVB(ev))) hit = true; });
+        if (hit) paintCanvas(cv, drawState(key).strokes, key);
+        return;
+      }
       const evs = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
       evs.forEach(ev => {
         const p = toVB(ev);
@@ -5443,6 +5569,13 @@ window.DATA = (function(){
       cv.classList.remove('drawing'); cv.classList.remove('panning');
       const d = drawState(key);
       if (phase === 'pan'){ phase = null; panFrom = null; return; }
+      if (phase === 'erase'){
+        cv.classList.remove('erasing');
+        if (eraseFrom && eraseFrom.length !== d.strokes.length) pushDrawHistoryState(key, eraseFrom);
+        eraseFrom = null; phase = null; cur = null;
+        paintCanvas(cv, d.strokes, key); syncDrawButtons(key); changed();
+        return;
+      }
       if (cur && phase === 'draw'){
         if (cur.t === 'curve'){
           const A = cur.p[0], B = cur.p[2];
@@ -5530,7 +5663,7 @@ window.DATA = (function(){
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     saveDraft();
-    setTimeout(() => repaintDraw(fullKey), 60);
+    setTimeout(() => { repaintDraw(fullKey); fitFsCanvas(fullKey); }, 230);
   }
   function toggleDiagFs(fullKey){
     const stage = $('[data-stage="' + fullKey + '"]');
@@ -5538,8 +5671,23 @@ window.DATA = (function(){
     const on = !stage.classList.contains('fs');
     stage.classList.toggle('fs', on);
     document.body.classList.toggle('dgx-fs-open', on);
-    setTimeout(() => repaintDraw(fullKey), 90);
+    setTimeout(() => { fitFsCanvas(fullKey); repaintDraw(fullKey); }, 110);
   }
+  /* 전체화면에서 캔버스를 남는 세로 공간 가운데에 둔다 (스크롤 범위는 그대로) */
+  function fitFsCanvas(fullKey){
+    const stage = $('[data-stage="' + fullKey + '"]');
+    if (!stage) return;
+    const sc = stage.querySelector('.dgx-scroll'), zoom = stage.querySelector('.dgx-zoom');
+    if (!sc || !zoom) return;
+    if (!stage.classList.contains('fs')){ zoom.style.marginTop = ''; return; }
+    const fig = zoom.querySelector('.dgx-fig');
+    const h = fig ? fig.offsetHeight : zoom.offsetHeight;
+    zoom.style.marginTop = Math.max(0, Math.round((sc.clientHeight - h) / 2)) + 'px';
+  }
+  window.addEventListener('resize', () => {
+    const st = document.querySelector('.dgx-stage.fs');
+    if (st && st.dataset.stage) fitFsCanvas(st.dataset.stage);
+  });
 
   /* ---------- 워크플로우 자동 채움 ---------- */
   function flowAuto(kind){
