@@ -2939,79 +2939,72 @@ window.SCALP = (function(){
   const TDJ = 'ドライで軽く乾かした後、頭皮状態に合ったトニックを塗布し、浸透を助けながら鎮静ケアで仕上げます。';
 
   const COURSES = [
-    {id:'full', name:'Scalp Care Full Course', nameZh:'头皮护理全套课程', nameJa:'スカルプケア フルコース', ko:'풀 코스 · 12단계',
-     subZh:'全套护理 · 12步', subJa:'フルコース・12ステップ',
-     tag:'클렌징 · 보습 · 릴랙싱을 함께 경험하는 토털 두피관리 프로그램',
-     tagEn:'A complete scalp-care program combining cleansing, hydration, and relaxation.',
-     tagZh:'集清洁、保湿与放松于一体的全套头皮护理项目。',
-     tagJa:'クレンジング・保湿・リラックスを一度に体験するトータル頭皮ケアプログラム。',
+    {id:'full', name:'브라이트닝 헤드스파', nameEn:'Brightening Head Spa', nameZh:'明亮头部SPA', nameJa:'ブライトニング ヘッドスパ', ko:'Brightening Head Spa · 11단계',
+     subZh:'11步', subJa:'11ステップ',
+     tag:'두피 진단부터 스타일링까지 12단계로 두피를 정돈하는 헤드스파 프로그램',
+     tagEn:'A 12-step head spa that resets the scalp, from diagnosis to styling.',
+     tagZh:'从头皮诊断到造型，以12步整理头皮的头部SPA项目。',
+     tagJa:'頭皮診断からスタイリングまで、12ステップで頭皮を整えるヘッドスパプログラム。',
      steps:[
       {ko:'두피 진단', en:'Scalp Assessment', zh:'头皮诊断', ja:'頭皮診断',
-       body:'두피 진단기로 유분, 각질, 민감도 등 현재 상태를 확인합니다.',
-       bodyEn:'We assess oiliness, flakes, and sensitivity using a scalp analysis device.',
-       bodyZh:'使用头皮诊断仪确认油脂、角质、敏感度等当前状态。',
-       bodyJa:'頭皮診断器で皮脂・角質・敏感さなど現在の状態を確認します。'},
-      {ko:'두피 브러싱', en:'Scalp Brushing', zh:'头皮梳理', ja:'頭皮ブラッシング',
-       body:'부드러운 빗질로 모발을 정돈하고 두피 관리를 준비합니다.',
-       bodyEn:'Gentle brushing detangles the hair and prepares the scalp for care.',
-       bodyZh:'用柔软的梳子梳理头发，为头皮护理做准备。',
-       bodyJa:'やさしいブラッシングで髪を整え、頭皮ケアの準備をします。'},
-      {ko:'아로마 오일 케어', en:'Aroma Oil Care', zh:'香薰精油护理', ja:'アロマオイルケア',
-       body:'아로마 오일의 향과 함께 릴랙싱 케어를 시작합니다.',
-       bodyEn:'We begin with relaxing aromatic oil care.',
-       bodyZh:'伴随香薰精油的香气，开始放松护理。',
-       bodyJa:'アロマオイルの香りとともにリラックスケアを始めます。'},
-      {ko:'온열 석션 릴랙싱 마사지', en:'Warm Suction Relaxation Massage', zh:'温热吸引放松按摩', ja:'温熱サクションリラックスマッサージ',
-       body:'석션 기기로 어깨와 승모근 주변을 부드럽게 관리합니다.',
-       bodyEn:'Gentle suction care is applied around the shoulders and upper trapezius.',
-       bodyZh:'使用吸引仪器轻柔护理肩部与斜方肌周围。',
-       bodyJa:'サクション機器で肩と僧帽筋まわりをやさしくケアします。',
-       notice:SI, noticeEn:SI_EN, noticeZh:SI_ZH, noticeJa:SI_JA},
-      {ko:'스팀 케어', en:'Steam Care', zh:'蒸汽护理', ja:'スチームケア',
-       body:'따뜻한 스팀으로 두피와 각질을 부드럽게 관리합니다.',
-       bodyEn:'Warm steam gently softens the scalp and buildup.',
-       bodyZh:'用温暖的蒸汽轻柔软化头皮与角质。',
-       bodyJa:'温かいスチームで頭皮と角質をやさしくほぐします。',
-       notice:ST, noticeEn:ST_EN, noticeZh:ST_ZH, noticeJa:ST_JA},
+       body:'두피 진단기를 이용하여 정확한 두피 상태를 파악합니다.',
+       bodyEn:'We check the exact condition of your scalp with a scalp analysis device.',
+       bodyZh:'使用头皮诊断仪准确掌握头皮状态。',
+       bodyJa:'頭皮診断器で正確な頭皮状態を把握します。'},
+      {ko:'브러싱 & 아로마 테라피', en:'Brushing & Aroma Therapy', zh:'梳理 & 香薰疗法', ja:'ブラッシング＆アロマセラピー',
+       body:'두피와 모발을 부드럽게 빗질하여 혈류 흐름을 유도하고, 호흡을 통해 아로마 테라피로 몸과 마음의 긴장을 풀어드립니다.',
+       bodyEn:'Gentle brushing of the scalp and hair encourages blood flow, and breathing in the aroma releases tension in body and mind.',
+       bodyZh:'轻柔梳理头皮与头发以引导血液循环，并通过呼吸进行香薰疗法，放松身心紧张。',
+       bodyJa:'頭皮と髪をやさしくブラッシングして血流を促し、呼吸を通じたアロマセラピーで心身の緊張をほぐします。'},
+      {ko:'디톡스 탄산스파', en:'Detox Carbonated Spa', zh:'排毒碳酸SPA', ja:'デトックス炭酸スパ',
+       body:'두피에 쌓인 독소, 불순물, 각질 등을 효과적으로 제거하는 디톡스 탄산스파를 진행합니다.',
+       bodyEn:'A detox carbonated spa effectively clears toxins, impurities and dead-skin build-up from the scalp.',
+       bodyZh:'进行排毒碳酸SPA，有效清除头皮堆积的毒素、杂质与角质。',
+       bodyJa:'頭皮に溜まった毒素・不純物・角質などを効果的に除去するデトックス炭酸スパを行います。'},
       {ko:'두피 스케일링', en:'Scalp Scaling', zh:'头皮去角质', ja:'頭皮スケーリング',
-       body:'스케일링 제품을 도포하여 묵은 각질과 피지를 섬세하게 정돈하고 제거합니다.',
-       bodyEn:'A scalp scaling product is applied to gently loosen and remove accumulated flakes and excess sebum.',
-       bodyZh:'涂抹去角质产品，细致地整理并清除堆积的角质与皮脂。',
-       bodyJa:'スケーリング剤を塗布し、溜まった角質と皮脂を丁寧に整えて除去します。'},
-      {ko:'샴푸 · 기기케어 · 테크닉 케어', en:'Shampoo · Device Care · Cleansing Technique', zh:'洗发 · 仪器护理 · 手法护理', ja:'シャンプー・機器ケア・テクニックケア',
-       body:'샴푸로 두피를 깨끗하게 세정하고 기기 케어와 클렌징 테크닉을 진행합니다.',
-       bodyEn:'We cleanse the scalp with shampoo, followed by device-assisted care and a specialized cleansing technique.',
-       bodyZh:'用洗发产品清洁头皮，随后进行仪器护理与专业清洁手法。',
-       bodyJa:'シャンプーで頭皮をきれいに洗い、機器ケアとクレンジングテクニックを行います。',
-       notice:DV, noticeEn:DV_EN, noticeZh:DV_ZH, noticeJa:DV_JA},
-      {ko:'두피팩 · 마사지', en:'Scalp Mask · Massage', zh:'头皮面膜 · 按摩', ja:'頭皮パック・マッサージ',
-       body:'두피 전용 팩을 도포하고 부드러운 마사지로 보습과 컨디셔닝을 돕습니다.',
-       bodyEn:'We apply a scalp mask and use gentle massage for hydration and conditioning.',
-       bodyZh:'涂抹头皮专用面膜，配合轻柔按摩帮助保湿与调理。',
-       bodyJa:'頭皮専用パックを塗布し、やさしいマッサージで保湿とコンディショニングを促します。'},
-      {ko:'핫타월 · 헹굼', en:'Hot Towel · Rinse', zh:'热毛巾 · 冲洗', ja:'ホットタオル・すすぎ',
-       body:'따뜻한 타월로 편안함을 더하고 남은 제품을 깨끗하게 헹굽니다.',
-       bodyEn:'A warm towel adds comfort before we thoroughly rinse away remaining products.',
-       bodyZh:'用温热毛巾增加舒适感，并彻底冲洗残留产品。',
-       bodyJa:'温かいタオルで心地よさを加え、残った製品をきれいにすすぐ。'},
-      {ko:'맞춤 앰플 케어', en:'Customized Ampoule Care', zh:'定制安瓶护理', ja:'カスタムアンプルケア',
-       body:'두피 상태에 맞는 앰플을 도포해 필요한 컨디셔닝을 제공합니다.',
-       bodyEn:'We apply an ampoule selected for your scalp condition.',
-       bodyZh:'涂抹适合头皮状态的安瓶，提供所需的调理。',
-       bodyJa:'頭皮状態に合ったアンプルを塗布し、必要なコンディショニングを行います。'},
-      {ko:'두피 토닉 · 드라이 마무리', en:'Scalp Tonic · Blow-Dry Finish', zh:'头皮精华 · 吹干收尾', ja:'頭皮トニック・ドライ仕上げ',
-       body:'드라이로 가볍게 말린 후 두피 상태에 맞는 토닉을 도포하여 흡수를 돕고 진정 케어로 마무리합니다.',
-       bodyEn:'We gently blow-dry the hair, then apply a scalp-appropriate tonic and gently work it in for a soothing finish.',
-       bodyZh:TDB, bodyJa:TDJ},
-      {ko:'홈케어 컨설팅', en:'Home-Care Consultation', zh:'居家护理建议', ja:'ホームケア提案',
-       body:'두피 상태에 맞는 제품과 일상 관리 방법을 안내합니다.',
-       bodyEn:'We recommend suitable products and an everyday scalp-care routine.',
-       bodyZh:'介绍适合头皮状态的产品与日常护理方法。',
-       bodyJa:'頭皮状態に合った製品と日常のケア方法をご案内します。'}],
-     rec:'클렌징, 보습, 릴랙싱을 함께 경험하고 싶은 고객',
-     recEn:'Those seeking cleansing, hydration, and relaxation.',
-     recZh:'希望同时体验清洁、保湿与放松的顾客',
-     recJa:'クレンジング・保湿・リラックスを一緒に体験したい方',
+       body:'에어브러시를 사용하여 두피 진정, 탈모 예방, 두피 트러블 개선에 도움을 주는 스케일링 앰플을 도포합니다.',
+       bodyEn:'Using an air brush, we apply a scaling ampoule that helps soothe the scalp, prevent hair loss and improve scalp trouble.',
+       bodyZh:'使用气刷涂抹有助于头皮舒缓、预防脱发与改善头皮问题的去角质安瓶。',
+       bodyJa:'エアブラシを使い、頭皮の鎮静・抜け毛予防・頭皮トラブル改善を助けるスケーリングアンプルを塗布します。'},
+      {ko:'두피 클렌저', en:'Scalp Cleanser', zh:'头皮清洁', ja:'頭皮クレンザー',
+       body:'두피의 혈행을 촉진하여 두피 유수분 밸런스를 정돈해 산뜻하고 건강한 두피 환경을 만들어줍니다.',
+       bodyEn:'It boosts scalp circulation and balances oil and moisture for a fresh, healthy scalp environment.',
+       bodyZh:'促进头皮血液循环，调整头皮油水平衡，打造清爽健康的头皮环境。',
+       bodyJa:'頭皮の血行を促し、皮脂と水分のバランスを整えて、さっぱりと健やかな頭皮環境をつくります。'},
+      {ko:'허브볼 데콜테 마사지', en:'Herbal Ball Décolleté Massage', zh:'草本球肩颈按摩', ja:'ハーブボールデコルテマッサージ',
+       body:'허브볼 림프 순환 마사지로 혈액순환 및 노폐물 제거를 도와줍니다.',
+       bodyEn:'A herbal-ball lymphatic massage supports blood circulation and the release of waste.',
+       bodyZh:'以草本球淋巴循环按摩帮助血液循环与排除老废物。',
+       bodyJa:'ハーブボールのリンパマッサージで血行と老廃物の排出を助けます。'},
+      {ko:'두피 클렌징 샴푸', en:'Scalp Cleansing Shampoo', zh:'头皮清洁洗发', ja:'頭皮クレンジングシャンプー',
+       body:'두피를 본격적으로 클렌징하고 피지 컨트롤, 냄새 제거, 쿨링 효과를 통해 보다 산뜻하고 청결한 두피 상태로 마무리합니다. 괄사 도구를 사용해 두피 마사지 효과도 함께 제공합니다.',
+       bodyEn:'We cleanse the scalp in earnest; oil control, odour removal and a cooling effect leave it fresher and cleaner. A gua sha tool adds a scalp massage effect.',
+       bodyZh:'正式清洁头皮，通过控油、去除异味与清凉效果，让头皮更加清爽洁净。并以刮痧工具带来头皮按摩效果。',
+       bodyJa:'頭皮を本格的にクレンジングし、皮脂コントロール・におい除去・クーリング効果で、よりさっぱり清潔な頭皮に仕上げます。刮痧ツールで頭皮マッサージ効果も加えます。'},
+      {ko:'두피팩 & 모발 트리트먼트', en:'Scalp Pack & Hair Treatment', zh:'头皮膜 & 发丝护理', ja:'頭皮パック＆ヘアトリートメント',
+       body:'두피에 집중 영양을 공급하면서 모발까지 함께 케어하는 단계입니다. 유효 성분이 두피 깊숙이 흡수되어 두피 장벽 강화와 탈모 예방에 도움을 주고, 모발에도 보습·손상 케어·윤기 강화 효과를 부여합니다.',
+       bodyEn:'This step feeds the scalp concentrated nutrients while caring for the hair at the same time. The actives absorb deep into the scalp to help strengthen the scalp barrier and prevent hair loss, while adding moisture, damage care and shine to the hair.',
+       bodyZh:'为头皮集中补充营养，同时护理发丝。有效成分深入头皮，帮助强化头皮屏障与预防脱发，并为头发带来保湿、受损护理与光泽提升效果。',
+       bodyJa:'頭皮に集中的に栄養を与えながら、髪まで一緒にケアするステップです。有効成分が頭皮の奥まで浸透し、頭皮バリアの強化と抜け毛予防を助け、髪にも保湿・ダメージケア・ツヤ強化効果を与えます。'},
+      {ko:'두피 지압 & 릴렉싱 스톤 마사지', en:'Scalp Acupressure & Relaxing Stone Massage', zh:'头皮指压 & 放松石按摩', ja:'頭皮指圧＆リラックスストーンマッサージ',
+       body:'지압 포인트를 따라 두피와 귀 주변을 마사지하고, 온열 스톤으로 뒷목과 어깨의 근육을 이완시켜 깊은 릴렉싱을 선사합니다.',
+       bodyEn:'We massage the scalp and around the ears along acupressure points, then use warm stones to release the muscles of the neck and shoulders for deep relaxation.',
+       bodyZh:'沿指压点按摩头皮与耳周，再用温热石放松后颈与肩部肌肉，带来深层放松。',
+       bodyJa:'ツボに沿って頭皮と耳まわりをマッサージし、温熱ストーンで首筋と肩の筋肉をゆるめて深いリラックスを届けます。'},
+      {ko:'고순도 성장 인자 앰플 케어', en:'High-Purity Growth Factor Ampoule Care', zh:'高纯度生长因子安瓶护理', ja:'高純度成長因子アンプルケア',
+       body:'5종 성장인자와 펩타이드 4종이 세포분열을 촉진시켜 모발 생장에 도움을 줍니다.',
+       bodyEn:'Five growth factors and four peptides promote cell division to support hair growth.',
+       bodyZh:'5种生长因子与4种肽促进细胞分裂，帮助毛发生长。',
+       bodyJa:'5種の成長因子と4種のペプチドが細胞分裂を促し、毛髪の成長を助けます。'},
+      {ko:'두피 미스트 케어', en:'Scalp Mist Care', zh:'头皮喷雾护理', ja:'頭皮ミストケア',
+       body:'두피 진정, 탈모 예방, 두피 트러블 개선에 도움을 주는 앰플을 두피 타입에 따라 도포합니다.',
+       bodyEn:'An ampoule that helps soothe the scalp, prevent hair loss and improve scalp trouble is applied according to the scalp type.',
+       bodyZh:'依头皮类型涂抹有助于头皮舒缓、预防脱发与改善头皮问题的安瓶。',
+       bodyJa:'頭皮の鎮静・抜け毛予防・頭皮トラブル改善を助けるアンプルを、頭皮タイプに合わせて塗布します。'}],
+     rec:'두피 노폐물 · 각질과 탈모 고민을 함께 관리하고 싶은 고객',
+     recEn:'Those who want to care for scalp build-up, flakes and hair-loss concerns together.',
+     recZh:'希望同时管理头皮老废物 · 角质与脱发困扰的顾客',
+     recJa:'頭皮の老廃物・角質と抜け毛の悩みを一緒にケアしたい方',
      note:'두피 상태와 민감도에 따라 제품 · 기기 사용 및 강도를 조절합니다. 불편함이 있으면 즉시 말씀해 주세요.',
      noteEn:'Products, device use, and intensity may be adjusted to your scalp condition. Please tell us immediately if you feel discomfort.',
      noteZh:'产品 · 仪器的使用及强度会根据头皮状态与敏感度调整。如有不适，请立即告知。',
@@ -3439,7 +3432,7 @@ window.DATA = (function(){
   B.scalpIrritation = {t:'q', id:'scalpIrritationC', q:'펌·염색 후 두피 자극이 있으신가요?', cols:2, opts:['펌·염색 후 자극 있음','없음']};
   B.scalpProduct = {t:'q', id:'scalpProduct', q:'두피 제품을 사용하고 계신가요?', cols:2, opts:['사용 중','사용 안 함']};
   B.scalpCare = {t:'q', id:'scalpCare', q:'오늘 두피는 어떤 케어를 원하시나요?', hint:'두피케어 라인 · 코스에서 고르고, 헤드스파는 따로 체크하세요', cols:3,
-    opts:['Scalp Hydrating','Scalp Purifying','Scalp Care Full','히스테모 기본 코스','헤드스파']};
+    opts:['Scalp Hydrating','Scalp Purifying','브라이트닝 헤드스파','히스테모 기본 코스','헤드스파']};
   B.scalpRules = {t:'q', id:'scalpRules', q:'집에서 지켜 주시면 좋은 수칙을 골라 주세요', hint:'홈케어에서 지켜 주세요', cols:2,
     opts:['두피·모발 완전 건조','두피 냉풍 건조','샴푸 후 5분 내 건조','지문 세정 (손톱 금지)','고온수 세정 금지']};
   B.scalpProducts = {t:'q', id:'scalpProducts', q:'추천 제품', opts:['지성·민감 두피 샴푸','각질 케어 샴푸','건성 두피 샴푸','두피 팩','두피 세럼·토닉','두피 쿨링 스프레이']};
@@ -3621,23 +3614,35 @@ window.DATA = (function(){
     cleanseHair:{ko:'약산성 샴푸로 모발을 세정합니다.',en:'Cleanse the hair with a mildly acidic shampoo.',zh:'用弱酸性洗发水清洁头发。',ja:'弱酸性シャンプーで髪を洗います。'},
     scaleHair:{ko:'모발에 남은 잔여물과 들뜬 큐티클을 정돈합니다.',en:'Clear residue and settle lifted cuticles for a smoother finish.',zh:'清除残留物，整理翘起的毛鳞片。',ja:'残留物を取り除き、浮いたキューティクルを整えます。'},
     finishHair:{ko:'모발을 건조하고 홈케어를 안내합니다.',en:'Dry the hair and explain home care.',zh:'吹干头发并说明居家护理。',ja:'髪を乾かし、ホームケアをご案内します。'},
-    /* 시세이도 살롱솔루션 — PDF 케어 빌지 단계 설명 (0번~5번) */
-    ss_peel:{ko:'0번 — 모발에 쌓여있는 금속 성분 및 노폐물 등을 제거해주는 필링 샴푸 단계입니다. 마른 상태의 두피에 샴푸를 도포해 쌓여있는 불순물을 불려줍니다.',
-      en:'Step 0: A peeling shampoo step that removes heavy metals and waste accumulated on the scalp. (Removes metal ions embedded in the scalp and hair cuticles.)',
-      zh:'第0步：去除头发上堆积的金属成分与老废物的剥离洗发步骤。（在干燥的头皮上涂抹洗发水，让堆积的杂质浮出。）',
-      ja:'ステップ0：髪に蓄積した金属成分や老廃物などを除去するピーリングシャンプーの段階です。（乾いた頭皮にシャンプーを塗布し、蓄積した不純物を浮かせます。）'},
-    ss_detox:{ko:'1번 — 모발의 칼슘 이온을 제거하고 재축적을 예방해 엉킨 모발을 풀어주는 단계입니다. 빗질이 수월해져 다음 제품을 흡수시키기 용이한 상태가 됩니다. 2번 — 모발에 단백질, 수분 CMC를 채워 손상모를 균일하고 매끈하게 재형성시키는 단계입니다. 고른 핸들링 작업으로 표면에 엔젤링이 형성됩니다.',
-      en:'Step 1: Removes calcium ions and softens the hair to prevent reaccumulation. (This process enhances shine and helps the next products absorb better.) Step 2: Reconstructs damaged hair by balancing protein and moisture (CMC), making the hair smoother and healthier. (Manual handling helps create a smooth, glassy texture on the surface.)',
-      zh:'第1步：去除头发中的钙离子并防止再次堆积，解开打结的头发，使梳理顺畅、更利于后续产品吸收。第2步：为头发补充蛋白质与水分（CMC），将受损发均匀顺滑地重塑，以均匀的梳理操作在表面形成光泽膜。',
-      ja:'ステップ1：髪のカルシウムイオンを除去し、再蓄積を防いで絡んだ髪をほどく段階です。ブラッシングがしやすくなり、次の製品がなじみやすい状態になります。ステップ2：髪にタンパク質と水分（CMC）を補い、ダメージ毛を均一でなめらかに再形成する段階です。均一なハンドリングで表面にツヤの膜が形成されます。'},
-    ss_repair:{ko:'3번 — 손상 원인에 맞는 리페어 성분을 주입해 모발을 단단하게 만들어주는 단계입니다. 4번 — 모발 표면에 소수성 보호막을 형성해 케어 효과가 유실되지 않도록 보호해주는 단계입니다.',
-      en:'Step 3: Strengthens hair by supplying tailored repair ingredients for the cause of damage. Step 4: Forms a moisture shield on the hair to maintain care effects longer.',
-      zh:'第3步：按受损原因注入修护成分，使头发变得强韧。第4步：在头发表面形成疏水保护膜，防止护理效果流失。',
-      ja:'ステップ3：ダメージの原因に合わせたリペア成分を注入し、髪を丈夫にする段階です。ステップ4：髪の表面に疎水性の保護膜を形成し、ケア効果が失われないよう保護する段階です。'},
-    ss_coat:{ko:'5번 — 모발에 트리플 레이어 코팅막을 형성해 탄력을 주고 케어 효과를 오랫동안 지속되도록 해주는 마지막 단계입니다.',
-      en:'Step 5: The final step — creates a triple-layer coating to give elasticity and ensure long-lasting care results.',
-      zh:'第5步：在头发上形成三层涂层膜，赋予弹性并让护理效果长久持续的最后一步。',
-      ja:'ステップ5：髪にトリプルレイヤーのコーティング膜を形成し、弾力を与えてケア効果を長く持続させる最後の段階です。'},
+    /* 시세이도 살롱솔루션 — 정식 매뉴얼(SUBLIMIC 14~15p) 7단계 */
+    ss_offclear:{ko:'모발 표면에 붙은 금속 성분과 산화된 지질, 스타일링 잔여물을 씻어내는 표면 필링 단계입니다. 다음 단계의 유효 성분이 모발 안으로 들어갈 수 있도록 표면을 정돈하고 충분히 헹굽니다.',
+      en:'A surface peeling step that lifts metal particles, oxidised lipids and styling residue from the hair surface, preparing the hair so the active ingredients that follow can penetrate. Rinse thoroughly.',
+      zh:'表面剥离步骤：清除发丝表面的金属成分、氧化脂质与造型残留，为后续有效成分渗透整备表面，并充分冲洗。',
+      ja:'毛髪表面の金属成分・酸化脂質・スタイリング残留物を洗い流す表面ピーリングのステップです。次の有効成分が浸透できるよう表面を整え、十分にすすぎます。'},
+    ss_outca:{ko:'이온 네비게이터가 모발 내부에 축적된 칼슘이온을 붙잡아 제거하고 재축적을 막는 단계입니다. 엉킨 모발이 풀리고 다음 단계의 성분이 침투할 길이 열립니다. 열처리 5분 후 덧바릅니다.',
+      en:'Ion Navigator captures and removes the calcium ions accumulated inside the hair and prevents them from building up again. Tangled hair loosens and the path opens for the next ingredients. Heat for 5 minutes, then re-apply.',
+      zh:'离子导航捕捉并去除发内累积的钙离子，防止再次堆积。打结的头发得以解开，为下一步成分打开渗透通道。热敷5分钟后再次涂抹。',
+      ja:'イオンナビゲーターが毛髪内部に蓄積したカルシウムイオンを捉えて除去し、再蓄積を防ぎます。絡みがほどけ、次の成分が浸透する道が開きます。熱処理5分後に塗り重ねます。'},
+    ss_texture:{ko:'업텍스가 단백질·수분·CMC를 채워 거칠었던 모발을 부드럽게 만들고, 이어 딥스무스가 손상으로 변형된 모발 단면을 바로잡아 탄력 있는 모발로 재형성합니다. 1:1 미스트로 흡수를 돕고 자연방치 10분 후 헹굽니다. GG Complex는 아이롱의 열에 반응해 단면을 즉각 정돈합니다.',
+      en:'UP-TEX fills the hair with protein, moisture and CMC to soften rough texture, then DEEP-SMOOTH realigns the cross-section deformed by damage and rebuilds resilient hair. Apply with a 1:1 mist, leave for 10 minutes, then rinse. GG Complex reacts to flat-iron heat and corrects the cross-section instantly.',
+      zh:'UP-TEX补充蛋白质、水分与CMC，使粗糙发丝变得柔软；DEEP-SMOOTH随后修正因受损而变形的发丝截面，重塑有弹性的头发。配合1:1喷雾帮助吸收，自然静置10分钟后冲洗。GG Complex遇夹板热量反应，即时修正截面。',
+      ja:'UP-TEXがタンパク質・水分・CMCを補い、ごわついた毛髪を柔らかくします。続くDEEP-SMOOTHがダメージで変形した断面を整え、弾力のある毛髪に再形成します。1:1ミストで浸透を助け、自然放置10分後にすすぎます。GGコンプレックスはアイロンの熱に反応し、断面を瞬時に整えます。'},
+    ss_infill:{ko:'모발 상태와 고민에 맞는 인필을 골라 손상 부위에 리페어 성분을 집중 주입하는 단계입니다. 약한 손상모는 아쿠아 인텐시브, 건조 손상모는 아쿠아 인텐시브 DRY, 염색모는 루미노포스, 부스스한 모발은 에어리 플로우, 가늘고 힘없는 모발은 아데노바이탈을 선택합니다.',
+      en:'A tailored IN-FILL is chosen for the hair condition and concern and injected into the damaged areas: Aqua Intensive for weak or dry damaged hair, Luminoforce for coloured hair, Airy Flow for frizzy and curly hair, Adeno Vital for fine, limp hair.',
+      zh:'根据发质与困扰选择IN-FILL，将修护成分集中注入受损部位：脆弱受损发用Aqua Intensive，干燥受损发用Aqua Intensive DRY，染后发用Luminoforce，毛躁卷发用Airy Flow，细软无力发用Adeno Vital。',
+      ja:'髪の状態と悩みに合わせてIN-FILLを選び、ダメージ部分にリペア成分を集中的に注入します。弱ったダメージ毛はアクアインテンシブ、乾燥ダメージ毛はアクアインテンシブDRY、カラー毛はルミノフォース、広がるくせ毛はエアリーフロー、細く力のない髪はアデノバイタルを選びます。'},
+    ss_shield:{ko:'원더 쉴드가 모발 표면에 소수성 보호막을 형성해 케어 효과가 빠져나가지 않도록 잡아주고, 외부 자극으로부터 모발을 보호하는 단계입니다. 도포한 뒤 두드려 흡수시킵니다.',
+      en:'WONDER SHIELD forms a hydrophobic layer on the hair surface that holds the care effect in and protects the hair from external stress. Apply and tap in.',
+      zh:'WONDER SHIELD在发丝表面形成疏水保护膜，锁住护理效果并保护头发免受外界刺激。涂抹后轻拍帮助吸收。',
+      ja:'ワンダーシールドが毛髪表面に疎水性の保護膜を形成し、ケア効果を閉じ込めながら外部刺激から髪を守ります。塗布した後、たたいてなじませます。'},
+    ss_mask:{ko:'고민에 맞춘 마스크가 트리플 레이어 마이크로 코팅막을 형성하는 단계입니다. 피지와 물, 마찰로부터 모발을 보호하고 케어 효과를 오래 지속시킵니다. 자연방치 5분 후 헹굽니다.',
+      en:'A mask matched to the concern builds a triple-layer micro-coating that protects the hair from sebum, water and friction and keeps the care effect for longer. Leave for 5 minutes, then rinse.',
+      zh:'按困扰选择的发膜形成三层微涂膜，保护头发免受皮脂、水分与摩擦影响，使护理效果更持久。自然静置5分钟后冲洗。',
+      ja:'悩みに合わせたマスクがトリプルレイヤーのマイクロコーティング膜を形成します。皮脂・水・摩擦から髪を守り、ケア効果を長く持続させます。自然放置5分後にすすぎます。'},
+    ss_leavein:{ko:'고민에 맞는 리브인 트리트먼트로 질감을 정돈한 뒤 원더 쉴드를 더해 마무리하는 단계입니다. 열·자외선·미세먼지·습도를 막는 소수성 폴리머 코팅막을 완성합니다. 아이롱은 모발 상태에 따라 160~180°C에서 선택적으로 적용합니다.',
+      en:'A leave-in treatment for the concern refines the texture, then WONDER SHIELD completes a hydrophobic polymer coating that blocks heat, UV, fine dust and humidity. Flat iron is optional at 160–180°C depending on hair condition.',
+      zh:'以适合困扰的免洗护理整理质感，再用WONDER SHIELD完成阻挡热、紫外线、细颗粒物与湿气的疏水聚合物涂膜。夹板依发质状态选择使用，温度160~180°C。',
+      ja:'悩みに合わせたリーブイントリートメントで質感を整え、ワンダーシールドで熱・紫外線・微粒子・湿度を防ぐ疎水性ポリマーコーティング膜を完成させます。アイロンは毛髪状態に応じて160〜180℃で選択的に使用します。'},
     /* 로레알 메탈 DX 케어 */
     mdx_pre:{ko:'금속 성분을 비활성화시켜주는 전처리제입니다.',
       en:'Neutralizing treatment to deactivate metal particles.',
@@ -3863,13 +3868,31 @@ window.DATA = (function(){
         {id:'equal', name:'에퀴알', en:'EQUAL', steps:3, for:'뿌리 볼륨 · 형태가 무너지는 모발', why:'모발 내 밀도 균형을 케어해 뿌리부터 실루엣을 정돈합니다.'},
         {id:'altiel', name:'알티엘', en:'ALTIELL', steps:5, for:'성숙기 · 브리치 모발', why:'성숙모와 브리치 손상을 함께 케어해 광채와 균형을 회복합니다.'}
       ]},
-      {brand:'시세이도', en:'SHISEIDO', note:'프리미엄 살롱 케어 · 0번~5번을 4단계로 진행', lines:[
-        {id:'salonsolution', name:'살롱솔루션', en:'Shiseido Salon Solution', steps:4, for:'금속 성분 · 노폐물이 쌓인 모발', why:'필링부터 코팅까지 4단계로 금속과 노폐물을 걷어내고 단백질·수분을 채워 코팅막으로 마무리합니다.',
+      {brand:'시세이도', en:'SHISEIDO', note:'프리미엄 살롱 케어 · 이온 네비게이터 & 헤어 리포밍 · 7단계', lines:[
+        {id:'salonsolution', name:'살롱솔루션', en:'Shiseido Salon Solution', steps:7, for:'반복된 화학시술로 뻣뻣해진 모발 · 손상으로 형태가 변한 모발', why:'이온 네비게이터가 모발 속 칼슘이온을 제거해 다음 단계의 유효 성분이 침투할 길을 열고, 헤어 리포밍(GG Complex)이 아이롱의 열에 반응해 변형된 모발 단면을 바로잡습니다. 표면 필링부터 소수성 코팅까지 7단계로 금속·노폐물을 걷어내고 단백질·수분을 채워 모발 본래의 결로 되돌립니다.',
+         care:F('모발 고민별 인필·마스크 맞춤 선택 — 약한 손상모 아쿠아 인텐시브 WEAK · 건조 손상모 아쿠아 인텐시브 DRY · 염색모 루미노포스 · 부스스한 모발 에어리 플로우 · 가늘고 힘없는 모발 아데노바이탈',
+           'In-fill and mask matched to the concern — Aqua Intensive WEAK (weak damage) · Aqua Intensive DRY (dry damage) · Luminoforce (coloured) · Airy Flow (frizzy, curly) · Adeno Vital (fine, limp)',
+           '按困扰选择IN-FILL与发膜 — Aqua Intensive WEAK（脆弱受损）· Aqua Intensive DRY（干燥受损）· Luminoforce（染后）· Airy Flow（毛躁卷发）· Adeno Vital（细软无力）',
+           '悩み別IN-FILL・マスクの選択 — アクアインテンシブWEAK（弱ったダメージ毛）・アクアインテンシブDRY（乾燥ダメージ毛）・ルミノフォース（カラー毛）・エアリーフロー（広がるくせ毛）・アデノバイタル（細く力のない髪）'),
+         home:F('원더 쉴드 · 고민별 마스크(아쿠아 인텐시브 · 루미노포스 · 에어리 플로우 · 아데노바이탈) · 고민별 리브인 트리트먼트',
+           'Wonder Shield · concern-matched mask (Aqua Intensive · Luminoforce · Airy Flow · Adeno Vital) · leave-in treatment',
+           'Wonder Shield · 按困扰选择的发膜（Aqua Intensive · Luminoforce · Airy Flow · Adeno Vital）· 免洗护理',
+           'ワンダーシールド・悩み別マスク（アクアインテンシブ・ルミノフォース・エアリーフロー・アデノバイタル）・悩み別リーブイントリートメント'),
          st:[
-          {ko:'샴푸 *필링', en:'Shampoo (Peeling)', zh:'洗发（剥离）', ja:'シャンプー（ピーリング）', p:'ss_peel'},
-          {ko:'디톡스 & 리포밍', en:'Detox & Re-forming', zh:'解毒 & 重塑', ja:'デトックス＆リフォーミング', p:'ss_detox'},
-          {ko:'리페어 & 쉴드', en:'Repair & Shield', zh:'修护 & 防护', ja:'リペア＆シールド', p:'ss_repair'},
-          {ko:'코팅', en:'Coating', zh:'涂层', ja:'コーティング', p:'ss_coat'}
+          {ko:'오프클리어 · 표면 필링', en:'OFF-CLEAR · Surface peeling', zh:'OFF-CLEAR · 表面剥离', ja:'オフクリア・表面ピーリング', p:'ss_offclear',
+           body:'모발 표면의 금속과 잔여물을 제거하는 표면 필링 단계입니다. 충분히 헹굽니다.'},
+          {ko:'아웃씨에이 · 딥 디톡스', en:'OUT-CA · Deep detox', zh:'OUT-CA · 深层解毒', ja:'アウトCA・ディープデトックス', p:'ss_outca',
+           body:'칼슘이온을 제거하는 딥 디톡스 단계입니다. 열처리 5분 후 덧바릅니다.'},
+          {ko:'업텍스 & 딥스무스 · 질감·리포밍', en:'UP-TEX & DEEP-SMOOTH · Texture & re-forming', zh:'UP-TEX & DEEP-SMOOTH · 质地·重塑', ja:'アップテックス＆ディープスムース・質感・リフォーミング', p:'ss_texture',
+           body:'1:1 미스트로 흡수를 돕고 자연방치 10분 후 헹굽니다.'},
+          {ko:'인필 · 맞춤 리페어 주입', en:'IN-FILL · Tailored repair', zh:'IN-FILL · 定制修护注入', ja:'インフィル・悩み別リペア注入', p:'ss_infill',
+           body:'모발 고민별 인필을 선택해 도포하고 두드려 흡수시킵니다.'},
+          {ko:'원더 쉴드 · 소수성 베이스', en:'WONDER SHIELD · Hydrophobic base', zh:'WONDER SHIELD · 疏水基底', ja:'ワンダーシールド・疎水性ベース', p:'ss_shield',
+           body:'원더 쉴드를 도포하고 두드려 흡수시킵니다.'},
+          {ko:'마스크 · 트리플 레이어 코팅', en:'MASK · Triple-layer micro coating', zh:'MASK · 三层微涂膜', ja:'マスク・トリプルレイヤーコーティング', p:'ss_mask',
+           body:'고민별 마스크를 도포하고 자연방치 5분 후 헹굽니다.'},
+          {ko:'리브인 & 원더 쉴드 · 마무리 코팅', en:'LEAVE-IN & WONDER SHIELD · Finish coating', zh:'LEAVE-IN & WONDER SHIELD · 收尾涂膜', ja:'リーブイン＆ワンダーシールド・仕上げコーティング', p:'ss_leavein',
+           body:'고민별 리브인 트리트먼트와 원더 쉴드를 도포하고 드라이로 마무리합니다.'}
          ]}
       ]},
       {brand:'로레알 프로페셔널', en:'L’ORÉAL PRO', note:'염색 전후 · 극손상 모발 집중 케어', lines:[
@@ -3980,10 +4003,13 @@ window.DATA = (function(){
     oathenam: [{ n:'오세남 포밍 마스크', i:'oathenam-1' }, { n:'오세남 루센트 아우라', i:'oathenam-2' }],
     fortice: [{ n:'포르티스 스캘프 마스크', i:'fortice-1' }, { n:'포르티스 루미너스 샷', i:'fortice-2' }],
     spaoil: [{ n:'스파 오일 4종 (Positive · Fine · Calm · Balance Feel)', i:'spaoil-1' }],
-    salonsolution: [{ n:'살롱솔루션 아쿠아 인텐시브 샴푸', i:'shiseido-1' }],
+    salonsolution: [{ n:'살롱솔루션 아쿠아 인텐시브 샴푸', i:'shiseido-1' }, { n:'원더 쉴드', i:'shiseido-wonder' },
+      { n:'아쿠아 인텐시브 마스크', i:'shiseido-aqua-mask' }, { n:'루미노포스 마스크', i:'shiseido-lumina-mask' },
+      { n:'에어리 플로우 마스크', i:'shiseido-airy-mask' }, { n:'아데노바이탈 마스크', i:'shiseido-adeno-mask' }],
     absolutemolecular: [{ n:'앱솔루트 리페어 몰큘러 샴푸', i:'loreal-1' }],
     zerokeratin: [{ n:'아트코르 루미 케라틴 미스트', i:'artcor-mist-1' }, { n:'아트코르 원클리닉 스페셜', i:'artcor-one-1' }],
     newkeratin: [{ n:'아트코르 루미 케라틴 미스트', i:'artcor-mist-1' }, { n:'아트코르 원클리닉 스페셜', i:'artcor-one-1' }],
+    full: [{ n:'히스테모 울트라스캘프케어 샴푸', i:'histemo-1' }, { n:'포르티스 루미너스 샷', i:'fortice-2' }, { n:'그로우시브 그로우 에센스', i:'growsive-2' }],
     histemo_full: [{ n:'히스테모 울트라스캘프케어 샴푸', i:'histemo-1' }],
     histemo_hydrating: [{ n:'히스테모 울트라스캘프케어 샴푸', i:'histemo-1' }],
     histemo_purifying: [{ n:'히스테모 울트라스캘프케어 샴푸', i:'histemo-1' }],
@@ -4272,7 +4298,7 @@ window.DATA = (function(){
   }));
   const BRAND_TR = {
     'MILBON AUJUA': ['Lines by hair concern — fragrance and home care included', '针对不同发质困扰的系列 — 含香氛与居家护理', '髪の悩み別ライン — 香りとホームケアまで'],
-    'SHISEIDO': ['Premium salon care · steps 0–5 in four stages', '高端沙龙护理 · 0~5步分为4个阶段', 'プレミアムサロンケア・0〜5番を4ステップで'],
+    'SHISEIDO': ['Premium salon care · Ion Navigator & Hair Reforming · 7 steps', '高端沙龙护理 · 离子导航 & 发丝重塑 · 7步', 'プレミアムサロンケア・イオンナビゲーター＆ヘアリフォーミング・7ステップ'],
     'L’ORÉAL PRO': ['Intensive care around color and for severe damage', '染发前后 · 严重受损发的集中护理', 'カラー前後の集中ケア・重度ダメージ毛'],
     'ARCOCT': ['Zero Keratin · New Keratin repair care', 'Zero Keratin · New Keratin 修复护理', 'ゼロケラチン・ニューケラチンの修復ケア'],
     'HISTEMO': ['Scalp scaling · hydration · root care', '头皮去角质 · 保湿 · 发根护理', '頭皮スケーリング・保湿・毛根ケア'],
@@ -4447,31 +4473,33 @@ window.DATA = (function(){
   }
 
   /* 체크한 홈케어 제품명을 오늘의 처방 「제품명」에 합치고, 직접 적은 글은 그대로 남긴다 */
-  function hcCheckedNames(){
+  function hcCheckedNames(onlyIds){
     const d = state.done || {};
     return Object.keys(d).filter(k => d[k] && k.indexOf('hc:') === 0).map(k => {
       const parts = k.slice(3).split(':');
+      if (onlyIds && onlyIds.indexOf(parts[0]) < 0) return '';
       const list = (D.HOMECARE || {})[parts[0]] || [];
       const p = list[+parts[1]];
       return p ? p.n : '';
     }).filter(Boolean);
   }
-  function syncProductName(){
-    const gid = 'clinicProductName';
+  function syncProductName(gid, onlyIds, fkey){
+    gid = gid || 'clinicProductName';
+    fkey = fkey || 'text';
     const f = state.fields[gid] = state.fields[gid] || {};
     state.hcAuto = state.hcAuto || {};
     const prev = state.hcAuto[gid] || '';
-    let manual = String(f.text || '');
+    let manual = String(f[fkey] || '');
     if (prev){
       if (manual.indexOf(prev) === 0) manual = manual.slice(prev.length);
       else manual = manual.replace(prev, '');
       manual = manual.replace(/^\s*·\s*/, '').replace(/\s*·\s*$/, '').trim();
     }
-    const auto = hcCheckedNames().join(' · ');
+    const auto = hcCheckedNames(onlyIds).join(' · ');
     state.hcAuto[gid] = auto;
-    f.text = [auto, manual].filter(Boolean).join(' · ');
-    const inp = $('input[data-f="' + gid + '"][data-k="text"]');
-    if (inp) inp.value = f.text;
+    f[fkey] = [auto, manual].filter(Boolean).join(' · ');
+    const inp = $('input[data-f="' + gid + '"][data-k="' + fkey + '"]');
+    if (inp) inp.value = f[fkey];
   }
   const LS_REC = 'hairConsult.v3.records';
   const LS_DRAFT = 'hairConsult.v3.draft';
@@ -4838,6 +4866,7 @@ window.DATA = (function(){
           : '<p class="crs-tag">' + esc(c.tag) + '</p>') + '</div>' +
         '<div class="crs-count"><b>' + n + '</b> / ' + c.steps.length + ' ' + esc(tt(PICKT.courseDone)) + '</div></div>' +
       '<ol class="crs-steps">' + steps + '</ol>' +
+      homecareHTML(c, done) +
       '<div class="crs-foot"><b>' + esc(tt(PICKT.rec)) + '</b> · ' + (rec1 ? esc(rec1) : esc(c.rec)) +
         (rec1 ? '<br><span class="ko">' + esc(c.rec) + '</span>' : '') +
         '<br><span class="crs-note">※ ' + (note1 ? esc(note1) : esc(c.note)) + '</span>' +
@@ -7294,7 +7323,11 @@ window.DATA = (function(){
         state.done[key] = !state.done[key];
         hcBtn.classList.toggle('on', !!state.done[key]);
         hcBtn.setAttribute('aria-pressed', !!state.done[key]);
-        syncProductName();
+        const hcId = key.slice(3).split(':')[0];
+        const courseIds = ((window.SCALP || {}).COURSES || []).map(x => x.id);
+        const clinicIds = [].concat(D.CLINIC.hair, D.CLINIC.scalp).reduce((a, b) => a.concat(b.lines.map(x => x.id)), []);
+        if (courseIds.indexOf(hcId) > -1) syncProductName('sol', courseIds, 'productNames');
+        else syncProductName('clinicProductName', clinicIds, 'text');
         changed();
         return;
       }
