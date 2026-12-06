@@ -1073,6 +1073,33 @@ body.lang-en .cl-lines,body.lang-zh .cl-lines,body.lang-ja .cl-lines{grid-templa
 .qhelp b{color:var(--ink);font-weight:600;}
 .qhelp ul{margin:6px 0 0;padding-left:16px;}
 .qhelp li{margin:3px 0;}
+/* ==== 2026-12-07 · v=15 — 메뉴 하나하나의 ? 시크릿 설명 (오늘 컬러 메뉴) ==== */
+.optcell{position:relative;display:flex;min-width:0;}
+.optcell > .chip{flex:1 1 auto;width:100%;}
+.optcell.hasinfo > .chip{padding-right:36px;}
+.optinfo{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;padding:0;border:1px solid rgba(30,29,27,.14);border-radius:50%;background:transparent;font-size:0;color:#B9B2A6;opacity:.55;cursor:pointer;transition:opacity .16s ease,background .16s ease,color .16s ease;}
+.optinfo i{font-style:normal;font-size:10.5px;line-height:1;}
+.optinfo:hover,.optinfo:focus-visible{opacity:1;color:var(--ink-2);background:#EFEBE3;}
+.optinfo.on{background:var(--ink);border-color:var(--ink);color:#fff;opacity:1;}
+.chip.on + .optinfo{color:#fff;border-color:rgba(255,255,255,.55);opacity:.9;}
+.chip.on + .optinfo.on{background:#fff;border-color:#fff;color:var(--ink);}
+.optcell-info{display:none;grid-column:1 / -1;margin:-2px 0 2px;padding:11px 14px;border:1px dashed #DDD3C3;border-radius:12px;background:#FBF8F2;font-size:13px;line-height:1.7;color:#6E655A;word-break:keep-all;}
+.optcell-info.on{display:block;}
+.optcell-info b{color:var(--ink);font-weight:600;margin-right:5px;}
+/* ==== 2026-12-07 · v=15 — 주기를 고르면 다음 방문 날짜를 달력으로 ==== */
+.cyc{display:none;}
+.cyc.on{display:flex;align-items:center;gap:9px;margin-top:10px;padding:10px 13px;border:1px solid #E4D8C6;border-radius:12px;background:#FCF8F2;}
+.cyc-ico{font-size:15px;line-height:1;}
+.cyc-t{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);}
+.cyc-t b{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600;}
+.cyc-d{font-weight:600;letter-spacing:-.01em;}
+.cyc-s{font-size:12px;color:var(--muted);}
+@media (max-width:620px){
+  .optcell.hasinfo > .chip{padding:9px 24px 9px 10px;font-size:13.5px;letter-spacing:-.04em;}
+  .optinfo{right:5px;width:20px;height:20px;}
+  .optinfo i{font-size:9.5px;}
+  .optcell-info{padding:10px 12px;font-size:12.5px;}
+}
 /* option sub-label (foundation shade) */
 .chip .csub{display:block;font-size:10.5px;font-weight:400;opacity:.62;margin-top:2px;letter-spacing:0;}
 .chip.on .csub{opacity:.8;}
@@ -1134,6 +1161,30 @@ body.lang-en .cl-lines,body.lang-zh .cl-lines,body.lang-ja .cl-lines{grid-templa
 .cl-b .ko{display:block;margin-top:2px;color:var(--muted);font-size:11.5px;}
 .cl-check{flex:0 0 auto;min-height:32px;padding:0 12px;border:1px solid var(--line-2);border-radius:999px;background:#fff;font-size:11.5px;color:var(--muted);}
 .cl-check.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+/* ==== 2026-12-07 · v=15 — 코스 안내 마지막 단계 아래 추천 홈케어 제품 ==== */
+.cl-hc{margin-top:14px;padding:13px 14px 11px;border:1px solid #E4D8C6;border-radius:13px;background:#FCF8F2;}
+.cl-hc-h{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;}
+.cl-hc-h b{font-size:13px;font-weight:600;letter-spacing:-.015em;color:var(--ink);}
+.cl-hc-h span{font-size:9px;letter-spacing:.16em;color:#B5AFA5;}
+.cl-hc-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px;}
+.hc-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:11px 9px 10px;border:1px solid rgba(30,29,27,.12);border-radius:12px;background:#fff;text-align:center;transition:border-color .16s ease,box-shadow .16s ease,transform .12s ease;}
+.hc-item:active{transform:scale(.985);}
+.hc-item .hc-fig{display:flex;align-items:center;justify-content:center;width:100%;height:82px;}
+.hc-item .hc-fig img{max-width:100%;max-height:82px;object-fit:contain;display:block;}
+.hc-item .hc-n{font-size:11.5px;line-height:1.35;color:var(--ink-2);letter-spacing:-.02em;word-break:keep-all;}
+.hc-item .hc-ck{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;border:1px solid rgba(30,29,27,.14);background:#fff;color:transparent;font-size:11px;line-height:16px;text-align:center;}
+.hc-item.on{border-color:var(--accent);box-shadow:0 4px 14px -9px rgba(160,126,92,.95);}
+.hc-item.on .hc-ck{background:var(--accent);border-color:var(--accent);color:#fff;}
+.hc-hint{margin:9px 0 0;font-size:11px;line-height:1.5;color:var(--muted);}
+.hc-item{min-width:0;}
+@media (max-width:620px){
+  .cl-hc{padding:11px 11px 9px;}
+  .cl-hc-row{grid-template-columns:1fr 1fr;}
+  .hc-item{padding:9px 7px 8px;}
+  .hc-item .hc-fig{height:72px;}
+  .hc-item .hc-fig img{max-height:72px;}
+  .hc-item .hc-n{font-size:10.5px;}
+}
 /* clinic record */
 .cl-rec{margin-top:16px;}
 .cl-recbar{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:12px;}
@@ -2477,9 +2528,9 @@ window.CUT_IMG = {
   /* 탑 · 미들 · 네이프 — 밑변은 두상 두피선(정수리 · 후두부 · 네이프)에 그대로 붙고,
         두피에서 바깥으로 뻗어 나가는 모발 패널. 좌표는 두상 밑그림과 같은 400 × 440 기준. */
   const HAIR_ZONES = [
-    { ko:'탑', en:'TOP', tip:[182,-285], base:[[100,114],[107,101],[115,88],[126,78],[137,68],[149,60],[163,53],[177,48],[192,45],[207,44],[221,44],[237,45],[251,47]] },
-    { ko:'미들', en:'MIDDLE', tip:[985,86], base:[[251,47],[267,51],[282,58],[295,66],[307,77],[318,89],[325,103],[331,118],[334,133],[334,150],[332,165],[327,181],[321,195]] },
-    { ko:'네이프', en:'NAPE', tip:[560,520], base:[[321,195],[314,207],[307,218],[299,230],[292,241],[284,253],[278,265],[272,278],[266,290],[262,303],[258,316],[256,330],[254,343]] }
+    { ko:'탑', en:'TOP', tip:[187,-579], base:[[100,114],[107,101],[115,88],[126,78],[137,68],[149,60],[163,53],[177,48],[192,45],[207,44],[221,44],[237,45],[251,47]] },
+    { ko:'미들', en:'MIDDLE', tip:[945,88], base:[[251,47],[267,51],[282,58],[295,66],[307,77],[318,89],[325,103],[331,118],[334,133],[334,150],[332,165],[327,181],[321,195]] },
+    { ko:'네이프', en:'NAPE', tip:[773,716], base:[[321,195],[314,207],[307,218],[299,230],[292,241],[284,253],[278,265],[272,278],[266,290],[262,303],[258,316],[256,330],[254,343]] }
   ];
   function hairPanels(cell){
     const fx = v => cell.x + cell.w * (v / 400);
@@ -2534,8 +2585,10 @@ window.CUT_IMG = {
     diamond: [ { v:'front', t:'앞면' }, { v:'left', t:'왼쪽 옆면' }, { v:'right', t:'오른쪽 옆면' }, { v:'back', t:'뒷면' } ]
   };
   const LAYOUTS = {          /* wide(컬러)와 예전 한 장 도해 기록용 배치 */
-    wide: { vbW: 900, vbH: 800, cells: [
-      { v:'side', x:40, y:290, w:340, h:374 } ] },
+    /* 2026-12-07 · v=15 — 탑 · 미들 · 네이프 패널 길이를 같게(400×440 기준 660) 맞추면서
+       위 · 아래로 길게 뻗는 만큼 캔버스를 세로로 늘리고 두상을 그 안에서 다시 앉혔다. */
+    wide: { vbW: 749, vbH: 1097, cells: [
+      { v:'side', x:-9.6, y:496.3, w:304, h:334.4 } ] },
     two:  { vbW: 1240, vbH: 1040, cells: [
       { v:'side', x:130, y:40,  w:400, h:420 },
       { v:'back', x:760, y:516, w:400, h:420 } ] },
@@ -2562,14 +2615,15 @@ window.CUT_IMG = {
       cells: [ { v:p.v, x:SHEET.x, y:SHEET.y, w:SHEET.w, h:SHEET.h } ] };
   }
 
-  /* 도해도 두상 배치 (2026-12-06 · v=14)
-     두상을 한 번 더 줄이고(80% → 63%) 머리 시작선을 23.5% → 34.5%로 내려,
-     90°~180°로 모발을 위로 들어 올려 그릴 때 선이 캔버스 위쪽에 닿아 잘리지 않게 한다.
+  /* 도해도 두상 배치 (2026-12-07 · v=15)
+     두상은 63% 그대로 두고 머리 시작선을 34.5% → 44.5%로 더 내려,
+     90°~180°로 모발을 위로 들어 올려 그릴 때 쓸 위쪽 공간을 크게 넓혔다. (아래 기장 공간은 30% 남김)
+     컬러 옆면 도해도(wide)의 두상 시작선 40.9%와도 비슷하게 맞춘다.
      옆모습은 보는 방향 끝으로 바짝 붙여(왼쪽 옆면은 왼쪽 끝, 오른쪽 옆면은 오른쪽 끝) 뒷머리 · 기장 · 각도를 그릴 공간을 넓힌다. */
   const HEAD_BOX = {   /* HEAD_ART 안에서 두상이 실제로 차지하는 가로 범위 (400 × 440 기준) */
     front: [99, 301], side: [65, 335], back: [88, 312], top: [85, 313], right: [65, 335]
   };
-  const DIAG_GEOM = { scale: 0.63, edge: 64, top: 345, artTop: 44 };
+  const DIAG_GEOM = { scale: 0.63, edge: 64, top: 445, artTop: 44 };
   function cellGeom(c, single){
     if (!single) return { x:c.x, y:c.y, w:c.w, h:c.h };
     const w = c.w * DIAG_GEOM.scale, h = c.h * DIAG_GEOM.scale;
@@ -2708,19 +2762,25 @@ window.SCALP = (function(){
       {ko:'조금', en:'A little', zh:'有一点', ja:'少し'},
       {ko:'많이', en:'A lot', zh:'很多', ja:'かなり'}]},
 
+    /* 2026-12-07 · v=15 — 「평소 두피에 어떤 증상이 있으신가요?」와 중복되어 하나로 합쳤다.
+       두 질문의 항목을 모두 담아 12개로 정리하고, 「없음」은 다른 증상과 함께 고를 수 없게 한다. */
     {no:'06',
      ko:'두피에 자주 느껴지는 증상이 있나요?',
      en:'Do you frequently experience any scalp symptoms?',
      zh:'头皮经常出现哪些症状？',
      ja:'頭皮によく感じる症状はありますか？',
-     hint:M, cols:4, opts:[
-      {ko:'따가움', en:'Stinging', zh:'刺痛', ja:'ヒリヒリ'},
+     hint:{ko:'복수 선택 가능 · 없음은 단독 선택', en:'Multiple choice · “None” on its own', zh:'可多选 · 「没有」单独选择', ja:'複数選択可・「なし」は単独で選択'}, cols:3, opts:[
       {ko:'가려움', en:'Itching', zh:'瘙痒', ja:'かゆみ'},
-      {ko:'통증', en:'Pain', zh:'疼痛', ja:'痛み'},
+      {ko:'따가움', en:'Stinging', zh:'刺痛', ja:'ヒリヒリ'},
       {ko:'열감', en:'Heat', zh:'发热', ja:'熱感'},
+      {ko:'통증', en:'Pain', zh:'疼痛', ja:'痛み'},
       {ko:'붉어짐', en:'Redness', zh:'发红', ja:'赤み'},
       {ko:'뾰루지 · 염증', en:'Bumps / Inflammation', zh:'痘痘 · 炎症', ja:'吹き出物・炎症'},
       {ko:'딱지 · 상처', en:'Scabs / Wounds', zh:'结痂 · 伤口', ja:'かさぶた・傷'},
+      {ko:'냄새', en:'Odor', zh:'异味', ja:'におい'},
+      {ko:'모공 막힘', en:'Clogged pores', zh:'毛孔堵塞', ja:'毛穴詰まり'},
+      {ko:'유분', en:'Oiliness', zh:'出油', ja:'皮脂'},
+      {ko:'당김', en:'Tightness', zh:'紧绷', ja:'つっぱり'},
       {ko:'없음', en:'None', zh:'没有', ja:'なし'}]},
 
     {no:'07',
@@ -2870,7 +2930,7 @@ window.SCALP = (function(){
   const DV_EN = 'This device supports scalp care. Please tell us immediately if you feel any pain or discomfort.';
   const DV_ZH = '该仪器为头皮护理辅助设备。如有疼痛或不适，请立即告知。';
   const DV_JA = 'この機器は頭皮ケアの補助装置です。痛みや不快な部分はすぐにお知らせください。';
-  const GB = '갈바닉은 미세 전류를 사용하는 장비입니다. 임신 중이거나 삽입형 전자 의료기기가 있다면 반드시 사전에 알려주세요.';
+  const GB = '갈바닉은 미세 전류를 사용하는 장비입니다. 임신 중이거나 삽입형 전자 의료기기가 있다면, 그리고 아로마 에센셜 오일 사용 전에도 반드시 사전에 알려주세요.';
   const GB_EN = 'The galvanic device uses a low electrical current. Please inform us beforehand if you are pregnant or have an implanted electronic medical device.';
   const GB_ZH = '电流仪器使用微弱电流。如您怀孕或体内有植入式电子医疗设备，请务必提前告知。';
   const GB_JA = 'ガルバニックは微弱電流を使用する機器です。妊娠中、または体内に電子医療機器が埋め込まれている場合は必ず事前にお知らせください。';
@@ -3119,10 +3179,10 @@ window.SCALP = (function(){
     subJa:'安全で心地よいケアのため、以下の内容をご確認ください。',
     items:[
       {no:'01', ko:'임신 여부 확인', en:'Pregnancy', zh:'确认是否怀孕', ja:'妊娠の有無の確認',
-       body:'안전한 관리를 위해 임신 중에는 두피관리 시 사용하는 기기 관리를 진행하지 않습니다. 임신 중이신 경우 관리 전 반드시 말씀해 주세요.',
-       bodyEn:'For safety reasons, we do not provide device-based scalp treatments during pregnancy. If you are pregnant, please inform us before your appointment.',
-       bodyZh:'为了安全，怀孕期间不进行头皮护理中使用的仪器护理。如您怀孕，请在护理前务必告知。',
-       bodyJa:'安全のため、妊娠中は頭皮ケアで使用する機器の施術を行いません。妊娠中の方はケアの前に必ずお知らせください。'},
+       body:'안전하고 세심한 케어를 위해 임신 중에는 두피 관리 기기 사용이 제한되며, 아로마 에센셜 오일 역시 컨디션에 맞춘 사전 확인 후 진행됩니다. 임신 중이시라면 시술 전 미리 말씀해 주세요.',
+       bodyEn:'For safe and considered care, device-based scalp treatments are limited during pregnancy, and aroma essential oils are used only after a check-in tailored to your condition. If you are pregnant, please let us know before your treatment.',
+       bodyZh:'为了安全而细致的护理，怀孕期间将限制使用头皮护理仪器，芳香精油也会在根据您的状态确认后再使用。如您怀孕，请在护理前提前告知我们。',
+       bodyJa:'安全で丁寧なケアのため、妊娠中は頭皮ケア機器のご使用を控えさせていただき、アロマエッセンシャルオイルもお客様のご体調に合わせてご確認のうえ使用いたします。妊娠中の方は施術前にあらかじめお知らせください。'},
       {no:'02', ko:'어깨 마사지 및 석션 기기 사용 안내', en:'Shoulder Massage & Suction Device', zh:'肩部按摩与吸引仪器说明', ja:'肩マッサージ・サクション機器のご案内',
        body:'어깨 마사지 시 사용하는 석션 기기는 흡입 압력으로 인해 일시적인 붓어짐이나 멍이 생길 수 있으며, 개인의 피부 상태에 따라 부항 자국과 유사한 흔적이 남을 수 있습니다. 평소 멍이 쉽게 들거나 피부가 예민한 편이라면 반드시 사전에 말씀해 주세요. 혈액응고 관련 질환이 있거나 항응고제를 복용 중인 경우에도 미리 알려주시기 바랍니다.',
        bodyEn:'The suction device used during the shoulder massage may cause temporary redness or bruising due to suction pressure. Depending on your skin condition, marks similar to cupping marks may also appear. If you bruise easily or have sensitive skin, please let us know in advance. Please also inform us if you have a blood-clotting disorder or are taking blood-thinning medication.',
@@ -3302,7 +3362,7 @@ window.DATA = (function(){
     diag:'gray', zoneKey:'grayZone', opts:['없음','부분(앞·옆)','부분(정수리)','전체']};
   B.colorType = {t:'q', id:'colorType', q:'원하시는 컬러는 어떤 계열인가요?', opts:['애쉬','카키','베이지','브라운','레드','오렌지','골드','그레이','바이올렛']};
   B.avoidColor = {t:'fields', id:'avoidColor', label:'피하고 싶은 색', fields:[{k:'text', label:'색상 · 이유', ph:'예: 붉은 기, 노란 기'}]};
-  B.colorMenu = {t:'q', id:'colorMenu', q:'오늘 컬러는 어떤 메뉴로 진행할까요?', cols:2,
+  B.colorMenu = {t:'q', id:'colorMenu', q:'오늘 컬러는 어떤 메뉴로 진행할까요?', cols:2, itemHelp:true,
     opts:['새치 뿌리 컬러','새치 뿌리 + 토닝','새치 전체 컬러','뿌리 + 토닝','뿌리만','전체 컬러',
       '톤다운','톤업','더블 컬러','색소 제거','탈색','디자인 컬러'],
     explain:[
@@ -3371,8 +3431,8 @@ window.DATA = (function(){
 
   /* scalp */
   /* 고객이 직접 고르는 두피 체크 — 디자이너 진단(SCALP DIAGNOSIS)과 답이 섞이지 않도록 id를 나눈다 */
-  B.scalpType = {t:'q', id:'scalpTypeC', q:'지금 두피 타입은 어떻게 보이시나요?', opts:['건성','지성','민감·붉음','각질','비듬(건성)','비듬(지성)','탈모 진행','정상']};
-  B.scalpSymptom = {t:'q', id:'scalpSymptomC', q:'평소 두피에 어떤 증상이 있으신가요?', opts:['가려움','냄새','열감','따가움','모공 막힘','유분','상처','당김']};
+  B.scalpType = {t:'q', id:'scalpTypeC', q:'고객님께서 알고 계신 본인의 두피 타입은?', opts:['건성','지성','민감·붉음','각질','비듬(건성)','비듬(지성)','탈모 진행','정상']};
+  /* 06번(두피에 자주 느껴지는 증상)으로 통합 — 뒤에 있던 중복 질문은 없앴다 */
   B.scalpMap = {t:'scalp'};
   B.shampooFreq = {t:'q', id:'shampooFreq', q:'샴푸는 얼마나 자주 하시나요?', cols:3, opts:['하루 1회','하루 2회 이상','이틀에 1회']};
   B.waterTemp = {t:'q', id:'waterTemp', q:'샴푸할 때 물 온도는 어느 정도인가요?', cols:3, opts:['미온수','시원한 물','뜨거운 물']};
@@ -3382,7 +3442,7 @@ window.DATA = (function(){
     opts:['Scalp Hydrating','Scalp Purifying','Scalp Care Full','히스테모 기본 코스','헤드스파']};
   B.scalpRules = {t:'q', id:'scalpRules', q:'집에서 지켜 주시면 좋은 수칙을 골라 주세요', hint:'홈케어에서 지켜 주세요', cols:2,
     opts:['두피·모발 완전 건조','두피 냉풍 건조','샴푸 후 5분 내 건조','지문 세정 (손톱 금지)','고온수 세정 금지']};
-  B.scalpProducts = {t:'q', id:'scalpProducts', q:'추천 제품', opts:['지성·민감 두피 샴푸','각질 케어 샴푸','건성 두피 샴푸','두피 팩 주 1~2회','두피 세럼·토닉','두피 쿨링 스프레이','Aujua Scalp Mask (Moistcalm · Agingspa · Fortice)','Aujua Spa Oil scalp massage']};
+  B.scalpProducts = {t:'q', id:'scalpProducts', q:'추천 제품', opts:['지성·민감 두피 샴푸','각질 케어 샴푸','건성 두피 샴푸','두피 팩','두피 세럼·토닉','두피 쿨링 스프레이']};
   B.scalpCycle = {t:'q', id:'scalpCycle', q:'다음 두피 관리는 언제쯤 하면 좋을까요?', cols:3, opts:['2주','4주','6주']};
 
   /* hair clinic */
@@ -3413,7 +3473,8 @@ window.DATA = (function(){
     {k:'product', label:'사용 제품', ph:'예: 단백질 트리트먼트'},{k:'time', label:'방치(분)', ph:'예: 10'},
     {k:'heat', label:'열처리', ph:'예 / 아니오'}]};
   B.maintainRules = {t:'q', id:'maintainRules', q:'집에서 지켜 주시면 좋은 수칙을 골라 주세요', opts:['첫날 샴푸 자제','미온수·찬물 마무리','열기구 180도 이하','열보호제 사용','젖은 모발 빗질 자제','자외선·염소 주의']};
-  B.clinicProducts = {t:'q', id:'clinicProducts', q:'추천 제품', opts:['단백질 샴푸','수분 샴푸','헤어마스크 주 1~2회','에센스·오일','헤어밤','Aujua Hair Treatment (Quench · Fillmellow · Repairlity)','Repairlity Superior Essence · Diorum Engage Serum','Exshield Reflect Serum']};
+  /* 2026-12-07 · v=15 — 제품명 나열 대신 큰 카테고리 여섯 개로만 (헤어마스크 주기도 뺌) */
+  B.clinicProducts = {t:'q', id:'clinicProducts', q:'추천 제품', opts:['단백질 샴푸','수분 샴푸','헤어마스크','에센스·오일','헤어밤','헤어미스트']};
   B.clinicProductName = {t:'fields', id:'clinicProductName', label:'제품명', fields:[{k:'text', label:'제품명', ph:'예: 단백질 샴푸 · 헤어마스크'}]};
   B.clinicCycle = {t:'q', id:'clinicCycle', q:'다음 클리닉은 언제쯤 하면 좋을까요?', cols:3, opts:['2주','4주','6주']};
   B.clinicMemo = {t:'memo', id:'clinicMemo', q:'상담 메모', ph:'오늘의 클리닉과 홈케어, 다음 방문 계획'};
@@ -3431,7 +3492,8 @@ window.DATA = (function(){
   /* 한국어 원문 + 고른 언어가 함께 나오도록 4개 언어를 그대로 넘긴다 */
   const L4 = (o) => ({ko:o.ko, en:o.en, zh:o.zh, ja:o.ja});
   B.scalpQ = SP.SURVEY.map(q => ({
-    t:'q', id:'scalp' + q.no, no:q.no, q:L4(q), hintL:q.hint,
+    t:'q', id:'scalp' + q.no, no:q.no, q:L4(q),
+    hintL:(q.hint && q.hint.ko) ? q.hint : (q.hint ? {ko:q.hint, en:q.hintEn || q.hint, zh:q.hintZh || q.hint, ja:q.hintJa || q.hint} : null),
     noteL:q.note ? L4({ko:q.note, en:q.noteEn, zh:q.noteZh, ja:q.noteJa}) : null,
     sec:q.sec, cols:q.cols, opts:q.opts.map(o => o.ko), optsL:q.opts
   }));
@@ -3895,6 +3957,38 @@ window.DATA = (function(){
       ]}
     ]
   };
+  /* ==== 2026-12-07 · v=15 — 라인별 추천 홈케어 제품 (제품명 + 실제 제품 사진) ====
+     오주아는 밀본 공식 제품 사진, 시세이도·로레알·아트코르·히스테모는 각 브랜드 공식 제품 사진을
+     images/homecare/ 에 담아 쓴다. 마데나는 채원님 요청으로 아직 넣지 않는다. */
+  const HOMECARE = {
+    quench: [{ n:'퀜치 헤어 트리트먼트', i:'quench-1' }, { n:'퀜치 세럼', i:'quench-2' }],
+    quenchm: [{ n:'퀜치 헤어 트리트먼트 모이스트', i:'quenchm-1' }, { n:'퀜치 플루이드', i:'quenchm-2' }],
+    fillmellow: [{ n:'필멜로우 헤어 트리트먼트', i:'fillmellow-1' }, { n:'필멜로우 밀크', i:'fillmellow-2' }],
+    aquaveer: [{ n:'아쿠아비어 헤어 트리트먼트', i:'aquaveer-1' }, { n:'아쿠아비어 세럼', i:'aquaveer-2' }],
+    smooth: [{ n:'스무스 헤어 트리트먼트', i:'smooth-1' }, { n:'스무스 세럼', i:'smooth-2' }],
+    repairlity: [{ n:'리페어리티 헤어 트리트먼트', i:'repairlity-1' }, { n:'리페어리티 수페리어 에센스', i:'repairlity-2' }],
+    inmmetry: [{ n:'인메트리 헤어 트리트먼트', i:'inmmetry-1' }, { n:'인메트리 컨트롤 크림', i:'inmmetry-2' }],
+    timesurge: [{ n:'타임서지 헤어 트리트먼트', i:'timesurge-1' }, { n:'타임서지 에센스', i:'timesurge-2' }],
+    immurise: [{ n:'이뮤라이즈 헤어 트리트먼트', i:'immurise-1' }, { n:'이뮤라이즈 익스텐드 세럼', i:'immurise-2' }],
+    diorum: [{ n:'디오룸 헤어 트리트먼트', i:'diorum-1' }, { n:'디오룸 인게이지 세럼', i:'diorum-2' }],
+    exshield: [{ n:'익스쉴드 클리어 젤', i:'exshield-1' }, { n:'익스쉴드 리플렉트 세럼', i:'exshield-2' }],
+    equal: [{ n:'에퀴알 헤어 트리트먼트', i:'equal-1' }, { n:'에퀴알 포스 미스트', i:'equal-2' }],
+    altiel: [{ n:'알티엘 헤어 트리트먼트', i:'altiel-1' }, { n:'알티엘 어드밴스드 에센스', i:'altiel-2' }],
+    moistcalm: [{ n:'모이스트캄 모이스처 마스크', i:'moistcalm-1' }, { n:'모이스트캄 모이스처 로션', i:'moistcalm-2' }],
+    agingspa: [{ n:'에이징스파 릴랙싱 마스크', i:'agingspa-1' }, { n:'에이징스파 리프팅 로션', i:'agingspa-2' }],
+    growsive: [{ n:'그로우시브 스캘프 마스크', i:'growsive-1' }, { n:'그로우시브 그로우 에센스', i:'growsive-2' }],
+    oathenam: [{ n:'오세남 포밍 마스크', i:'oathenam-1' }, { n:'오세남 루센트 아우라', i:'oathenam-2' }],
+    fortice: [{ n:'포르티스 스캘프 마스크', i:'fortice-1' }, { n:'포르티스 루미너스 샷', i:'fortice-2' }],
+    spaoil: [{ n:'스파 오일 4종 (Positive · Fine · Calm · Balance Feel)', i:'spaoil-1' }],
+    salonsolution: [{ n:'살롱솔루션 아쿠아 인텐시브 샴푸', i:'shiseido-1' }],
+    absolutemolecular: [{ n:'앱솔루트 리페어 몰큘러 샴푸', i:'loreal-1' }],
+    zerokeratin: [{ n:'아트코르 루미 케라틴 미스트', i:'artcor-mist-1' }, { n:'아트코르 원클리닉 스페셜', i:'artcor-one-1' }],
+    newkeratin: [{ n:'아트코르 루미 케라틴 미스트', i:'artcor-mist-1' }, { n:'아트코르 원클리닉 스페셜', i:'artcor-one-1' }],
+    histemo_full: [{ n:'히스테모 울트라스캘프케어 샴푸', i:'histemo-1' }],
+    histemo_hydrating: [{ n:'히스테모 울트라스캘프케어 샴푸', i:'histemo-1' }],
+    histemo_purifying: [{ n:'히스테모 울트라스캘프케어 샴푸', i:'histemo-1' }],
+    histemo_basic: [{ n:'히스테모 울트라스캘프케어 샴푸', i:'histemo-1' }]
+  };
   function clinicLines(zone){ return (CLINIC[zone] || CLINIC.hair).reduce((a, b) => a.concat(b.lines.map(l => Object.assign({brand:b.brand, zone:zone}, l))), []); }
   B.clinicPick = {t:'clinic', id:'clinicPick', q:'오늘 어떤 케어를 원하시나요?', hint:'브랜드를 고르고, 그 안에서 오늘의 세부 라인을 선택하세요',
     explain:['브랜드 → 세부 라인 순서로 고르면 추천 모발과 이유, 향·케어 포인트·홈케어, 단계별 안내가 열립니다.','수분 부족 → 퀜치 · 모이스트 / 열손상 → 필멜로우 / 곱슬 → 인메트리 / 극손상 → 리페어리티 · 앱솔루트 리페어 몰큘러 / 금속 · 염색모 → 살롱솔루션 · 메탈 DX 케어 / 푸석 · 잔류물 → 마데나 딥클렌징 케어 / 두피·모근 → 히스테모 · 그로우시브 / 에이징 → 디오룸 · 포르티스 / 미세먼지 · 외부 자극 → 익스쉴드 / 두피 마사지 · 릴랙스 → 스파 오일.','새치 커버는 전용 클리닉 라인이 따로 없어 컬러 시술과 함께 설계하는 것이 좋습니다.']};
@@ -4062,7 +4156,7 @@ window.DATA = (function(){
   i18nBlock('clinicScalpPick', {
     q:['Please choose the scalp line as well', '请一并选择头皮系列', '頭皮ラインも一緒に選んでください']});
   i18nBlock('scalpType', {
-    q:['How does your scalp type look?', '您觉得自己的头皮类型是？', '頭皮タイプはどのように見えますか？'],
+    q:['What scalp type do you consider your own?', '您认为自己的头皮属于哪种类型？', 'お客様がご自身で把握されている頭皮タイプは？'],
     opts:[
       ['Dry', '干性', '乾性'],
       ['Oily', '油性', '脂性'],
@@ -4296,7 +4390,7 @@ window.DATA = (function(){
     if (has('scalp') || scalpFromClinic){
       const full = has('scalp');
       /* 순서: 1~10 설문 → 고객 두피 진단 체크 → 11~14 설문 → 디자이너 상담 결과 → 두피 라인 · 코스 */
-      const check = {group:'SCALP CHECK · 고객 두피 진단 체크', blocks:[B.scalpType, B.scalpSymptom, B.scalpIrritation]};
+      const check = {group:'SCALP CHECK · 고객 두피 진단 체크', blocks:[B.scalpType, B.scalpIrritation]};
       const consult = {group:'DESIGNER CONSULT · 디자이너 상담 결과',
         blocks:[].concat([B.scalpMap], B.scalpDiag, [B.scalpCareToday, B.scalpMemo, B.scalpDNote])};
       steps.push({key:'scalp',
@@ -4321,7 +4415,8 @@ window.DATA = (function(){
   return {TREATS, flowSteps, treatLabel, FACE_ORDER, FACE_DESC, HEAD_VARIANTS, SIDE_VARIANTS,
     PARTS:{head:B.head.parts, side:B.side.parts}, LEVELS, CHROMAS, TONE_SCALE,
     TARGET_LEVELS, TARGET_CHROMAS, ZONES5, SCALP: SP, LV_RED, LV_YELLOW,
-    NEEDS, CARE_TIPS, STYLE_TIPS, CAUTION_TIPS, HAIR_EXTRA, CARE_PRODUCTS, B, CLINIC, CL_STEPS, CL_STEPS_HAIR, clinicLines, clNote, NOTE4};
+    NEEDS, CARE_TIPS, STYLE_TIPS, CAUTION_TIPS, HAIR_EXTRA, CARE_PRODUCTS, B, CLINIC, CL_STEPS, CL_STEPS_HAIR, clinicLines, clNote, NOTE4,
+    HOMECARE};
 })();
 
 </script>
@@ -4330,6 +4425,54 @@ window.DATA = (function(){
 (function(){
   const D = window.DATA;
   const ILLO = window.ILLO;
+  function homecareHTML(line, doneMap){
+    const list = line && (D.HOMECARE || {})[line.id];
+    if (!list || !list.length) return '';
+    const d = doneMap || {};
+    const l = langOf();
+    const title = l === 'ko' ? '추천 홈케어 제품' : l === 'zh' ? '推荐居家护理产品' : l === 'ja' ? 'おすすめホームケア製品' : 'Recommended home care';
+    const hint = l === 'ko' ? '오늘 드릴 제품을 눌러 체크하면 「제품명」에 그대로 들어갑니다'
+      : l === 'zh' ? '点选今天推荐的产品，名称会自动带入「产品名称」'
+      : l === 'ja' ? 'おすすめ商品をタップすると「製品名」に入力されます'
+      : 'Tap the products you recommend today — the names fill in the product name field';
+    return '<div class="cl-hc"><div class="cl-hc-h"><b>' + esc(title) + '</b><span>HOME CARE</span></div>' +
+      '<div class="cl-hc-row">' + list.map((p, i) => {
+        const key = 'hc:' + line.id + ':' + i;
+        const on = !!d[key];
+        return '<button type="button" class="hc-item' + (on ? ' on' : '') + '" data-hc="' + key + '" aria-pressed="' + on + '">' +
+          '<span class="hc-fig"><img src="images/homecare/' + p.i + '.jpg" alt="' + esc(p.n) + '" loading="lazy"></span>' +
+          '<span class="hc-n">' + esc(p.n) + '</span><span class="hc-ck" aria-hidden="true">✓</span></button>';
+      }).join('') + '</div>' +
+      '<p class="hc-hint">' + esc(hint) + '</p></div>';
+  }
+
+  /* 체크한 홈케어 제품명을 오늘의 처방 「제품명」에 합치고, 직접 적은 글은 그대로 남긴다 */
+  function hcCheckedNames(){
+    const d = state.done || {};
+    return Object.keys(d).filter(k => d[k] && k.indexOf('hc:') === 0).map(k => {
+      const parts = k.slice(3).split(':');
+      const list = (D.HOMECARE || {})[parts[0]] || [];
+      const p = list[+parts[1]];
+      return p ? p.n : '';
+    }).filter(Boolean);
+  }
+  function syncProductName(){
+    const gid = 'clinicProductName';
+    const f = state.fields[gid] = state.fields[gid] || {};
+    state.hcAuto = state.hcAuto || {};
+    const prev = state.hcAuto[gid] || '';
+    let manual = String(f.text || '');
+    if (prev){
+      if (manual.indexOf(prev) === 0) manual = manual.slice(prev.length);
+      else manual = manual.replace(prev, '');
+      manual = manual.replace(/^\s*·\s*/, '').replace(/\s*·\s*$/, '').trim();
+    }
+    const auto = hcCheckedNames().join(' · ');
+    state.hcAuto[gid] = auto;
+    f.text = [auto, manual].filter(Boolean).join(' · ');
+    const inp = $('input[data-f="' + gid + '"][data-k="text"]');
+    if (inp) inp.value = f.text;
+  }
   const LS_REC = 'hairConsult.v3.records';
   const LS_DRAFT = 'hairConsult.v3.draft';
   const LS_OLD_REC = 'hairConsult.v2.records';
@@ -4443,10 +4586,85 @@ window.DATA = (function(){
   function isOn(id, v){ const a = state.answers[id]; return Array.isArray(a) ? a.indexOf(v) > -1 : a === v; }
   function toggle(id, v){
     const a = arrOf(id);
+    if (id === 'scalp06'){
+      /* 「없음」은 다른 증상과 함께 고를 수 없다 */
+      if (v === '없음'){
+        state.answers[id] = a.indexOf('없음') > -1 ? null : ['없음'];
+        changed();
+        return;
+      }
+      const i2 = a.indexOf(v);
+      if (i2 > -1) a.splice(i2, 1); else a.push(v);
+      const nn = a.indexOf('없음');
+      if (nn > -1) a.splice(nn, 1);
+      state.answers[id] = a.length ? a : null;
+      changed();
+      return;
+    }
     const i = a.indexOf(v);
     if (i > -1) a.splice(i, 1); else a.push(v);
     state.answers[id] = a.length ? a : null;
     changed();
+    /* 주기 문항 — 고른 즉시 다음 방문 날짜를 다시 계산해 보여 준다 */
+    if (CYCLE_IDS[id]){
+      $$('[data-cyc="' + id + '"]').forEach(el => { el.outerHTML = cycleBadgeHTML(id); });
+    }
+  }
+
+  /* ==== 2026-12-07 · v=15 — 주기를 고르면 정확한 다음 방문 날짜(요일)까지 계산해서 보여 준다 ====
+     2주 · 4~6주 · 3~4개월 같은 주기 문항에 상담일 기준 날짜를 붙이고, 결과지에도 같은 날짜를 넣는다. */
+  const CYCLE_IDS = { clinicCycle:1, scalpCycle:1, permCycle:1, colorCycle:1 };
+  function cycleDays(v){
+    const s = String(v || '');
+    const rngM = s.match(/(\d+)\s*~\s*(\d+)\s*개월/);
+    const rngW = s.match(/(\d+)\s*~\s*(\d+)\s*주/);
+    const oneM = s.match(/(\d+)\s*개월/);
+    const oneW = s.match(/(\d+)\s*주/);
+    if (rngM) return +rngM[2] * 30;
+    if (rngW) return +rngW[2] * 7;
+    if (oneM) return +oneM[1] * 30;
+    if (oneW) return +oneW[1] * 7;
+    return 0;
+  }
+  const WD_KO = ['일', '월', '화', '수', '목', '금', '토'];
+  function cycleDateOf(v, baseISO){
+    const days = cycleDays(v);
+    if (!days) return null;
+    const base = baseISO || state.date || todayISO();
+    const d = new Date(String(base) + 'T00:00:00');
+    if (isNaN(d.getTime())) return null;
+    d.setDate(d.getDate() + days);
+    const l = langOf();
+    const y = d.getFullYear(), m = d.getMonth() + 1, dd = d.getDate(), w = WD_KO[d.getDay()];
+    const pad = n => String(n).padStart(2, '0');
+    const wdEn = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];
+    const wdZh = ['周日','周一','周二','周三','周四','周五','周六'][d.getDay()];
+    const moEn = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1];
+    const span = (days % 7 === 0 && days < 60)
+      ? (l === 'ko' ? (days / 7) + '주 후' : l === 'zh' ? (days / 7) + '周后' : l === 'ja' ? (days / 7) + '週間後' : 'in ' + (days / 7) + ' weeks')
+      : (l === 'ko' ? Math.round(days / 30) + '개월 후' : l === 'zh' ? Math.round(days / 30) + '个月后' : l === 'ja' ? Math.round(days / 30) + 'か月後' : 'in ' + Math.round(days / 30) + ' months');
+    return {
+      days: days,
+      iso: y + '-' + pad(m) + '-' + pad(dd),
+      ko: y + '년 ' + m + '월 ' + dd + '일 (' + w + ')',
+      short: y + '.' + pad(m) + '.' + pad(dd) + ' ' + w,
+      long: l === 'ko' ? y + '년 ' + m + '월 ' + dd + '일 (' + w + ')'
+        : l === 'zh' ? y + '年' + m + '月' + dd + '日（' + wdZh + '）'
+        : l === 'ja' ? y + '年' + m + '月' + dd + '日（' + w + '）'
+        : wdEn + ', ' + moEn + ' ' + dd + ', ' + y,
+      span: span
+    };
+  }
+  function cycleBadgeHTML(id){
+    const v = arrOf(id)[0];
+    const l = langOf();
+    if (!v) return '<div class="cyc" data-cyc="' + id + '" hidden></div>';
+    const c = cycleDateOf(v);
+    if (!c) return '<div class="cyc" data-cyc="' + id + '" hidden></div>';
+    const cap = l === 'ko' ? '추천 다음 방문일' : l === 'zh' ? '建议下次到访日' : l === 'ja' ? '次回のおすすめ来店日' : 'Recommended next visit';
+    return '<div class="cyc on" data-cyc="' + id + '"><span class="cyc-ico" aria-hidden="true">📅</span>' +
+      '<span class="cyc-t"><b>' + esc(cap) + '</b><span class="cyc-d">' + esc(c.long) + '</span>' +
+      '<span class="cyc-s">' + esc(c.span) + '</span></span></div>';
   }
   function textOf(id){ return state.text[id] || ''; }
   function changed(){
@@ -4790,6 +5008,7 @@ window.DATA = (function(){
             (function(){ const n = (window.DATA.clNote || clNote)(x, l); return n.main ? '<p class="cl-b">' + esc(n.main) + (!ko && n.ko ? '<span class="ko">' + esc(n.ko) + '</span>' : '') + '</p>' : ''; })() + '</div>' +
             '<button type="button" class="cl-check' + (on ? ' on' : '') + '" data-clstep="' + line.id + ':' + no + '" aria-pressed="' + on + '">' + esc(on ? tt(PICKT.done) : tt(PICKT.check)) + '</button></li>';
         }).join('') + '</ol>' +
+        homecareHTML(line, state.done || {}) +
         '<p class="pf-note">' + esc(fill(PICKT.auto, line.steps)) +
           (ko ? '' : '<br><span class="ko">' + esc(PICKT.auto.ko.replace('{n}', line.steps)) + '</span>') + '</p></div>';
     } else {
@@ -4801,6 +5020,36 @@ window.DATA = (function(){
         (ko ? '' : '<br><span class="ko">' + esc(brand.note || '') + '</span>') + '</p>') + lines + detail + '</div>';
   }
   /* ---------- 클리닉 시술 기록 (단계 수에 맞춰 행 생성) ---------- */
+  /* ==== 2026-12-07 · v=15 — 라인을 고르면 CLINIC RECORD 단계 칸을 기본값으로 채운다 ====
+     라인을 바꿀 때만 새 기본값으로 갈아 끼우고, 그 뒤에 직접 적은 내용은 그대로 둔다. */
+  function clinicLineById(id){
+    const D = window.DATA;
+    return [].concat(D.CLINIC.hair, D.CLINIC.scalp)
+      .reduce((a, br, bi) => a.concat(br.lines.map(x => Object.assign({ brand: br.brand, zone: bi === 0 ? 'hair' : 'scalp' }, x))), [])
+      .filter(x => x.id === id)[0] || null;
+  }
+  function clinicStepsOf(line){
+    const D = window.DATA;
+    if (!line) return [];
+    return line.st || (line.zone === 'hair' ? (D.CL_STEPS_HAIR || {})[line.steps] : null) || D.CL_STEPS[line.steps] || D.CL_STEPS[3] || [];
+  }
+  function fillClinicSteps(line){
+    const f = state.fields.clinicRecord = state.fields.clinicRecord || {};
+    if (!line) return;
+    const st = clinicStepsOf(line);
+    f.line = line.brand + ' · ' + line.name;
+    f.lineId = line.id;
+    f.count = String(line.steps || st.length || 3);
+    st.forEach((x, i) => {
+      const no = i + 1, body = x.body || '';
+      f['p' + no] = x.ko || '';
+      const mins = /방치/.test(body) ? body.match(/(\d+)\s*분/) : null;
+      if (mins) f['t' + no] = mins[1]; else delete f['t' + no];
+      if (/미스트/.test(body)) f['m' + no] = '1'; else delete f['m' + no];
+      if (/(열처리|아이롱|매직 ?프레스|가온)/.test(body)) f['h' + no] = '1'; else delete f['h' + no];
+    });
+    for (let i = st.length + 1; i <= 12; i++){ delete f['p' + i]; delete f['t' + i]; delete f['m' + i]; delete f['h' + i]; }
+  }
   function clinicRecordHTML(b){
     const D = window.DATA;
     const f = state.fields[b.id] || {};
@@ -4869,21 +5118,39 @@ window.DATA = (function(){
     'lens-brown': '<svg viewBox="0 0 72 48" aria-hidden="true"><circle cx="36" cy="24" r="11" fill="#B98A54"/><circle cx="36" cy="24" r="9.8" fill="none" stroke="#8A5E33" stroke-width=".9" stroke-dasharray="1.5 2.3" opacity=".4"/><circle cx="36" cy="24" r="8.7" fill="none" stroke="#8A5E33" stroke-width="1.5" opacity=".45"/><circle cx="36" cy="24" r="4.6" fill="#38230F"/><circle cx="32.4" cy="20.6" r="2.2" fill="#fff" opacity=".82"/><circle cx="38.8" cy="27.6" r="1.2" fill="#fff" opacity=".38"/><path d="M4 26 C 13 12 27 6 37 6 C 49 6 62 13 68 26" fill="none" stroke="#3B3733" stroke-width="1.7" stroke-linecap="round"/><path d="M4 26 C 14 37 27 41.5 38 41 C 50 40.5 61 34 68 26" fill="none" stroke="#3B3733" stroke-width="1.4" stroke-linecap="round" opacity=".8"/><path d="M8 18 C 18 6 32 1.5 45 3 C 55 4.2 62 8 66 13" fill="none" stroke="#57524B" stroke-width="1" stroke-linecap="round" opacity=".55"/><path d="M4 26 C 2.4 26 1 25 0.6 23.6" fill="none" stroke="#3B3733" stroke-width="1.4" stroke-linecap="round"/><path d="M66 21 L 71.4 16.4 M67.4 24 L 72 21.6" fill="none" stroke="#3B3733" stroke-width="1.2" stroke-linecap="round" opacity=".85"/></svg>',
     'lens-soft': '<svg viewBox="0 0 72 48" aria-hidden="true"><circle cx="36" cy="24" r="11" fill="#9AA08E"/><circle cx="36" cy="24" r="9.8" fill="none" stroke="#6F7563" stroke-width=".9" stroke-dasharray="1.5 2.3" opacity=".4"/><circle cx="36" cy="24" r="8.7" fill="none" stroke="#6F7563" stroke-width="1.5" opacity=".45"/><circle cx="36" cy="24" r="4.6" fill="#2E322A"/><circle cx="32.4" cy="20.6" r="2.2" fill="#fff" opacity=".82"/><circle cx="38.8" cy="27.6" r="1.2" fill="#fff" opacity=".38"/><path d="M4 26 C 13 12 27 6 37 6 C 49 6 62 13 68 26" fill="none" stroke="#3B3733" stroke-width="1.7" stroke-linecap="round"/><path d="M4 26 C 14 37 27 41.5 38 41 C 50 40.5 61 34 68 26" fill="none" stroke="#3B3733" stroke-width="1.4" stroke-linecap="round" opacity=".8"/><path d="M8 18 C 18 6 32 1.5 45 3 C 55 4.2 62 8 66 13" fill="none" stroke="#57524B" stroke-width="1" stroke-linecap="round" opacity=".55"/><path d="M4 26 C 2.4 26 1 25 0.6 23.6" fill="none" stroke="#3B3733" stroke-width="1.4" stroke-linecap="round"/><path d="M66 21 L 71.4 16.4 M67.4 24 L 72 21.6" fill="none" stroke="#3B3733" stroke-width="1.2" stroke-linecap="round" opacity=".85"/></svg>'
   };
-  function optsHTML(id, opts, cols, optsL, optsSub, optsDeco, extra){
-    return '<div class="opts' + (cols ? ' g' + cols : '') + (extra || '') + '">' + opts.map((o, i) => {
+  function optsHTML(id, opts, cols, optsL, optsSub, optsDeco, extra, infos){
+    const cells = [];
+    const per = cols || opts.length || 1;
+    opts.forEach((o, i) => {
       const t = optsL && optsL[i] ? tr(optsL[i]) : '';
       const sub = optsSub && optsSub[i] ? optsSub[i] : '';
       const deco = optsDeco && optsDeco[i] ? '<span class="iris">' + (IRIS[optsDeco[i]] || '') + '</span>' : '';
+      let chip;
       if (t){
-        return '<button type="button" class="chip bi" data-q="' + id + '" data-v="' + esc(o) + '" aria-pressed="false">' +
+        chip = '<button type="button" class="chip bi" data-q="' + id + '" data-v="' + esc(o) + '" aria-pressed="false">' +
           '<span class="ce">' + esc(t) + '</span><span class="ck">' + esc(o) + '</span></button>';
-      }
-      if (sub || deco){
-        return '<button type="button" class="chip' + (deco ? ' lens' : '') + '" data-q="' + id + '" data-v="' + esc(o) + '" aria-pressed="false">' +
+      } else if (sub || deco){
+        chip = '<button type="button" class="chip' + (deco ? ' lens' : '') + '" data-q="' + id + '" data-v="' + esc(o) + '" aria-pressed="false">' +
           deco + '<span>' + esc(o) + (sub ? '<span class="csub">' + esc(sub) + '</span>' : '') + '</span></button>';
+      } else {
+        chip = chipHTML(id, o);
       }
-      return chipHTML(id, o);
-    }).join('') + '</div>';
+      if (!infos){ cells.push(chip); return; }
+      /* 메뉴 옆 작은 ? — 메뉴 자체는 눌리지 않고, 이 버튼만 설명을 연다 */
+      const info = infos[o] || '';
+      cells.push('<div class="optcell' + (info ? ' hasinfo' : '') + '">' + chip +
+        (info ? '<button type="button" class="optinfo" data-optinfo="' + esc(id + '::' + o) + '" aria-label="' + esc(o) +
+          ' 설명 보기" aria-expanded="false"><i>?</i></button>' : '') + '</div>');
+      if ((i + 1) % per === 0 || i === opts.length - 1){
+        for (let j = Math.max(0, i + 1 - per); j <= i; j++){
+          const v = opts[j];
+          if (!infos[v]) continue;
+          cells.push('<div class="optcell-info" data-optcellinfo="' + esc(id + '::' + v) + '"><b>' + esc(v) + '</b>' +
+            esc(infos[v]) + '</div>');
+        }
+      }
+    });
+    return '<div class="opts' + (cols ? ' g' + cols : '') + (extra || '') + '">' + cells.join('') + '</div>';
   }
   const MULTI = {ko:'복수 선택 가능', en:'Multiple choice', zh:'可多选', ja:'複数選択可'};
   /* 클리닉 라인 · 코스 안내에 쓰는 고정 문구 (번역 위 · 한국어 아래) */
@@ -4934,11 +5201,11 @@ window.DATA = (function(){
     else if (hint && MULTI[langOf()] && hint === MULTI.ko) hint = MULTI[langOf()];
     const hintTr = b.hintL ? tr(b.hintL) : '';
     const no = b.no ? '<span class="qno">' + esc(b.no) + '</span>' : '<span class="qmark">Q.</span>';
-    const helpBtn = b.explain ? '<button type="button" class="qhelpbtn" data-qhelp="' + b.id + '" aria-expanded="false"><i>?</i><span>설명</span></button>' : '';
+    const helpBtn = (b.explain && !b.itemHelp) ? '<button type="button" class="qhelpbtn" data-qhelp="' + b.id + '" aria-expanded="false"><i>?</i><span>설명</span></button>' : '';
     return '<div class="qheadline"><div class="qline">' + no + '<span class="qtext">' + esc(sub || title) + '</span></div>' + helpBtn + '</div>' +
       (sub ? '<div class="qko">' + esc(title) + '</div>' : '') +
       (hint ? '<div class="qhint">' + (hintTr && hintTr !== hint ? esc(hintTr) + ' · ' + esc(hint) : esc(hint)) + '</div>' : '') +
-      helpHTML(b);
+      (b.itemHelp ? '' : helpHTML(b));
   }
 
   function condMet(c){
@@ -4964,7 +5231,11 @@ window.DATA = (function(){
         return '<div class="q" id="q-' + b.id + '">' + qHead(b) + b.groups.map(g =>
           (g.label ? '<div class="grp">' + esc(g.label) + '</div>' : '') + optsHTML(b.id, g.opts, 0, null, null, null, b.tight ? ' tight' : '')).join('') + '</div>';
       }
-      return '<div class="q" id="q-' + b.id + '">' + qHead(b) + optsHTML(b.id, b.opts, b.cols, b.optsL || b.optsEn, b.optsSub, b.optsDeco, b.tight ? ' tight' : '') +
+      const itemInfos = (b.itemHelp && Array.isArray(b.explain))
+        ? b.explain.reduce((m, x) => { if (x && x.t && x.d && b.opts.indexOf(x.t) > -1) m[x.t] = x.d; return m; }, {})
+        : null;
+      return '<div class="q" id="q-' + b.id + '">' + qHead(b) + optsHTML(b.id, b.opts, b.cols, b.optsL || b.optsEn, b.optsSub, b.optsDeco, b.tight ? ' tight' : '', itemInfos) +
+        (CYCLE_IDS[b.id] ? cycleBadgeHTML(b.id) : '') +
         (b.noteL
           ? '<p class="ntc-hint">' + (tr(b.noteL) ? esc(tr(b.noteL)) + ' · ' + esc(b.noteL.ko) : esc(b.noteL.ko)) + '</p>'
           : (b.note ? '<p class="ntc-hint">' + esc(b.note) + ' · ' + esc(b.noteEn || '') + '</p>' : '')) + '</div>';
@@ -5109,7 +5380,7 @@ window.DATA = (function(){
     volZone: { w:650, h:368 }, grayZone: { w:650, h:368 },
     'cutDiagram.two': { w:1000, h:1000 }, 'cutDiagram.five': { w:1000, h:1000 },
     'permDiagram.diamond': { w:1000, h:1000 }, 'permDiagram.five': { w:1000, h:1000 },
-    'colorDiagram.wide': { w:900, h:800 }
+    'colorDiagram.wide': { w:749, h:1097 }
   };
   const MODE_LABEL = { two:'2면', diamond:'4면', five:'5면', wide:'옆면' };
   const DIAG_VIEWS = [
@@ -5317,6 +5588,7 @@ window.DATA = (function(){
       '<div class="dgx-legend">' +
         '<span><i class="ln solid"></i>실선</span><span><i class="ln dashed"></i>점선</span>' +
         '<span>자유 · 직선 · <b>곡선</b> · 화살표</span>' +
+        '<span><b>이동</b> · 선 끝점(●)을 끌면 늘리기 · 줄이기 · 연결</span>' +
         '<span style="color:#B5AFA5">빨강 · 초록 · 파랑 · 검정 · 노랑</span></div>' +
       '<p class="hm-note">페이지마다 따로 그려집니다 · 애플펜슬 · 손가락 모두 되고, 그린 선은 리포트와 인쇄에 함께 나갑니다</p>' +
     '</div>';
@@ -5352,6 +5624,71 @@ window.DATA = (function(){
     return false;
   }
   function clearDrawHistory(){ Object.keys(drawHistory).forEach(k => delete drawHistory[k]); }
+
+  /* ==== 2026-12-07 · v=15 — 직선 · 화살 · 곡선의 양 끝점을 끌어 늘리기 · 줄이기 · 연결 ====
+     곡선 가운데 조절점을 끌던 방식 그대로, 선의 양 끝에도 손가락으로 잡을 수 있는 핸들을 둔다.
+     핸들은 편집 중(같은 그리기 도구 · 이동)에만 캔버스에 그려지고, 저장 · PNG · PDF 내보내기에는 들어가지 않는다. */
+  const HANDLE = { r: 15, hit: 27, snap: 24 };
+  function strokeEditable(st, tool){
+    if (!st || !st.p || st.p.length < 2) return false;
+    if (st.t === 'line' || st.t === 'arrow') return tool === 'pan' || tool === st.t;
+    if (st.t === 'curve') return tool === 'pan' || tool === 'curve';
+    return false;
+  }
+  function strokeHandleIdx(st){
+    if (st.t === 'curve' && st.p.length >= 3) return [0, 1, 2];
+    if (st.t === 'line' || st.t === 'arrow') return [0, st.p.length - 1];
+    return [];
+  }
+  function hitHandle(strokes, p, tool){
+    let best = null, bestD = HANDLE.hit;
+    for (let i = (strokes || []).length - 1; i >= 0; i--){
+      const st = strokes[i];
+      if (!strokeEditable(st, tool)) continue;
+      strokeHandleIdx(st).forEach(h => {
+        const d = Math.hypot(p[0] - st.p[h][0], p[1] - st.p[h][1]);
+        if (d <= bestD){ bestD = d; best = { st: st, i: h }; }
+      });
+    }
+    return best;
+  }
+  /* 다른 선의 끝점에 가까이 오면 그 점에 딱 붙여 이어 준다 */
+  function snapEnd(strokes, st, p){
+    let best = null, bestD = HANDLE.snap;
+    (strokes || []).forEach(s => {
+      if (s === st || !s.p || s.p.length < 2) return;
+      if (!(s.t === 'line' || s.t === 'arrow' || s.t === 'curve')) return;
+      [0, s.p.length - 1].forEach(h => {
+        const d = Math.hypot(p[0] - s.p[h][0], p[1] - s.p[h][1]);
+        if (d < bestD){ bestD = d; best = [s.p[h][0], s.p[h][1]]; }
+      });
+    });
+    return best;
+  }
+  let handleDrag = null;   /* 끌고 있는 끝점 { key, st, i } — 핸들을 크게 그리는 데 쓴다 */
+  function paintHandles(ctx, strokes, tool, key){
+    const live = handleDrag && handleDrag.key === key ? handleDrag : null;
+    (strokes || []).forEach(st => {
+      if (!strokeEditable(st, tool)) return;
+      const pts = st.p;
+      if (st.t === 'curve' && st.cb && pts.length >= 3){
+        ctx.setLineDash([6, 6]); ctx.lineWidth = 1.2;
+        ctx.strokeStyle = 'rgba(30,29,27,.30)';
+        ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+        ctx.lineTo(pts[1][0], pts[1][1]); ctx.lineTo(pts[2][0], pts[2][1]);
+        ctx.stroke(); ctx.setLineDash([]);
+      }
+      strokeHandleIdx(st).forEach(h => {
+        const p = pts[h];
+        const on = live && live.st === st && live.i === h;
+        const R = on ? HANDLE.r + 4 : HANDLE.r;
+        ctx.beginPath(); ctx.arc(p[0], p[1], R, 0, Math.PI * 2);
+        ctx.fillStyle = on ? '#A07E5C' : '#FFFFFF'; ctx.fill();
+        ctx.lineWidth = on ? 2.6 : 2.2;
+        ctx.strokeStyle = on ? '#FFFFFF' : '#1E1D1B'; ctx.stroke();
+      });
+    });
+  }
 
   function sizeCanvas(cv){
     const r = cv.getBoundingClientRect();
@@ -5423,20 +5760,9 @@ window.DATA = (function(){
       if (col === '#FFFFFF') paint('rgba(30,29,27,.30)', w + 1.6);
       paint(col, w);
       if (st.ar && pts.length > 1) drawArrow(ctx, pts[pts.length - 2], pts[pts.length - 1], w);
-      if (st.cb && isArc){
-        /* 조절점 — 끌어서 라운드를 바꿀 수 있게 표시 */
-        ctx.setLineDash([6, 6]); ctx.lineWidth = 1.3;
-        ctx.strokeStyle = 'rgba(30,29,27,.42)';
-        ctx.beginPath();
-        ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]);
-        ctx.lineTo(pts[2][0], pts[2][1]); ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.beginPath(); ctx.arc(pts[1][0], pts[1][1], 7, 0, Math.PI * 2);
-        ctx.fillStyle = '#FFFFFF'; ctx.fill();
-        ctx.lineWidth = 2.2; ctx.strokeStyle = '#1E1D1B'; ctx.stroke();
-      }
     });
     ctx.setLineDash([]);
+    paintHandles(ctx, strokes || [], (drawState(key).tool || 'free'), key);
   }
   function repaintDraw(key){
     const cv = $('[data-draw-canvas="' + key + '"]');
@@ -5466,6 +5792,7 @@ window.DATA = (function(){
   }
   function bindCanvas(cv, key){
     let drawing = false, cur = null, phase = null, panFrom = null, eraseFrom = null;
+    let grab = null, snappedTo = null;
     const vb = drawBox(key);
     const scroller = () => cv.closest('.dgx-scroll');
     const toVB = e => {
@@ -5489,6 +5816,20 @@ window.DATA = (function(){
       e.preventDefault();
       const d = drawState(key);
       const pens = PEN_SET[key] || PENS_CLASSIC;
+      const start = toVB(e);
+      /* 끝점 · 조절점 잡기 — 이동 모드이거나 같은 그리기 도구일 때 (손가락 · 애플펜슬 모두) */
+      if (d.tool !== 'erase' && d.tool !== 'free'){
+        const hit = hitHandle(d.strokes, start, d.tool);
+        if (hit){
+          pushDrawHistory(key);
+          try { cv.setPointerCapture(e.pointerId); } catch(err){}
+          drawing = true; phase = 'handle'; grab = hit; snappedTo = null;
+          handleDrag = { key: key, st: hit.st, i: hit.i };
+          cv.classList.add('drawing');
+          paintCanvas(cv, d.strokes, key);
+          return;
+        }
+      }
       /* 이동 — 확대했을 때 화면을 끌어 옮긴다 */
       if (d.tool === 'pan'){
         const sc = scroller();
@@ -5500,7 +5841,6 @@ window.DATA = (function(){
         return;
       }
       try { cv.setPointerCapture(e.pointerId); } catch(err){}
-      const start = toVB(e);
       /* 지우개 — 문지르면 그 자리 선이 지워진다 */
       if (d.tool === 'erase'){
         eraseFrom = null;
@@ -5535,6 +5875,23 @@ window.DATA = (function(){
         if (!sc) return;
         sc.scrollLeft = panFrom.l - (e.clientX - panFrom.x);
         sc.scrollTop = panFrom.t - (e.clientY - panFrom.y);
+        return;
+      }
+      if (phase === 'handle' && grab){
+        const evsH = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
+        evsH.forEach(ev => {
+          let p = toVB(ev);
+          if (grab.st.t === 'curve' && grab.i === 1){
+            /* 가운데 조절점 — 곡선이 손가락 자리를 지나가도록 휨을 다시 잡는다 */
+            const A = grab.st.p[0], B = grab.st.p[2];
+            grab.st.p[1] = [2 * p[0] - (A[0] + B[0]) / 2, 2 * p[1] - (A[1] + B[1]) / 2];
+            return;
+          }
+          const snap = snapEnd(drawState(key).strokes, grab.st, p);
+          if (snap){ p = [snap[0], snap[1]]; snappedTo = snap; }
+          grab.st.p[grab.i] = p;
+        });
+        paintCanvas(cv, drawState(key).strokes, key);
         return;
       }
       if (!cur) return;
@@ -5572,6 +5929,12 @@ window.DATA = (function(){
       cv.classList.remove('drawing'); cv.classList.remove('panning');
       const d = drawState(key);
       if (phase === 'pan'){ phase = null; panFrom = null; return; }
+      if (phase === 'handle'){
+        grab = null; phase = null; handleDrag = null;
+        paintCanvas(cv, d.strokes, key); syncDrawButtons(key); changed();
+        if (snappedTo){ toast('선 끝을 다른 선에 딱 맞춰 이어 붙였습니다'); snappedTo = null; }
+        return;
+      }
       if (phase === 'erase'){
         cv.classList.remove('erasing');
         if (eraseFrom && eraseFrom.length !== d.strokes.length) pushDrawHistoryState(key, eraseFrom);
@@ -5610,7 +5973,7 @@ window.DATA = (function(){
     cv.addEventListener('pointerup', end);
     cv.addEventListener('pointercancel', end);
     cv.addEventListener('lostpointercapture', end);
-    cv.addEventListener('pointerleave', e => { if (drawing && !e.buttons && phase !== 'pan') end(e); });
+    cv.addEventListener('pointerleave', e => { if (drawing && !e.buttons && phase !== 'pan' && phase !== 'handle') end(e); });
   }
   function initDraw(){
     $$('[data-draw-canvas]').forEach(cv => {
@@ -6152,10 +6515,10 @@ window.DATA = (function(){
   }
   const DESIGN_ROWS = {
     cut:['bangs','cut','volumePos','length'],
-    color:['personalTone','targetLevel','targetChroma','toneDir','colorType','colorMenu'],
-    perm:['permMethod','permDesign','curlType','curlStart'],
-    clinic:['careMenu','clinicMenu','intensity','cuticle','surface','ends','absorb'],
-    scalp:['scalpCareToday']
+    color:['personalTone','targetLevel','targetChroma','toneDir','colorType','colorMenu','colorCycle'],
+    perm:['permMethod','permDesign','curlType','curlStart','permCycle'],
+    clinic:['careMenu','clinicMenu','intensity','cuticle','surface','ends','absorb','clinicCycle'],
+    scalp:['scalpCareToday','scalpCycle']
   };
   const FIELD_LABELS = {base:'베이스', main:'메인', sub:'보조', oxy:'옥시', time:'방치', agent:'약제', t1:'1제',
     neutral:'중화', rod:'컬 직경', midDesign:'중간 디자인', heat1:'1제 열처리', heat2:'컬 직경 열처리',
@@ -6170,7 +6533,10 @@ window.DATA = (function(){
       const a = Array.isArray(v) ? v : (v == null || v === '' ? [] : [v]);
       if (!b || !a.length) return;
       const q = (b.q && typeof b.q === 'object') ? b.q.ko : b.q;
-      rows.push('<div class="r-qa"><b>' + esc(q) + '</b><span>' + esc(a.join(' · ')) + '</span></div>');
+      /* 주기 문항은 결과지에도 정확한 날짜를 함께 (예: 4주 (2027.01.04 월)) */
+      let val = a.join(' · ');
+      if (CYCLE_IDS[id]){ const c = cycleDateOf(a[0], rec.date); if (c) val += ' (' + c.short + ')'; }
+      rows.push('<div class="r-qa"><b>' + esc(q) + '</b><span>' + esc(val) + '</span></div>');
     });
     const one = (gid, label) => {
       const g = flds[gid] || {};
@@ -6261,7 +6627,7 @@ window.DATA = (function(){
       return '<div class="r-qa"><b>' + q.no + ' ' + esc(q.ko) + '</b><span>' + esc(a.join(' · ')) + '</span></div>';
     }).join('');
     if (rows) out.push('<section class="r-sec"><h3>두피 케어 고객 체크리스트</h3><div class="r-qas">' + rows + '</div></section>');
-    const cust = [['두피 타입','scalpTypeC'],['평소 증상','scalpSymptomC'],['자극','scalpIrritationC']].map(x => {
+    const cust = [['두피 타입','scalpTypeC'],['평소 증상','scalp06'],['자극','scalpIrritationC']].map(x => {
       const a = A(ans[x[1]]);
       return a.length ? '<span class="pill">' + x[0] + ' · ' + esc(a.join(', ')) + '</span>' : '';
     }).join('');
@@ -6834,6 +7200,23 @@ window.DATA = (function(){
   /* ---------- events ---------- */
   function bind(){
     document.addEventListener('click', (e) => {
+      /* 메뉴 옆 ? — 이 버튼만 설명을 열고, 메뉴 선택은 그대로 둔다 */
+      const oi = e.target.closest('[data-optinfo]');
+      if (oi){
+        e.preventDefault();
+        e.stopPropagation();
+        const key = oi.dataset.optinfo;
+        const box = $('[data-optcellinfo="' + key + '"]');
+        const open = !!(box && !box.classList.contains('on'));
+        $$('[data-optcellinfo]').forEach(x => x.classList.remove('on'));
+        $$('[data-optinfo]').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-expanded', 'false'); });
+        if (box && open){
+          box.classList.add('on');
+          oi.classList.add('on');
+          oi.setAttribute('aria-expanded', 'true');
+        }
+        return;
+      }
       const qh = e.target.closest('[data-qhelp]');
       if (qh){
         const box = $('[data-qhelpbox="' + qh.dataset.qhelp + '"]');
@@ -6897,11 +7280,22 @@ window.DATA = (function(){
         const D = window.DATA;
         const line = D.clinicLines(zone).filter(x => x.id === id)[0];
         if (line){
-          state.fields.clinicRecord = Object.assign({}, state.fields.clinicRecord, { line: brand + ' · ' + line.name, lineId: id, count: String(line.steps) });
+          fillClinicSteps(Object.assign({ zone: zone }, line));
         }
         changed();
         rebuildBlock(zone === 'scalp' ? 'clinicScalpPick' : 'clinicPick');
         rebuildBlock('clinicRecord');
+        return;
+      }
+      const hcBtn = e.target.closest('[data-hc]');
+      if (hcBtn){
+        const key = hcBtn.dataset.hc;
+        state.done = state.done || {};
+        state.done[key] = !state.done[key];
+        hcBtn.classList.toggle('on', !!state.done[key]);
+        hcBtn.setAttribute('aria-pressed', !!state.done[key]);
+        syncProductName();
+        changed();
         return;
       }
       const cs = e.target.closest('[data-clstep]');
@@ -6936,9 +7330,14 @@ window.DATA = (function(){
       const tBtn = e.target.closest('[data-draw-tool]');
       if (tBtn){
         const key = tBtn.dataset.drawTool;
-        drawState(key).tool = tBtn.dataset.v;
+        const d = drawState(key);
+        d.tool = tBtn.dataset.v;
         syncDrawButtons(key);
+        repaintDraw(key);   /* 끝점 핸들은 그리기 도구 · 이동에서만 보인다 */
         changed();
+        if (d.tool === 'pan' && (d.strokes || []).some(st => strokeEditable(st, 'pan'))){
+          toast('선 끝점(●)을 끌면 늘리거나 줄여 다른 선에 이어 붙일 수 있어요');
+        }
         return;
       }
       const wBtn = e.target.closest('[data-draw-w]');
@@ -7202,8 +7601,9 @@ window.DATA = (function(){
       if (crl){
         const v = crl.value;
         const D = window.DATA;
-        const line = [].concat(D.CLINIC.hair, D.CLINIC.scalp).reduce((a, br) => a.concat(br.lines.map(x => Object.assign({ brand: br.brand }, x))), []).filter(x => x.brand + ' · ' + x.name === v)[0];
-        state.fields.clinicRecord = Object.assign({}, state.fields.clinicRecord, { line: v, lineId: line ? line.id : '', count: line ? String(line.steps) : (state.fields.clinicRecord || {}).count || '3' });
+        const line = [].concat(D.CLINIC.hair, D.CLINIC.scalp).reduce((a, br, bi) => a.concat(br.lines.map(x => Object.assign({ brand: br.brand, zone: bi === 0 ? 'hair' : 'scalp' }, x))), []).filter(x => x.brand + ' · ' + x.name === v)[0];
+        if (line) fillClinicSteps(line);
+        else state.fields.clinicRecord = Object.assign({}, state.fields.clinicRecord, { line: '', lineId: '' });
         changed();
         rebuildBlock('clinicRecord');
         return;
