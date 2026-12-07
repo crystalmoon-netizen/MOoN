@@ -5262,7 +5262,7 @@ window.DATA = (function(){
   function blockHTML(b){
     /* dup — 같은 블록을 「디자이너 진단」 쪽에도 한 번 더 그릴 때 (v=18).
        답은 같은 id(state)로 저장하고, 화면 안의 DOM id만 '-d'를 붙여 나눈다. */
-    const did = b.id ? (b.dup ? (b.domId || b.id + '-d') : b.id) : '';
+    const did = b.domId ? b.domId : (b.id ? (b.dup ? b.id + '-d' : b.id) : '');
     if (b.id && !b.dup) BLOCKS[b.id] = b;
     if (b.when && !condMet(b.when)) return '';
     if (b.hideWhen && condMet(b.hideWhen)) return '';
