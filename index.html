@@ -4327,6 +4327,7 @@ window.DATA = (function(){
   const SOL = {key:'sol', nav:'오늘의 처방', title:'Solution — Today’s Note', solution:true, blocks:[]};
 
   /* 시술별 디자이너 영역 — 도해도 · 레시피 · 테크닉 표 · 진단 · 메모 */
+  const dupB = b => Object.assign({}, b, {dup:true, domId:(b.id || 'scalpMap') + '-d'});
   const DESIGNER = {
     cut: {label:'컷', en:'CUT', blocks:[
       {group:'CUT DIAGRAM · 컷 도해도', blocks:[B.cutDiagram]},
@@ -4346,9 +4347,15 @@ window.DATA = (function(){
       {group:'CLINIC RECORD · 시술 기록', blocks:[B.clinicRecord]},
       {group:'CLINIC PHOTOS · 비포 · 애프터', blocks:[B.clinicPhotos]},
       {group:'DESIGNER NOTE · 클리닉 메모 · 체크', blocks:[B.clinicMemo, B.clinicDNote]}]},
-    /* 두피는 부위별 상태 · 디자이너 체크 · 오늘의 관리 · 메모를 「두피·헤드스파」 단계로 옮겼다 (2026-12-05) */
+    /* 두피 — 부위별 상태 · 두피 타입 · 오늘의 관리 · 메모를 「두피·헤드스파」 단계와 같은 기록으로 이 자리에도 둔다.
+       2026-12-05에 이 단계로 모았던 것을, 2026-12-08(v=18) 채원님 요청으로 07 디자이너 진단에서도 바로 보고 체크할 수 있게 양쪽에 그린다.
+       같은 state(answers · text · done)를 쓰고 DOM id만 -d 를 붙이므로, 어느 쪽에서 눌러도 refreshChips가 양쪽을 맞춘다. */
     scalp: {label:'두피·헤드스파', en:'SCALP', blocks:[
-      {t:'note', text:'부위별 두피 상태와 디자이너 체크, 오늘의 관리·메모는 「두피·헤드스파」 단계에서 고객님과 함께 체크합니다.'}]}
+      {t:'note', text:'앞의 「두피·헤드스파」 단계와 같은 기록입니다 — 어느 쪽에서 체크·입력해도 양쪽에 함께 저장됩니다.'},
+      {group:'SCALP MAP · 부위별 두피 상태', blocks:[dupB(B.scalpMap)]},
+      {group:'SCALP DIAGNOSIS · 두피 타입 · 상태', blocks:B.scalpDiag.map(dupB)},
+      {group:'TODAY’S CARE · 오늘의 관리', blocks:[dupB(B.scalpCareToday)]},
+      {group:'DESIGNER NOTE · 두피 메모 · 체크', blocks:[dupB(B.scalpMemo), dupB(B.scalpDNote)]}]}
   };
 
   function designerList(T){
@@ -4713,6 +4720,13 @@ window.DATA = (function(){
     });
     $$('[data-t]').forEach(el => {
       if (el.tagName === 'TEXTAREA' && el.value !== textOf(el.dataset.t)) el.value = textOf(el.dataset.t);
+    });
+    /* 시술 체크 칩도 화면에 여러 번 그려질 수 있어 state를 기준으로 함께 맞춘다 */
+    $$('[data-dcheck]').forEach(el => {
+      const on = !!(state.done || {})[el.dataset.dcheck + ':' + el.dataset.v];
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      el.textContent = (on ? '✓ ' : '') + el.dataset.v;
     });
     $$('.appendchip[data-t]').forEach(el => {
       const t = textOf(el.dataset.t);
@@ -5112,7 +5126,7 @@ window.DATA = (function(){
   }
   function dnoteHTML(b){
     const done = state.done || {};
-    return '<div class="dnote" id="q-' + b.id + '">' +
+    return '<div class="dnote" id="q-' + (b.dup ? (b.domId || b.id + '-d') : b.id) + '">' +
       '<div class="dq"><span class="qmark">Q.</span><span>' + esc(b.q) + '</span></div>' +
       '<div class="dchips">' + (b.opts || []).map(v => {
         const on = !!done[b.id + ':' + v];
@@ -5246,7 +5260,10 @@ window.DATA = (function(){
     return true;
   }
   function blockHTML(b){
-    if (b.id) BLOCKS[b.id] = b;
+    /* dup — 같은 블록을 「디자이너 진단」 쪽에도 한 번 더 그릴 때 (v=18).
+       답은 같은 id(state)로 저장하고, 화면 안의 DOM id만 '-d'를 붙여 나눈다. */
+    const did = b.id ? (b.dup ? (b.domId || b.id + '-d') : b.id) : '';
+    if (b.id && !b.dup) BLOCKS[b.id] = b;
     if (b.when && !condMet(b.when)) return '';
     if (b.hideWhen && condMet(b.hideWhen)) return '';
     if (b.femaleOnly && arrOf('gender').indexOf('남성') > -1) return '';
@@ -5258,13 +5275,13 @@ window.DATA = (function(){
     }
     if (b.t === 'q'){
       if (b.groups){
-        return '<div class="q" id="q-' + b.id + '">' + qHead(b) + b.groups.map(g =>
+        return '<div class="q" id="q-' + did + '">' + qHead(b) + b.groups.map(g =>
           (g.label ? '<div class="grp">' + esc(g.label) + '</div>' : '') + optsHTML(b.id, g.opts, 0, null, null, null, b.tight ? ' tight' : '')).join('') + '</div>';
       }
       const itemInfos = (b.itemHelp && Array.isArray(b.explain))
         ? b.explain.reduce((m, x) => { if (x && x.t && x.d && b.opts.indexOf(x.t) > -1) m[x.t] = x.d; return m; }, {})
         : null;
-      return '<div class="q" id="q-' + b.id + '">' + qHead(b) + optsHTML(b.id, b.opts, b.cols, b.optsL || b.optsEn, b.optsSub, b.optsDeco, b.tight ? ' tight' : '', itemInfos) +
+      return '<div class="q" id="q-' + did + '">' + qHead(b) + optsHTML(b.id, b.opts, b.cols, b.optsL || b.optsEn, b.optsSub, b.optsDeco, b.tight ? ' tight' : '', itemInfos) +
         (CYCLE_IDS[b.id] ? cycleBadgeHTML(b.id) : '') +
         (b.noteL
           ? '<p class="ntc-hint">' + (tr(b.noteL) ? esc(tr(b.noteL)) + ' · ' + esc(b.noteL.ko) : esc(b.noteL.ko)) + '</p>'
@@ -5338,13 +5355,13 @@ window.DATA = (function(){
       return '<div class="q" id="q-' + b.id + '">' + qHead(b) + '<div class="swlist">' + rows + '</div></div>';
     }
     if (b.t === 'memo'){
-      return '<div class="q" id="q-' + b.id + '">' + (b.plain ? '<div class="qline"><span class="qtext">' + esc(tr(b.q) || (b.q && b.q.ko) || b.q) + '</span></div>' : qHead(b)) +
+      return '<div class="q" id="q-' + did + '">' + (b.plain ? '<div class="qline"><span class="qtext">' + esc(tr(b.q) || (b.q && b.q.ko) || b.q) + '</span></div>' : qHead(b)) +
         '<div class="memo-wrap"><textarea class="memo" data-t="' + b.id + '" placeholder="' + esc(tr(b.phL) || b.ph || '') + '">' + esc(textOf(b.id)) + '</textarea></div></div>';
     }
     if (b.t === 'fields') return '<div class="q" id="q-' + b.id + '"><div class="qline"><span class="qtext">' + esc(tr(b.labelL) || b.label) + '</span></div>' +
       (tr(b.labelL) ? '<div class="qko">' + esc(b.label) + '</div>' : '') + fieldsHTML(b.id, b.fields) + '</div>';
     if (b.t === 'parts') return partsHTML(b);
-    if (b.t === 'scalp') return scalpHTML();
+    if (b.t === 'scalp') return scalpHTML(did || 'scalpMap');
     if (b.t === 'prev') return prevHTML();
     if (b.t === 'flow') return flowHTML(b);
     if (b.t === 'headmap') return headmapHTML(b);
@@ -6214,14 +6231,14 @@ window.DATA = (function(){
     {z:'측두부', opts:['붉음','각질','유분','건조']},
     {z:'뒷목·귀 뒤', opts:['붉음','각질','유분','발진','건조']}
   ];
-  function scalpHTML(){
+  function scalpHTML(domId){
     const rows = ZONES.map(z => {
       const key = 'zone:' + z.z;
       return '<div class="zone" data-zone-row="' + esc(z.z) + '"><div class="zname">' + esc(z.z) + '</div><div class="zchips">' +
         z.opts.map(o => '<button type="button" class="zchip chip" data-q="' + key + '" data-v="' + esc(o) + '">' + esc(o) + '</button>').join('') +
         '</div></div>';
     }).join('');
-    return '<div class="q" id="q-scalpMap"><div class="qline"><span class="qmark">Q.</span><span class="qtext">부위별 상태</span></div>' +
+    return '<div class="q" id="q-' + (domId || 'scalpMap') + '"><div class="qline"><span class="qmark">Q.</span><span class="qtext">부위별 상태</span></div>' +
       '<div class="qhint">해당 부위에 표시 — 칩을 눌러 선택해 주세요</div>' +
       '<div class="scalp"><div class="scalp-map">' + ILLO.scalpSVG() + '</div><div class="zones">' + rows + '</div></div></div>';
   }
@@ -7594,7 +7611,9 @@ window.DATA = (function(){
       }
       const z = e.target.closest('.z[data-zone]');
       if (z){
-        const row = $('[data-zone-row="' + z.dataset.zone + '"]');
+        /* 같은 부위 표가 「두피·헤드스파」와 07 디자이너 진단 두 곳에 있으니, 누른 그림이 속한 쪽의 줄로 이동한다 */
+        const scope = z.closest('.q') || document;
+        const row = scope.querySelector('[data-zone-row="' + z.dataset.zone + '"]');
         if (row){ row.scrollIntoView({behavior:'smooth', block:'center'}); row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1200); }
       }
     });
