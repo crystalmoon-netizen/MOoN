@@ -1,0 +1,1694 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F5F0E4" />
+<meta name="description" content="2026 상반기 시험 채점표 · 점수 입력, 결과지 인쇄, 엑셀(CSV) 저장" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="시험 채점표" />
+<title>2026 상반기 시험 채점표</title>
+<style>
+:root{
+  --paper:#F5F0E4; --card:#FFFDF7; --ink:#26231D; --ink2:#6D6558; --ink3:#9E9584;
+  --line:#DBCFB6; --line2:#EDE4D1; --tile:#FAF5E9;
+  --gold:#A67C34; --gold-strong:#8C6526; --gold2:#CFAC63;
+  --band:#EFE2C2; --band2:#E5D4AC; --on-band:#3A2F1B;
+  --danger:#8E3B32; --ok:#4E7A52;
+  --shadow:0 1px 2px rgba(70,54,26,.06), 0 10px 24px -18px rgba(70,54,26,.5);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14120D; --card:#1D1A14; --ink:#F2EADA; --ink2:#B0A692; --ink3:#7E7566;
+    --line:#3A342A; --line2:#2A251D; --tile:#221E17;
+    --gold:#D6B173; --gold-strong:#E4C384; --gold2:#C09A55;
+    --band:#2C2519; --band2:#38301F; --on-band:#F0E2C4;
+    --danger:#C9716A; --ok:#8FBF95;
+    --shadow:0 1px 2px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; background:var(--paper); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+}
+@media (prefers-color-scheme: light){
+  body{background-image:radial-gradient(120% 50% at 50% -8%, #FFFCEE, transparent 70%)}
+}
+input,select,button{font-family:inherit;color:inherit}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+::selection{background:var(--gold2);color:#231c0f}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.mast{padding:calc(14px + env(safe-area-inset-top)) 18px 0;max-width:1040px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  font-weight:600;font-size:9.5px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+h1{margin:8px 0 0;font-size:22px;font-weight:700;letter-spacing:-.025em;line-height:1.25}
+.mast-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:7px;font-size:11px;font-weight:500;color:var(--ink2)}
+.mast-meta i{display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--ink3)}
+.mast-rule{margin-top:12px;height:1px;background:var(--line);position:relative}
+.mast-rule::after{content:"";position:absolute;left:0;top:-1px;width:38px;height:2px;background:var(--gold)}
+
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px;margin:12px 18px 0;
+  border:1px solid var(--line);border-radius:13px;background:var(--tile)}
+@media (min-width:760px){.tabs{max-width:calc(1040px - 36px);margin-left:auto;margin-right:auto}}
+.tab{appearance:none;border:0;background:transparent;border-radius:9px;padding:9px 2px;
+  display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;
+  font-size:11px;font-weight:600;color:var(--ink2);letter-spacing:-.025em;white-space:nowrap}
+.tab em{font-family:"JetBrains Mono",monospace;font-style:normal;font-size:9px;font-weight:600;
+  padding:1px 4px;border-radius:5px;background:rgba(128,110,80,.13);color:var(--ink2)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.tab[aria-selected="true"] em{background:rgba(250,245,235,.22);color:var(--paper)}
+
+main{padding:0 18px}
+.pane[hidden]{display:none}
+
+/* ---------- criteria card (ppt tab) ---------- */
+.crit{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);
+  box-shadow:var(--shadow);overflow:hidden}
+.crit-h{display:flex;justify-content:space-between;align-items:center;
+  padding:9px 14px;border-bottom:1px solid var(--line2);
+  font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.crit-h b{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.02em;color:var(--ink2);text-transform:none}
+.crit-row{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center;
+  padding:11px 14px;border-bottom:1px solid var(--line2)}
+.crit-row b{font-size:13.5px;font-weight:600}
+.crit-row p{margin:2px 0 0;font-size:11.5px;line-height:1.5;color:var(--ink2)}
+.crit-pts{font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:500;color:var(--gold-strong);
+  text-align:right;letter-spacing:-.03em;border-right:1px solid var(--line2);padding-right:10px;font-variant-numeric:tabular-nums}
+.crit-total{display:flex;justify-content:space-between;align-items:baseline;padding:11px 14px;
+  background:linear-gradient(100deg,var(--band),var(--band2));color:var(--on-band)}
+.crit-total span{font-size:12px;font-weight:700;letter-spacing:.04em}
+.crit-total b{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:700;letter-spacing:-.03em}
+
+/* ---------- summary grid ---------- */
+.sumgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;
+  border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.sumcell{padding:11px 12px;border-right:1px solid var(--line2)}
+.sumcell:last-child{border-right:0}
+.sumcell span{display:block;font-size:9.5px;font-weight:700;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase}
+.sumcell b{display:inline-block;margin-top:5px;font-family:"JetBrains Mono",monospace;
+  font-size:21px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.sumcell em{font-family:"JetBrains Mono",monospace;font-style:normal;font-size:10.5px;color:var(--ink3);margin-left:2px}
+.sumcell .big{color:var(--gold-strong)}
+
+/* ---------- foldable boxes ---------- */
+.fold{margin-top:9px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.fold>summary{display:flex;align-items:center;gap:8px;padding:9px 13px;cursor:pointer;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold-t{display:flex;flex-direction:column;gap:1px;min-width:0}
+.fold-t b{font-size:11.5px;font-weight:700;letter-spacing:-.01em}
+.fold-t i{font-family:"JetBrains Mono",monospace;font-style:normal;font-size:9.5px;color:var(--ink3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fold-more{margin-left:auto;flex:0 0 auto;font-size:10px;font-weight:700;color:var(--gold-strong);
+  border:1px solid var(--gold2);border-radius:999px;padding:2px 8px}
+.fold-more::after{content:"보기"}
+.fold[open] .fold-more{background:var(--band);color:var(--on-band)}
+.fold[open] .fold-more::after{content:"접기"}
+.fold-body{padding:0 13px 11px;border-top:1px solid var(--line2)}
+.alloc-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:7px 0 0}
+.alloc-lv{flex:0 0 44px;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;color:var(--ink2)}
+.alloc-p{font-size:10.5px;color:var(--ink2);border:1px solid var(--line2);background:var(--tile);
+  border-radius:999px;padding:2px 8px;white-space:nowrap}
+.alloc-p b{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;color:var(--gold-strong);margin-left:1px}
+.alloc-dl{margin:9px 0 0;padding:8px 0 0;border-top:1px dashed var(--line);display:grid;gap:5px}
+.alloc-dl>div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;align-items:baseline}
+.alloc-dl dt{font-size:10.5px;font-weight:700;color:var(--gold-strong);letter-spacing:-.01em}
+.alloc-dl dt span{font-weight:600;color:var(--ink3)}
+.alloc-dl dd{margin:0;font-size:10.5px;line-height:1.5;color:var(--ink2);letter-spacing:-.01em}
+.ag{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+.ag-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ag-h b{font-size:11.5px;font-weight:700;letter-spacing:-.01em}
+.ag-h i{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--gold-strong);font-weight:600}
+.ag-sub{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;
+  margin:8px 0 3px;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:var(--ink2)}
+.ag-sub i{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:500;color:var(--ink3);letter-spacing:-.01em}
+.ag-list{margin:0;padding:0 0 0 17px;font-size:10.5px;line-height:1.55;color:var(--ink2)}
+.ag-list li{margin:0 0 1px}
+.ag-list i{font-style:normal;color:var(--ink3);font-size:9.5px}
+.ag-table{width:100%;border-collapse:collapse;margin-top:3px;font-size:10px}
+.ag-table th{font-size:8.5px;font-weight:700;letter-spacing:.04em;color:var(--ink3);text-align:left;
+  padding:3px 4px;border-bottom:1px solid var(--line)}
+.ag-table td{padding:4px;border-bottom:1px solid var(--line2);color:var(--ink2);font-weight:500}
+.ag-table td:first-child{font-weight:600;color:var(--ink)}
+.ag-table .dmg{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--danger);text-align:right;white-space:nowrap}
+.ag-table th:nth-child(3),.ag-table th:last-child{text-align:right}
+.ag-table td:last-child{text-align:right;white-space:nowrap}
+.ag-table td:nth-child(3){text-align:right;white-space:nowrap}
+.ag-note{margin:6px 0 0;font-size:9px;line-height:1.5;color:var(--ink3);letter-spacing:-.01em}
+
+/* ---------- judge roster ---------- */
+.rlist{padding:7px 13px 11px;border-top:1px solid var(--line2);display:grid;gap:5px}
+.jrow{display:flex;align-items:center;gap:6px}
+.jrow .jn{flex:0 0 13px;font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--ink3)}
+.jrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:7px;background:var(--tile);padding:6px 8px;font-size:14px;font-weight:500}
+.jrow em{flex:0 0 auto;font-style:normal;font-size:8.5px;font-weight:600;color:var(--ink3)}
+.rbtns{display:flex;gap:6px;margin-top:3px}
+.rbtns button{flex:1;height:32px;border-radius:8px;border:1px dashed var(--line);background:transparent;
+  font-size:10.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+
+.filters{display:flex;gap:6px;overflow-x:auto;margin:14px -18px 0;padding:2px 18px 8px;
+  scrollbar-width:none;min-width:0}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+.lvavg{display:flex;flex-wrap:wrap;gap:5px 10px;padding:3px 2px 10px;font-size:11px;color:var(--ink2)}
+.lvavg b{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--ink)}
+.lvavg i{font-style:normal;color:var(--ink3)}
+
+/* ---------- examinee card ---------- */
+.arow{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:9px 11px 10px;margin-bottom:8px;box-shadow:var(--shadow)}
+.arow.done{border-color:var(--gold2)}
+.arow[hidden]{display:none}
+.arow-top{display:flex;align-items:center;gap:7px}
+.lvsel{appearance:none;flex:0 0 auto;border:1px solid var(--line);border-radius:8px;background:var(--tile);
+  padding:6px 4px;font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:600;text-align:center}
+.aname{flex:1;min-width:0;border:0;border-bottom:1px solid var(--line2);background:transparent;
+  padding:5px 1px;font-size:16px;font-weight:600}
+.aname::placeholder{color:var(--ink3);font-weight:500}
+.del{flex:0 0 auto;min-width:28px;height:28px;border-radius:8px;border:1px solid var(--line);
+  background:transparent;color:var(--ink3);font-size:14px;line-height:1;cursor:pointer;padding:0 6px}
+.del.armed{background:var(--danger);border-color:var(--danger);color:#fff;font-size:10.5px;font-weight:700}
+
+.jg{margin-top:8px;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:var(--tile)}
+.jg-h,.jgrow{display:grid;grid-template-columns:minmax(0,1fr) 54px 54px 40px;gap:4px;align-items:center;padding:4px 7px}
+.jg-h{background:rgba(128,110,80,.08);font-size:8.5px;font-weight:700;letter-spacing:.04em;color:var(--ink3)}
+.jg-h span:not(:first-child),.jconv{text-align:center}
+.jgrow{border-top:1px solid var(--line2)}
+.jgrow .jn{min-width:0;font-size:10.5px;font-weight:600;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jgrow .jn.empty{color:var(--ink3);font-weight:500}
+.jgrow .jnm{min-width:0;width:100%;border:0;border-bottom:1px dashed transparent;border-radius:0;background:transparent;
+  padding:1px 0;font-family:inherit;font-size:10.5px;font-weight:600;color:var(--ink2)}
+.jgrow .jnm::placeholder{color:var(--ink3);font-weight:500}
+.jgrow .jnm:focus-visible{border-bottom-color:var(--gold2);outline:none}
+.jconv{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:600;color:var(--gold-strong);font-variant-numeric:tabular-nums}
+.jconv.dim{color:var(--ink3);font-weight:400}
+.pk2{display:grid;grid-template-columns:1fr 1fr;gap:2px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card)}
+.pk2 button{height:23px;border:0;background:transparent;font-family:"JetBrains Mono",monospace;
+  font-size:10px;font-weight:600;color:var(--ink2);cursor:pointer;padding:0}
+.pk2 button.on{background:var(--ink);color:var(--paper)}
+
+.cells{display:grid;gap:5px;margin-top:7px}
+.cells.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cells.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.acell{display:block;border:1px solid var(--line2);border-radius:8px;background:var(--tile);padding:5px 7px 4px;min-width:0}
+.acell span{display:flex;justify-content:space-between;align-items:baseline;
+  font-size:9.5px;font-weight:600;color:var(--ink2);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acell i{font-family:"JetBrains Mono",monospace;font-style:normal;font-size:8.5px;font-weight:500;color:var(--ink3)}
+.acell input{width:100%;border:0;background:transparent;padding:1px 0 0;
+  font-family:"JetBrains Mono",monospace;font-size:17.5px;font-weight:600;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums}
+.acell input::placeholder{color:var(--ink3);font-weight:400}
+.cellval{font-family:"JetBrains Mono",monospace;font-size:17.5px;font-weight:600;letter-spacing:-.03em;
+  color:var(--gold-strong);font-variant-numeric:tabular-nums;padding-top:2px}
+.cellval.dim{color:var(--ink3);font-weight:400}
+.cellhint{display:block;margin-top:1px;font-style:normal;font-size:8.5px;font-weight:600;line-height:1.2;
+  color:var(--gold-strong);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detbtn{display:block;width:100%;margin-top:4px;height:21px;border-radius:6px;border:1px dashed var(--line);
+  background:transparent;color:var(--ink2);font-size:8.5px;font-weight:700;cursor:pointer;padding:0;letter-spacing:-.02em}
+.detbtn.on{border-style:solid;border-color:var(--gold2);background:var(--band);color:var(--on-band)}
+.psum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
+.psum span{display:flex;align-items:baseline;gap:3px;min-width:0;padding:4px 6px;
+  border:1px solid var(--line2);border-radius:7px;background:var(--tile);
+  font-size:8.5px;font-weight:700;color:var(--ink2);letter-spacing:-.03em;white-space:nowrap;overflow:hidden}
+.psum b{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;
+  color:var(--gold-strong);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.psum b.dim{color:var(--ink3);font-weight:400}
+.psum i{font-family:"JetBrains Mono",monospace;font-style:normal;font-size:8.5px;color:var(--ink3)}
+.sns{display:block;width:100%;margin-top:3px;height:20px;border-radius:6px;border:1px solid var(--line);
+  background:transparent;color:var(--ink3);font-size:8.5px;font-weight:700;cursor:pointer;padding:0;letter-spacing:-.02em}
+.sns.on{border-color:var(--ok);color:var(--ok);background:rgba(78,122,82,.1)}
+
+.attdet{margin-top:7px;border:1px solid var(--line);border-radius:11px;background:var(--tile);padding:9px 10px 10px}
+.attdet-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 5px;
+  font-size:9.5px;font-weight:700;letter-spacing:.04em;color:var(--gold)}
+.attdet-h i{font-style:normal;font-size:8.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink3)}
+.attquick{display:flex;gap:5px;margin:0 0 5px}
+.attquick button{flex:1;height:24px;border-radius:7px;border:1px solid var(--line);background:var(--card);
+  font-size:9px;font-weight:700;color:var(--ink2);cursor:pointer;padding:0}
+.attrow{display:flex;align-items:center;gap:5px;padding:4px 0;border-top:1px solid var(--line2)}
+.attrow:first-of-type{border-top:0}
+.attn{flex:0 0 12px;font-family:"JetBrains Mono",monospace;font-size:8.5px;color:var(--ink3)}
+.attrow b{flex:1;min-width:0;font-size:10px;font-weight:600;line-height:1.3;letter-spacing:-.02em}
+.attrow b em{font-style:normal;font-size:8.5px;font-weight:600;color:var(--ink3);margin-left:2px}
+.attrow .dmg{flex:0 0 auto;font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;color:var(--danger)}
+.stp2{display:flex;align-items:center;flex:0 0 auto;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--card)}
+.stp2 button{width:24px;height:24px;border:0;background:transparent;color:var(--ink2);font-size:12px;line-height:1;cursor:pointer;padding:0}
+.stp2 em{min-width:22px;text-align:center;font-family:"JetBrains Mono",monospace;font-style:normal;
+  font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.attfoot{display:flex;align-items:baseline;gap:8px;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);
+  font-size:9.5px;color:var(--ink2);font-family:"JetBrains Mono",monospace}
+.attfoot .attres{margin-left:auto;color:var(--gold-strong)}
+.attfoot .attres b{font-size:16px;font-weight:700;letter-spacing:-.03em}
+.attfoot .attres i{font-style:normal;font-size:9px;color:var(--ink3);margin-left:1px}
+.atthint{margin-top:4px;font-size:8.5px;line-height:1.45;color:var(--ink3);letter-spacing:-.02em}
+
+.arow-foot{display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.atot{margin-left:auto;display:flex;align-items:baseline;gap:4px}
+.atot b{font-family:"JetBrains Mono",monospace;font-size:18px;font-weight:700;letter-spacing:-.04em;color:var(--gold-strong);font-variant-numeric:tabular-nums}
+.atot b.dim{color:var(--ink3);font-weight:400}
+.atot em{font-family:"JetBrains Mono",monospace;font-style:normal;font-size:10px;color:var(--ink3)}
+.abar{flex:0 0 46px;height:3px;border-radius:2px;background:var(--line2);overflow:hidden}
+.abar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:2px}
+.donebadge{font-size:9px;font-weight:700;letter-spacing:.05em;color:var(--ok);border:1px solid var(--ok);
+  border-radius:5px;padding:1px 4px;opacity:.9}
+
+.addbtn{width:100%;border:1px dashed var(--line);border-radius:11px;background:transparent;
+  padding:11px 10px;margin:2px 0 4px;font-size:12px;font-weight:600;color:var(--ink2);cursor:pointer}
+.addbtn:active{background:var(--tile)}
+.addbtn span{font-family:"JetBrains Mono",monospace;color:var(--gold-strong)}
+.resetbtn{display:block;width:100%;margin:14px 0 4px;padding:11px 10px;border-radius:11px;
+  border:1px solid var(--line);background:transparent;color:var(--ink3);font-size:11.5px;font-weight:600;cursor:pointer}
+.resetbtn.armed{border-color:var(--danger);background:var(--danger);color:#fff}
+
+.lvpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:3px 0 4px}
+.lvpick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  height:56px;border-radius:12px;border:1px solid var(--line);background:var(--tile);cursor:pointer;padding:0}
+.lvpick button:active{background:var(--band)}
+.lvpick b{font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:700;letter-spacing:-.03em}
+.lvpick i{font-style:normal;font-size:8.5px;color:var(--ink3);letter-spacing:-.02em;white-space:nowrap}
+
+/* ---------- ppt tab ---------- */
+.band{display:flex;align-items:center;gap:11px;margin:20px 0 9px;padding:9px 13px;
+  border:1px solid var(--line);border-radius:11px;
+  background:linear-gradient(100deg,var(--band),var(--band2));color:var(--on-band)}
+.band-l{display:flex;align-items:baseline;gap:2px;flex:0 0 auto}
+.band-l .n{font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:700;letter-spacing:-.04em}
+.band-l .u{font-size:11px;font-weight:600}
+.band-c{min-width:0;flex:1}
+.band-c span{display:block;margin-top:2px;font-size:10px;color:var(--on-band);opacity:.75;font-weight:500}
+.band-c span b{display:inline;font-weight:600;opacity:1;font-family:"JetBrains Mono",monospace;font-size:10.5px}
+.band-c .btopic{display:block;width:100%;border:0;border-bottom:1px dashed rgba(90,70,35,.42);background:transparent;
+  border-radius:0;padding:0 0 2px;font-size:12px;font-weight:600;line-height:1.35;letter-spacing:-.01em;color:var(--on-band)}
+.band-c .btopic::placeholder{color:var(--on-band);opacity:.5;font-weight:500}
+@media (prefers-color-scheme: dark){.band-c .btopic{border-bottom-color:rgba(240,226,196,.35)}}
+.band-r{flex:0 0 auto;text-align:right;font-family:"JetBrains Mono",monospace;font-size:10.5px;opacity:.85}
+.band-r b{font-size:14px;font-weight:700}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:10px 12px 11px;margin-bottom:9px;box-shadow:var(--shadow)}
+.card-top{display:flex;align-items:baseline;gap:8px}
+.cname{flex:1;min-width:0;display:flex;align-items:center;gap:5px;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.cavg{font-family:"JetBrains Mono",monospace;font-size:18px;font-weight:700;color:var(--gold-strong);letter-spacing:-.03em}
+.cavg i{font-style:normal;font-size:10px;color:var(--ink3);margin-left:1px}
+.pgrid{margin-top:7px;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:var(--tile)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 40px 40px 40px 34px;gap:3px;align-items:center;padding:3px 6px}
+.prow+.prow{border-top:1px solid var(--line2)}
+.prow.ph{background:rgba(128,110,80,.08);font-size:8.5px;font-weight:700;letter-spacing:.03em;color:var(--ink3)}
+.prow.ph span:not(:first-child){text-align:center}
+.prow .jn{min-width:0;font-size:10px;font-weight:600;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .jn.empty{color:var(--ink3);font-weight:500}
+.prow .jnm{min-width:0;width:100%;border:0;border-bottom:1px dashed transparent;border-radius:0;background:transparent;
+  padding:1px 0;font-family:inherit;font-size:10px;font-weight:600;color:var(--ink2)}
+.prow .jnm::placeholder{color:var(--ink3);font-weight:500}
+.prow .jnm:focus-visible{border-bottom-color:var(--gold2);outline:none}
+.jaddrow{display:flex;align-items:center;gap:7px;padding:4px 6px 5px;border-top:1px solid var(--line2)}
+.jaddrow button{flex:0 0 auto;height:24px;border-radius:7px;border:1px dashed var(--line);background:transparent;
+  font-size:9.5px;font-weight:700;color:var(--ink2);cursor:pointer;padding:0 8px;letter-spacing:-.02em}
+.jaddrow button span{font-family:"JetBrains Mono",monospace;color:var(--gold-strong)}
+.jaddrow button:active{background:var(--band)}
+.jaddrow i{font-style:normal;min-width:0;font-size:8.5px;font-weight:500;color:var(--ink3);letter-spacing:-.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pin{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--card);height:25px;
+  text-align:center;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;
+  font-variant-numeric:tabular-nums;padding:0}
+.pin::placeholder{color:var(--ink3);font-weight:400}
+.ptot{text-align:center;font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:600;color:var(--gold-strong)}
+.ptot.dim{color:var(--ink3);font-weight:400}
+
+/* ---------- final tab ---------- */
+.finfo{margin-top:9px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card);
+  font-size:10.5px;line-height:1.6;color:var(--ink2);box-shadow:var(--shadow)}
+.finfo b{font-weight:700;color:var(--gold-strong);margin-right:4px}
+.fsec-h{display:flex;align-items:baseline;gap:8px;margin:16px 0 7px;padding:0 2px}
+.fsec-h b{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;letter-spacing:-.02em}
+.fsec-h span{margin-left:auto;font-size:10.5px;color:var(--ink3);font-weight:600}
+.fcard{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:9px;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin-bottom:6px;box-shadow:var(--shadow)}
+.fcard.done{border-color:var(--gold2)}
+.frank{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--ink3)}
+.frank.top{background:var(--band);border-color:var(--gold2);color:var(--on-band)}
+.fmid{min-width:0}
+.fname{font-size:14.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fname em{font-style:normal;font-size:9.5px;font-weight:700;color:var(--ink3);margin-left:4px}
+.fsub{margin-top:2px;font-size:10px;color:var(--ink2);line-height:1.45;letter-spacing:-.01em}
+.fsub b{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--ink)}
+.ftot{text-align:right;font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:700;
+  letter-spacing:-.04em;color:var(--gold-strong);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ftot i{font-style:normal;font-size:9.5px;color:var(--ink3);font-weight:500}
+.ftot.dim{color:var(--ink3);font-weight:400}
+
+.empty{padding:24px 12px;text-align:center;font-size:11.5px;line-height:1.6;color:var(--ink3)}
+.empty b{display:block;margin-bottom:3px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.empty em{font-style:normal;font-weight:600;color:var(--gold-strong)}
+
+/* ---------- dock & toast ---------- */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top,var(--paper) 62%,transparent);backdrop-filter:blur(8px)}
+.dock-in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:8px}
+.btn{height:46px;border-radius:12px;cursor:pointer;font-size:13.5px;font-weight:600;letter-spacing:-.01em;
+  border:1px solid var(--line)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+
+.toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,8px);
+  z-index:40;max-width:88vw;padding:10px 16px;border-radius:999px;
+  background:#241f16;color:#F7F1E2;font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+  box-shadow:0 8px 24px -8px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-color-scheme: dark){.toast{background:#EFE7D6;color:#221D14}}
+
+.sheet{position:fixed;inset:0;z-index:50;display:none}
+.sheet.on{display:block}
+.sheet .back{position:absolute;inset:0;background:rgba(22,18,12,.45)}
+.sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:84vh;display:flex;flex-direction:column;
+  background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;
+  padding:14px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 34px rgba(0,0,0,.22)}
+.sheet h2{margin:0;font-size:13px;font-weight:700;letter-spacing:-.01em}
+.sheet .hint{margin:4px 0 9px;font-size:11.5px;line-height:1.45;color:var(--ink2)}
+.sheet pre{flex:1 1 auto;min-height:0;overflow:auto;margin:0;padding:12px;border:1px solid var(--line2);border-radius:10px;
+  background:var(--tile);color:var(--ink);white-space:pre-wrap;word-break:break-word;
+  font-family:"JetBrains Mono",Pretendard,monospace;font-size:11.5px;line-height:1.6;
+  -webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.sheet .close{margin-top:10px;height:46px;border-radius:12px;border:1px solid var(--ink);
+  background:var(--ink);color:var(--paper);font-size:13.5px;font-weight:600;cursor:pointer}
+
+/* ---------- add row / bulk roster ---------- */
+.addrow2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 4px}
+.addrow2 .addbtn{margin:0;padding-left:4px;padding-right:4px}
+.addbtn.strong{border-style:solid;border-color:var(--gold2);color:var(--gold-strong);background:var(--tile)}
+.addbtn.strong span{color:var(--gold-strong)}
+.lvladd{display:block;width:100%;margin-top:8px;padding:10px 8px;border-radius:11px;
+  border:1px dashed var(--line);background:transparent;color:var(--ink2);
+  font-size:11.5px;font-weight:600;cursor:pointer;letter-spacing:-.01em}
+.lvladd:active{background:var(--tile)}
+.lvladd span{font-family:"JetBrains Mono",monospace;color:var(--gold-strong)}
+.pname{flex:1;min-width:0;border:0;border-bottom:1px solid var(--line2);border-radius:0;background:transparent;
+  padding:2px 0;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.pname::placeholder{color:var(--ink3);font-weight:500}
+.pname:focus-visible{outline-offset:2px}
+
+.bbody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:1px}
+.bsec{margin-top:13px}
+.bsec:first-child{margin-top:2px}
+.bsec-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 6px}
+.bsec-h span{font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--ink2)}
+.bsec-h i{font-style:normal;font-size:9.5px;font-weight:600;color:var(--ink3);letter-spacing:-.01em;text-align:right}
+.lvchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.lvchips button{height:38px;border-radius:9px;border:1px solid var(--line);background:var(--tile);
+  font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;padding:0}
+.lvchips button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.cntchips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.cntchips button{height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);
+  font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;padding:0}
+.cntchips button.on{background:var(--band);border-color:var(--gold2);color:var(--on-band)}
+.bnames{width:100%;min-height:76px;margin-top:2px;resize:vertical;border:1px solid var(--line);
+  border-radius:10px;background:var(--tile);color:var(--ink);padding:8px 10px;
+  font-family:Pretendard,-apple-system,system-ui,sans-serif;font-size:15px;line-height:1.55}
+.bbtn{display:block;width:100%;height:44px;margin-top:7px;border-radius:11px;cursor:pointer;
+  border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:13px;font-weight:600;letter-spacing:-.01em}
+.bbtn.ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
+.bbtn:active{transform:translateY(1px)}
+
+@media (min-width:760px){
+  .ppt-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start}
+  .ppt-grid .card{margin-bottom:0}
+  .band{grid-column:1 / -1}
+}
+
+/* ---------- final tab buttons & print ---------- */
+.fbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:14px}
+.fbtns .btn{height:42px;font-size:12px}
+.print-h{display:none}
+
+@media print{
+  :root{
+    --paper:#fff; --card:#fff; --ink:#111; --ink2:#333; --ink3:#6b6b6b;
+    --line:#b9b2a4; --line2:#ddd6c8; --tile:#faf7f0;
+    --gold:#8a6a1f; --gold-strong:#6b5216; --gold2:#c8ab6b;
+    --band:#f2e6c8; --band2:#e9d9b2; --on-band:#2a2114; --shadow:none;
+  }
+  @page{size:A4 portrait; margin:12mm 11mm}
+  html,body{background:#fff !important}
+  body{padding:0 !important; font-size:9.5pt; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .mast,.tabs,.dock,.toast,.sheet,.fold,.fbtns,.resetbtn,#pane-all,#pane-ppt,#finalBack{display:none !important}
+  main{padding:0 !important}
+  #pane-final{display:block !important; padding:0}
+  .print-h{display:block; margin:0 0 9mm; border-bottom:1.2pt solid #6b5216; padding-bottom:3mm}
+  .print-h h2{margin:0;font-size:15pt;letter-spacing:-.02em}
+  .print-h p{margin:2mm 0 0;font-size:8.5pt;color:#444;line-height:1.5}
+  .sumgrid{margin:0 0 5mm;border:1pt solid var(--line);box-shadow:none;border-radius:0}
+  .sumcell{padding:3mm 3.5mm}
+  .sumcell b{font-size:14pt}
+  .finfo{margin:0 0 5mm;border:1pt solid var(--line2);border-radius:0;box-shadow:none;font-size:8pt;padding:3mm 3.5mm}
+  .fsec-h{margin:5mm 0 2mm; break-after:avoid; page-break-after:avoid}
+  .fsec-h b{font-size:11pt}
+  .fcard{border:1pt solid var(--line2);border-radius:0;box-shadow:none;padding:2mm 3mm;margin-bottom:0;
+    break-inside:avoid; page-break-inside:avoid; grid-template-columns:7mm minmax(0,1fr) auto}
+  .fcard+.fcard{border-top:0}
+  .frank{width:6mm;height:6mm;border-radius:3mm;border:1pt solid var(--line);font-size:8pt}
+  .fname{font-size:10pt}
+  .fsub{font-size:7.6pt}
+  .ftot{font-size:12pt}
+  .frank.top{background:var(--band)}
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="brand"><span>Education Team</span><span>Exam Scorecard</span></div>
+  <h1>2026 상반기 시험 채점표</h1>
+  <div class="mast-meta"><span>실기 심사 평균</span><i></i><span>근태 인성·출결</span><i></i><span>전체 100점</span></div>
+  <div class="mast-rule"></div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab" role="tab" data-tab="all" aria-selected="true">전체 시험 집계<em>100</em></button>
+  <button class="tab" role="tab" data-tab="ppt" aria-selected="false">PPT 발표 채점<em>20</em></button>
+  <button class="tab" role="tab" data-tab="final" aria-selected="false">최종 결과지</button>
+</nav>
+
+<main>
+  <section class="pane" id="pane-all" role="tabpanel">
+    <div class="sumgrid">
+      <div class="sumcell"><span>평균</span><b class="big" id="sAvg">–</b><em>/100</em></div>
+      <div class="sumcell"><span>채점 완료</span><b id="sDone">0</b><em id="sAll">/ 0</em></div>
+      <div class="sumcell"><span>최고점</span><b id="sTop">–</b><em>/100</em></div>
+    </div>
+
+    <details class="fold" id="allocBox">
+      <summary>
+        <span class="fold-t"><b>점수 배분</b><i>실기 60·50 · 근태 20·10 · 과제 20 · PPT 20</i></span>
+        <span class="fold-more"></span>
+      </summary>
+      <div class="fold-body">
+        <div class="alloc-row">
+          <span class="alloc-lv">1~4Lv</span>
+          <span class="alloc-p">실기 <b>60</b></span><span class="alloc-p">근태 <b>20</b></span><span class="alloc-p">과제 <b>20</b></span>
+        </div>
+        <div class="alloc-row">
+          <span class="alloc-lv">5~7Lv</span>
+          <span class="alloc-p">실기 <b>50</b></span><span class="alloc-p">근태 <b>10</b></span><span class="alloc-p">과제 <b>20</b></span><span class="alloc-p">PPT(+SNS) <b>20</b></span>
+        </div>
+        <dl class="alloc-dl">
+          <div><dt>PPT(+SNS)</dt><dd>PPT 발표를 하려면 SNS 조건을 먼저 충족해야 합니다.</dd></div>
+        </dl>
+        <div class="ag">
+          <div class="ag-h"><b>근태 = 인성 + 출결 감점</b><i>1~4Lv 20점 · 5~7Lv 10점</i></div>
+          <div class="ag-sub">관리자 체크 인성 5항목 <i>항목당 1~4Lv 4점 · 5~7Lv 2점</i></div>
+          <ol class="ag-list">
+            <li>고객에 대한 서비스 마인드</li>
+            <li>직원들과 화합</li>
+            <li>업무수행태도 <i>맡은 구역 청소 및 담당 직책 역할 수행</i></li>
+            <li>상사와 동료에 대한 예의 및 인사, 전화예절</li>
+            <li>근무태도 <i>성실, 책임감</i></li>
+          </ol>
+          <div class="ag-sub">출결 감점 <i>− 처리 · 기본 근태 점수에서 뺌</i></div>
+          <table class="ag-table">
+            <thead><tr><th>항목</th><th>구분</th><th>점수</th><th>벌스</th></tr></thead>
+            <tbody>
+              <tr><td>교육 무단결석</td><td>교육</td><td class="dmg">−20</td><td>10번</td></tr>
+              <tr><td>무단결석</td><td>일반</td><td class="dmg">−10</td><td>−</td></tr>
+              <tr><td>교육 지각</td><td>교육</td><td class="dmg">−5</td><td>5번</td></tr>
+              <tr><td>매장 지각</td><td>일반</td><td class="dmg">−2</td><td>−</td></tr>
+            </tbody>
+          </table>
+          <p class="ag-note">교육 무단결석 — 기본 근태 20점 기준 0점 · 시말서 제출<br />교육 지각 — 기본 근태 감점 · 교육일지 태도점수 0점</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="fold" id="rosterBox">
+      <summary>
+        <span class="fold-t"><b>심사위원 명단</b><i id="rosterHint">모든 레벨 같은 명단으로 채점</i></span>
+        <span class="fold-more"></span>
+      </summary>
+      <div class="rlist" id="rosterList"></div>
+    </details>
+
+    <div class="filters" id="filters"></div>
+    <div class="lvavg" id="lvavg"></div>
+    <div id="allList"></div>
+    <div class="addrow2">
+      <button class="addbtn" id="addRow"><span>＋</span> 응시자 추가</button>
+      <button class="addbtn strong" data-act="bulkopen"><span>≡</span> 명단 일괄 추가</button>
+    </div>
+    <button class="resetbtn" id="resetBtn">새 시험 초기화</button>
+  </section>
+
+  <section class="pane" id="pane-ppt" role="tabpanel" hidden>
+    <div class="crit">
+      <div class="crit-h"><span>평가 기준</span><b>20점 만점 · 심사위원 평균</b></div>
+      <div class="crit-row"><div class="crit-pts">4</div><div><b>준비도</b></div></div>
+      <div class="crit-row"><div class="crit-pts">8</div><div><b>내용</b><p>주제에 알맞은 내용으로 얼마나 채워져 있는지</p></div></div>
+      <div class="crit-row"><div class="crit-pts">8</div><div><b>전달력</b><p>발표 시 내용 전달이 확실하게 되었는지</p></div></div>
+      <div class="crit-total"><span>합계</span><b>20</b></div>
+    </div>
+    <div id="pptLevels"></div>
+  </section>
+
+  <section class="pane" id="pane-final" role="tabpanel" hidden>
+    <div class="print-h"><h2>2026 상반기 시험 채점표 · 최종 결과지</h2><p id="printMeta"></p></div>
+    <div class="fbtns">
+      <button class="btn ghost" data-act="fcopy">결과지 복사</button>
+      <button class="btn ghost" data-act="fcsv">엑셀(CSV)</button>
+      <button class="btn primary" data-act="fprint">PDF(인쇄)</button>
+    </div>
+    <div id="finalBody"></div>
+    <button class="resetbtn" id="finalBack" style="margin-top:10px">전체 집계로 돌아가기</button>
+  </section>
+</main>
+
+<div class="dock"><div class="dock-in">
+  <button class="btn primary" id="copyBtn">결과지 복사</button>
+  <button class="btn ghost" id="csvBtn">엑셀(CSV) 저장</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="back" data-act="closesheet"></div>
+  <div class="panel">
+    <h2>최종 결과지 텍스트</h2>
+    <p class="hint" id="sheetHint">아래 글을 길게 눌러 복사해 주세요.</p>
+    <pre id="sheetText"></pre>
+    <button class="close" data-act="closesheet">닫기</button>
+  </div>
+</div>
+
+<div class="sheet" id="lvlSheet" aria-hidden="true">
+  <div class="back" data-act="closelvl"></div>
+  <div class="panel">
+    <h2>응시자 레벨</h2>
+    <p class="hint">레벨을 고르면 그 레벨 만점(실기 60 또는 50)으로 채점 칸이 만들어집니다. 나중에 카드에서 바꿀 수 있어요.</p>
+    <div class="lvpick" id="lvPick"></div>
+    <button class="close" data-act="closelvl">취소</button>
+  </div>
+</div>
+
+<div class="sheet" id="bulkSheet" aria-hidden="true">
+  <div class="back" data-act="bulkclose"></div>
+  <div class="panel">
+    <h2>명단 일괄 추가</h2>
+    <p class="hint">레벨을 고른 뒤 인원 수만큼 빈 칸을 만들거나, 이름을 한 번에 붙여 넣어 추가할 수 있어요. 5~7Lv는 PPT 발표 채점 탭에도 함께 생깁니다.</p>
+    <div class="bbody">
+      <div class="bsec">
+        <div class="bsec-h"><span>① 레벨</span><i id="bLvHint">실기 60 · 근태 20 · 과제 20</i></div>
+        <div class="lvchips" id="bLvChips"></div>
+      </div>
+      <div class="bsec">
+        <div class="bsec-h"><span>② 인원 수로 빈 칸 만들기</span><i>이름은 나중에 입력</i></div>
+        <div class="cntchips" id="bCntChips"></div>
+        <button class="bbtn" id="bMake" data-act="bmake">빈 칸 추가</button>
+      </div>
+      <div class="bsec">
+        <div class="bsec-h"><span>③ 이름으로 한 번에 추가</span><i id="bNameCount">줄바꿈·쉼표로 구분</i></div>
+        <textarea class="bnames" id="bNames" aria-label="추가할 응시자 이름" placeholder="예) 김하늘, 이서준, 박다인&#10;한 줄에 한 명씩 적어도 됩니다"></textarea>
+        <button class="bbtn ghost" id="bNamesBtn" data-act="bnames">이름 명단으로 추가</button>
+      </div>
+    </div>
+    <button class="close" data-act="bulkclose">닫기</button>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var P = "ex27:";
+var S = {
+  get:function(k){ try{ var v = localStorage.getItem(P+k); return v===null? null : v; }catch(e){ return null; } },
+  set:function(k,v){ try{ localStorage.setItem(P+k, String(v)); }catch(e){} },
+  del:function(k){ try{ localStorage.removeItem(P+k); }catch(e){} },
+  keys:function(){ var out=[]; try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k && k.indexOf(P)===0) out.push(k.slice(P.length)); } }catch(e){} return out; }
+};
+var SS = {
+  get:function(k){ try{ return sessionStorage.getItem(P+k); }catch(e){ return null; } },
+  set:function(k,v){ try{ sessionStorage.setItem(P+k,String(v)); }catch(e){} }
+};
+
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function num(v){ var n = parseFloat(v); return isNaN(n)? 0 : n; }
+function has(v){ return v!==null && v!==undefined && String(v).trim()!=="" && !isNaN(parseFloat(v)); }
+function f1(n){ var r = Math.round(n*10)/10; var s = r.toFixed(1); return s.replace(/\.0$/,""); }
+function norm(v, max){
+  if(v===null || String(v).trim()==="") return null;
+  var n = parseFloat(String(v).replace(",", ".").replace(/[^0-9.\-]/g,""));
+  if(isNaN(n)) return null;
+  n = Math.min(max, Math.max(0, n));
+  return Math.round(n*2)/2;
+}
+function keyName(s){ return String(s||"").replace(/\s+/g," ").trim(); }
+/* 다른 사람이 입력한 이름·텍스트는 textContent 로만 그립니다 (innerHTML 주입 방지) */
+function hydrate(root){
+  (root || document).querySelectorAll("[data-txt]").forEach(function(el){
+    el.textContent = el.getAttribute("data-txt") || "";
+  });
+}
+function W(lv){ return lv<=4 ? {prac:60,att:20,task:20,ppt:0} : {prac:50,att:10,task:20,ppt:20}; }
+function ihMax(lv){ return lv<=4? 4 : 2; }
+
+/* ---------------- 인성 · 출결 기준 ---------------- */
+var IH = [
+  ["서비스 마인드","고객에 대한 서비스 마인드"],
+  ["직원과 화합","직원들과 화합"],
+  ["업무수행태도","맡은 구역 청소 및 담당 직책 역할 수행"],
+  ["예의·인사","상사와 동료에 대한 예의 및 인사, 전화예절"],
+  ["근무태도","성실, 책임감"]
+];
+var AB = [
+  {t:"교육 무단결석", g:"교육", d:20},
+  {t:"무단결석", g:"일반", d:10},
+  {t:"교육 지각", g:"교육", d:5},
+  {t:"매장 지각", g:"일반", d:2}
+];
+
+/* ---------------- 심사위원 명단 ---------------- */
+var JDEF = 5, JMAX = 20;
+function jCount(){ var n = parseInt(S.get("jN"),10); if(isNaN(n)) return JDEF; return Math.min(JMAX, Math.max(1, n)); }
+function jName(i){ var v = S.get("jn"+i); return v===null? "" : String(v).trim(); }
+function jLabel(i){ return jName(i) || ("평가자 "+i); }
+function judgesFor(lv){ return jCount(); }
+function judgeListText(){ var a=[]; for(var i=1;i<=jCount();i++) a.push(jLabel(i)); return a.join(", "); }
+
+function renderRoster(){
+  var n = jCount(), html = "";
+  for(var i=1;i<=n;i++){
+    html += '<label class="jrow"><span class="jn">'+i+'</span>'
+      + '<input data-act="jname" data-j="'+i+'" value="'+esc(jName(i))+'" placeholder="평가자 '+i+'" aria-label="심사위원 '+i+' 이름" /></label>';
+  }
+  html += '<div class="rbtns"><button data-act="jadd">＋ 심사위원 추가</button>'
+    + '<button data-act="jdel">마지막 삭제</button></div>';
+  document.getElementById("rosterList").innerHTML = html;
+  document.getElementById("rosterHint").textContent = n + "명 · 모든 레벨 같은 명단으로 채점";
+}
+
+/* ---------------- 응시자 ---------------- */
+function allSlots(){
+  var out = [], seen = {};
+  S.keys().forEach(function(k){
+    var m = k.match(/^a(\d+)-x(\d+):added$/);
+    if(!m) return;
+    var id = "a"+m[1]+"-x"+m[2];
+    if(seen[id]) return;
+    seen[id] = 1;
+    out.push({id:id, base:+m[1], n:+m[2]});
+  });
+  out.sort(function(a,b){ return a.n - b.n; });
+  return out;
+}
+
+function pracRowsFor(id, lv){
+  var n = judgesFor(lv), w = W(lv), rows = [], sum = 0, raw = 0, cnt = 0;
+  for(var i=1;i<=n;i++){
+    var p1 = S.get(id+":j"+i+":p1"), p2 = S.get(id+":j"+i+":p2");
+    var conv = (has(p1) && has(p2))? ((num(p1)+num(p2))/200)*w.prac : null;
+    if(conv!==null){ sum += conv; raw += (num(p1)+num(p2)); cnt++; }
+    rows.push({i:i, p1:p1, p2:p2, conv:conv});
+  }
+  return {rows:rows, avg: cnt? sum/cnt : null, n:cnt, sum: raw, mean: cnt? raw/(cnt*2) : null};
+}
+function pracAvg(id, lv){ return pracRowsFor(id, lv).avg; }
+
+function ihTotal(id, lv){
+  var mx = ihMax(lv), t = 0;
+  for(var i=0;i<IH.length;i++){ var v = S.get(id+":ih"+i); t += v===null? mx : Math.min(mx, num(v)); }
+  return t;
+}
+function abCount(id, i){ var v = S.get(id+":ab"+i); return v===null? 0 : Math.max(0, Math.round(num(v))); }
+function abDeduct(id){
+  var d = 0;
+  for(var i=0;i<AB.length;i++) d += abCount(id, i) * AB[i].d;
+  return d;
+}
+function attAutoValue(id, lv){ return Math.max(0, ihTotal(id, lv) - abDeduct(id)); }
+function attAuto(id){ return S.get(id+":attauto")==="1"; }
+
+function pptRowsFor(id, lv){
+  var n = judgesFor(lv), rows = [], sum = 0, cnt = 0;
+  for(var i=1;i<=n;i++){
+    var a = S.get(id+":pp"+i+":prep"), b = S.get(id+":pp"+i+":cont"), c = S.get(id+":pp"+i+":deliv");
+    var full = has(a) && has(b) && has(c);
+    var tot = full? (num(a)+num(b)+num(c)) : null;
+    if(full){ sum += tot; cnt++; }
+    rows.push({i:i, prep:a, cont:b, deliv:c, tot:tot});
+  }
+  return {rows:rows, avg: cnt? sum/cnt : null, n:cnt};
+}
+function pptAvg(id, lv){ return pptRowsFor(id, lv).avg; }
+
+function rowData(id, baseLv){
+  var lv = num(S.get(id+":lv") || baseLv) || baseLv;
+  var w = W(lv);
+  var name = keyName(S.get(id+":name"));
+  var pr = pracRowsFor(id, lv);
+  var prac = pr.avg, pracSum = pr.n? pr.sum : null, pracMean = pr.n? pr.mean : null;
+  var att = has(S.get(id+":att"))? num(S.get(id+":att")) : null;
+  var task = has(S.get(id+":task"))? num(S.get(id+":task")) : null;
+  var ppt = w.ppt? pptAvg(id, lv) : null;
+  var total = (prac===null?0:prac) + (att===null?0:att) + (task===null?0:task) + (ppt===null?0:ppt);
+  var complete = !!name && prac!==null && att!==null && task!==null && (!w.ppt || ppt!==null);
+  return {id:id, lv:lv, w:w, name:name, prac:prac, pracSum:pracSum, pracMean:pracMean, att:att, task:task, ppt:ppt, total:total, complete:complete};
+}
+function allRows(){ return allSlots().map(function(s){ return rowData(s.id, s.base); }); }
+
+/* ---------------- tab 1 : 응시자 카드 ---------------- */
+var FILTER = SS.get("filter") || "all";
+var attOpen = {};
+
+function pk2(id, j, n, val){
+  return '<span class="pk2">'
+    + '<button data-act="jp" data-row="'+id+'" data-j="'+j+'" data-n="'+n+'" data-v="60" class="'+(val==="60"?"on":"")+'" aria-label="실기 '+n+' 60점">60</button>'
+    + '<button data-act="jp" data-row="'+id+'" data-j="'+j+'" data-n="'+n+'" data-v="100" class="'+(val==="100"?"on":"")+'" aria-label="실기 '+n+' 100점">100</button>'
+    + '</span>';
+}
+
+/* 카드 안에서 바로 평가자 이름을 적고, 아래 버튼으로 평가자를 늘립니다 */
+function judgeNameHTML(i){
+  return '<input class="jnm" data-jnm="'+i+'" value="'+esc(jName(i))+'" placeholder="평가자 '+i+'"'
+    + ' autocomplete="off" aria-label="심사위원 '+i+' 이름" />';
+}
+function jaddHTML(id){
+  return '<div class="jaddrow"><button data-act="jadd" data-from="card" data-card="'+id+'">'
+    + '<span>＋</span> 평가자 추가</button><i>명단에도 함께 추가됩니다</i></div>';
+}
+function syncJudgeName(i, val, src){
+  document.querySelectorAll('[data-jnm="'+i+'"]').forEach(function(el){
+    if(el!==src && el.value!==val) el.value = val;
+  });
+  var ro = document.querySelector('#rosterList input[data-j="'+i+'"]');
+  if(ro && ro!==src && ro.value!==val) ro.value = val;
+}
+
+function jgHTML(id, lv){
+  var pr = pracRowsFor(id, lv);
+  var head = '<div class="jg-h"><span>심사위원 '+pr.n+'/'+pr.rows.length+'</span><span>실기 1</span><span>실기 2</span><span>환산</span></div>';
+  var rows = pr.rows.map(function(r){
+    return '<div class="jgrow">' + judgeNameHTML(r.i)
+      + pk2(id, r.i, 1, r.p1) + pk2(id, r.i, 2, r.p2)
+      + '<span class="jconv'+(r.conv===null?" dim":"")+'">'+(r.conv===null? "–" : f1(r.conv))+'</span></div>';
+  }).join("");
+  return '<div class="jg">'+head+rows+jaddHTML(id)+'</div>';
+}
+
+function attDetHTML(id, lv){
+  var mx = ihMax(lv), w = W(lv);
+  var ih = ihTotal(id, lv), ded = abDeduct(id), res = Math.max(0, ih - ded);
+  var ihRows = IH.map(function(it, i){
+    var v = S.get(id+":ih"+i);
+    var shown = v===null? mx : Math.min(mx, num(v));
+    return '<div class="attrow"><span class="attn">'+(i+1)+'</span><b title="'+esc(it[1])+'">'+it[0]+'</b>'
+      + '<span class="stp2"><button data-act="ih" data-row="'+id+'" data-i="'+i+'" data-dir="-1" aria-label="'+esc(it[1])+' 내리기">−</button>'
+      + '<em>'+shown+'</em>'
+      + '<button data-act="ih" data-row="'+id+'" data-i="'+i+'" data-dir="1" aria-label="'+esc(it[1])+' 올리기">+</button></span></div>';
+  }).join("");
+  var abRows = AB.map(function(a, i){
+    return '<div class="attrow"><b>'+a.t+' <em>'+a.g+'</em></b><span class="dmg">−'+a.d+'</span>'
+      + '<span class="stp2"><button data-act="ab" data-row="'+id+'" data-i="'+i+'" data-dir="-1" aria-label="'+a.t+' 횟수 줄이기">−</button>'
+      + '<em>'+abCount(id, i)+'</em>'
+      + '<button data-act="ab" data-row="'+id+'" data-i="'+i+'" data-dir="1" aria-label="'+a.t+' 횟수 늘리기">+</button></span></div>';
+  }).join("");
+  var manual = !attAuto(id) && has(S.get(id+":att"));
+  return '<div class="attdet" data-attdet="'+id+'">'
+    + '<div class="attdet-h"><b>근태 — 인성</b><i>항목당 0~'+mx+'점 · 합계 '+w.att+'점</i></div>'
+    + '<div class="attquick"><button data-act="attmax" data-row="'+id+'">인성 만점으로</button>'
+    + '<button data-act="attclr" data-row="'+id+'">출결 감점 지우기</button></div>'
+    + ihRows
+    + '<div class="attdet-h" style="margin-top:9px"><b>출결 감점</b><i>− 처리</i></div>'
+    + abRows
+    + '<div class="attfoot"><span>인성 '+f1(ih)+' − 출결 '+f1(ded)+'</span>'
+    + '<span class="attres">근태 <b>'+(manual? esc(S.get(id+":att")) : f1(res))+'</b><i>/'+w.att+'</i></span></div>'
+    + (manual
+        ? '<div class="atthint">직접 넣은 근태 점수를 쓰고 있어요. 위 항목을 누르면 인성·출결 계산값으로 바뀝니다.</div>'
+        : '<div class="atthint">인성 합계에서 출결 감점을 뺀 값이 근태 점수로 들어갑니다(최저 0점).</div>')
+    + '</div>';
+}
+
+function psumHTML(d){
+  return '<div class="psum">'
+    + '<span>실기 총점<b data-psum class="'+(d.pracSum===null?"dim":"")+'">'+(d.pracSum===null? "–" : f1(d.pracSum))+'</b></span>'
+    + '<span>평균총점<b data-pmean class="'+(d.pracMean===null?"dim":"")+'">'+(d.pracMean===null? "–" : f1(d.pracMean))+'</b></span>'
+    + '<span>실기 환산<b data-pconv class="'+(d.prac===null?"dim":"")+'">'+(d.prac===null? "–" : f1(d.prac))+'</b><i>/'+d.w.prac+'</i></span>'
+    + '</div>';
+}
+function rowHTML(id, baseLv){
+  var d = rowData(id, baseLv);
+  var lv = d.lv, w = d.w;
+  var opts = "";
+  for(var i=1;i<=7;i++) opts += '<option value="'+i+'"'+(i===lv?' selected':'')+'>'+i+'Lv</option>';
+  var attVal = S.get(id+":att");
+  var cells = '<div class="cells '+(w.ppt?'c3':'c2')+'">'
+    + '<div class="acell attcell"><span>근태<i>/'+w.att+'</i></span>'
+    + '<input inputmode="decimal" data-field="att" data-row="'+id+'" value="'+esc(has(attVal)? attVal : "")+'" placeholder="–" aria-label="근태 점수" />'
+    + '<button class="detbtn'+(attAuto(id)?" on":"")+'" data-act="attdet" data-row="'+id+'">인성·출결</button></div>'
+    + '<div class="acell"><span>과제<i>/20</i></span>'
+    + '<input inputmode="decimal" data-field="task" data-row="'+id+'" value="'+esc(S.get(id+":task")||"")+'" placeholder="–" aria-label="과제 점수" /></div>'
+    + (w.ppt? '<div class="acell pptcell" data-act="gotab" data-tab="ppt"><span>PPT(+SNS)<i>/'+w.ppt+'</i></span>'
+        + '<div class="cellval'+(d.ppt===null?" dim":"")+'" data-ppt>'+(d.ppt===null? "–" : f1(d.ppt))+'</div>'
+        + '<button class="sns'+(S.get(id+":sns")==="1"?" on":"")+'" data-act="sns" data-row="'+id+'">SNS '+(S.get(id+":sns")==="1"?"충족":"미확인")+'</button></div>' : '')
+    + '</div>';
+  return '<article class="arow'+(d.complete?" done":"")+'" data-row="'+id+'" data-base="'+baseLv+'">'
+    + '<div class="arow-top">'
+    + '<select class="lvsel" data-field="lv" data-row="'+id+'" aria-label="레벨">'+opts+'</select>'
+    + '<input class="aname" data-field="name" data-row="'+id+'" value="'+esc(keyName(S.get(id+":name")))+'" placeholder="응시자 이름" aria-label="응시자 이름" />'
+    + '<button class="del" data-act="delrow" data-slot="'+id+'" data-row="'+id+'" data-base="'+baseLv+'" aria-label="이 응시자 삭제">×</button>'
+    + '</div>'
+    + jgHTML(id, lv)
+    + psumHTML(d)
+    + cells
+    + (attOpen[id]? attDetHTML(id, lv) : "")
+    + '<div class="arow-foot">'
+    + (d.complete? '<span class="donebadge">완료</span>' : '')
+    + '<span class="atot"><b data-tot class="'+(d.total>0?'':'dim')+'">'+(d.total>0? f1(d.total) : '–')+'</b><em>/100</em></span>'
+    + '<span class="abar"><i data-bar style="width:'+Math.min(100,d.total)+'%"></i></span>'
+    + '</div></article>';
+}
+
+function renderFilters(){
+  var lvSet = [];
+  allRows().forEach(function(d){ if(lvSet.indexOf(d.lv)<0) lvSet.push(d.lv); });
+  lvSet.sort(function(a,b){ return a-b; });
+  if(FILTER!=="all" && lvSet.map(String).indexOf(String(FILTER))<0){ FILTER = "all"; SS.set("filter","all"); }
+  var html = '<button class="chip'+(FILTER==="all"?" on":"")+'" data-act="filter" data-lv="all">전체</button>';
+  lvSet.forEach(function(lv){
+    html += '<button class="chip'+(String(FILTER)===String(lv)?" on":"")+'" data-act="filter" data-lv="'+lv+'">'+lv+'Lv</button>';
+  });
+  document.getElementById("filters").innerHTML = html;
+}
+function applyFilter(){
+  document.querySelectorAll("#allList .arow").forEach(function(r){
+    var d = rowData(r.dataset.row, +r.dataset.base);
+    r.hidden = !(FILTER==="all" || String(d.lv)===String(FILTER));
+  });
+  summary();
+}
+function renderAll(){
+  var host = document.getElementById("allList");
+  var list = allSlots();
+  host.innerHTML = list.length
+    ? list.map(function(s){ return rowHTML(s.id, s.base); }).join("")
+    : '<div class="empty"><b>아직 응시자가 없어요</b>아래 <em>＋ 응시자 추가</em>를 누르고 레벨을 고르면 심사위원 실기 칸과 근태·과제·PPT 칸이 만들어집니다. 레벨은 카드에서 언제든 바꿀 수 있어요.</div>';
+  renderFilters();
+  applyFilter();
+  summary();
+  hydrate();
+}
+function refreshTotals(id){
+  var el = document.querySelector('.arow[data-row="'+id+'"]');
+  if(!el) return;
+  var d = rowData(id, +el.dataset.base);
+  var tot = el.querySelector("[data-tot]");
+  if(tot){ tot.textContent = d.total>0? f1(d.total) : "–"; tot.classList.toggle("dim", d.total<=0); }
+  var bar = el.querySelector("[data-bar]");
+  if(bar) bar.style.width = Math.min(100,d.total)+"%";
+  var pv = el.querySelector("[data-ppt]");
+  if(pv){ pv.textContent = d.ppt===null? "–" : f1(d.ppt); pv.classList.toggle("dim", d.ppt===null); }
+  var ps = el.querySelector("[data-psum]");
+  if(ps){ ps.textContent = d.pracSum===null? "–" : f1(d.pracSum); ps.classList.toggle("dim", d.pracSum===null); }
+  var pmean = el.querySelector("[data-pmean]");
+  if(pmean){ pmean.textContent = d.pracMean===null? "–" : f1(d.pracMean); pmean.classList.toggle("dim", d.pracMean===null); }
+  var pconv = el.querySelector("[data-pconv]");
+  if(pconv){ pconv.textContent = d.prac===null? "–" : f1(d.prac); pconv.classList.toggle("dim", d.prac===null); }
+  el.classList.toggle("done", d.complete);
+  var badge = el.querySelector(".donebadge");
+  if(d.complete && !badge){ el.querySelector(".arow-foot").insertAdjacentHTML("afterbegin", '<span class="donebadge">완료</span>'); }
+  else if(!d.complete && badge){ badge.remove(); }
+  summary();
+}
+function rerenderRow(id){
+  var el = document.querySelector('.arow[data-row="'+id+'"]');
+  if(!el) return;
+  el.outerHTML = rowHTML(id, +el.dataset.base);
+  renderFilters();
+  applyFilter();
+  hydrate();
+}
+function summary(){
+  var rows = allRows().filter(function(d){ return FILTER==="all" || String(d.lv)===String(FILTER); });
+  var done = rows.filter(function(d){ return d.complete; });
+  var vals = done.map(function(d){ return d.total; });
+  var avg = vals.length? vals.reduce(function(a,b){return a+b;},0)/vals.length : null;
+  var top = vals.length? Math.max.apply(null, vals) : null;
+  document.getElementById("sAvg").textContent = avg===null? "–" : avg.toFixed(1);
+  document.getElementById("sDone").textContent = done.length;
+  document.getElementById("sAll").textContent = "/ "+rows.length;
+  document.getElementById("sTop").textContent = top===null? "–" : f1(top);
+
+  var all = allRows();
+  var bits = [];
+  for(var lv=1; lv<=7; lv++){
+    var g = all.filter(function(d){ return d.lv===lv && d.complete; });
+    if(!g.length) continue;
+    var a = g.reduce(function(x,d){ return x+d.total; },0)/g.length;
+    bits.push('<span>'+lv+'Lv <b>'+a.toFixed(1)+'</b><i> · '+g.length+'명</i></span>');
+  }
+  document.getElementById("lvavg").innerHTML = bits.length? bits.join("")
+    : '<span style="color:var(--ink3)">채점을 마친 응시자의 레벨별 평균이 여기에 표시됩니다.</span>';
+
+  if(!document.getElementById("pane-final").hidden) renderFinal();
+}
+
+/* ---------------- tab 2 : PPT ---------------- */
+function pin(id, j, f, val, max, label){
+  return '<input class="pin" inputmode="decimal" data-ppt="'+f+'" data-row="'+id+'" data-j="'+j+'" max="'+max+'" value="'+esc(has(val)? val : "")+'" placeholder="–" aria-label="'+label+'" />';
+}
+function pptCardHTML(d){
+  var id = d.id, lv = d.lv;
+  var pr = pptRowsFor(id, lv);
+  var head = '<div class="prow ph"><span>심사위원 '+pr.n+'/'+pr.rows.length+'</span><span>준비</span><span>내용</span><span>전달</span><span>합</span></div>';
+  var rows = pr.rows.map(function(r){
+    return '<div class="prow">' + judgeNameHTML(r.i)
+      + pin(id, r.i, "prep", r.prep, 4, '준비도 4점')
+      + pin(id, r.i, "cont", r.cont, 8, '내용 8점')
+      + pin(id, r.i, "deliv", r.deliv, 8, '전달력 8점')
+      + '<span class="ptot'+(r.tot===null?" dim":"")+'" data-j="'+r.i+'">'+(r.tot===null? "–" : f1(r.tot))+'</span></div>';
+  }).join("");
+  return '<article class="card" data-pptcard="'+id+'">'
+    + '<div class="card-top"><b class="cname"><input class="pname" data-field="name" data-row="'+id+'" value="'+esc(d.name)+'" placeholder="응시자 이름" aria-label="응시자 이름" />'
+    + '<em style="font-style:normal;font-size:9.5px;color:var(--ink3)">'+lv+'Lv</em></b>'
+    + '<span class="cavg" data-cavg>'+(pr.avg===null? "–" : f1(pr.avg))+'<i>/20</i></span></div>'
+    + '<div class="pgrid">'+head+rows+jaddHTML(id)+'</div>'
+    + '</article>';
+}
+function renderPpt(){
+  var host = document.getElementById("pptLevels");
+  var all = allRows();
+  var html = "";
+  [5,6,7].forEach(function(lv){
+    var list = all.filter(function(d){ return d.lv===lv; });
+    html += '<section class="lvlsec" data-band="'+lv+'">'
+      + '<div class="band">'
+      + '<div class="band-l"><span class="n">'+lv+'</span><span class="u">레벨</span></div>'
+      + '<div class="band-c"><input class="btopic" data-topic="'+lv+'" value="'+esc(S.get("topic"+lv)||"")+'" placeholder="이번 시험 주제를 입력하세요" aria-label="'+lv+'레벨 발표 주제" />'
+      + '<span>준비도 4 · 내용 8 · 전달력 8 · <b>'+list.length+'</b>명</span></div>'
+      + '<div class="band-r">20<b>점</b></div></div>';
+    if(!list.length){
+      html += '<div class="empty"><b>'+lv+'레벨 응시자가 아직 없어요</b>아래 버튼을 누르면 '+lv+'Lv 카드가 바로 생기고, 전체 집계·최종 결과지에도 함께 들어갑니다.</div>';
+    }else{
+      html += '<div class="ppt-grid">'+list.map(pptCardHTML).join("")+'</div>';
+    }
+    html += '<button class="lvladd" data-act="addlv" data-lv="'+lv+'"><span>＋</span> '+lv+'레벨 응시자 추가</button>';
+    html += '</section>';
+  });
+  host.innerHTML = html;
+  hydrate(host);
+}
+function refreshPptCard(id){
+  var card = document.querySelector('[data-pptcard="'+id+'"]');
+  if(!card) return;
+  var lv = num(S.get(id+":lv") || 5);
+  var pr = pptRowsFor(id, lv);
+  var cav = card.querySelector("[data-cavg]");
+  if(cav) cav.innerHTML = (pr.avg===null? "–" : f1(pr.avg))+'<i>/20</i>';
+  pr.rows.forEach(function(r){
+    var el = card.querySelector('.ptot[data-j="'+r.i+'"]');
+    if(el){ el.textContent = r.tot===null? "–" : f1(r.tot); el.classList.toggle("dim", r.tot===null); }
+  });
+  var hd = card.querySelector(".prow.ph span");
+  if(hd) hd.textContent = "심사위원 "+pr.n+"/"+pr.rows.length;
+  refreshTotals(id);
+}
+
+/* ---------------- tab 3 : 최종 결과지 ---------------- */
+function rankIn(list, d){
+  if(!d.complete) return null;
+  var better = 0;
+  list.forEach(function(x){ if(x.complete && x.total > d.total + 1e-9) better++; });
+  return better + 1;
+}
+function renderFinal(){
+  var rows = allRows();
+  var done = rows.filter(function(d){ return d.complete; });
+  var avg = done.length? done.reduce(function(a,d){ return a+d.total; },0)/done.length : null;
+  var html = '<div class="sumgrid">'
+    + '<div class="sumcell"><span>응시</span><b>'+rows.length+'</b><em>명</em></div>'
+    + '<div class="sumcell"><span>채점 완료</span><b>'+done.length+'</b><em>/ '+rows.length+'</em></div>'
+    + '<div class="sumcell"><span>전체 평균</span><b class="big">'+(avg===null? "–" : avg.toFixed(1))+'</b><em>/100</em></div>'
+    + '</div>'
+    + '<div class="finfo"><b>심사위원</b>' + esc(judgeListText())
+    + '<br /><b>계산</b>실기 = 심사위원 환산 평균 · 근태 = 인성 5항목 − 출결 감점 · 과제 = 20점 · PPT = PPT 탭 평균</div>';
+
+  if(!rows.length){
+    html += '<div class="empty"><b>아직 결과지가 없어요</b>전체 집계 탭에서 응시자를 추가하고 채점하면 여기에 최종 결과가 나옵니다.</div>';
+  }
+  for(var lv=1; lv<=7; lv++){
+    var g = rows.filter(function(d){ return d.lv===lv; });
+    if(!g.length) continue;
+    var sorted = g.slice().sort(function(a,b){ return (b.complete?b.total:-1) - (a.complete?a.total:-1); });
+    var gd = g.filter(function(d){ return d.complete; });
+    var gAvg = gd.length? gd.reduce(function(a,d){ return a+d.total; },0)/gd.length : null;
+    html += '<div class="fsec-h"><b>'+lv+'Lv</b><span>'+g.length+'명'+(gAvg!==null? ' · 평균 '+gAvg.toFixed(1) : '')+'</span></div>';
+    sorted.forEach(function(d){
+      var r = rankIn(g, d);
+      var pr = pracRowsFor(d.id, d.lv);
+      html += '<article class="fcard'+(d.complete?" done":"")+'">'
+        + '<div class="frank'+(r===1?" top":"")+'">'+(r||"–")+'</div>'
+        + '<div class="fmid"><div class="fname"><span data-txt="'+esc(d.name || "이름 없음")+'"></span><em>'+d.lv+'Lv</em></div>'
+        + '<div class="fsub">실기 총점 <b>'+(d.pracSum===null? "–" : f1(d.pracSum))+'</b> · 평균총점 <b>'+(d.pracMean===null? "–" : f1(d.pracMean))+'</b>'
+        + ' · 실기 환산 <b>'+(d.prac===null? "–" : f1(d.prac))+'/'+d.w.prac+'</b> · 근태 <b>'+(d.att===null? "–" : f1(d.att))+'/'+d.w.att+'</b>'
+        + ' · 과제 <b>'+(d.task===null? "–" : f1(d.task))+'/20</b>'
+        + (d.w.ppt? ' · PPT <b>'+(d.ppt===null? "–" : f1(d.ppt))+'/20</b>' : '')
+        + ' · 평가자 <b>'+pr.n+'</b>명</div></div>'
+        + '<div class="ftot'+(d.complete?"":" dim")+'">'+(d.complete? f1(d.total) : "–")+'<i>/100</i></div>'
+        + '</article>';
+    });
+  }
+  var fb = document.getElementById("finalBody");
+  fb.innerHTML = html;
+  hydrate(fb);
+  var pm = document.getElementById("printMeta");
+  if(pm){
+    var today = new Date();
+    var ds = today.getFullYear()+"."+(today.getMonth()+1)+"."+today.getDate();
+    pm.innerHTML = "심사위원 — " + esc(judgeListText())
+      + "  ·  실기 = 심사위원 환산 평균  ·  근태 = 인성 − 출결 감점  ·  출력 " + ds;
+  }
+}
+
+/* ---------------- 삭제 (두 번 탭) ---------------- */
+var armed = {};
+function arm(btn, label, fn){
+  var id = btn.dataset.slot + "|" + (btn.dataset.row||"");
+  if(armed[id]){
+    clearTimeout(armed[id].t); armed[id] = null;
+    btn.classList.remove("armed"); btn.textContent = "×";
+    fn(); return;
+  }
+  var old = btn.textContent;
+  btn.classList.add("armed");
+  btn.textContent = label;
+  armed[id] = {t:setTimeout(function(){ armed[id]=null; btn.classList.remove("armed"); btn.textContent = old; }, 2600)};
+}
+
+/* ---------------- tab ---------------- */
+function setTab(name){
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.setAttribute("aria-selected", t.dataset.tab===name? "true" : "false");
+  });
+  document.getElementById("pane-all").hidden = name!=="all";
+  document.getElementById("pane-ppt").hidden = name!=="ppt";
+  document.getElementById("pane-final").hidden = name!=="final";
+  if(name==="final") renderFinal();
+  if(name==="ppt") renderPpt();
+  SS.set("tab", name);
+  window.scrollTo({top:0, behavior:"instant"});
+}
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click", function(){ setTab(t.dataset.tab); });
+});
+
+/* ---------------- 이벤트 : click ---------------- */
+document.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-act]");
+  if(!btn) return;
+  var act = btn.dataset.act;
+
+  if(act==="jp"){
+    var id = btn.dataset.row, j = btn.dataset.j, n = btn.dataset.n, v = btn.dataset.v;
+    var k = id+":j"+j+":p"+n;
+    if(S.get(k)===v) S.del(k); else S.set(k, v);
+    rerenderRow(id);
+    if(!document.getElementById("pane-ppt").hidden) renderPpt();
+    return;
+  }
+  if(act==="sns"){
+    var sid = btn.dataset.row;
+    if(S.get(sid+":sns")==="1"){ S.del(sid+":sns"); btn.classList.remove("on"); btn.textContent = "SNS 미확인"; }
+    else { S.set(sid+":sns","1"); btn.classList.add("on"); btn.textContent = "SNS 충족"; }
+    return;
+  }
+  if(act==="gotab"){ setTab(btn.dataset.tab || "ppt"); return; }
+  if(act==="fcopy"){ copyResults(); return; }
+  if(act==="fcsv"){ saveCsv(); return; }
+  if(act==="fprint"){ try{ window.print(); }catch(err){ toast("인쇄 창을 열지 못했어요"); } return; }
+  if(act==="attdet"){
+    var aid = btn.dataset.row;
+    var aEl = document.querySelector('.arow[data-row="'+aid+'"]');
+    var opening = !attOpen[aid];
+    if(opening && aEl){
+      var alv = num(S.get(aid+":lv") || aEl.dataset.base);
+      if(S.get(aid+":att")===null) applyAtt(aid, alv);   /* 처음 열면 인성 만점으로 시작 */
+    }
+    attOpen[aid] = opening;
+    rerenderRow(aid);
+    if(opening){ toast("인성 만점으로 시작합니다 · 항목을 눌러 내려 주세요"); }
+    return;
+  }
+  if(act==="ih" || act==="ab"){
+    var rid = btn.dataset.row, i = +btn.dataset.i, dir = +btn.dataset.dir;
+    var rowEl = document.querySelector('.arow[data-row="'+rid+'"]');
+    if(!rowEl) return;
+    var lv = num(S.get(rid+":lv") || rowEl.dataset.base);
+    if(act==="ih"){
+      var mx = ihMax(lv);
+      var cur = S.get(rid+":ih"+i);
+      var cv = cur===null? mx : Math.min(mx, num(cur));
+      S.set(rid+":ih"+i, String(Math.min(mx, Math.max(0, cv + dir))));
+    }else{
+      S.set(rid+":ab"+i, String(Math.min(9, Math.max(0, abCount(rid, i) + dir))));
+    }
+    applyAtt(rid, lv);
+    var det = rowEl.querySelector(".attdet");
+    if(det) det.outerHTML = attDetHTML(rid, lv);
+    var inp = rowEl.querySelector('input[data-field="att"]');
+    if(inp) inp.value = S.get(rid+":att");
+    var db = rowEl.querySelector(".detbtn"); if(db) db.classList.add("on");
+    refreshTotals(rid);
+    return;
+  }
+  if(act==="attmax" || act==="attclr"){
+    var wid = btn.dataset.row;
+    var wEl = document.querySelector('.arow[data-row="'+wid+'"]');
+    var wlv = num(S.get(wid+":lv") || wEl.dataset.base);
+    if(act==="attmax"){ for(var i2=0;i2<IH.length;i2++) S.set(wid+":ih"+i2, String(ihMax(wlv))); }
+    else { for(var i3=0;i3<AB.length;i3++) S.set(wid+":ab"+i3, "0"); }
+    applyAtt(wid, wlv);
+    var d2 = wEl.querySelector(".attdet");
+    if(d2) d2.outerHTML = attDetHTML(wid, wlv);
+    var in2 = wEl.querySelector('input[data-field="att"]'); if(in2) in2.value = S.get(wid+":att");
+    var db2 = wEl.querySelector(".detbtn"); if(db2) db2.classList.add("on");
+    refreshTotals(wid);
+    return;
+  }
+  if(act==="jadd"){
+    var jn = jCount();
+    if(jn>=JMAX){ toast("심사위원은 "+JMAX+"명까지예요"); return; }
+    var fromCard = btn.dataset.from === "card";
+    var cardEl = btn.closest("[data-pptcard]") || btn.closest(".arow");
+    var cardId = cardEl? (cardEl.dataset.pptcard || cardEl.dataset.row) : null;
+    S.set("jN", String(jn+1));
+    renderRoster(); renderAll(); renderPpt();
+    if(fromCard && cardId){
+      var cardNow = document.querySelector('[data-pptcard="'+cardId+'"]');
+      if(!cardNow || !cardNow.offsetParent) cardNow = document.querySelector('.arow[data-row="'+cardId+'"]');
+      var nIn = cardNow? cardNow.querySelector('[data-jnm="'+(jn+1)+'"]') : null;
+      if(nIn){
+        try{ nIn.scrollIntoView({block:"center", behavior:"smooth"}); }catch(err){}
+        nIn.focus();
+        toast("평가자 "+(jn+1)+"을 추가했어요 · 이름을 적어 주세요");
+        return;
+      }
+    }
+    var lst = document.getElementById("rosterList");
+    var last = lst.querySelector('.jrow:last-of-type input');
+    if(last) last.focus();
+    toast("평가자 "+(jn+1)+"을 추가했어요 · 이름을 적어 주세요");
+    return;
+  }
+  if(act==="jdel"){
+    var jm = jCount();
+    if(jm<=1){ toast("심사위원은 최소 1명이에요"); return; }
+    S.del("jn"+jm);
+    S.set("jN", String(jm-1));
+    renderRoster(); renderAll(); renderPpt();
+    return;
+  }
+  if(act==="addrow"){ openLvl(); return; }
+  if(act==="addlv"){
+    var alv = +btn.dataset.lv;
+    var arid = "a"+alv+"-x"+Date.now();
+    S.set(arid+":added","1"); S.set(arid+":lv", String(alv));
+    renderAll(); renderPpt();
+    toast(alv+"레벨 응시자를 추가했어요 · 이름과 점수를 넣어 주세요");
+    var arail = document.querySelector('[data-pptcard="'+arid+'"]');
+    if(arail){
+      var apn = arail.querySelector(".pname");
+      try{ arail.scrollIntoView({block:"center", behavior:"smooth"}); }catch(err){}
+      if(apn) apn.focus();
+    }
+    return;
+  }
+  if(act==="bulkopen"){ openBulk(); return; }
+  if(act==="bulkclose"){ closeBulk(); return; }
+  if(act==="blvl"){ BULK.lv = +btn.dataset.lv; renderBulk(); return; }
+  if(act==="bcnt"){ BULK.cnt = +btn.dataset.n; renderBulk(); return; }
+  if(act==="bmake"){ makeBlankRows(); return; }
+  if(act==="bnames"){ makeNamedRows(); return; }
+  if(act==="picklv"){ closeLvl(); addRow(+btn.dataset.lv); return; }
+  if(act==="closelvl"){ closeLvl(); return; }
+  if(act==="closesheet"){ closeSheet(); return; }
+  if(act==="filter"){
+    FILTER = btn.dataset.lv;
+    SS.set("filter", FILTER);
+    renderFilters(); applyFilter();
+    return;
+  }
+  if(act==="delrow"){
+    var rr = btn.closest(".arow");
+    arm(btn, "삭제", function(){
+      var r2 = btn.dataset.slot;
+      S.keys().forEach(function(k){
+        if(k.indexOf(r2+":")===0) S.del(k);
+      });
+      if(rr) rr.remove();
+      renderFilters(); applyFilter(); renderPpt(); summary();
+      toast("응시자를 삭제했어요");
+    });
+    return;
+  }
+});
+
+/* ---------------- 이벤트 : input / change ---------------- */
+document.addEventListener("input", function(e){
+  var el = e.target;
+
+  if(el.id==="bNames"){ countBulkNames(); return; }
+
+  if(el.dataset && el.dataset.topic){ S.set("topic"+el.dataset.topic, el.value); return; }
+
+  if(el.dataset && el.dataset.ppt){
+    var pid = el.dataset.row, pj = +el.dataset.j, pf = el.dataset.ppt;
+    var pmax = +el.getAttribute("max");
+    var pv = norm(el.value, pmax);
+    if(el.value.trim()===""){ S.del(pid+":pp"+pj+":"+pf); }
+    else if(pv!==null){ S.set(pid+":pp"+pj+":"+pf, String(pv)); }
+    refreshPptCard(pid);
+    return;
+  }
+
+  if(el.dataset && el.dataset.jnm){
+    var ji = el.dataset.jnm, jv = el.value;
+    if(String(jv).trim()==="") S.del("jn"+ji); else S.set("jn"+ji, jv);
+    syncJudgeName(ji, jv, el);
+    return;
+  }
+
+  if(!el.dataset || !el.dataset.field) return;
+
+  if(el.dataset.field==="name" && el.dataset.row){
+    var nid = el.dataset.row;
+    S.set(nid+":name", el.value);
+    /* 같은 응시자의 다른 탭 이름 칸(전체 집계 ↔ PPT 카드)을 함께 맞춥니다 */
+    var inPptCard = !!el.closest("[data-pptcard]");
+    if(inPptCard){
+      var allName = document.querySelector('#allList .arow[data-row="'+nid+'"] input.aname');
+      if(allName) allName.value = el.value;
+    }else{
+      var pptName = document.querySelector('[data-pptcard="'+nid+'"] .pname');
+      if(pptName) pptName.value = el.value;
+      if(!document.getElementById("pane-ppt").hidden) renderPpt();
+    }
+    refreshTotals(nid);
+    return;
+  }
+  if(el.dataset.row){
+    var id = el.dataset.row, f = el.dataset.field;
+    if(f==="att" || f==="task"){
+      var lv = num(S.get(id+":lv") || el.closest(".arow").dataset.base);
+      var max = f==="att"? W(lv).att : 20;
+      var nv = norm(el.value, max);
+      if(el.value.trim()===""){ S.del(id+":"+f); if(f==="att") S.set(id+":attauto","0"); }
+      else if(nv!==null){ S.set(id+":"+f, String(nv)); if(f==="att") S.set(id+":attauto","0"); }
+      if(f==="att"){
+        var det = el.closest(".arow").querySelector(".attdet");
+        if(det){ det.outerHTML = attDetHTML(id, lv); }
+        var db = el.closest(".arow").querySelector(".detbtn");
+        if(db) db.classList.remove("on");
+      }
+      refreshTotals(id);
+      return;
+    }
+  }
+});
+document.addEventListener("change", function(e){
+  var el = e.target;
+
+  if(el.dataset && el.dataset.act==="jname"){
+    var j = el.dataset.j;
+    if(String(el.value).trim()==="") S.del("jn"+j); else S.set("jn"+j, el.value);
+    renderAll(); renderPpt();
+    return;
+  }
+  if(el.dataset && el.dataset.field==="lv" && el.dataset.row){
+    var id = el.dataset.row;
+    S.set(id+":lv", el.value);
+    clampIH(id, +el.value);
+    rerenderRow(id);
+    renderPpt();
+    summary();
+    return;
+  }
+  if(el.dataset && el.dataset.row && ["att","task"].indexOf(el.dataset.field)>=0){
+    var st = S.get(el.dataset.row+":"+el.dataset.field);
+    el.value = (st===null? "" : st);
+  }
+});
+
+function clampIH(id, lv){
+  var mx = ihMax(lv), w = W(lv);
+  for(var i=0;i<IH.length;i++){
+    var v = S.get(id+":ih"+i);
+    if(v!==null && num(v)>mx) S.set(id+":ih"+i, String(mx));
+  }
+  var a = S.get(id+":att");
+  if(has(a) && num(a) > w.att) S.set(id+":att", String(w.att));
+  if(attAuto(id)){
+    S.set(id+":att", String(attAutoValue(id, lv)));
+  }
+}
+function applyAtt(id, lv){
+  S.set(id+":att", String(f1(attAutoValue(id, lv))));
+  S.set(id+":attauto", "1");
+}
+
+/* ---------------- 복사 · CSV ---------------- */
+function copyText(){
+  var rows = allRows();
+  var done = rows.filter(function(d){ return d.complete; });
+  var avg = done.length? done.reduce(function(a,d){ return a+d.total; },0)/done.length : null;
+  var out = ["2026 상반기 시험 채점표 · 최종 결과지", "=====================================", ""];
+  out.push("심사위원 — " + judgeListText());
+  out.push("기준 — 1~4Lv 실기 60 · 근태 20 · 과제 20   |   5~7Lv 실기 50 · 근태 10 · 과제 20 · PPT(+SNS) 20");
+  out.push("       근태 = 인성 5항목 − 출결 감점   |   실기 = 심사위원 환산 평균", "");
+  if(done.length){
+    out.push("전체 평균 " + avg.toFixed(1) + "점 · 채점 완료 " + done.length + "명 / 전체 " + rows.length + "명");
+  }else if(rows.length){
+    out.push("채점 완료 0명 / 전체 " + rows.length + "명");
+  }
+  out.push("");
+
+  if(!rows.length) out.push("  (입력된 채점 없음)", "");
+
+  for(var lv=1; lv<=7; lv++){
+    var g = rows.filter(function(d){ return d.lv===lv; });
+    if(!g.length) continue;
+    var sorted = g.slice().sort(function(a,b){ return (b.complete?b.total:-1) - (a.complete?a.total:-1); });
+    var gd = g.filter(function(d){ return d.complete; });
+    var gAvg = gd.length? gd.reduce(function(a,d){ return a+d.total; },0)/gd.length : null;
+    out.push("■ " + lv + "Lv  (" + gd.length + "/" + g.length + "명 채점" + (gAvg!==null? " · 평균 "+gAvg.toFixed(1) : "") + ")");
+    sorted.forEach(function(d){
+      var r = rankIn(g, d);
+      var pr = pracRowsFor(d.id, d.lv);
+      var attTxt = d.att===null? "–" : f1(d.att);
+      if(attAuto(d.id)) attTxt += " (인성 "+f1(ihTotal(d.id,d.lv))+" − 출결 "+f1(abDeduct(d.id))+")";
+      var parts = ["실기 총점 " + (d.pracSum===null? "–" : f1(d.pracSum))
+                   + " · 평균 " + (d.pracMean===null? "–" : f1(d.pracMean))
+                   + " · 환산 " + (d.prac===null? "–" : f1(d.prac)) + "/" + d.w.prac,
+                   "근태 " + attTxt + "/" + d.w.att,
+                   "과제 " + (d.task===null? "–" : f1(d.task)) + "/20"];
+      if(d.w.ppt) parts.push("PPT " + (d.ppt===null? "–" : f1(d.ppt)) + "/20");
+      out.push("  " + (r||"-") + ". " + (d.name || "(이름 없음)") + "   " + parts.join(" · ")
+        + "  →  총점 " + (d.complete? f1(d.total) : "–") + "/100"
+        + "   · 평가자 " + pr.n + "명" + (d.complete? "" : "  (미완료)"));
+    });
+    out.push("");
+  }
+  return out.join("\n").replace(/\n{3,}/g,"\n\n").trim();
+}
+
+function csvCell(v){
+  var s = (v===null || v===undefined)? "" : String(v);
+  if(/[",\n]/.test(s)) return '"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function makeCsv(){
+  var head = ["구분","레벨","이름","심사위원","실기1","실기2","실기총점","평균총점","실기환산","준비","내용","전달","근태","과제","PPT","총점","순위","비고"];
+  var lines = [head.map(csvCell).join(",")];
+  var rows = allRows();
+  rows.forEach(function(d){
+    var g = rows.filter(function(x){ return x.lv===d.lv; });
+    var r = rankIn(g, d);
+    var pr = pracRowsFor(d.id, d.lv);
+    lines.push(["최종", d.lv+"Lv", d.name, "심사 평균 "+(pr.n? pr.n+"명":"0명"),
+      "", "", d.pracSum===null? "" : f1(d.pracSum), d.pracMean===null? "" : f1(d.pracMean),
+      d.prac===null? "" : f1(d.prac),
+      "", "", "",
+      d.att===null? "" : f1(d.att),
+      d.task===null? "" : f1(d.task),
+      d.w.ppt? (d.ppt===null? "" : f1(d.ppt)) : "",
+      d.complete? f1(d.total) : "",
+      r||"", (d.complete? "" : "미완료") + (d.w.ppt? (S.get(d.id+":sns")==="1"? " SNS 충족" : " SNS 미확인") : "")].map(csvCell).join(","));
+  });
+  rows.forEach(function(d){
+    pracRowsFor(d.id, d.lv).rows.forEach(function(jr){
+      if(jr.p1===null && jr.p2===null) return;
+      lines.push(["실기", d.lv+"Lv", d.name, jLabel(jr.i), jr.p1===null? "" : jr.p1, jr.p2===null? "" : jr.p2,
+        (has(jr.p1)&&has(jr.p2))? f1(num(jr.p1)+num(jr.p2)) : "",
+        (has(jr.p1)&&has(jr.p2))? f1((num(jr.p1)+num(jr.p2))/2) : "",
+        jr.conv===null? "" : f1(jr.conv), "", "", "", "", "", "", "", "", ""].map(csvCell).join(","));
+    });
+  });
+  rows.forEach(function(d){
+    if(!d.w.ppt) return;
+    pptRowsFor(d.id, d.lv).rows.forEach(function(jr){
+      if(jr.prep===null && jr.cont===null && jr.deliv===null) return;
+      lines.push(["PPT", d.lv+"Lv", d.name, jLabel(jr.i), "", "", "", "", "",
+        jr.prep===null? "" : jr.prep, jr.cont===null? "" : jr.cont, jr.deliv===null? "" : jr.deliv,
+        "", "", jr.tot===null? "" : f1(jr.tot), "", "", ""].map(csvCell).join(","));
+    });
+  });
+  rows.forEach(function(d){
+    if(!attAuto(d.id)) return;
+    var bits = [];
+    IH.forEach(function(it, i){ bits.push(it[0]+" "+Math.min(ihMax(d.lv), num(S.get(d.id+":ih"+i)||ihMax(d.lv)))); });
+    var dbl = [];
+    AB.forEach(function(a, i){ var n = abCount(d.id, i); if(n) dbl.push(a.t+" "+n+"회(−"+(n*a.d)+")"); });
+    lines.push(["근태", d.lv+"Lv", d.name, "인성 "+f1(ihTotal(d.id,d.lv))+" − 출결 "+f1(abDeduct(d.id)),
+      "", "", "", "", "", "", "", "",
+      d.att===null? "" : f1(d.att), "", "", "", "",
+      "인성 " + bits.join(" / ") + (dbl.length? " | 출결 " + dbl.join(", ") : "")].map(csvCell).join(","));
+  });
+  return "\ufeff" + lines.join("\r\n") + "\r\n";
+}
+function tryCopy(text){
+  try{
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly","");
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0.01;border:0;padding:0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try{ ta.setSelectionRange(0, text.length); }catch(e){}
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return !!ok;
+  }catch(e){ return false; }
+}
+function openSheet(text, copied){
+  var el = document.getElementById("sheet");
+  document.getElementById("sheetText").textContent = text;
+  document.getElementById("sheetHint").textContent = copied
+    ? "클립보드에 복사했어요. 아래에서 한 번 더 확인할 수 있어요."
+    : "아래 글을 길게 눌러 ‘전체 선택 → 복사’ 해 주세요.";
+  el.classList.add("on");
+  el.setAttribute("aria-hidden","false");
+}
+function closeSheet(){
+  var el = document.getElementById("sheet");
+  el.classList.remove("on"); el.setAttribute("aria-hidden","true");
+}
+function copyResults(){
+  var text = copyText();
+  var copied = tryCopy(text);
+  openSheet(text, copied);
+  if(copied) toast("결과지를 복사했어요");
+}
+function saveCsv(){
+  try{
+    var csv = makeCsv();
+    var blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "2026_상반기_시험_최종결과지.csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+    toast("CSV 파일을 저장했어요");
+  }catch(e){ toast("저장하지 못했어요"); }
+}
+
+var toastT = null;
+function toast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("on");
+  if(toastT) clearTimeout(toastT);
+  toastT = setTimeout(function(){ el.classList.remove("on"); }, 1900);
+}
+
+/* ---------------- 레벨 선택 · 추가 · 초기화 ---------------- */
+function openLvl(){
+  var html = "";
+  for(var i=1;i<=7;i++){
+    var w = W(i);
+    html += '<button data-act="picklv" data-lv="'+i+'"><b>'+i+'Lv</b><i>실기 '+w.prac+'</i></button>';
+  }
+  document.getElementById("lvPick").innerHTML = html;
+  var sh = document.getElementById("lvlSheet");
+  sh.classList.add("on"); sh.setAttribute("aria-hidden","false");
+}
+function closeLvl(){
+  var sh = document.getElementById("lvlSheet");
+  sh.classList.remove("on"); sh.setAttribute("aria-hidden","true");
+}
+function addRow(lv){
+  var rid = "a"+lv+"-x"+Date.now();
+  S.set(rid+":added","1"); S.set(rid+":lv", String(lv));
+  if(FILTER!=="all" && String(FILTER)!==String(lv)){ FILTER="all"; SS.set("filter","all"); }
+  var list = document.getElementById("allList");
+  var emp = list.querySelector(".empty");
+  if(emp) emp.remove();
+  list.insertAdjacentHTML("beforeend", rowHTML(rid, lv));
+  renderFilters(); applyFilter(); renderPpt(); summary();
+  hydrate(list);
+  var nm = list.querySelector('.arow[data-row="'+rid+'"] .aname');
+  if(nm){ nm.focus(); nm.scrollIntoView({block:"center", behavior:"smooth"}); }
+}
+
+/* ---------------- 명단 일괄 추가 ---------------- */
+var BULK = { lv: 1, cnt: 3 };
+
+function parseNames(txt){
+  return String(txt||"").split(/[\n\r,，、;；\/]+/).map(function(s){
+    return String(s).replace(/^[\s\-\u2022*]+/,"").replace(/^\d+[.)]\s+/,"").replace(/\s+/g," ").trim();
+  }).filter(function(s){ return s!==""; });
+}
+function bulkNameList(){ return parseNames(document.getElementById("bNames") ? document.getElementById("bNames").value : ""); }
+function countBulkNames(){
+  var all = bulkNameList();
+  var n = Math.min(60, all.length);
+  var lbl = document.getElementById("bNameCount");
+  if(lbl) lbl.textContent = !all.length? "줄바꿈·쉼표로 구분" : (all.length>60? "최대 60명" : all.length+"명");
+  var b1 = document.getElementById("bNamesBtn");
+  if(b1) b1.textContent = n? "이름 "+n+"명 추가 → "+BULK.lv+"Lv" : "이름 명단으로 추가";
+}
+function renderBulk(){
+  var lvHtml = "", cHtml = "";
+  for(var i=1;i<=7;i++) lvHtml += '<button data-act="blvl" data-lv="'+i+'" class="'+(BULK.lv===i?"on":"")+'">'+i+'Lv</button>';
+  for(var c=1;c<=10;c++) cHtml += '<button data-act="bcnt" data-n="'+c+'" class="'+(BULK.cnt===c?"on":"")+'">'+c+'</button>';
+  var lh = document.getElementById("bLvChips"), ch = document.getElementById("bCntChips");
+  if(lh) lh.innerHTML = lvHtml;
+  if(ch) ch.innerHTML = cHtml;
+  var w = W(BULK.lv);
+  var hint = document.getElementById("bLvHint");
+  if(hint) hint.textContent = "실기 "+w.prac+" · 근태 "+w.att+" · 과제 20"+(w.ppt? " · PPT 20":"");
+  var mk = document.getElementById("bMake");
+  if(mk) mk.textContent = BULK.lv+"Lv 빈 칸 "+BULK.cnt+"개 추가";
+  countBulkNames();
+}
+function openBulk(){
+  var f = +FILTER;
+  if(FILTER!=="all" && f>=1 && f<=7) BULK.lv = f;
+  renderBulk();
+  var sh = document.getElementById("bulkSheet");
+  if(!sh) return;
+  sh.classList.add("on"); sh.setAttribute("aria-hidden","false");
+}
+function closeBulk(){
+  var sh = document.getElementById("bulkSheet");
+  if(!sh) return;
+  sh.classList.remove("on"); sh.setAttribute("aria-hidden","true");
+}
+function addRowsAt(lv, names){
+  var base = Date.now(), ids = [];
+  names.forEach(function(nm, i){
+    var rid = "a"+lv+"-x"+(base+i);
+    S.set(rid+":added","1");
+    S.set(rid+":lv", String(lv));
+    if(nm) S.set(rid+":name", nm);
+    ids.push(rid);
+  });
+  if(FILTER!=="all" && String(FILTER)!==String(lv)){ FILTER = "all"; SS.set("filter","all"); }
+  renderAll(); renderPpt();
+  return ids;
+}
+function focusRowName(id, doFocus){
+  var el = document.querySelector('#allList .arow[data-row="'+id+'"]');
+  if(!el) return;
+  try{ el.scrollIntoView({block:"center", behavior:"smooth"}); }catch(err){}
+  if(doFocus){ var inp = el.querySelector(".aname"); if(inp) inp.focus(); }
+}
+function makeBlankRows(){
+  var lv = BULK.lv, names = [];
+  for(var i=1;i<=BULK.cnt;i++) names.push("응시자 "+i);
+  var ids = addRowsAt(lv, names);
+  closeBulk();
+  toast(lv+"Lv 응시자 "+ids.length+"명을 추가했어요 · 이름을 눌러 바꿔 주세요");
+  focusRowName(ids[0], true);
+}
+function makeNamedRows(){
+  var names = parseNames(document.getElementById("bNames").value);
+  if(!names.length){ toast("이름을 먼저 적어 주세요"); return; }
+  var over = names.length > 60;
+  names = names.slice(0, 60);
+  var lv = BULK.lv;
+  var ids = addRowsAt(lv, names);
+  var ta = document.getElementById("bNames");
+  if(ta) ta.value = "";
+  countBulkNames();
+  closeBulk();
+  toast(lv+"Lv "+names.length+"명을 추가했어요" + (over? " (한 번에 60명까지)" : ""));
+  focusRowName(ids[0], false);
+}
+
+/* "응시자 1"처럼 자동으로 넣은 이름은 누르면 바로 덮어쓸 수 있게 전체 선택 */
+document.addEventListener("focusin", function(e){
+  var el = e.target;
+  if(!el || !el.classList) return;
+  if(!el.classList.contains("aname") && !el.classList.contains("pname")) return;
+  if(/^응시자\s?\d+$/.test(el.value)){ try{ el.select(); }catch(err){} }
+});
+
+var resetArm = null;
+document.getElementById("resetBtn").addEventListener("click", function(){
+  var b = this;
+  if(resetArm){ clearTimeout(resetArm); resetArm = null; resetNow(b); return; }
+  b.classList.add("armed");
+  b.textContent = "한 번 더 누르면 모두 비워져요";
+  resetArm = setTimeout(function(){
+    resetArm = null; b.classList.remove("armed"); b.textContent = "새 시험 초기화";
+  }, 3000);
+});
+function resetNow(b){
+  S.keys().forEach(function(k){
+    if(k.charAt(0)==="j") return;   /* 심사위원 명단은 유지 */
+    S.del(k);
+  });
+  FILTER = "all"; SS.set("filter","all");
+  attOpen = {};
+  renderAll(); renderPpt(); renderFinal();
+  if(b){ b.classList.remove("armed"); b.textContent = "새 시험 초기화"; }
+  toast("채점을 모두 비웠어요 · 심사위원 명단은 남겨 뒀어요");
+}
+
+document.getElementById("copyBtn").addEventListener("click", copyResults);
+document.getElementById("csvBtn").addEventListener("click", saveCsv);
+document.getElementById("addRow").addEventListener("click", openLvl);
+document.getElementById("finalBack").addEventListener("click", function(){ setTab("all"); });
+
+/* ---------------- init ---------------- */
+var allocBox = document.getElementById("allocBox");
+if(allocBox){
+  if(SS.get("alloc")==="1") allocBox.open = true;
+  allocBox.addEventListener("toggle", function(){ SS.set("alloc", allocBox.open? "1":"0"); });
+}
+var rosterBox = document.getElementById("rosterBox");
+if(rosterBox){
+  if(SS.get("roster")==="1") rosterBox.open = true;
+  rosterBox.addEventListener("toggle", function(){ SS.set("roster", rosterBox.open? "1":"0"); });
+}
+
+renderRoster();
+renderAll();
+renderPpt();
+setTab(SS.get("tab")==="ppt"? "ppt" : (SS.get("tab")==="final"? "final" : "all"));
+})();
+</script>
+</body>
+</html>
