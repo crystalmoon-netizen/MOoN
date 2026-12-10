@@ -4956,9 +4956,8 @@ window.DATA = (function(){
         '<div><div class="crs-t">' + (t1 ? esc(t1) + '<span class="ent ko">' + esc(st.ko) + '</span>' : esc(st.ko)) + '</div>' +
         (b1 ? '<p class="crs-b main">' + esc(b1) + '</p><p class="crs-b ko">' + esc(st.body) + '</p>'
           : '<p class="crs-b">' + esc(st.body) + '</p>') +
-        (st.notice ? '<p class="crs-n"><b>' + esc(tt(PICKT.dev)) + '</b> · ' + esc(st.notice) +
-          (n1 ? '<span class="en">' + esc(n1) + '</span>' : '') +
-          (l !== 'ko' ? '<span class="ko">' + esc(st.notice) + '</span>' : '') + '</p>' : '') +
+        (st.notice ? '<p class="crs-n"><b>' + esc(tt(PICKT.dev)) + '</b> · ' +
+          (l !== 'ko' && n1 ? esc(n1) + '<span class="ko">' + esc(st.notice) + '</span>' : esc(st.notice)) + '</p>' : '') +
         '</div>' +
         '<button type="button" class="flow-check' + (on ? ' on' : '') + '" data-crs-done="' + key + '" aria-pressed="' + on + '">' +
         esc(on ? tt(PICKT.done) : tt(PICKT.check)) + '</button></li>';
