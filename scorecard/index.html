@@ -224,7 +224,7 @@ main{padding:0 18px}
 .detbtn{display:block;width:100%;margin-top:4px;height:21px;border-radius:6px;border:1px dashed var(--line);
   background:transparent;color:var(--ink2);font-size:8.5px;font-weight:700;cursor:pointer;padding:0;letter-spacing:-.02em}
 .detbtn.on{border-style:solid;border-color:var(--gold2);background:var(--band);color:var(--on-band)}
-.psum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
+.psum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:6px}
 .psum span{display:flex;align-items:baseline;gap:3px;min-width:0;padding:4px 6px;
   border:1px solid var(--line2);border-radius:7px;background:var(--tile);
   font-size:8.5px;font-weight:700;color:var(--ink2);letter-spacing:-.03em;white-space:nowrap;overflow:hidden}
@@ -721,13 +721,18 @@ function allSlots(){
 
 function pracRowsFor(id, lv){
   var n = judgesFor(lv), w = W(lv), rows = [], sum = 0, raw = 0, cnt = 0;
+  var s1 = 0, c1 = 0, s2 = 0, c2 = 0;
   for(var i=1;i<=n;i++){
     var p1 = S.get(id+":j"+i+":p1"), p2 = S.get(id+":j"+i+":p2");
     var conv = (has(p1) && has(p2))? ((num(p1)+num(p2))/200)*w.prac : null;
     if(conv!==null){ sum += conv; raw += (num(p1)+num(p2)); cnt++; }
+    if(has(p1)){ s1 += num(p1); c1++; }
+    if(has(p2)){ s2 += num(p2); c2++; }
     rows.push({i:i, p1:p1, p2:p2, conv:conv});
   }
-  return {rows:rows, avg: cnt? sum/cnt : null, n:cnt, sum: raw, mean: cnt? raw/(cnt*2) : null};
+  return {rows:rows, avg: cnt? sum/cnt : null, n:cnt, sum: raw,
+    p1avg: c1? s1/c1 : null, p2avg: c2? s2/c2 : null,
+    mean: (c1+c2)? (s1+s2)/(c1+c2) : null};
 }
 function pracAvg(id, lv){ return pracRowsFor(id, lv).avg; }
 
@@ -763,13 +768,13 @@ function rowData(id, baseLv){
   var w = W(lv);
   var name = keyName(S.get(id+":name"));
   var pr = pracRowsFor(id, lv);
-  var prac = pr.avg, pracSum = pr.n? pr.sum : null, pracMean = pr.n? pr.mean : null;
+  var prac = pr.avg, prac1 = pr.p1avg, prac2 = pr.p2avg, pracMean = pr.mean;
   var att = has(S.get(id+":att"))? num(S.get(id+":att")) : null;
   var task = has(S.get(id+":task"))? num(S.get(id+":task")) : null;
   var ppt = w.ppt? pptAvg(id, lv) : null;
   var total = (prac===null?0:prac) + (att===null?0:att) + (task===null?0:task) + (ppt===null?0:ppt);
   var complete = !!name && prac!==null && att!==null && task!==null && (!w.ppt || ppt!==null);
-  return {id:id, lv:lv, w:w, name:name, prac:prac, pracSum:pracSum, pracMean:pracMean, att:att, task:task, ppt:ppt, total:total, complete:complete};
+  return {id:id, lv:lv, w:w, name:name, prac:prac, prac1:prac1, prac2:prac2, pracMean:pracMean, att:att, task:task, ppt:ppt, total:total, complete:complete};
 }
 function allRows(){ return allSlots().map(function(s){ return rowData(s.id, s.base); }); }
 
@@ -847,8 +852,9 @@ function attDetHTML(id, lv){
 
 function psumHTML(d){
   return '<div class="psum">'
-    + '<span>실기 총점<b data-psum class="'+(d.pracSum===null?"dim":"")+'">'+(d.pracSum===null? "–" : f1(d.pracSum))+'</b></span>'
-    + '<span>평균총점<b data-pmean class="'+(d.pracMean===null?"dim":"")+'">'+(d.pracMean===null? "–" : f1(d.pracMean))+'</b></span>'
+    + '<span>실기 1 평균<b data-p1 class="'+(d.prac1===null?"dim":"")+'">'+(d.prac1===null? "–" : f1(d.prac1))+'</b></span>'
+    + '<span>실기 2 평균<b data-p2 class="'+(d.prac2===null?"dim":"")+'">'+(d.prac2===null? "–" : f1(d.prac2))+'</b></span>'
+    + '<span>실기 총평균<b data-pmean class="'+(d.pracMean===null?"dim":"")+'">'+(d.pracMean===null? "–" : f1(d.pracMean))+'</b></span>'
     + '<span>실기 환산<b data-pconv class="'+(d.prac===null?"dim":"")+'">'+(d.prac===null? "–" : f1(d.prac))+'</b><i>/'+d.w.prac+'</i></span>'
     + '</div>';
 }
@@ -924,8 +930,10 @@ function refreshTotals(id){
   if(bar) bar.style.width = Math.min(100,d.total)+"%";
   var pv = el.querySelector("[data-ppt]");
   if(pv){ pv.textContent = d.ppt===null? "–" : f1(d.ppt); pv.classList.toggle("dim", d.ppt===null); }
-  var ps = el.querySelector("[data-psum]");
-  if(ps){ ps.textContent = d.pracSum===null? "–" : f1(d.pracSum); ps.classList.toggle("dim", d.pracSum===null); }
+  var ps = el.querySelector("[data-p1]");
+  if(ps){ ps.textContent = d.prac1===null? "–" : f1(d.prac1); ps.classList.toggle("dim", d.prac1===null); }
+  var ps2 = el.querySelector("[data-p2]");
+  if(ps2){ ps2.textContent = d.prac2===null? "–" : f1(d.prac2); ps2.classList.toggle("dim", d.prac2===null); }
   var pmean = el.querySelector("[data-pmean]");
   if(pmean){ pmean.textContent = d.pracMean===null? "–" : f1(d.pracMean); pmean.classList.toggle("dim", d.pracMean===null); }
   var pconv = el.querySelector("[data-pconv]");
@@ -1065,8 +1073,9 @@ function renderFinal(){
       html += '<article class="fcard'+(d.complete?" done":"")+'">'
         + '<div class="frank'+(r===1?" top":"")+'">'+(r||"–")+'</div>'
         + '<div class="fmid"><div class="fname"><span data-txt="'+esc(d.name || "이름 없음")+'"></span><em>'+d.lv+'Lv</em></div>'
-        + '<div class="fsub">실기 총점 <b>'+(d.pracSum===null? "–" : f1(d.pracSum))+'</b> · 평균총점 <b>'+(d.pracMean===null? "–" : f1(d.pracMean))+'</b>'
-        + ' · 실기 환산 <b>'+(d.prac===null? "–" : f1(d.prac))+'/'+d.w.prac+'</b> · 근태 <b>'+(d.att===null? "–" : f1(d.att))+'/'+d.w.att+'</b>'
+        + '<div class="fsub">실기 1 평균 <b>'+(d.prac1===null? "–" : f1(d.prac1))+'</b> · 실기 2 평균 <b>'+(d.prac2===null? "–" : f1(d.prac2))+'</b>'
+        + ' · 실기 총평균 <b>'+(d.pracMean===null? "–" : f1(d.pracMean))+'</b> · 실기 환산 <b>'+(d.prac===null? "–" : f1(d.prac))+'/'+d.w.prac+'</b>'
+        + ' · 근태 <b>'+(d.att===null? "–" : f1(d.att))+'/'+d.w.att+'</b>'
         + ' · 과제 <b>'+(d.task===null? "–" : f1(d.task))+'/20</b>'
         + (d.w.ppt? ' · PPT <b>'+(d.ppt===null? "–" : f1(d.ppt))+'/20</b>' : '')
         + ' · 평가자 <b>'+pr.n+'</b>명</div></div>'
@@ -1402,8 +1411,9 @@ function copyText(){
       var pr = pracRowsFor(d.id, d.lv);
       var attTxt = d.att===null? "–" : f1(d.att);
       if(attAuto(d.id)) attTxt += " (인성 "+f1(ihTotal(d.id,d.lv))+" − 출결 "+f1(abDeduct(d.id))+")";
-      var parts = ["실기 총점 " + (d.pracSum===null? "–" : f1(d.pracSum))
-                   + " · 평균 " + (d.pracMean===null? "–" : f1(d.pracMean))
+      var parts = ["실기 1 평균 " + (d.prac1===null? "–" : f1(d.prac1))
+                   + " · 실기 2 평균 " + (d.prac2===null? "–" : f1(d.prac2))
+                   + " · 실기 총평균 " + (d.pracMean===null? "–" : f1(d.pracMean))
                    + " · 환산 " + (d.prac===null? "–" : f1(d.prac)) + "/" + d.w.prac,
                    "근태 " + attTxt + "/" + d.w.att,
                    "과제 " + (d.task===null? "–" : f1(d.task)) + "/20"];
@@ -1423,7 +1433,7 @@ function csvCell(v){
   return s;
 }
 function makeCsv(){
-  var head = ["구분","레벨","이름","심사위원","실기1","실기2","실기총점","평균총점","실기환산","준비","내용","전달","근태","과제","PPT","총점","순위","비고"];
+  var head = ["구분","레벨","이름","심사위원","실기1","실기2","실기1평균","실기2평균","실기총평균","실기환산","준비","내용","전달","근태","과제","PPT","총점","순위","비고"];
   var lines = [head.map(csvCell).join(",")];
   var rows = allRows();
   rows.forEach(function(d){
@@ -1431,8 +1441,8 @@ function makeCsv(){
     var r = rankIn(g, d);
     var pr = pracRowsFor(d.id, d.lv);
     lines.push(["최종", d.lv+"Lv", d.name, "심사 평균 "+(pr.n? pr.n+"명":"0명"),
-      "", "", d.pracSum===null? "" : f1(d.pracSum), d.pracMean===null? "" : f1(d.pracMean),
-      d.prac===null? "" : f1(d.prac),
+      "", "", d.prac1===null? "" : f1(d.prac1), d.prac2===null? "" : f1(d.prac2),
+      d.pracMean===null? "" : f1(d.pracMean), d.prac===null? "" : f1(d.prac),
       "", "", "",
       d.att===null? "" : f1(d.att),
       d.task===null? "" : f1(d.task),
@@ -1444,16 +1454,14 @@ function makeCsv(){
     pracRowsFor(d.id, d.lv).rows.forEach(function(jr){
       if(jr.p1===null && jr.p2===null) return;
       lines.push(["실기", d.lv+"Lv", d.name, jLabel(jr.i), jr.p1===null? "" : jr.p1, jr.p2===null? "" : jr.p2,
-        (has(jr.p1)&&has(jr.p2))? f1(num(jr.p1)+num(jr.p2)) : "",
-        (has(jr.p1)&&has(jr.p2))? f1((num(jr.p1)+num(jr.p2))/2) : "",
-        jr.conv===null? "" : f1(jr.conv), "", "", "", "", "", "", "", "", ""].map(csvCell).join(","));
+        "", "", "", jr.conv===null? "" : f1(jr.conv), "", "", "", "", "", "", "", "", ""].map(csvCell).join(","));
     });
   });
   rows.forEach(function(d){
     if(!d.w.ppt) return;
     pptRowsFor(d.id, d.lv).rows.forEach(function(jr){
       if(jr.prep===null && jr.cont===null && jr.deliv===null) return;
-      lines.push(["PPT", d.lv+"Lv", d.name, jLabel(jr.i), "", "", "", "", "",
+      lines.push(["PPT", d.lv+"Lv", d.name, jLabel(jr.i), "", "", "", "", "", "",
         jr.prep===null? "" : jr.prep, jr.cont===null? "" : jr.cont, jr.deliv===null? "" : jr.deliv,
         "", "", jr.tot===null? "" : f1(jr.tot), "", "", ""].map(csvCell).join(","));
     });
@@ -1465,7 +1473,7 @@ function makeCsv(){
     var dbl = [];
     AB.forEach(function(a, i){ var n = abCount(d.id, i); if(n) dbl.push(a.t+" "+n+"회(−"+(n*a.d)+")"); });
     lines.push(["근태", d.lv+"Lv", d.name, "인성 "+f1(ihTotal(d.id,d.lv))+" − 출결 "+f1(abDeduct(d.id)),
-      "", "", "", "", "", "", "", "",
+      "", "", "", "", "", "", "", "", "",
       d.att===null? "" : f1(d.att), "", "", "", "",
       "인성 " + bits.join(" / ") + (dbl.length? " | 출결 " + dbl.join(", ") : "")].map(csvCell).join(","));
   });
