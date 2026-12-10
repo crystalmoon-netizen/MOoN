@@ -745,6 +745,7 @@ body.lang-en .ntc-body.en{font-size:14px;color:var(--ink-2);}
 .crs-tag.en{font-size:12px;margin-top:3px;}
 body.lang-en .crs-tag{font-size:12px;}
 body.lang-en .crs-tag.en{font-size:13.5px;color:var(--ink-2);}
+.crs-meta{margin:5px 0 0;font-size:12px;letter-spacing:.01em;color:var(--accent);}
 .crs-count{font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:3px;}
 .crs-count b{font-size:16px;color:var(--ink);font-weight:700;}
 .crs-steps{list-style:none;margin:4px 0 0;padding:0;}
@@ -754,7 +755,7 @@ body.lang-en .crs-tag.en{font-size:13.5px;color:var(--ink-2);}
 .crs-step.done .crs-no{background:var(--accent);border-color:var(--accent);color:#fff;}
 .crs-t{font-size:15px;font-weight:600;letter-spacing:-.02em;line-height:1.4;}
 .crs-t .ent{display:block;font-size:11.5px;font-weight:400;color:var(--muted);margin-top:2px;letter-spacing:0;}
-.crs-b{margin:6px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);word-break:keep-all;}
+.crs-b{margin:6px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);word-break:keep-all;white-space:pre-line;}
 .crs-b.en{margin-top:4px;font-size:12px;color:var(--muted);}
 body.lang-en .crs-b{font-size:12px;color:var(--muted);}
 body.lang-en .crs-b.en{font-size:13.5px;color:var(--ink-2);}
@@ -2918,10 +2919,10 @@ window.SCALP = (function(){
     {ko:'집중 두피 케어', en:'Intensive scalp care', zh:'集中头皮护理', ja:'集中頭皮ケア'},
   ];
 
-  const SI = '석션의 흡입 압력으로 붓어짐, 멍 또는 부항과 비슷한 자국이 남을 수 있습니다. 온도가 뜨겁거나 피부가 민감하거나 멍이 잘 든다면 미리 말씀해 주세요.';
+  const SI = '석션의 흡입 압력으로 붉어짐, 멍 또는 부항과 비슷한 자국이 남을 수 있습니다. 온도가 뜨겁거나 피부가 민감하거나 멍이 잘 든다면 미리 말씀해 주세요.';
   const SI_EN = 'Suction may leave redness, bruises, or cupping-like marks. Please tell us in advance if the device feels too hot, your skin is sensitive, or you bruise easily.';
-  const SI_ZH = '吸引压力可能造成轻微肿胀、瘀青或类似拔罐的痕迹。若温度过热、皮肤敏感或容易瘀青，请提前告知。';
-  const SI_JA = '吸引圧により、むくみ・あざ・吸い玉のような跡が残ることがあります。熱すぎる、皮膚が敏感、あざになりやすい場合は事前にお知らせください。';
+  const SI_ZH = '吸引压力可能造成发红、瘀青或类似拔罐的痕迹。若温度过热、皮肤敏感或容易瘀青，请提前告知。';
+  const SI_JA = '吸引圧により、赤み・あざ・吸い玉のような跡が残ることがあります。熱すぎる、皮膚が敏感、あざになりやすい場合は事前にお知らせください。';
   const ST = '스팀의 온열감이 뜨겁거나 불편하면 즉시 알려주세요.';
   const ST_EN = 'Please tell us immediately if the steam feels too hot or uncomfortable.';
   const ST_ZH = '如蒸汽温度过热或感到不适，请立即告知。';
@@ -2930,7 +2931,7 @@ window.SCALP = (function(){
   const DV_EN = 'This device supports scalp care. Please tell us immediately if you feel any pain or discomfort.';
   const DV_ZH = '该仪器为头皮护理辅助设备。如有疼痛或不适，请立即告知。';
   const DV_JA = 'この機器は頭皮ケアの補助装置です。痛みや不快な部分はすぐにお知らせください。';
-  const GB = '갈바닉은 미세 전류를 사용하는 장비입니다. 임신 중이거나 삽입형 전자 의료기기가 있다면, 그리고 아로마 에센셜 오일 사용 전에도 반드시 사전에 알려주세요.';
+  const GB = '갈바닉은 미세 전류를 사용하는 장비입니다. 임신 중이거나 삽입형 전자 의료기기가 있다면 반드시 사전에 알려주세요.';
   const GB_EN = 'The galvanic device uses a low electrical current. Please inform us beforehand if you are pregnant or have an implanted electronic medical device.';
   const GB_ZH = '电流仪器使用微弱电流。如您怀孕或体内有植入式电子医疗设备，请务必提前告知。';
   const GB_JA = 'ガルバニックは微弱電流を使用する機器です。妊娠中、または体内に電子医療機器が埋め込まれている場合は必ず事前にお知らせください。';
@@ -2941,10 +2942,12 @@ window.SCALP = (function(){
   const COURSES = [
     {id:'full', name:'브라이트닝 헤드스파', nameEn:'Brightening Head Spa', nameZh:'明亮头部SPA', nameJa:'ブライトニング ヘッドスパ', ko:'Brightening Head Spa · 11단계',
      subZh:'11步', subJa:'11ステップ',
-     tag:'두피 진단부터 두피 미스트 케어까지 11단계로 두피를 정돈하는 헤드스파 프로그램',
-     tagEn:'An 11-step head spa that resets the scalp, from diagnosis to the scalp mist finish.',
-     tagZh:'从头皮诊断到头皮喷雾护理，以11步整理头皮的头部SPA项目。',
-     tagJa:'頭皮診断から頭皮ミストケアまで、11ステップで頭皮を整えるヘッドスパプログラム。',
+     meta:'60분 · ₩275,000 · 헤어 스타일링 제외', metaEn:'60 min · ₩275,000 · hair styling not included',
+     metaZh:'60分钟 · ₩275,000 · 不含吹整造型', metaJa:'60分・₩275,000・ヘアスタイリングなし',
+     tag:'두피를 지압하고 묵은 각질을 탈락시켜 막힌 혈류를 뚫고 안색이 밝아지도록 돕는 11단계 헤드스파 프로그램',
+     tagEn:'An 11-step head spa that presses the scalp, lifts away dead flakes and frees blocked circulation for a brighter complexion.',
+     tagZh:'通过头皮指压与去角质疏通血流的11步头部SPA项目，帮助改善气色。',
+     tagJa:'頭皮を指圧し古い角質を落として滞った血流を流し、顔色を明るく導く11ステップのヘッドスパプログラム。',
      steps:[
       {ko:'두피 진단', en:'Scalp Assessment', zh:'头皮诊断', ja:'頭皮診断',
        body:'두피 진단기를 이용하여 정확한 두피 상태를 파악합니다.',
@@ -2966,45 +2969,122 @@ window.SCALP = (function(){
        bodyEn:'Using an air brush, we apply a scaling ampoule that helps soothe the scalp, prevent hair loss and improve scalp trouble.',
        bodyZh:'使用气刷涂抹有助于头皮舒缓、预防脱发与改善头皮问题的去角质安瓶。',
        bodyJa:'エアブラシを使い、頭皮の鎮静・抜け毛予防・頭皮トラブル改善を助けるスケーリングアンプルを塗布します。'},
+      {ko:'허브볼 림프순환 마사지', en:'Herbal Ball Lymph Massage', zh:'草本球淋巴按摩', ja:'ハーブボールリンパマッサージ',
+       body:'허브볼 림프 순환 마사지로 혈액순환 및 노폐물 제거를 도와줍니다.',
+       bodyEn:'A herbal-ball lymphatic massage supports blood circulation and the release of waste.',
+       bodyZh:'以草本球淋巴循环按摩帮助血液循环与排除老废物。',
+       bodyJa:'ハーブボールのリンパマッサージで血行と老廃物の排出を助けます。'},
       {ko:'두피 클렌저', en:'Scalp Cleanser', zh:'头皮清洁', ja:'頭皮クレンザー',
        body:'두피의 혈행을 촉진하여 두피 유수분 밸런스를 정돈해 산뜻하고 건강한 두피 환경을 만들어줍니다.',
        bodyEn:'It boosts scalp circulation and balances oil and moisture for a fresh, healthy scalp environment.',
        bodyZh:'促进头皮血液循环，调整头皮油水平衡，打造清爽健康的头皮环境。',
        bodyJa:'頭皮の血行を促し、皮脂と水分のバランスを整えて、さっぱりと健やかな頭皮環境をつくります。'},
-      {ko:'허브볼 데콜테 마사지', en:'Herbal Ball Décolleté Massage', zh:'草本球肩颈按摩', ja:'ハーブボールデコルテマッサージ',
-       body:'허브볼 림프 순환 마사지로 혈액순환 및 노폐물 제거를 도와줍니다.',
-       bodyEn:'A herbal-ball lymphatic massage supports blood circulation and the release of waste.',
-       bodyZh:'以草本球淋巴循环按摩帮助血液循环与排除老废物。',
-       bodyJa:'ハーブボールのリンパマッサージで血行と老廃物の排出を助けます。'},
-      {ko:'두피 클렌징 샴푸', en:'Scalp Cleansing Shampoo', zh:'头皮清洁洗发', ja:'頭皮クレンジングシャンプー',
-       body:'두피를 본격적으로 클렌징하고 피지 컨트롤, 냄새 제거, 쿨링 효과를 통해 보다 산뜻하고 청결한 두피 상태로 마무리합니다. 괄사 도구를 사용해 두피 마사지 효과도 함께 제공합니다.',
-       bodyEn:'We cleanse the scalp in earnest; oil control, odour removal and a cooling effect leave it fresher and cleaner. A gua sha tool adds a scalp massage effect.',
-       bodyZh:'正式清洁头皮，通过控油、去除异味与清凉效果，让头皮更加清爽洁净。并以刮痧工具带来头皮按摩效果。',
-       bodyJa:'頭皮を本格的にクレンジングし、皮脂コントロール・におい除去・クーリング効果で、よりさっぱり清潔な頭皮に仕上げます。刮痧ツールで頭皮マッサージ効果も加えます。'},
+      {ko:'두피 클렌징 & 각질 제거', en:'Scalp Cleansing & Flake Removal', zh:'头皮清洁 & 去角质', ja:'頭皮クレンジング＆角質除去',
+       body:'샴푸로 두피를 본격적으로 클렌징해 피지를 컨트롤하고 냄새를 제거하며, 괄사 도구로 묵은 각질을 정돈해 두피 마사지 효과까지 함께 줍니다.',
+       bodyEn:'We cleanse the scalp in earnest with shampoo — oil control and odour removal — then use a gua sha tool to clear accumulated flakes, which adds a scalp-massage effect.',
+       bodyZh:'用洗发产品正式清洁头皮，控油并去除异味，再以刮痧工具整理堆积的角质，同时带来头皮按摩效果。',
+       bodyJa:'シャンプーで頭皮を本格的にクレンジングし、皮脂コントロールとにおい除去を行い、刮痧ツールで溜まった角質を整えて頭皮マッサージ効果も加えます。'},
       {ko:'두피팩 & 모발 트리트먼트', en:'Scalp Pack & Hair Treatment', zh:'头皮膜 & 发丝护理', ja:'頭皮パック＆ヘアトリートメント',
        body:'두피에 집중 영양을 공급하면서 모발까지 함께 케어하는 단계입니다. 유효 성분이 두피 깊숙이 흡수되어 두피 장벽 강화와 탈모 예방에 도움을 주고, 모발에도 보습·손상 케어·윤기 강화 효과를 부여합니다.',
        bodyEn:'This step feeds the scalp concentrated nutrients while caring for the hair at the same time. The actives absorb deep into the scalp to help strengthen the scalp barrier and prevent hair loss, while adding moisture, damage care and shine to the hair.',
        bodyZh:'为头皮集中补充营养，同时护理发丝。有效成分深入头皮，帮助强化头皮屏障与预防脱发，并为头发带来保湿、受损护理与光泽提升效果。',
        bodyJa:'頭皮に集中的に栄養を与えながら、髪まで一緒にケアするステップです。有効成分が頭皮の奥まで浸透し、頭皮バリアの強化と抜け毛予防を助け、髪にも保湿・ダメージケア・ツヤ強化効果を与えます。'},
-      {ko:'두피 지압 & 릴렉싱 스톤 마사지', en:'Scalp Acupressure & Relaxing Stone Massage', zh:'头皮指压 & 放松石按摩', ja:'頭皮指圧＆リラックスストーンマッサージ',
+      {ko:'두피 지압 & 릴렉싱 마사지', en:'Scalp Acupressure & Relaxing Massage', zh:'头皮指压 & 放松按摩', ja:'頭皮指圧＆リラックスマッサージ',
        body:'지압 포인트를 따라 두피와 귀 주변을 마사지하고, 온열 스톤으로 뒷목과 어깨의 근육을 이완시켜 깊은 릴렉싱을 선사합니다.',
        bodyEn:'We massage the scalp and around the ears along acupressure points, then use warm stones to release the muscles of the neck and shoulders for deep relaxation.',
        bodyZh:'沿指压点按摩头皮与耳周，再用温热石放松后颈与肩部肌肉，带来深层放松。',
        bodyJa:'ツボに沿って頭皮と耳まわりをマッサージし、温熱ストーンで首筋と肩の筋肉をゆるめて深いリラックスを届けます。'},
+      {ko:'두피 앰플 케어', en:'Scalp Ampoule Care', zh:'头皮安瓶护理', ja:'頭皮アンプルケア',
+       body:'두피 진정, 탈모 예방, 두피 트러블 개선에 도움을 주는 앰플을 두피 타입에 따라 도포합니다.',
+       bodyEn:'An ampoule that helps soothe the scalp, prevent hair loss and improve scalp trouble is applied according to the scalp type.',
+       bodyZh:'依头皮类型涂抹有助于头皮舒缓、预防脱发与改善头皮问题的安瓶。',
+       bodyJa:'頭皮の鎮静・抜け毛予防・頭皮トラブル改善を助けるアンプルを、頭皮タイプに合わせて塗布します。'},
       {ko:'고순도 성장 인자 앰플 케어', en:'High-Purity Growth Factor Ampoule Care', zh:'高纯度生长因子安瓶护理', ja:'高純度成長因子アンプルケア',
        body:'5종 성장인자와 펩타이드 4종이 세포분열을 촉진시켜 모발 생장에 도움을 줍니다.',
        bodyEn:'Five growth factors and four peptides promote cell division to support hair growth.',
        bodyZh:'5种生长因子与4种肽促进细胞分裂，帮助毛发生长。',
-       bodyJa:'5種の成長因子と4種のペプチドが細胞分裂を促し、毛髪の成長を助けます。'},
-      {ko:'두피 미스트 케어', en:'Scalp Mist Care', zh:'头皮喷雾护理', ja:'頭皮ミストケア',
-       body:'두피 진정, 탈모 예방, 두피 트러블 개선에 도움을 주는 앰플을 두피 타입에 따라 도포합니다.',
-       bodyEn:'An ampoule that helps soothe the scalp, prevent hair loss and improve scalp trouble is applied according to the scalp type.',
-       bodyZh:'依头皮类型涂抹有助于头皮舒缓、预防脱发与改善头皮问题的安瓶。',
-       bodyJa:'頭皮の鎮静・抜け毛予防・頭皮トラブル改善を助けるアンプルを、頭皮タイプに合わせて塗布します。'}],
+       bodyJa:'5種の成長因子と4種のペプチドが細胞分裂を促し、毛髪の成長を助けます。'}],
      rec:'두피 노폐물 · 각질과 탈모 고민을 함께 관리하고 싶은 고객',
      recEn:'Those who want to care for scalp build-up, flakes and hair-loss concerns together.',
      recZh:'希望同时管理头皮老废物 · 角质与脱发困扰的顾客',
      recJa:'頭皮の老廃物・角質と抜け毛の悩みを一緒にケアしたい方',
+     note:'두피 상태와 민감도에 따라 제품 · 기기 사용 및 강도를 조절합니다. 불편함이 있으면 즉시 말씀해 주세요.',
+     noteEn:'Products, device use, and intensity may be adjusted to your scalp condition. Please tell us immediately if you feel discomfort.',
+     noteZh:'产品 · 仪器的使用及强度会根据头皮状态与敏感度调整。如有不适，请立即告知。',
+     noteJa:'頭皮状態と敏感さに合わせて製品・機器の使用や強さを調整します。不快な場合はすぐにお知らせください。'},
+
+    {id:'fullcare', name:'Scalp Care Full Course', nameZh:'头皮全效护理 · 全套', nameJa:'スカルプ ケア フルコース', ko:'클렌징 · 보습 · 릴랙싱 · 12단계',
+     subZh:'12步', subJa:'12ステップ',
+     tag:'클렌징 · 보습 · 릴랙싱을 함께 경험하는 토털 두피관리 프로그램',
+     tagEn:'A total scalp care program that brings cleansing, hydration and relaxation together.',
+     tagZh:'集清洁 · 保湿 · 放松于一体的头皮综合护理项目。',
+     tagJa:'クレンジング・保湿・リラックスを一度に体験するトータル頭皮ケアプログラム。',
+     steps:[
+      {ko:'두피 진단', en:'Scalp Assessment', zh:'头皮诊断', ja:'頭皮診断',
+       body:'두피 진단기로 유분, 각질, 민감도 등 현재 상태를 확인합니다.',
+       bodyEn:'We check oil, flakes and sensitivity with a scalp analysis device to see the current condition.',
+       bodyZh:'使用头皮诊断仪确认油脂、角质、敏感度等当前状态。',
+       bodyJa:'頭皮診断器で皮脂・角質・敏感さなど現在の状態を確認します。'},
+      {ko:'두피 브러싱', en:'Scalp Brushing', zh:'头皮梳理', ja:'頭皮ブラッシング',
+       body:'부드러운 빗질로 모발을 정돈하고 두피 관리를 준비합니다.',
+       bodyEn:'Gentle brushing tidies the hair and prepares the scalp for care.',
+       bodyZh:'用柔软的梳子整理头发，为头皮护理做准备。',
+       bodyJa:'やさしいブラッシングで髪を整え、頭皮ケアの準備をします。'},
+      {ko:'아로마 오일 케어', en:'Aroma Oil Care', zh:'香薰精油护理', ja:'アロマオイルケア',
+       body:'아로마 오일의 향과 함께 릴랙싱 케어를 시작합니다.',
+       bodyEn:'The care begins with the scent of aroma oil and a relaxing touch.',
+       bodyZh:'伴随香薰精油的香气，开始放松护理。',
+       bodyJa:'アロマオイルの香りとともにリラックスケアを始めます。'},
+      {ko:'온열 석션 릴랙싱 마사지', en:'Warm Suction Relaxation Massage', zh:'温热吸引放松按摩', ja:'温熱サクションリラックスマッサージ',
+       body:'석션 기기로 어깨와 승모근 주변을 부드럽게 관리합니다.',
+       bodyEn:'The suction device gently works around the shoulders and upper trapezius.',
+       bodyZh:'使用吸引仪器轻柔护理肩部与斜方肌周围。',
+       bodyJa:'サクション機器で肩と僧帽筋まわりをやさしくケアします。',
+       notice:SI, noticeEn:SI_EN, noticeZh:SI_ZH, noticeJa:SI_JA},
+      {ko:'스팀 케어', en:'Steam Care', zh:'蒸汽护理', ja:'スチームケア',
+       body:'따뜻한 스팀으로 두피와 각질을 부드럽게 관리합니다.',
+       bodyEn:'Warm steam gently softens the scalp and flakes.',
+       bodyZh:'用温暖的蒸汽轻柔软化头皮与角质。',
+       bodyJa:'温かいスチームで頭皮と角質をやさしくほぐします。',
+       notice:ST, noticeEn:ST_EN, noticeZh:ST_ZH, noticeJa:ST_JA},
+      {ko:'두피 스케일링', en:'Scalp Scaling', zh:'头皮去角质', ja:'頭皮スケーリング',
+       body:'스케일링 제품을 도포하여 묵은 각질과 피지를 섬세하게 정돈하고 제거합니다.',
+       bodyEn:'A scaling product is applied to gently loosen and remove accumulated flakes and sebum.',
+       bodyZh:'涂抹去角质产品，细致地整理并清除堆积的角质与皮脂。',
+       bodyJa:'スケーリング剤を塗布し、溜まった角質と皮脂を丁寧に整えて除去します。'},
+      {ko:'샴푸 · 기기케어 · 테크닉 케어', en:'Shampoo · Device Care · Technique', zh:'洗发 · 仪器护理 · 手法', ja:'シャンプー・機器ケア・テクニック',
+       body:'샴푸로 두피를 깨끗하게 세정하고 기기 케어와 클렌징 테크닉을 진행합니다.',
+       bodyEn:'We cleanse the scalp with shampoo, then follow with device-assisted care and a cleansing technique.',
+       bodyZh:'用洗发产品清洁头皮，随后进行仪器护理与清洁手法。',
+       bodyJa:'シャンプーで頭皮をきれいに洗い、機器ケアとクレンジングのテクニックを行います。',
+       notice:DV, noticeEn:DV_EN, noticeZh:DV_ZH, noticeJa:DV_JA},
+      {ko:'두피팩 · 마사지', en:'Scalp Pack · Massage', zh:'头皮膜 · 按摩', ja:'頭皮パック・マッサージ',
+       body:'두피 전용 팩을 도포하고 부드러운 마사지로 보습과 컨디셔닝을 돕습니다.',
+       bodyEn:'A scalp-dedicated pack is applied, and a gentle massage adds moisture and conditioning.',
+       bodyZh:'涂抹头皮专用膜，配合轻柔按摩帮助保湿与调理。',
+       bodyJa:'頭皮専用パックを塗布し、やさしいマッサージで保湿とコンディショニングを助けます。'},
+      {ko:'핫타월 · 헹굼', en:'Warm Towel · Rinse', zh:'热毛巾 · 冲洗', ja:'ホットタオル・すすぎ',
+       body:'따뜻한 타월로 편안함을 더하고 남은 제품을 깨끗하게 헹굽니다.',
+       bodyEn:'A warm towel adds comfort, then we rinse away the remaining product.',
+       bodyZh:'用热毛巾增添舒适感，并将残留产品彻底冲洗干净。',
+       bodyJa:'温かいタオルで心地よさを加え、残った製品をきれいにすすぐ。'},
+      {ko:'맞춤 앰플 케어', en:'Custom Ampoule Care', zh:'定制安瓶护理', ja:'カスタムアンプルケア',
+       body:'두피 상태에 맞는 앰플을 도포해 필요한 컨디셔닝을 제공합니다.',
+       bodyEn:'An ampoule suited to the scalp condition is applied for the conditioning it needs.',
+       bodyZh:'涂抹适合头皮状态的安瓶，提供所需的调理。',
+       bodyJa:'頭皮状態に合ったアンプルを塗布し、必要なコンディショニングを行います。'},
+      {ko:'두피 토닉 · 드라이 마무리', en:'Scalp Tonic · Blow-Dry Finish', zh:'头皮精华 · 吹干收尾', ja:'頭皮トニック・ドライ仕上げ',
+       body:'드라이로 가볍게 말린 후 두피 상태에 맞는 토닉을 도포하여 흡수를 돕고 진정 케어로 마무리합니다.',
+       bodyEn:TD.split('|')[1], bodyZh:TDB, bodyJa:TDJ},
+      {ko:'홈케어 컨설팅', en:'Home-Care Consultation', zh:'居家护理指导', ja:'ホームケアコンサルティング',
+       body:'두피 상태에 맞는 제품과 일상 관리 방법을 안내합니다.',
+       bodyEn:'We recommend products for your scalp condition and how to care for it day to day.',
+       bodyZh:'介绍适合头皮状态的产品与日常护理方法。',
+       bodyJa:'頭皮状態に合った製品と日常のお手入れ方法をご案内します。'}],
+     rec:'클렌징, 보습, 릴랙싱을 함께 경험하고 싶은 고객',
+     recEn:'Those who want cleansing, hydration and relaxation together.',
+     recZh:'希望同时体验清洁、保湿与放松的顾客',
+     recJa:'クレンジング・保湿・リラックスを一緒に体験したい方',
      note:'두피 상태와 민감도에 따라 제품 · 기기 사용 및 강도를 조절합니다. 불편함이 있으면 즉시 말씀해 주세요.',
      noteEn:'Products, device use, and intensity may be adjusted to your scalp condition. Please tell us immediately if you feel discomfort.',
      noteZh:'产品 · 仪器的使用及强度会根据头皮状态与敏感度调整。如有不适，请立即告知。',
@@ -3142,10 +3222,10 @@ window.SCALP = (function(){
        bodyZh:'将 Ultra Scalp Care 护发素涂抹于头皮与头发后冲洗。',
        bodyJa:'ウルトラスカルプケア ニュートリショナーを頭皮と髪に塗布し、すすぐ。'},
       {ko:'맞춤 세럼과 토닉', en:'Custom Serum & Tonic', zh:'定制精华与头皮水', ja:'カスタムセラムとトニック',
-       body:'두피 상태에 맞춰 마무리 제품을 선택합니다. 이온토 T 포르테 · 건성 두피 및 탈모 증상 완화 케어용 토닉 / 이온토 C 카밍세럼 · 민감성, 아토피성, 건선 두피의 진정 케어용 세럼. 추가 비용 · 솔루션 앰플: 이온토 G · 성장인자 함유 두피 앰플, 탈모 증상 완화 케어 / 울트라그로잉 1st 파우더 포르테 · 전문가용 두피 및 모발 관리 파우더. 민감하거나 상처가 있는 두피에는 이온토 T를 사용하지 않습니다.',
-       bodyEn:'Finishing products are chosen for the scalp: Ionto T Forte — tonic for dry scalp and alleviating hair-loss symptoms; Ionto C Calming Serum — soothing serum for sensitive, atopic, or psoriasis scalp. Extra cost · solution ampoule: Ionto G — scalp ampoule with growth factors for hair-loss symptoms; Ultra Growing 1st Powder Forte — professional scalp and hair powder. Ionto T is not used on sensitive or wounded scalps.',
-       bodyZh:'根据头皮状态选择收尾产品。Ionto T Forte · 干性头皮及缓解脱发症状的头皮水／Ionto C Calming Serum · 敏感、异位性、干癣头皮的舒缓精华。另计费用 · 解决方案安瓶：Ionto G · 含生长因子的头皮安瓶，缓解脱发症状／Ultra Growing 1st Powder Forte · 专业头皮与头发护理粉末。敏感或有伤口的头皮不使用 Ionto T。',
-       bodyJa:'頭皮状態に合わせて仕上げ製品を選びます。イオントTフォルテ・乾性頭皮および脱毛症状緩和ケア用トニック／イオントCカーミングセラム・敏感・アトピー・乾癬頭皮の鎮静ケア用セラム。別途費用・ソリューションアンプル：イオントG・成長因子含有頭皮アンプル、脱毛症状緩和ケア／ウルトラグロウイング1stパウダーフォルテ・専門家用頭皮・毛髪管理パウダー。敏感な頭皮や傷のある頭皮にはイオントTを使用しません。'},
+       body:'두피 상태에 맞춰 마무리 제품을 선택합니다.\n이온토 T 포르테 · 건성 두피 및 탈모 증상 완화 케어용 토닉\n이온토 C 카밍세럼 · 민감성, 아토피성, 건선 두피의 진정 케어용 세럼\n추가 비용 · 솔루션 앰플 — 이온토 G · 성장인자 함유 두피 앰플, 탈모 증상 완화 케어 / 울트라그로잉 1st 파우더 포르테 · 전문가용 두피 및 모발 관리 파우더\n민감하거나 상처가 있는 두피에는 이온토 T를 사용하지 않습니다.',
+       bodyEn:'Finishing products are chosen to match the scalp.\nIonto T Forte — tonic for dry scalp and hair-loss symptoms\nIonto C Calming Serum — soothing serum for sensitive, atopic or psoriasis scalp\nExtra cost · solution ampoule — Ionto G, a scalp ampoule with growth factors for hair-loss symptoms / Ultra Growing 1st Powder Forte, a professional scalp and hair powder\nIonto T is not used on sensitive or wounded scalps.',
+       bodyZh:'根据头皮状态选择收尾产品。\nIonto T Forte · 干性头皮及缓解脱发症状的头皮水\nIonto C Calming Serum · 敏感、异位性、干癣头皮的舒缓精华\n另计费用 · 解决方案安瓶 — Ionto G · 含生长因子的头皮安瓶，缓解脱发症状／Ultra Growing 1st Powder Forte · 专业头皮与头发护理粉末\n敏感或有伤口的头皮不使用 Ionto T。',
+       bodyJa:'頭皮状態に合わせて仕上げ製品を選びます。\nイオントTフォルテ・乾性頭皮および脱毛症状緩和ケア用トニック\nイオントCカーミングセラム・敏感・アトピー・乾癬頭皮の鎮静ケア用セラム\n別途費用・ソリューションアンプル — イオントG・成長因子含有頭皮アンプル、脱毛症状緩和ケア／ウルトラグロウイング1stパウダーフォルテ・専門家用頭皮・毛髪管理パウダー\n敏感な頭皮や傷のある頭皮にはイオントTを使用しません。'},
       {ko:'드라이 마무리', en:'Blow-Dry Finish', zh:'吹干收尾', ja:'ドライ仕上げ',
        body:'두피와 모발을 말리고 가볍게 정돈합니다.',
        bodyEn:'We dry the scalp and hair and tidy the finish.',
@@ -3171,22 +3251,42 @@ window.SCALP = (function(){
     subZh:'为了给您安全舒适的护理，请确认以下事项。',
     subJa:'安全で心地よいケアのため、以下の内容をご確認ください。',
     items:[
-      {no:'01', ko:'임신 여부 확인', en:'Pregnancy', zh:'确认是否怀孕', ja:'妊娠の有無の確認',
+      {no:'01', ko:'복장 안내', en:'What to Wear', zh:'着装建议', ja:'服装のご案内',
+       body:'상의는 후드가 없고 넥라인에 여유가 있는 편한 옷을 권장합니다. 목과 어깨 주변이 노출되는 부위가 있어 원피스보다는 투피스가 편하며, 신발은 벗고 신기 편한 스타일이 좋습니다. 필요하시면 상의를 탈의하고 전용가운을 착용하실 수 있습니다.',
+       bodyEn:'We recommend a comfortable top without a hood and with a relaxed neckline. The neck and shoulders are exposed during the treatment, so a two-piece outfit is easier than a dress, and easy-to-remove shoes are best. If you prefer, you may take off your top and wear a gown we provide.',
+       bodyZh:'建议穿着无帽、领口宽松的舒适上衣。护理会接触到颈部与肩部，连衣裙不如上下分开的两件式方便，鞋子也请选择便于穿脱的款式。如有需要，可脱下上衣换穿专用浴袍。',
+       bodyJa:'フードのない、ネックラインにゆとりのある楽な上衣をおすすめします。首と肩まわりが露出するため、ワンピースよりツーピースのほうが楽です。靴は脱ぎ履きしやすいものをお選びください。ご希望であれば上衣をお脱ぎいただき、専用ガウンをお使いいただけます。'},
+      {no:'02', ko:'메이크업 안내', en:'Make-up', zh:'妆容建议', ja:'メイクのご案内',
+       body:'접촉 부위는 이마, 얼굴, 목라인 주변입니다. 가벼운 화장 또는 민낯으로 방문하시는 것을 권장하며, 필요하시면 세안 공간을 이용하실 수 있습니다.',
+       bodyEn:'The areas we touch are the forehead, face and around the neckline. Light make-up or a bare face is recommended; a wash area is available if you need it.',
+       bodyZh:'护理会接触到额头、脸部与颈部周围。建议淡妆或素颜前来，如有需要可以使用洁面空间。',
+       bodyJa:'触れる部位はおでこ・顔・ネックラインまわりです。軽めのメイク、またはすっぴんでのご来店をおすすめします。必要であれば洗顔スペースをご利用いただけます。'},
+      {no:'03', ko:'악세사리 안내', en:'Accessories', zh:'饰品建议', ja:'アクセサリーのご案内',
+       body:'귀걸이, 목걸이, 머리핀 등은 미리 제거해 주세요. 분실을 막기 위해 보관함을 준비해 두었습니다.',
+       bodyEn:'Please remove earrings, necklaces and hair pins beforehand. A small case is prepared so that nothing is lost.',
+       bodyZh:'请提前取下耳环、项链、发夹等饰品。为避免遗失，我们准备了保管盒。',
+       bodyJa:'ピアス・ネックレス・ヘアピンなどはあらかじめお外しください。紛失防止のため保管ケースをご用意しています。'},
+      {no:'04', ko:'시술 전 확인', en:'Before Your Treatment', zh:'护理前确认', ja:'施術前の確認',
+       body:'아로마 · 마사지 크림 성분에 알레르기가 있으신 분은 꼭 미리 말씀해 주세요. 두피나 피부에 상처가 있거나 시술 후 예민해지기 쉬운 상태라면 함께 알려 주세요.',
+       bodyEn:'Please tell us in advance if you are allergic to any aroma or massage cream ingredients. Please also let us know about any cuts or wounds on the scalp or skin, or if your skin tends to react after treatments.',
+       bodyZh:'如对香薰或按摩霜成分过敏，请务必提前告知。头皮或皮肤有伤口，或护理后容易敏感的情况，也请一并说明。',
+       bodyJa:'アロマ・マッサージクリームの成分にアレルギーがある方は必ず事前にお知らせください。頭皮や皮膚に傷がある方、施術後に敏感になりやすい方もあわせてお伝えください。'},
+      {no:'05', ko:'임신 여부 확인', en:'Pregnancy', zh:'确认是否怀孕', ja:'妊娠の有無の確認',
        body:'안전하고 세심한 케어를 위해 임신 중에는 두피 관리 기기 사용이 제한되며, 아로마 에센셜 오일 역시 컨디션에 맞춘 사전 확인 후 진행됩니다. 임신 중이시라면 시술 전 미리 말씀해 주세요.',
        bodyEn:'For safe and considered care, device-based scalp treatments are limited during pregnancy, and aroma essential oils are used only after a check-in tailored to your condition. If you are pregnant, please let us know before your treatment.',
        bodyZh:'为了安全而细致的护理，怀孕期间将限制使用头皮护理仪器，芳香精油也会在根据您的状态确认后再使用。如您怀孕，请在护理前提前告知我们。',
        bodyJa:'安全で丁寧なケアのため、妊娠中は頭皮ケア機器のご使用を控えさせていただき、アロマエッセンシャルオイルもお客様のご体調に合わせてご確認のうえ使用いたします。妊娠中の方は施術前にあらかじめお知らせください。'},
-      {no:'02', ko:'어깨 마사지 및 석션 기기 사용 안내', en:'Shoulder Massage & Suction Device', zh:'肩部按摩与吸引仪器说明', ja:'肩マッサージ・サクション機器のご案内',
-       body:'어깨 마사지 시 사용하는 석션 기기는 흡입 압력으로 인해 일시적인 붓어짐이나 멍이 생길 수 있으며, 개인의 피부 상태에 따라 부항 자국과 유사한 흔적이 남을 수 있습니다. 평소 멍이 쉽게 들거나 피부가 예민한 편이라면 반드시 사전에 말씀해 주세요. 혈액응고 관련 질환이 있거나 항응고제를 복용 중인 경우에도 미리 알려주시기 바랍니다.',
+      {no:'06', ko:'어깨 마사지 및 석션 기기 사용 안내', en:'Shoulder Massage & Suction Device', zh:'肩部按摩与吸引仪器说明', ja:'肩マッサージ・サクション機器のご案内',
+       body:'어깨 마사지 시 사용하는 석션 기기는 흡입 압력으로 인해 일시적인 붉어짐이나 멍이 생길 수 있으며, 개인의 피부 상태에 따라 부항 자국과 유사한 흔적이 남을 수 있습니다. 평소 멍이 쉽게 들거나 피부가 예민한 편이라면 반드시 사전에 말씀해 주세요. 혈액응고 관련 질환이 있거나 항응고제를 복용 중인 경우에도 미리 알려주시기 바랍니다.',
        bodyEn:'The suction device used during the shoulder massage may cause temporary redness or bruising due to suction pressure. Depending on your skin condition, marks similar to cupping marks may also appear. If you bruise easily or have sensitive skin, please let us know in advance. Please also inform us if you have a blood-clotting disorder or are taking blood-thinning medication.',
-       bodyZh:'肩部按摩使用的吸引仪器因吸引压力可能造成暂时性肿胀或瘀青，依个人皮肤状态也可能留下类似拔罐的痕迹。若您平时容易瘀青或皮肤敏感，请务必提前告知。如有凝血相关疾病或正在服用抗凝血药物，也请事先告知。',
-       bodyJa:'肩マッサージで使用するサクション機器は、吸引圧により一時的なむくみやあざが生じることがあり、個人の皮膚状態によって吸い玉に似た跡が残る場合があります。あざになりやすい方や皮膚が敏感な方は必ず事前にお知らせください。血液凝固に関わる疾患がある方、抗凝固薬を服用中の方も事前にお伝えください。'},
-      {no:'03', ko:'두피 염증 및 피부 상태 확인', en:'Scalp Inflammation & Skin Conditions', zh:'头皮炎症与皮肤状态确认', ja:'頭皮の炎症・皮膚状態の確認',
+       bodyZh:'肩部按摩使用的吸引仪器因吸引压力可能造成暂时性发红或瘀青，依个人皮肤状态也可能留下类似拔罐的痕迹。若您平时容易瘀青或皮肤敏感，请务必提前告知。如有凝血相关疾病或正在服用抗凝血药物，也请事先告知。',
+       bodyJa:'肩マッサージで使用するサクション機器は、吸引圧により一時的な赤みやあざが生じることがあり、個人の皮膚状態によって吸い玉に似た跡が残る場合があります。あざになりやすい方や皮膚が敏感な方は必ず事前にお知らせください。血液凝固に関わる疾患がある方、抗凝固薬を服用中の方も事前にお伝えください。'},
+      {no:'07', ko:'두피 염증 및 피부 상태 확인', en:'Scalp Inflammation & Skin Conditions', zh:'头皮炎症与皮肤状态确认', ja:'頭皮の炎症・皮膚状態の確認',
        body:'두피에 심한 염증이나 진물, 통증이 있는 경우에는 추가적인 자극을 줄 수 있는 두피관리보다 의료기관에서 진료 및 염증 치료를 먼저 받으시는 것을 권장합니다. 두피 상태가 충분히 회복된 후 관리를 진행해 주세요.',
        bodyEn:'If you have severe scalp inflammation, discharge, or pain, we recommend seeking medical evaluation and treatment before proceeding with scalp care, as further irritation may worsen the condition. Scalp treatments can be resumed once your scalp condition has sufficiently recovered.',
        bodyZh:'若头皮有严重炎症、渗液或疼痛，建议先到医疗机构就诊治疗，而不是进行可能增加刺激的头皮护理。请在头皮充分恢复后再进行护理。',
        bodyJa:'頭皮に強い炎症・浸出液・痛みがある場合は、追加の刺激となる頭皮ケアよりも、医療機関での診察・炎症治療を先に受けることをおすすめします。頭皮状態が十分に回復してからケアを行ってください。'},
-      {no:'04', ko:'관리 중 불편함 안내', en:'During Your Treatment', zh:'护理中的不适说明', ja:'ケア中の不調について',
+      {no:'08', ko:'관리 중 불편함 안내', en:'During Your Treatment', zh:'护理中的不适说明', ja:'ケア中の不調について',
        body:'관리 중 통증이나 불편함, 과도한 자극이 느껴지시면 언제든 편하게 말씀해 주세요. 고객님의 상태에 맞춰 즉시 관리 강도를 조절하거나 필요한 경우 관리를 중단하겠습니다.',
        bodyEn:'If you experience any pain, discomfort, or excessive irritation during the treatment, please let us know at any time. We will immediately adjust the treatment intensity or discontinue the treatment if necessary.',
        bodyZh:'护理过程中如有疼痛、不适或过度刺激，请随时告知。我们会根据您的状态立即调整护理强度，必要时停止护理。',
@@ -3432,7 +3532,7 @@ window.DATA = (function(){
   B.scalpIrritation = {t:'q', id:'scalpIrritationC', q:'펌·염색 후 두피 자극이 있으신가요?', cols:2, opts:['펌·염색 후 자극 있음','없음']};
   B.scalpProduct = {t:'q', id:'scalpProduct', q:'두피 제품을 사용하고 계신가요?', cols:2, opts:['사용 중','사용 안 함']};
   B.scalpCare = {t:'q', id:'scalpCare', q:'오늘 두피는 어떤 케어를 원하시나요?', hint:'두피케어 라인 · 코스에서 고르고, 헤드스파는 따로 체크하세요', cols:3,
-    opts:['Scalp Hydrating','Scalp Purifying','브라이트닝 헤드스파','히스테모 기본 코스','헤드스파']};
+    opts:['Scalp Care Full Course','Scalp Hydrating','Scalp Purifying','브라이트닝 헤드스파','히스테모 기본 코스']};
   B.scalpRules = {t:'q', id:'scalpRules', q:'집에서 지켜 주시면 좋은 수칙을 골라 주세요', hint:'홈케어에서 지켜 주세요', cols:2,
     opts:['두피·모발 완전 건조','두피 냉풍 건조','샴푸 후 5분 내 건조','지문 세정 (손톱 금지)','고온수 세정 금지']};
   B.scalpProducts = {t:'q', id:'scalpProducts', q:'추천 제품', opts:['지성·민감 두피 샴푸','각질 케어 샴푸','건성 두피 샴푸','두피 팩','두피 세럼·토닉','두피 쿨링 스프레이']};
@@ -4010,6 +4110,7 @@ window.DATA = (function(){
     zerokeratin: [{ n:'아트코르 루미 케라틴 미스트', i:'artcor-mist-1' }, { n:'아트코르 원클리닉 스페셜', i:'artcor-one-1' }],
     newkeratin: [{ n:'아트코르 루미 케라틴 미스트', i:'artcor-mist-1' }, { n:'아트코르 원클리닉 스페셜', i:'artcor-one-1' }],
     full: [{ n:'히스테모 울트라스캘프케어 샴푸', i:'histemo-1' }, { n:'포르티스 루미너스 샷', i:'fortice-2' }, { n:'그로우시브 그로우 에센스', i:'growsive-2' }],
+    fullcare: [{ n:'히스테모 울트라스캘프케어 샴푸', i:'histemo-1' }],
     histemo_full: [{ n:'히스테모 울트라스캘프케어 샴푸', i:'histemo-1' }],
     histemo_hydrating: [{ n:'히스테모 울트라스캘프케어 샴푸', i:'histemo-1' }],
     histemo_purifying: [{ n:'히스테모 울트라스캘프케어 샴푸', i:'histemo-1' }],
@@ -4877,6 +4978,7 @@ window.DATA = (function(){
         '</small></button>'; }).join('') +
       '</div>' +
       '<div class="crs-head"><div><div class="crs-name">' + esc(l !== 'ko' && c['name' + (l === 'zh' ? 'Zh' : l === 'ja' ? 'Ja' : 'En')] ? c['name' + (l === 'zh' ? 'Zh' : l === 'ja' ? 'Ja' : 'En')] : c.name) + '</div>' +
+        (c.meta ? '<p class="crs-meta">' + esc(pick(c, 'meta') || c.meta) + '</p>' : '') +
         (tag1 ? '<p class="crs-tag main">' + esc(tag1) + '</p><p class="crs-tag ko">' + esc(c.tag) + '</p>'
           : '<p class="crs-tag">' + esc(c.tag) + '</p>') + '</div>' +
         '<div class="crs-count"><b>' + n + '</b> / ' + c.steps.length + ' ' + esc(tt(PICKT.courseDone)) + '</div></div>' +
