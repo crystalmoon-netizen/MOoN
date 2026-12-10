@@ -1053,7 +1053,8 @@ function pptCardHTML(d){
   }).join("");
   return '<article class="card" data-pptcard="'+id+'">'
     + '<div class="card-top"><b class="cname"><input class="pname" data-field="name" data-row="'+id+'" value="'+esc(d.name)+'" placeholder="응시자 이름" aria-label="응시자 이름" />'
-    + '<em style="font-style:normal;font-size:9.5px;color:var(--ink3)">'+lv+'Lv</em></b>'
+    + '<em style="font-style:normal;font-size:9.5px;color:var(--ink3)">'+lv+'Lv</em>'
+    + (d.br? '<span class="fbr">'+esc(brShort(d.br))+'</span>' : '') + '</b>'
     + '<span class="cavg" data-cavg>'+(pr.avg===null? "–" : f1(pr.avg))+'<i>/20</i></span></div>'
     + '<div class="pgrid">'+head+rows+jaddHTML(id)+'</div>'
     + '</article>';
@@ -1432,6 +1433,7 @@ document.addEventListener("change", function(e){
     el.classList.toggle("empty", !brv);
     el.title = brv || "지점을 고르세요";
     renderFilters(); applyFilter();
+    if(!document.getElementById("pane-ppt").hidden) renderPpt();
     if(!document.getElementById("pane-final").hidden) renderFinal();
     return;
   }
