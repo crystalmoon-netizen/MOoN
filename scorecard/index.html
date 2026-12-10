@@ -1639,7 +1639,7 @@ function openLvl(){
   });
   document.getElementById("brPick").innerHTML = bHtml;
   var bph = document.getElementById("brPickHint");
-  if(bph) bph.textContent = BRDEF? ("카드에 "+esc(BRDEF)+"로 들어갑니다") : "나중에 카드에서도 고를 수 있어요";
+  if(bph) bph.textContent = BRDEF? ("카드에 "+esc(BRDEF)+"으로 들어갑니다") : "나중에 카드에서도 고를 수 있어요";
   var sh = document.getElementById("lvlSheet");
   sh.classList.add("on"); sh.setAttribute("aria-hidden","false");
 }
@@ -1652,6 +1652,7 @@ function addRow(lv, br){
   S.set(rid+":added","1"); S.set(rid+":lv", String(lv));
   if(br) S.set(rid+":br", br);
   if(FILTER!=="all" && String(FILTER)!==String(lv)){ FILTER="all"; SS.set("filter","all"); }
+  if(FILTER_BR!=="all" && FILTER_BR!==(br||"")){ FILTER_BR="all"; SS.set("filterbr","all"); }
   var list = document.getElementById("allList");
   var emp = list.querySelector(".empty");
   if(emp) emp.remove();
@@ -1726,6 +1727,7 @@ function addRowsAt(lv, names){
     ids.push(rid);
   });
   if(FILTER!=="all" && String(FILTER)!==String(lv)){ FILTER = "all"; SS.set("filter","all"); }
+  if(FILTER_BR!=="all" && FILTER_BR!==(BULK.br||"")){ FILTER_BR = "all"; SS.set("filterbr","all"); }
   renderAll(); renderPpt();
   return ids;
 }
