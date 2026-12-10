@@ -167,6 +167,7 @@ main{padding:0 18px}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink2);
   border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:600;cursor:pointer}
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.brfilters{margin-top:0;padding-top:0}
 
 .lvavg{display:flex;flex-wrap:wrap;gap:5px 10px;padding:3px 2px 10px;font-size:11px;color:var(--ink2)}
 .lvavg b{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--ink)}
@@ -186,6 +187,19 @@ main{padding:0 18px}
 .del{flex:0 0 auto;min-width:28px;height:28px;border-radius:8px;border:1px solid var(--line);
   background:transparent;color:var(--ink3);font-size:14px;line-height:1;cursor:pointer;padding:0 6px}
 .del.armed{background:var(--danger);border-color:var(--danger);color:#fff;font-size:10.5px;font-weight:700}
+.brsel{appearance:none;flex:0 0 auto;max-width:74px;border:1px solid var(--line);border-radius:8px;background:var(--tile);
+  padding:6px 3px;font-size:10.5px;font-weight:600;color:var(--ink2);text-align:center;letter-spacing:-.02em}
+.brsel.empty{color:var(--ink3);font-weight:500}
+.brpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.brpick button{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--tile);
+  font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer;padding:2px;letter-spacing:-.02em}
+.brpick button i{display:block;font-style:normal;font-size:8px;font-weight:600;color:var(--ink3);letter-spacing:-.03em}
+.brpick button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.brpick button.on i{color:rgba(250,245,235,.72)}
+.lvchips.brchips{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lvchips.brchips button{height:40px;border-radius:9px;border:1px solid var(--line);background:var(--tile);
+  font-size:11px;font-weight:700;color:var(--ink2);cursor:pointer;padding:0 2px;letter-spacing:-.03em}
+.lvchips.brchips button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
 .jg{margin-top:8px;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:var(--tile)}
 .jg-h,.jgrow{display:grid;grid-template-columns:minmax(0,1fr) 54px 54px 40px;gap:4px;align-items:center;padding:4px 7px}
@@ -349,6 +363,8 @@ main{padding:0 18px}
 .fmid{min-width:0}
 .fname{font-size:14.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fname em{font-style:normal;font-size:9.5px;font-weight:700;color:var(--ink3);margin-left:4px}
+.fbr{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);
+  font-style:normal;font-size:9px;font-weight:700;color:var(--gold-strong);letter-spacing:-.01em;vertical-align:1px}
 .fsub{margin-top:2px;font-size:10px;color:var(--ink2);line-height:1.45;letter-spacing:-.01em}
 .fsub b{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--ink)}
 .ftot{text-align:right;font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:700;
@@ -549,6 +565,7 @@ main{padding:0 18px}
     </details>
 
     <div class="filters" id="filters"></div>
+    <div class="filters brfilters" id="brFilters"></div>
     <div class="lvavg" id="lvavg"></div>
     <div id="allList"></div>
     <div class="addrow2">
@@ -600,8 +617,11 @@ main{padding:0 18px}
 <div class="sheet" id="lvlSheet" aria-hidden="true">
   <div class="back" data-act="closelvl"></div>
   <div class="panel">
-    <h2>응시자 레벨</h2>
-    <p class="hint">레벨을 고르면 그 레벨 만점(실기 60 또는 50)으로 채점 칸이 만들어집니다. 나중에 카드에서 바꿀 수 있어요.</p>
+    <h2>응시자 추가</h2>
+    <p class="hint">지점을 고른 뒤 레벨을 누르면 그 레벨 만점(실기 60 또는 50)으로 채점 칸이 만들어집니다. 둘 다 카드에서 나중에 바꿀 수 있어요.</p>
+    <div class="bsec-h" style="margin-bottom:6px"><span>지점</span><i id="brPickHint"></i></div>
+    <div class="brpick" id="brPick"></div>
+    <div class="bsec-h" style="margin-bottom:6px"><span>레벨</span><i>실기 60 / 50</i></div>
     <div class="lvpick" id="lvPick"></div>
     <button class="close" data-act="closelvl">취소</button>
   </div>
@@ -611,19 +631,23 @@ main{padding:0 18px}
   <div class="back" data-act="bulkclose"></div>
   <div class="panel">
     <h2>명단 일괄 추가</h2>
-    <p class="hint">레벨을 고른 뒤 인원 수만큼 빈 칸을 만들거나, 이름을 한 번에 붙여 넣어 추가할 수 있어요. 5~7Lv는 PPT 발표 채점 탭에도 함께 생깁니다.</p>
+    <p class="hint">지점과 레벨을 고른 뒤 인원 수만큼 빈 칸을 만들거나, 이름을 한 번에 붙여 넣어 추가할 수 있어요. 5~7Lv는 PPT 발표 채점 탭에도 함께 생깁니다.</p>
     <div class="bbody">
       <div class="bsec">
-        <div class="bsec-h"><span>① 레벨</span><i id="bLvHint">실기 60 · 근태 20 · 과제 20</i></div>
+        <div class="bsec-h"><span>① 지점</span><i id="bBrHint">지점을 고르면 함께 저장됩니다</i></div>
+        <div class="lvchips brchips" id="bBrChips"></div>
+      </div>
+      <div class="bsec">
+        <div class="bsec-h"><span>② 레벨</span><i id="bLvHint">실기 60 · 근태 20 · 과제 20</i></div>
         <div class="lvchips" id="bLvChips"></div>
       </div>
       <div class="bsec">
-        <div class="bsec-h"><span>② 인원 수로 빈 칸 만들기</span><i>이름은 나중에 입력</i></div>
+        <div class="bsec-h"><span>③ 인원 수로 빈 칸 만들기</span><i>이름은 나중에 입력</i></div>
         <div class="cntchips" id="bCntChips"></div>
         <button class="bbtn" id="bMake" data-act="bmake">빈 칸 추가</button>
       </div>
       <div class="bsec">
-        <div class="bsec-h"><span>③ 이름으로 한 번에 추가</span><i id="bNameCount">줄바꿈·쉼표로 구분</i></div>
+        <div class="bsec-h"><span>④ 이름으로 한 번에 추가</span><i id="bNameCount">줄바꿈·쉼표로 구분</i></div>
         <textarea class="bnames" id="bNames" aria-label="추가할 응시자 이름" placeholder="예) 김하늘, 이서준, 박다인&#10;한 줄에 한 명씩 적어도 됩니다"></textarea>
         <button class="bbtn ghost" id="bNamesBtn" data-act="bnames">이름 명단으로 추가</button>
       </div>
@@ -774,12 +798,18 @@ function rowData(id, baseLv){
   var ppt = w.ppt? pptAvg(id, lv) : null;
   var total = (prac===null?0:prac) + (att===null?0:att) + (task===null?0:task) + (ppt===null?0:ppt);
   var complete = !!name && prac!==null && att!==null && task!==null && (!w.ppt || ppt!==null);
-  return {id:id, lv:lv, w:w, name:name, prac:prac, prac1:prac1, prac2:prac2, pracMean:pracMean, att:att, task:task, ppt:ppt, total:total, complete:complete};
+  return {id:id, lv:lv, br:brOf(id), w:w, name:name, prac:prac, prac1:prac1, prac2:prac2, pracMean:pracMean, att:att, task:task, ppt:ppt, total:total, complete:complete};
 }
 function allRows(){ return allSlots().map(function(s){ return rowData(s.id, s.base); }); }
 
 /* ---------------- tab 1 : 응시자 카드 ---------------- */
+var BR = ["꼼나나 청담점", "꼼나나비앙 한남점", "꼼나나비앙 판교점"];
+var BR_SHORT = { "꼼나나 청담점": "청담", "꼼나나비앙 한남점": "한남", "꼼나나비앙 판교점": "판교" };
+function brShort(v){ return BR_SHORT[v] || ""; }
+function brOf(id){ var v = S.get(id+":br"); return (v && BR_SHORT[v])? v : ""; }
+var BRDEF = S.get("brdef") || "";
 var FILTER = SS.get("filter") || "all";
+var FILTER_BR = SS.get("filterbr") || "all";
 var attOpen = {};
 
 function pk2(id, j, n, val){
@@ -863,6 +893,10 @@ function rowHTML(id, baseLv){
   var lv = d.lv, w = d.w;
   var opts = "";
   for(var i=1;i<=7;i++) opts += '<option value="'+i+'"'+(i===lv?' selected':'')+'>'+i+'Lv</option>';
+  var bopts = '<option value="">지점</option>';
+  BR.forEach(function(b){
+    bopts += '<option value="'+esc(b)+'"'+(d.br===b?' selected':'')+'>'+brShort(b)+'</option>';
+  });
   var attVal = S.get(id+":att");
   var cells = '<div class="cells '+(w.ppt?'c3':'c2')+'">'
     + '<div class="acell attcell"><span>근태<i>/'+w.att+'</i></span>'
@@ -877,6 +911,7 @@ function rowHTML(id, baseLv){
   return '<article class="arow'+(d.complete?" done":"")+'" data-row="'+id+'" data-base="'+baseLv+'">'
     + '<div class="arow-top">'
     + '<select class="lvsel" data-field="lv" data-row="'+id+'" aria-label="레벨">'+opts+'</select>'
+    + '<select class="brsel'+(d.br? "":" empty")+'" data-field="br" data-row="'+id+'" aria-label="지점" title="'+esc(d.br||"지점을 고르세요")+'">'+bopts+'</select>'
     + '<input class="aname" data-field="name" data-row="'+id+'" value="'+esc(keyName(S.get(id+":name")))+'" placeholder="응시자 이름" aria-label="응시자 이름" />'
     + '<button class="del" data-act="delrow" data-slot="'+id+'" data-row="'+id+'" data-base="'+baseLv+'" aria-label="이 응시자 삭제">×</button>'
     + '</div>'
@@ -901,11 +936,25 @@ function renderFilters(){
     html += '<button class="chip'+(String(FILTER)===String(lv)?" on":"")+'" data-act="filter" data-lv="'+lv+'">'+lv+'Lv</button>';
   });
   document.getElementById("filters").innerHTML = html;
+
+  var bHtml = '<button class="chip'+(FILTER_BR==="all"?" on":"")+'" data-act="filterbr" data-br="all">지점 전체</button>';
+  BR.forEach(function(b){
+    bHtml += '<button class="chip'+(FILTER_BR===b?" on":"")+'" data-act="filterbr" data-br="'+esc(b)+'">'+esc(b)+'</button>';
+  });
+  bHtml += '<button class="chip'+(FILTER_BR==="none"?" on":"")+'" data-act="filterbr" data-br="none">미지정</button>';
+  var bf = document.getElementById("brFilters");
+  if(bf) bf.innerHTML = bHtml;
+}
+function matchFilters(d){
+  if(!(FILTER==="all" || String(d.lv)===String(FILTER))) return false;
+  if(FILTER_BR==="all") return true;
+  if(FILTER_BR==="none") return !d.br;
+  return d.br === FILTER_BR;
 }
 function applyFilter(){
   document.querySelectorAll("#allList .arow").forEach(function(r){
     var d = rowData(r.dataset.row, +r.dataset.base);
-    r.hidden = !(FILTER==="all" || String(d.lv)===String(FILTER));
+    r.hidden = !matchFilters(d);
   });
   summary();
 }
@@ -953,7 +1002,7 @@ function rerenderRow(id){
   hydrate();
 }
 function summary(){
-  var rows = allRows().filter(function(d){ return FILTER==="all" || String(d.lv)===String(FILTER); });
+  var rows = allRows().filter(matchFilters);
   var done = rows.filter(function(d){ return d.complete; });
   var vals = done.map(function(d){ return d.total; });
   var avg = vals.length? vals.reduce(function(a,b){return a+b;},0)/vals.length : null;
@@ -970,6 +1019,16 @@ function summary(){
     if(!g.length) continue;
     var a = g.reduce(function(x,d){ return x+d.total; },0)/g.length;
     bits.push('<span>'+lv+'Lv <b>'+a.toFixed(1)+'</b><i> · '+g.length+'명</i></span>');
+  }
+  if(FILTER_BR==="all"){
+    var brBits = [];
+    BR.forEach(function(b){
+      var g2 = all.filter(function(d){ return d.br===b && d.complete; });
+      if(!g2.length) return;
+      var a2 = g2.reduce(function(x,d){ return x+d.total; },0)/g2.length;
+      brBits.push('<span>'+brShort(b)+' <b>'+a2.toFixed(1)+'</b><i> · '+g2.length+'명</i></span>');
+    });
+    if(brBits.length) bits.push('<span style="flex-basis:100%;height:0"></span>', brBits.join(""));
   }
   document.getElementById("lvavg").innerHTML = bits.length? bits.join("")
     : '<span style="color:var(--ink3)">채점을 마친 응시자의 레벨별 평균이 여기에 표시됩니다.</span>';
@@ -1055,7 +1114,8 @@ function renderFinal(){
     + '<div class="sumcell"><span>전체 평균</span><b class="big">'+(avg===null? "–" : avg.toFixed(1))+'</b><em>/100</em></div>'
     + '</div>'
     + '<div class="finfo"><b>심사위원</b>' + esc(judgeListText())
-    + '<br /><b>계산</b>실기 = 심사위원 실기 1·2 평균 환산 · 근태 = 인성 5항목 − 출결 감점 · 과제 = 20점 · PPT = PPT 탭 평균</div>';
+    + '<br /><b>계산</b>실기 = 심사위원 실기 1·2 평균 환산 · 근태 = 인성 5항목 − 출결 감점 · 과제 = 20점 · PPT = PPT 탭 평균'
+    + '<br /><b>지점</b>청담 = 꼼나나 청담점 · 한남 = 꼼나나비앙 한남점 · 판교 = 꼼나나비앙 판교점</div>';
 
   if(!rows.length){
     html += '<div class="empty"><b>아직 결과지가 없어요</b>전체 집계 탭에서 응시자를 추가하고 채점하면 여기에 최종 결과가 나옵니다.</div>';
@@ -1072,7 +1132,8 @@ function renderFinal(){
       var pr = pracRowsFor(d.id, d.lv);
       html += '<article class="fcard'+(d.complete?" done":"")+'">'
         + '<div class="frank'+(r===1?" top":"")+'">'+(r||"–")+'</div>'
-        + '<div class="fmid"><div class="fname"><span data-txt="'+esc(d.name || "이름 없음")+'"></span><em>'+d.lv+'Lv</em></div>'
+        + '<div class="fmid"><div class="fname"><span data-txt="'+esc(d.name || "이름 없음")+'"></span><em>'+d.lv+'Lv</em>'
+        + (d.br? '<span class="fbr">'+esc(brShort(d.br))+'</span>' : '') + '</div>'
         + '<div class="fsub">실기 1 평균 <b>'+(d.prac1===null? "–" : f1(d.prac1))+'</b> · 실기 2 평균 <b>'+(d.prac2===null? "–" : f1(d.prac2))+'</b>'
         + ' · 실기 총평균 <b>'+(d.pracMean===null? "–" : f1(d.pracMean))+'</b> · 실기 환산 <b>'+(d.prac===null? "–" : f1(d.prac))+'/'+d.w.prac+'</b>'
         + ' · 근태 <b>'+(d.att===null? "–" : f1(d.att))+'/'+d.w.att+'</b>'
@@ -1252,15 +1313,30 @@ document.addEventListener("click", function(e){
   if(act==="bulkclose"){ closeBulk(); return; }
   if(act==="blvl"){ BULK.lv = +btn.dataset.lv; renderBulk(); return; }
   if(act==="bcnt"){ BULK.cnt = +btn.dataset.n; renderBulk(); return; }
+  if(act==="bbr"){ BULK.br = btn.dataset.br; S.set("brdef", BULK.br); BRDEF = BULK.br; renderBulk(); return; }
   if(act==="bmake"){ makeBlankRows(); return; }
   if(act==="bnames"){ makeNamedRows(); return; }
-  if(act==="picklv"){ closeLvl(); addRow(+btn.dataset.lv); return; }
+  if(act==="picklv"){ closeLvl(); addRow(+btn.dataset.lv, BRDEF); return; }
   if(act==="closelvl"){ closeLvl(); return; }
   if(act==="closesheet"){ closeSheet(); return; }
   if(act==="filter"){
     FILTER = btn.dataset.lv;
     SS.set("filter", FILTER);
     renderFilters(); applyFilter();
+    return;
+  }
+  if(act==="filterbr"){
+    FILTER_BR = btn.dataset.br;
+    SS.set("filterbr", FILTER_BR);
+    renderFilters(); applyFilter();
+    if(!document.getElementById("pane-final").hidden) renderFinal();
+    return;
+  }
+  if(act==="pickbr"){
+    BRDEF = btn.dataset.br || "";
+    S.set("brdef", BRDEF);
+    BULK.br = BRDEF;
+    openLvl();
     return;
   }
   if(act==="delrow"){
@@ -1349,6 +1425,16 @@ document.addEventListener("change", function(e){
     renderAll(); renderPpt();
     return;
   }
+  if(el.dataset && el.dataset.field==="br" && el.dataset.row){
+    var brid = el.dataset.row, brv = el.value || "";
+    if(brv) S.set(brid+":br", brv); else S.del(brid+":br");
+    S.set("brdef", brv); BRDEF = brv;
+    el.classList.toggle("empty", !brv);
+    el.title = brv || "지점을 고르세요";
+    renderFilters(); applyFilter();
+    if(!document.getElementById("pane-final").hidden) renderFinal();
+    return;
+  }
   if(el.dataset && el.dataset.field==="lv" && el.dataset.row){
     var id = el.dataset.row;
     S.set(id+":lv", el.value);
@@ -1389,7 +1475,8 @@ function copyText(){
   var out = ["2026 상반기 시험 채점표 · 최종 결과지", "=====================================", ""];
   out.push("심사위원 — " + judgeListText());
   out.push("기준 — 1~4Lv 실기 60 · 근태 20 · 과제 20   |   5~7Lv 실기 50 · 근태 10 · 과제 20 · PPT(+SNS) 20");
-  out.push("       근태 = 인성 5항목 − 출결 감점   |   실기 = 심사위원 실기 1·2 평균 환산", "");
+  out.push("       근태 = 인성 5항목 − 출결 감점   |   실기 = 심사위원 실기 1·2 평균 환산");
+  out.push("지점 — 청담 = 꼼나나 청담점 · 한남 = 꼼나나비앙 한남점 · 판교 = 꼼나나비앙 판교점", "");
   if(done.length){
     out.push("전체 평균 " + avg.toFixed(1) + "점 · 채점 완료 " + done.length + "명 / 전체 " + rows.length + "명");
   }else if(rows.length){
@@ -1418,7 +1505,7 @@ function copyText(){
                    "근태 " + attTxt + "/" + d.w.att,
                    "과제 " + (d.task===null? "–" : f1(d.task)) + "/20"];
       if(d.w.ppt) parts.push("PPT " + (d.ppt===null? "–" : f1(d.ppt)) + "/20");
-      out.push("  " + (r||"-") + ". " + (d.name || "(이름 없음)") + "   " + parts.join(" · ")
+      out.push("  " + (r||"-") + ". " + (d.name || "(이름 없음)") + " [" + (brShort(d.br) || "지점 미지정") + "]   " + parts.join(" · ")
         + "  →  총점 " + (d.complete? f1(d.total) : "–") + "/100"
         + "   · 평가자 " + pr.n + "명" + (d.complete? "" : "  (미완료)"));
     });
@@ -1433,14 +1520,14 @@ function csvCell(v){
   return s;
 }
 function makeCsv(){
-  var head = ["구분","레벨","이름","심사위원","실기1","실기2","실기1평균","실기2평균","실기총평균","실기환산","준비","내용","전달","근태","과제","PPT","총점","순위","비고"];
+  var head = ["구분","레벨","지점","이름","심사위원","실기1","실기2","실기1평균","실기2평균","실기총평균","실기환산","준비","내용","전달","근태","과제","PPT","총점","순위","비고"];
   var lines = [head.map(csvCell).join(",")];
   var rows = allRows();
   rows.forEach(function(d){
     var g = rows.filter(function(x){ return x.lv===d.lv; });
     var r = rankIn(g, d);
     var pr = pracRowsFor(d.id, d.lv);
-    lines.push(["최종", d.lv+"Lv", d.name, "심사 평균 "+(pr.n? pr.n+"명":"0명"),
+    lines.push(["최종", d.lv+"Lv", d.br||"", d.name, "심사 평균 "+(pr.n? pr.n+"명":"0명"),
       "", "", d.prac1===null? "" : f1(d.prac1), d.prac2===null? "" : f1(d.prac2),
       d.pracMean===null? "" : f1(d.pracMean), d.prac===null? "" : f1(d.prac),
       "", "", "",
@@ -1453,7 +1540,7 @@ function makeCsv(){
   rows.forEach(function(d){
     pracRowsFor(d.id, d.lv).rows.forEach(function(jr){
       if(jr.p1===null && jr.p2===null) return;
-      lines.push(["실기", d.lv+"Lv", d.name, jLabel(jr.i), jr.p1===null? "" : jr.p1, jr.p2===null? "" : jr.p2,
+      lines.push(["실기", d.lv+"Lv", d.br||"", d.name, jLabel(jr.i), jr.p1===null? "" : jr.p1, jr.p2===null? "" : jr.p2,
         "", "", "", jr.conv===null? "" : f1(jr.conv), "", "", "", "", "", "", "", "", ""].map(csvCell).join(","));
     });
   });
@@ -1461,7 +1548,7 @@ function makeCsv(){
     if(!d.w.ppt) return;
     pptRowsFor(d.id, d.lv).rows.forEach(function(jr){
       if(jr.prep===null && jr.cont===null && jr.deliv===null) return;
-      lines.push(["PPT", d.lv+"Lv", d.name, jLabel(jr.i), "", "", "", "", "", "",
+      lines.push(["PPT", d.lv+"Lv", d.br||"", d.name, jLabel(jr.i), "", "", "", "", "", "",
         jr.prep===null? "" : jr.prep, jr.cont===null? "" : jr.cont, jr.deliv===null? "" : jr.deliv,
         "", "", jr.tot===null? "" : f1(jr.tot), "", "", ""].map(csvCell).join(","));
     });
@@ -1472,7 +1559,7 @@ function makeCsv(){
     IH.forEach(function(it, i){ bits.push(it[0]+" "+Math.min(ihMax(d.lv), num(S.get(d.id+":ih"+i)||ihMax(d.lv)))); });
     var dbl = [];
     AB.forEach(function(a, i){ var n = abCount(d.id, i); if(n) dbl.push(a.t+" "+n+"회(−"+(n*a.d)+")"); });
-    lines.push(["근태", d.lv+"Lv", d.name, "인성 "+f1(ihTotal(d.id,d.lv))+" − 출결 "+f1(abDeduct(d.id)),
+    lines.push(["근태", d.lv+"Lv", d.br||"", d.name, "인성 "+f1(ihTotal(d.id,d.lv))+" − 출결 "+f1(abDeduct(d.id)),
       "", "", "", "", "", "", "", "", "",
       d.att===null? "" : f1(d.att), "", "", "", "",
       "인성 " + bits.join(" / ") + (dbl.length? " | 출결 " + dbl.join(", ") : "")].map(csvCell).join(","));
@@ -1545,6 +1632,14 @@ function openLvl(){
     html += '<button data-act="picklv" data-lv="'+i+'"><b>'+i+'Lv</b><i>실기 '+w.prac+'</i></button>';
   }
   document.getElementById("lvPick").innerHTML = html;
+  var bHtml = "";
+  BR.forEach(function(b){
+    bHtml += '<button data-act="pickbr" data-br="'+esc(b)+'" class="'+(BRDEF===b? "on":"")+'">'
+      + brShort(b) + '<i>'+esc(b)+'</i></button>';
+  });
+  document.getElementById("brPick").innerHTML = bHtml;
+  var bph = document.getElementById("brPickHint");
+  if(bph) bph.textContent = BRDEF? ("카드에 "+esc(BRDEF)+"로 들어갑니다") : "나중에 카드에서도 고를 수 있어요";
   var sh = document.getElementById("lvlSheet");
   sh.classList.add("on"); sh.setAttribute("aria-hidden","false");
 }
@@ -1552,9 +1647,10 @@ function closeLvl(){
   var sh = document.getElementById("lvlSheet");
   sh.classList.remove("on"); sh.setAttribute("aria-hidden","true");
 }
-function addRow(lv){
+function addRow(lv, br){
   var rid = "a"+lv+"-x"+Date.now();
   S.set(rid+":added","1"); S.set(rid+":lv", String(lv));
+  if(br) S.set(rid+":br", br);
   if(FILTER!=="all" && String(FILTER)!==String(lv)){ FILTER="all"; SS.set("filter","all"); }
   var list = document.getElementById("allList");
   var emp = list.querySelector(".empty");
@@ -1567,7 +1663,7 @@ function addRow(lv){
 }
 
 /* ---------------- 명단 일괄 추가 ---------------- */
-var BULK = { lv: 1, cnt: 3 };
+var BULK = { lv: 1, cnt: 3, br: BRDEF };
 
 function parseNames(txt){
   return String(txt||"").split(/[\n\r,，、;；\/]+/).map(function(s){
@@ -1590,6 +1686,14 @@ function renderBulk(){
   var lh = document.getElementById("bLvChips"), ch = document.getElementById("bCntChips");
   if(lh) lh.innerHTML = lvHtml;
   if(ch) ch.innerHTML = cHtml;
+  var bch = document.getElementById("bBrChips");
+  if(bch){
+    var brHtml = "";
+    BR.forEach(function(b){ brHtml += '<button data-act="bbr" data-br="'+esc(b)+'" class="'+(BULK.br===b? "on":"")+'">'+brShort(b)+'</button>'; });
+    bch.innerHTML = brHtml;
+  }
+  var bbh = document.getElementById("bBrHint");
+  if(bbh) bbh.textContent = BULK.br? esc(BULK.br) : "지점을 고르면 함께 저장됩니다";
   var w = W(BULK.lv);
   var hint = document.getElementById("bLvHint");
   if(hint) hint.textContent = "실기 "+w.prac+" · 근태 "+w.att+" · 과제 20"+(w.ppt? " · PPT 20":"");
@@ -1599,6 +1703,7 @@ function renderBulk(){
 }
 function openBulk(){
   var f = +FILTER;
+  BULK.br = S.get("brdef") || "";
   if(FILTER!=="all" && f>=1 && f<=7) BULK.lv = f;
   renderBulk();
   var sh = document.getElementById("bulkSheet");
@@ -1616,6 +1721,7 @@ function addRowsAt(lv, names){
     var rid = "a"+lv+"-x"+(base+i);
     S.set(rid+":added","1");
     S.set(rid+":lv", String(lv));
+    if(BULK.br) S.set(rid+":br", BULK.br);
     if(nm) S.set(rid+":name", nm);
     ids.push(rid);
   });
@@ -1676,6 +1782,8 @@ function resetNow(b){
     S.del(k);
   });
   FILTER = "all"; SS.set("filter","all");
+  FILTER_BR = "all"; SS.set("filterbr","all");
+  BRDEF = ""; S.set("brdef","");
   attOpen = {};
   renderAll(); renderPpt(); renderFinal();
   if(b){ b.classList.remove("armed"); b.textContent = "새 시험 초기화"; }
