@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F5F1">
+<meta name="format-detection" content="telephone=no">
+<title>시술 후 케어 체크 · MOoN</title>
+<meta name="description" content="이번 시술에서 걱정되셨던 부분이 집에 가신 뒤에는 어떠셨는지 편하게 알려 주세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="시술 후 케어 체크 · MOoN">
+<meta property="og:description" content="이번 시술에서 걱정되셨던 부분, 지내보시니 어떠셨는지 궁금합니다.">
+<meta property="og:image" content="https://crystalmoon-netizen.github.io/MOoN/icon-192.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+/* =========================================================
+   MOoN · After-Care Check
+   warm ivory · hairline rules · copper accent
+   ========================================================= */
+:root{
+  --paper:#F6F5F1;
+  --paper-2:#FBFAF7;
+  --surface:#FFFFFF;
+  --ink:#1E1D1B;
+  --ink-2:#45423D;
+  --muted:#8B857D;
+  --line:#E7E4DE;
+  --line-2:#D9D4CB;
+  --accent:#A07E5C;
+  --accent-soft:#EFE7DC;
+  --accent-wash:#FAF6F0;
+  --r-lg:20px;
+  --r-md:14px;
+  --serif:Georgia,"Times New Roman",Times,"Nanum Myeongjo",serif;
+  --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.62;letter-spacing:-0.011em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  padding-bottom:calc(112px + env(safe-area-inset-bottom));
+  overscroll-behavior-y:none;
+}
+button,input,textarea{font:inherit;color:inherit;}
+button{cursor:pointer;border:0;background:none;}
+::selection{background:#E9E3D9;}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:0 20px;}
+
+/* ---------- header ---------- */
+.head{padding:30px 0 26px;border-bottom:1px solid var(--line);}
+.brandline{display:flex;align-items:center;gap:10px;}
+.monogram{
+  width:30px;height:30px;flex:0 0 auto;border:1px solid var(--ink);border-radius:50%;
+  display:grid;place-items:center;font-family:var(--serif);font-size:14px;line-height:1;
+  padding-bottom:1px;
+}
+.wordmark{font-family:var(--serif);font-size:16px;letter-spacing:.06em;}
+.edition{
+  margin-left:auto;font-family:var(--serif);font-size:10px;letter-spacing:.22em;
+  color:var(--muted);text-transform:uppercase;
+}
+.head h1{
+  margin:26px 0 0;font-size:33px;line-height:1.24;font-weight:600;letter-spacing:-0.035em;
+}
+.head h1 em{font-style:normal;color:var(--accent);}
+.lede{margin:14px 0 0;font-size:14.5px;line-height:1.72;color:var(--ink-2);}
+.head .meta{
+  margin-top:20px;font-family:var(--serif);font-size:10px;letter-spacing:.18em;color:var(--muted);
+}
+
+/* ---------- designer note ---------- */
+.note{
+  margin:24px 0 0;background:var(--accent-wash);border:1px solid var(--accent-soft);
+  border-radius:var(--r-lg);padding:22px 22px 20px;position:relative;overflow:hidden;
+}
+.note::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);
+}
+.note-label{
+  font-family:var(--serif);font-size:9.5px;letter-spacing:.24em;color:var(--accent);
+  text-transform:uppercase;
+}
+.note-to{margin:10px 0 0;font-size:15px;font-weight:600;letter-spacing:-0.02em;}
+.note-body{margin:10px 0 0;font-size:14.5px;line-height:1.8;color:var(--ink-2);white-space:pre-wrap;word-break:keep-all;}
+.note-meta{
+  margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(160,126,92,.22);
+  display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+  font-size:12px;color:var(--muted);letter-spacing:-0.01em;
+}
+.note-meta b{font-weight:600;color:var(--ink-2);}
+.note-sign{margin-left:auto;font-family:var(--serif);font-size:12.5px;color:var(--accent);letter-spacing:.04em;}
+
+/* ---------- sections ---------- */
+.form{padding:6px 0 0;}
+.card{
+  padding:28px 0 26px;border-bottom:1px solid var(--line);
+}
+.card:last-of-type{border-bottom:0;}
+.s-head{display:flex;align-items:baseline;gap:10px;}
+.num{
+  font-family:var(--serif);font-size:11px;letter-spacing:.1em;color:var(--accent);
+  font-variant-numeric:tabular-nums;line-height:1;
+}
+.s-head h2{margin:0;font-size:17.5px;font-weight:600;letter-spacing:-0.03em;}
+.req{
+  margin-left:auto;font-size:10px;letter-spacing:.04em;color:var(--accent);
+  border:1px solid var(--accent-soft);background:#fff;border-radius:999px;padding:2px 8px;
+}
+.q{margin:9px 0 0;font-size:13.5px;color:var(--muted);letter-spacing:-0.01em;word-break:keep-all;}
+
+/* focus card — 결과 */
+.card--focus{
+  margin:26px 0;padding:26px 20px 24px;border:1px solid var(--accent-soft);
+  background:var(--accent-wash);border-radius:var(--r-lg);
+}
+.card--focus .s-head h2{font-size:20px;line-height:1.4;letter-spacing:-0.035em;}
+.card--focus .q{color:var(--ink-2);}
+.card--focus .num{color:var(--accent);}
+
+/* ---------- inputs ---------- */
+.field{
+  width:100%;margin-top:16px;padding:13px 15px;background:var(--surface);
+  border:1px solid var(--line-2);border-radius:var(--r-md);
+  font-size:15.5px;letter-spacing:-0.01em;outline:none;
+  transition:border-color .18s ease,box-shadow .18s ease;
+  appearance:none;
+}
+.field::placeholder{color:#B5AFA6;}
+.field:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(30,29,27,.05);}
+textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
+.hint{margin:9px 0 0;font-size:12px;color:var(--muted);letter-spacing:-0.01em;}
+
+/* ---------- chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:11px 16px;min-height:44px;
+  border:1px solid var(--line-2);border-radius:999px;background:var(--surface);
+  font-size:14.5px;letter-spacing:-0.015em;color:var(--ink-2);
+  transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s ease;
+}
+.chip:active{transform:scale(.97);}
+.chip .dot{
+  width:6px;height:6px;border-radius:50%;background:transparent;
+  box-shadow:inset 0 0 0 1px var(--line-2);flex:0 0 auto;
+  transition:background .16s ease,box-shadow .16s ease;
+}
+.chip.on{background:var(--ink);color:#F6F5F1;border-color:var(--ink);}
+.chip.on .dot{background:var(--accent);box-shadow:none;}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* feeling groups */
+.fgroups{display:flex;flex-direction:column;gap:18px;margin-top:16px;}
+.fgroup h3{
+  margin:0 0 0;font-size:11px;letter-spacing:.14em;color:var(--muted);
+  font-weight:600;text-transform:uppercase;display:flex;align-items:center;gap:7px;
+}
+.fgroup h3 .rel{
+  display:none;font-family:var(--serif);font-size:9px;letter-spacing:.14em;color:var(--accent);
+  border:1px solid var(--accent-soft);border-radius:999px;padding:1px 7px;background:#fff;
+}
+.fgroup.is-related h3{color:var(--accent);}
+.fgroup.is-related h3 .rel{display:inline-block;}
+.fgroup .chips{margin-top:10px;}
+.fgroup--none{margin-top:2px;padding-top:18px;border-top:1px dashed var(--line);}
+
+/* ---------- submit bar ---------- */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:rgba(246,245,241,.94);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding:12px 0 calc(12px + env(safe-area-inset-bottom));
+}
+.bar-in{width:100%;max-width:560px;margin:0 auto;padding:0 20px;}
+.bar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;}
+.prog-text{font-size:11px;letter-spacing:.02em;color:var(--muted);font-variant-numeric:tabular-nums;}
+.prog-text b{color:var(--ink-2);font-weight:600;}
+.track{flex:1;height:2px;background:var(--line);border-radius:2px;margin-left:12px;overflow:hidden;}
+.track i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease;}
+.btn{
+  width:100%;min-height:54px;border-radius:var(--r-md);background:var(--ink);color:#F6F5F1;
+  font-size:15.5px;font-weight:600;letter-spacing:-0.02em;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:opacity .18s ease,transform .12s ease;
+}
+.btn:active{transform:scale(.99);}
+.btn:disabled{opacity:.42;}
+.btn .arrow{font-family:var(--serif);font-size:15px;color:var(--accent);}
+
+/* ---------- missing ---------- */
+.card.is-missing{border-color:var(--accent);}
+.card.is-missing .s-head h2{color:#8A5E3B;}
+@keyframes nudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.card.is-missing{animation:nudge .28s ease 1;}
+
+/* ---------- footer ---------- */
+.foot{padding:30px 0 10px;text-align:center;}
+.designer-link{
+  font-size:11px;letter-spacing:.04em;color:#B3ADA3;text-decoration:none;
+  border-bottom:1px solid transparent;padding:6px 2px;
+}
+.designer-link:active{color:var(--accent);}
+.foot p{margin:14px 0 0;font-family:var(--serif);font-size:9.5px;letter-spacing:.2em;color:#C2BCB2;text-transform:uppercase;}
+
+/* ---------- done ---------- */
+.done{display:none;padding:44px 0 20px;text-align:center;}
+.done.on{display:block;}
+.done-mark{
+  width:58px;height:58px;margin:0 auto;border-radius:50%;border:1px solid var(--accent);
+  display:grid;place-items:center;color:var(--accent);font-size:22px;line-height:1;
+  font-family:var(--serif);
+}
+.done .eyebrow{
+  margin:22px 0 0;font-family:var(--serif);font-size:9.5px;letter-spacing:.26em;color:var(--accent);
+  text-transform:uppercase;
+}
+.done h2{margin:12px 0 0;font-size:25px;line-height:1.45;font-weight:600;letter-spacing:-0.04em;}
+.done-card{
+  margin:28px 0 0;text-align:left;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:6px 20px;
+}
+.done-row{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-size:14px;}
+.done-row:last-child{border-bottom:0;}
+.done-row dt{flex:0 0 84px;color:var(--muted);font-size:12px;letter-spacing:-0.01em;padding-top:2px;}
+.done-row dd{margin:0;flex:1;letter-spacing:-0.02em;line-height:1.6;}
+.done-msg{
+  margin:24px 0 0;font-size:14px;line-height:1.8;color:var(--ink-2);word-break:keep-all;
+  padding:0 4px;
+}
+.done-msg b{font-weight:600;color:var(--ink);}
+.done-note{margin:26px 0 0;font-size:11.5px;line-height:1.7;color:var(--muted);}
+.done-back{
+  margin:28px auto 0;display:inline-block;font-size:12.5px;color:var(--muted);
+  border-bottom:1px solid var(--line-2);padding-bottom:2px;
+}
+
+/* ---------- designer sheet ---------- */
+.sheet-wrap{position:fixed;inset:0;z-index:80;display:none;}
+.sheet-wrap.on{display:block;}
+.backdrop{position:absolute;inset:0;background:rgba(30,29,27,.34);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
+.sheet{
+  position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow-y:auto;
+  background:var(--paper);border-radius:22px 22px 0 0;
+  padding:10px 22px calc(26px + env(safe-area-inset-bottom));
+  box-shadow:0 -12px 40px rgba(30,29,27,.16);
+  animation:sheetUp .26s ease;
+  -webkit-overflow-scrolling:touch;
+}
+@keyframes sheetUp{from{transform:translateY(18px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.grip{width:36px;height:4px;border-radius:2px;background:var(--line-2);margin:0 auto 18px;}
+.sheet-head{display:flex;align-items:baseline;gap:10px;}
+.sheet-head .num{font-size:9.5px;letter-spacing:.18em;}
+.sheet-head h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-0.03em;}
+.sheet-close{margin-left:auto;font-size:22px;line-height:1;color:var(--muted);padding:0 2px 4px;}
+.sheet-desc{margin:12px 0 4px;font-size:12.5px;line-height:1.7;color:var(--muted);word-break:keep-all;}
+.lab{display:block;margin:18px 0 0;font-size:11.5px;letter-spacing:.02em;color:var(--ink-2);}
+.lab i{font-style:normal;color:var(--muted);font-size:10.5px;margin-left:4px;}
+.sheet .field{margin-top:8px;}
+.sheet .chips{margin-top:10px;gap:6px;}
+.sheet .chip{min-height:38px;padding:8px 13px;font-size:13px;}
+.linkbox{
+  display:flex;gap:8px;align-items:center;margin-top:18px;padding:6px 6px 6px 14px;
+  background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-md);
+}
+.linkbox input{
+  flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:12px;color:var(--ink-2);
+  letter-spacing:-0.01em;
+}
+.linkbox button{
+  flex:0 0 auto;padding:9px 14px;border-radius:10px;background:var(--paper);border:1px solid var(--line-2);
+  font-size:12px;color:var(--ink-2);
+}
+.sheet .btn{margin-top:14px;min-height:50px;font-size:14.5px;}
+.sheet .hint{text-align:center;margin-top:12px;}
+.toast{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);
+  background:var(--ink);color:#F6F5F1;font-size:12.5px;letter-spacing:-0.01em;
+  padding:11px 18px;border-radius:999px;z-index:120;opacity:0;pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;white-space:nowrap;max-width:88vw;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media (min-width:520px){
+  .head h1{font-size:38px;}
+  .wrap{padding:0 28px;}
+  .bar-in{padding:0 28px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="head">
+    <div class="brandline">
+      <span class="monogram">M</span>
+      <span class="wordmark">MOoN</span>
+      <span class="edition">After-Care Check</span>
+    </div>
+    <h1>시술 후 <em>케어 체크</em></h1>
+    <p class="lede">이번 시술에서 걱정되셨던 부분이,<br>집에 가신 뒤에는 어떠셨는지 궁금합니다.</p>
+    <div class="meta">2026 · SALON CARE NOTE</div>
+  </header>
+
+  <!-- designer note (rendered from ?note=) -->
+  <div class="note" id="designerNote" hidden>
+    <div class="note-label">Designer Note</div>
+    <p class="note-to" id="noteTo"></p>
+    <p class="note-body" id="noteBody"></p>
+    <div class="note-meta">
+      <span id="noteServiceWrap" hidden>오늘 받으신 시술 <b id="noteService"></b></span>
+      <span class="note-sign">— 채원</span>
+    </div>
+  </div>
+
+  <main class="form" id="form">
+
+    <!-- 01 -->
+    <section class="card" id="sec-name">
+      <div class="s-head"><span class="num">01</span><h2>성함</h2><span class="req">필수</span></div>
+      <p class="q">어떻게 불러 드리면 좋을까요?</p>
+      <input class="field" id="nameInput" type="text" placeholder="성함 또는 닉네임" autocomplete="name" enterkeyhint="next">
+      <p class="hint">닉네임도 괜찮습니다. 편하게 적어 주세요.</p>
+    </section>
+
+    <!-- 02 -->
+    <section class="card" id="sec-period">
+      <div class="s-head"><span class="num">02</span><h2>시술 후 경과 기간</h2><span class="req">필수</span></div>
+      <p class="q">시술을 받으신 지 얼마나 지나셨나요?</p>
+      <div class="chips" data-single="period">
+        <button type="button" class="chip" data-value="당일~3일"><i class="dot"></i>당일~3일</button>
+        <button type="button" class="chip" data-value="1주 이내"><i class="dot"></i>1주 이내</button>
+        <button type="button" class="chip" data-value="2주 이상"><i class="dot"></i>2주 이상</button>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="card" id="sec-service">
+      <div class="s-head"><span class="num">03</span><h2>받으신 시술</h2><span class="req">필수</span></div>
+      <p class="q">오늘 받으신 시술을 모두 골라 주세요.</p>
+      <div class="chips" data-multi="services">
+        <button type="button" class="chip" data-value="컷"><i class="dot"></i>컷</button>
+        <button type="button" class="chip" data-value="염색"><i class="dot"></i>염색</button>
+        <button type="button" class="chip" data-value="펌"><i class="dot"></i>펌</button>
+        <button type="button" class="chip" data-value="클리닉"><i class="dot"></i>클리닉</button>
+        <button type="button" class="chip" data-value="두피·헤드스파"><i class="dot"></i>두피·헤드스파</button>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="card" id="sec-worry">
+      <div class="s-head"><span class="num">04</span><h2>이번 시술에서 걱정·신경 쓰셨던 부분</h2><span class="req">필수</span></div>
+      <p class="q">시술 전이나 받으시면서, 마음에 걸리셨던 부분이 있었을까요?</p>
+      <div class="chips" data-multi="worries">
+        <button type="button" class="chip" data-value="기장·무게감"><i class="dot"></i>기장·무게감</button>
+        <button type="button" class="chip" data-value="집에서 혼자 손질하기"><i class="dot"></i>집에서 혼자 손질하기</button>
+        <button type="button" class="chip" data-value="컬·볼륨 유지력"><i class="dot"></i>컬·볼륨 유지력</button>
+        <button type="button" class="chip" data-value="원하는 색감·밝기"><i class="dot"></i>원하는 색감·밝기</button>
+        <button type="button" class="chip" data-value="모발 손상·건조함"><i class="dot"></i>모발 손상·건조함</button>
+        <button type="button" class="chip" data-value="두피 자극·예민함"><i class="dot"></i>두피 자극·예민함</button>
+        <button type="button" class="chip" data-value="얼룩·경계"><i class="dot"></i>얼룩·경계</button>
+        <button type="button" class="chip" data-value="특별히 없었음" data-exclusive><i class="dot"></i>특별히 없었음</button>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="card card--focus" id="sec-outcome">
+      <div class="s-head"><span class="num">05</span><h2>실제로 지내보시니<br>결과는 어떠신가요?</h2><span class="req">필수</span></div>
+      <p class="q" id="outcomeQ">집에서 머리를 만져 보시고, 거울을 보시면서 느끼신 그대로 골라 주세요.</p>
+      <div class="chips" data-single="outcome">
+        <button type="button" class="chip" data-value="걱정했던 것보다 훨씬 만족스러워요"><i class="dot"></i>걱정했던 것보다 훨씬 만족스러워요</button>
+        <button type="button" class="chip" data-value="대체로 괜찮고 무난해요"><i class="dot"></i>대체로 괜찮고 무난해요</button>
+        <button type="button" class="chip" data-value="조금 아쉽거나 신경 쓰이는 부분이 있어요"><i class="dot"></i>조금 아쉽거나 신경 쓰이는 부분이 있어요</button>
+        <button type="button" class="chip" data-value="손질이 어렵거나 불편해요"><i class="dot"></i>손질이 어렵거나 불편해요</button>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="card" id="sec-feel">
+      <div class="s-head"><span class="num">06</span><h2>집에서 손질하시면서 느끼신 점</h2></div>
+      <p class="q">해당하는 부분을 모두 골라 주세요. 걱정하셨던 항목은 먼저 보여 드릴게요.</p>
+      <div class="fgroups" id="feelGroups">
+        <div class="fgroup" data-key="cut" data-match="기장·무게감,집에서 혼자 손질하기">
+          <h3>컷 · 스타일 <span class="rel">걱정하셨던 부분</span></h3>
+          <div class="chips" data-multi="feelings" data-group="cut">
+            <button type="button" class="chip" data-value="손질이 어려워요"><i class="dot"></i>손질이 어려워요</button>
+            <button type="button" class="chip" data-value="기장이 생각과 달라요"><i class="dot"></i>기장이 생각과 달라요</button>
+            <button type="button" class="chip" data-value="무겁거나 숱이 많아요"><i class="dot"></i>무겁거나 숱이 많아요</button>
+            <button type="button" class="chip" data-value="볼륨이 없거나 너무 부해요"><i class="dot"></i>볼륨이 없거나 너무 부해요</button>
+          </div>
+        </div>
+        <div class="fgroup" data-key="color" data-match="원하는 색감·밝기,모발 손상·건조함,얼룩·경계">
+          <h3>염색 · 모발 <span class="rel">걱정하셨던 부분</span></h3>
+          <div class="chips" data-multi="feelings" data-group="color">
+            <button type="button" class="chip" data-value="색감이 생각과 달라요"><i class="dot"></i>색감이 생각과 달라요</button>
+            <button type="button" class="chip" data-value="색 빠짐이 빨라요"><i class="dot"></i>색 빠짐이 빨라요</button>
+            <button type="button" class="chip" data-value="모발이 건조·부스스해요"><i class="dot"></i>모발이 건조·부스스해요</button>
+            <button type="button" class="chip" data-value="얼룩·경계가 보여요"><i class="dot"></i>얼룩·경계가 보여요</button>
+          </div>
+        </div>
+        <div class="fgroup" data-key="perm" data-match="컬·볼륨 유지력">
+          <h3>펌 · 매직 <span class="rel">걱정하셨던 부분</span></h3>
+          <div class="chips" data-multi="feelings" data-group="perm">
+            <button type="button" class="chip" data-value="컬이 금방 풀렸어요"><i class="dot"></i>컬이 금방 풀렸어요</button>
+            <button type="button" class="chip" data-value="컬이 너무 강해요"><i class="dot"></i>컬이 너무 강해요</button>
+            <button type="button" class="chip" data-value="끝이 꺾이거나 엉켜요"><i class="dot"></i>끝이 꺾이거나 엉켜요</button>
+            <button type="button" class="chip" data-value="뿌리 볼륨이 아쉬워요"><i class="dot"></i>뿌리 볼륨이 아쉬워요</button>
+          </div>
+        </div>
+        <div class="fgroup" data-key="scalp" data-match="두피 자극·예민함">
+          <h3>두피 · 자극 <span class="rel">걱정하셨던 부분</span></h3>
+          <div class="chips" data-multi="feelings" data-group="scalp">
+            <button type="button" class="chip" data-value="두피 가려움·따가움이 있어요"><i class="dot"></i>두피 가려움·따가움이 있어요</button>
+            <button type="button" class="chip" data-value="유분·각질이 신경 쓰여요"><i class="dot"></i>유분·각질이 신경 쓰여요</button>
+            <button type="button" class="chip" data-value="유지력이 아쉬워요"><i class="dot"></i>유지력이 아쉬워요</button>
+          </div>
+        </div>
+        <div class="fgroup fgroup--none" data-key="none">
+          <div class="chips" data-multi="feelings" data-group="none">
+            <button type="button" class="chip" data-value="불편한 점 없이 잘 유지되고 있어요" data-exclusive><i class="dot"></i>불편한 점 없이 잘 유지되고 있어요</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="card" id="sec-follow">
+      <div class="s-head"><span class="num">07</span><h2>원하시는 후속 케어</h2><span class="req">필수</span></div>
+      <p class="q">알려 주신 내용을 바탕으로, 어떻게 도와드리면 좋을까요?</p>
+      <div class="chips" data-single="follow">
+        <button type="button" class="chip" data-value="괜찮아요, 다음 방문 때 뵐게요"><i class="dot"></i>괜찮아요, 다음 방문 때 뵐게요</button>
+        <button type="button" class="chip" data-value="손질 팁 카톡 안내 원해요"><i class="dot"></i>손질 팁 카톡 안내 원해요</button>
+        <button type="button" class="chip" data-value="보완·A/S 상담 원해요"><i class="dot"></i>보완·A/S 상담 원해요</button>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="card" id="sec-comment">
+      <div class="s-head"><span class="num">08</span><h2>남기실 말씀</h2></div>
+      <p class="q">좋았던 점도, 아쉬웠던 점도 편하게 적어 주세요.</p>
+      <textarea class="field" id="commentInput" placeholder="예) 집에서 말려 보니 끝부분이 조금 뻣뻣했어요. 다음엔 컬을 조금 약하게 해 주세요."></textarea>
+      <p class="hint">적어 주신 내용은 디자이너가 직접 확인합니다.</p>
+    </section>
+  </main>
+
+  <!-- done -->
+  <section class="done" id="done">
+    <div class="done-mark">✓</div>
+    <p class="eyebrow">Thank you</p>
+    <h2><span id="doneName">고객</span>님,<br>알려 주셔서 감사합니다.</h2>
+    <div class="done-card">
+      <div class="done-row"><dt>걱정하셨던 부분</dt><dd id="doneWorry">—</dd></div>
+      <div class="done-row"><dt>지금 느끼시는 정도</dt><dd id="doneOutcome">—</dd></div>
+      <div class="done-row" id="doneFeelRow" hidden><dt>집에서 느끼신 점</dt><dd id="doneFeel"></dd></div>
+    </div>
+    <p class="done-msg" id="doneMsg"></p>
+    <p class="done-note">보내 주신 내용은 시술 후 케어 확인을 위해서만 사용됩니다.<br>궁금하신 점은 언제든 카카오톡으로 말씀 주세요.</p>
+    <button type="button" class="done-back" id="doneBack">내용 다시 보기</button>
+  </section>
+
+  <div class="foot" id="foot">
+    <button type="button" class="designer-link" id="openDesigner">디자이너 링크 만들기</button>
+    <p>MOoN · After-Care Check</p>
+  </div>
+</div>
+
+<!-- submit bar -->
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <div class="bar-top">
+      <span class="prog-text"><b id="progNum">0</b> / 6 완료</span>
+      <span class="track"><i id="progFill"></i></span>
+    </div>
+    <button type="button" class="btn" id="submitBtn">체크리스트 보내기 <span class="arrow">→</span></button>
+  </div>
+</div>
+
+<!-- designer sheet -->
+<div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
+  <div class="backdrop" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grip"></div>
+    <div class="sheet-head">
+      <span class="num">For Designer</span>
+      <h3 id="sheetTitle">링크 만들기</h3>
+      <button type="button" class="sheet-close" data-close aria-label="닫기">×</button>
+    </div>
+    <p class="sheet-desc">고객님께 보낼 링크에 코멘트를 담습니다. 링크를 열면 체크리스트 위에 코멘트가 먼저 보여요.</p>
+
+    <label class="lab" for="dName">고객님 성함 <i>선택</i></label>
+    <input class="field" id="dName" type="text" placeholder="예) 김민지">
+
+    <label class="lab">시술 내용 <i>선택</i></label>
+    <div class="chips" id="dServiceChips">
+      <button type="button" class="chip" data-value="컷"><i class="dot"></i>컷</button>
+      <button type="button" class="chip" data-value="염색"><i class="dot"></i>염색</button>
+      <button type="button" class="chip" data-value="펌"><i class="dot"></i>펌</button>
+      <button type="button" class="chip" data-value="클리닉"><i class="dot"></i>클리닉</button>
+      <button type="button" class="chip" data-value="두피·헤드스파"><i class="dot"></i>두피·헤드스파</button>
+    </div>
+
+    <label class="lab" for="dNote">채원님 코멘트</label>
+    <textarea class="field" id="dNote" placeholder="예) 오늘 앞머리 볼륨이 걱정되셨는데, 집에서 손질해 보시니 어떠신가요?"></textarea>
+
+    <div class="linkbox">
+      <input id="dLink" type="text" readonly placeholder="링크가 여기에 만들어집니다">
+      <button type="button" id="dCopy">복사</button>
+    </div>
+    <button type="button" class="btn" id="dMake">카톡 전송용 링크 복사</button>
+    <p class="hint">복사한 링크를 카카오톡 대화창에 붙여 넣어 보내 주세요.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSdjtzDMwShmLqysTrCg4MfLLz8uxQ7rimpIGIYusBBFSARaFg/formResponse";
+  var ENTRY = {
+    name:    "entry.1265836842",
+    period:  "entry.1946780894",
+    service: "entry.2090383403",
+    worry:   "entry.1525955054",
+    outcome: "entry.1555671598",
+    feel:    "entry.834318949",
+    follow:  "entry.1880830503",
+    comment: "entry.1699673167",
+    note:    "entry.10234804"
+  };
+
+  var SERVICES = ["컷","염색","펌","클리닉","두피·헤드스파"];
+  var STATE = {name:"", period:"", services:[], worries:[], outcome:"", feelings:[], follow:"", comment:"", note:""};
+
+  var $ = function(id){ return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+
+  /* ---------- designer note from URL ---------- */
+  function safeDecode(v){
+    if(v == null) return "";
+    // URLSearchParams already decodes; guard against double-encoded input
+    if(/%[0-9A-Fa-f]{2}/.test(v)){
+      try { return decodeURIComponent(v); } catch(e){ return v; }
+    }
+    return v;
+  }
+  function parseServices(raw){
+    if(!raw) return [];
+    return String(raw).split(/[,·\/|]/).map(function(s){ return s.trim(); }).filter(Boolean)
+      .map(function(s){
+        if(s.indexOf("두피") > -1 || s.indexOf("헤드스파") > -1) return "두피·헤드스파";
+        for(var i=0;i<SERVICES.length;i++){ if(SERVICES[i] === s) return s; }
+        return null;
+      }).filter(Boolean).filter(function(v, i, a){ return a.indexOf(v) === i; });
+  }
+
+  function initFromParams(){
+    var name = safeDecode(params.get("name") || "").trim();
+    var note = safeDecode(params.get("note") || "").trim();
+    var service = params.get("service") || params.get("services") || "";
+    STATE.note = note;
+
+    if(name){
+      STATE.name = name;
+      $("nameInput").value = name;
+    }
+    var svc = parseServices(service);
+    if(svc.length){
+      STATE.services = svc;
+      svc.forEach(function(v){ setChip("services", v, true); });
+    }
+    if(note){
+      $("designerNote").hidden = false;
+      $("noteTo").textContent = name ? (name + " 님,") : "고객님,";
+      $("noteBody").textContent = note;
+      if(svc.length){
+        $("noteServiceWrap").hidden = false;
+        $("noteService").textContent = svc.join(" · ");
+      }
+    }
+    updateProgress();
+  }
+
+  /* ---------- chips ---------- */
+  function chipsIn(scope){
+    return Array.prototype.slice.call(
+      document.querySelectorAll('[data-single="' + scope + '"] .chip, [data-multi="' + scope + '"] .chip')
+    );
+  }
+  function setChip(scope, value, on){
+    chipsIn(scope).forEach(function(c){
+      if(c.getAttribute("data-value") === value){ c.classList.toggle("on", !!on); }
+    });
+  }
+  function clearGroup(scope){
+    chipsIn(scope).forEach(function(c){ c.classList.remove("on"); });
+  }
+  function valuesOf(scope){
+    return chipsIn(scope).filter(function(c){ return c.classList.contains("on"); })
+      .map(function(c){ return c.getAttribute("data-value"); });
+  }
+
+  function pickSingle(scope, chip){
+    var already = chip.classList.contains("on");
+    clearGroup(scope);
+    if(!already) chip.classList.add("on");
+    STATE[scope] = already ? "" : chip.getAttribute("data-value");
+    if(scope === "outcome"){
+      $("sec-outcome").classList.remove("is-missing");
+    }
+    if(scope === "follow") $("sec-follow").classList.remove("is-missing");
+    updateProgress();
+  }
+
+  document.querySelectorAll('[data-single]').forEach(function(group){
+    var scope = group.getAttribute("data-single");
+    group.addEventListener("click", function(e){
+      var chip = e.target.closest(".chip");
+      if(!chip) return;
+      pickSingle(scope, chip);
+    });
+  });
+
+  document.querySelectorAll('[data-multi]').forEach(function(group){
+    var scope = group.getAttribute("data-multi");
+    group.addEventListener("click", function(e){
+      var chip = e.target.closest(".chip");
+      if(!chip) return;
+      var isOn = chip.classList.contains("on");
+      var exclusive = chip.hasAttribute("data-exclusive");
+
+      if(!isOn && exclusive){
+        chipsIn(scope).forEach(function(c){ if(c !== chip) c.classList.remove("on"); });
+      }
+      if(!isOn && !exclusive){
+        chipsIn(scope).forEach(function(c){ if(c.hasAttribute("data-exclusive")) c.classList.remove("on"); });
+      }
+      chip.classList.toggle("on", !isOn);
+
+      STATE[scope] = valuesOf(scope);
+      if(scope === "worries"){
+        $("sec-worry").classList.remove("is-missing");
+        reorderFeelGroups();
+      }
+      updateProgress();
+    });
+  });
+
+  /* ---------- reorder feeling groups by worry ---------- */
+  var BASE_ORDER = ["cut","color","perm","scalp","none"];
+  function reorderFeelGroups(){
+    var wrap = $("feelGroups");
+    var worries = valuesOf("worries");
+    if(worries.indexOf("특별히 없었음") > -1) worries = [];
+    var related = [];
+    BASE_ORDER.forEach(function(key){
+      var g = wrap.querySelector('.fgroup[data-key="' + key + '"]');
+      if(!g) return;
+      var matches = (g.getAttribute("data-match") || "").split(",").filter(Boolean);
+      var hit = matches.some(function(m){ return worries.indexOf(m) > -1; });
+      if(hit && related.indexOf(key) === -1) related.push(key);
+      g.classList.toggle("is-related", hit);
+    });
+    var order = related.concat(BASE_ORDER.filter(function(k){ return related.indexOf(k) === -1; }));
+    order.forEach(function(key){
+      var g = wrap.querySelector('.fgroup[data-key="' + key + '"]');
+      if(g) wrap.appendChild(g);
+    });
+  }
+
+  /* ---------- name / comment ---------- */
+  $("nameInput").addEventListener("input", function(){
+    STATE.name = this.value.trim();
+    if(STATE.name) $("sec-name").classList.remove("is-missing");
+    updateProgress();
+  });
+  $("commentInput").addEventListener("input", function(){
+    STATE.comment = this.value;
+  });
+
+  /* ---------- progress ---------- */
+  function requiredState(){
+    return [
+      !!STATE.name,
+      !!STATE.period,
+      STATE.services.length > 0,
+      STATE.worries.length > 0,
+      !!STATE.outcome,
+      !!STATE.follow
+    ];
+  }
+  function updateProgress(){
+    var done = requiredState().filter(Boolean).length;
+    $("progNum").textContent = done;
+    $("progFill").style.width = (done / 6 * 100) + "%";
+  }
+
+  /* ---------- submit ---------- */
+  function scrollToSection(id){
+    var el = $(id);
+    if(!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - 24;
+    window.scrollTo({top: y, behavior: "smooth"});
+    el.classList.add("is-missing");
+    setTimeout(function(){ el.classList.remove("is-missing"); }, 1600);
+  }
+
+  function validate(){
+    var checks = [
+      {ok: !!STATE.name, id: "sec-name"},
+      {ok: !!STATE.period, id: "sec-period"},
+      {ok: STATE.services.length > 0, id: "sec-service"},
+      {ok: STATE.worries.length > 0, id: "sec-worry"},
+      {ok: !!STATE.outcome, id: "sec-outcome"},
+      {ok: !!STATE.follow, id: "sec-follow"}
+    ];
+    for(var i=0;i<checks.length;i++){
+      if(!checks[i].ok){
+        scrollToSection(checks[i].id);
+        toast("아직 고르지 않은 항목이 있어요");
+        return false;
+      }
+    }
+    return true;
+  }
+
+  var submitting = false;
+  $("submitBtn").addEventListener("click", function(){
+    if(submitting) return;
+    if(!validate()) return;
+
+    var feelings = valuesOf("feelings");
+    var body = new URLSearchParams();
+    body.append(ENTRY.name, STATE.name);
+    body.append(ENTRY.period, STATE.period);
+    body.append(ENTRY.service, STATE.services.join(", "));
+    body.append(ENTRY.worry, STATE.worries.join(", "));
+    body.append(ENTRY.outcome, STATE.outcome);
+    body.append(ENTRY.feel, feelings.length ? feelings.join(", ") : "선택 없음");
+    body.append(ENTRY.follow, STATE.follow);
+    body.append(ENTRY.comment, STATE.comment.trim() || "남기신 말씀 없음");
+    body.append(ENTRY.note, STATE.note || "");
+
+    submitting = true;
+    var btn = $("submitBtn");
+    btn.disabled = true;
+    btn.innerHTML = "보내는 중…";
+
+    var finish = function(){
+      setTimeout(function(){
+        showDone(feelings);
+        submitting = false;
+        btn.disabled = false;
+        btn.innerHTML = '체크리스트 보내기 <span class="arrow">→</span>';
+      }, 380);
+    };
+
+    try{
+      fetch(FORM_ACTION, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+        body: body.toString()
+      }).then(finish).catch(finish);
+      // safety: no-cors can hang on some in-app browsers
+      setTimeout(function(){ if(submitting) finish(); }, 3500);
+    }catch(e){ finish(); }
+  });
+
+  function showDone(feelings){
+    $("doneName").textContent = STATE.name || "고객";
+    $("doneWorry").textContent = STATE.worries.join(", ");
+    $("doneOutcome").textContent = STATE.outcome;
+    if(feelings.length && feelings.indexOf("불편한 점 없이 잘 유지되고 있어요") === -1){
+      $("doneFeelRow").hidden = false;
+      $("doneFeel").textContent = feelings.join(", ");
+    }
+    var msg = "";
+    if(STATE.outcome === "걱정했던 것보다 훨씬 만족스러워요"){
+      msg = "걱정하셨던 부분이 <b>잘 마무리되어 다행입니다.</b> 다음 방문 때도 편하게 말씀 주세요.";
+    }else if(STATE.outcome === "대체로 괜찮고 무난해요"){
+      msg = "편하게 알려 주셔서 감사합니다. <b>조금 더 신경 쓸 부분</b>이 있으면 언제든 말씀 주세요.";
+    }else if(STATE.outcome === "조금 아쉽거나 신경 쓰이는 부분이 있어요"){
+      msg = "말씀 주신 부분은 <b>디자이너가 꼭 확인하겠습니다.</b>";
+    }else{
+      msg = "손질이 어렵게 느껴지셨다면, <b>집에서 쉽게 하는 방법</b>부터 알려 드릴게요.";
+    }
+    if(STATE.follow === "손질 팁 카톡 안내 원해요"){
+      msg += " 손질 팁을 카카오톡으로 보내 드릴게요.";
+    }else if(STATE.follow === "보완·A/S 상담 원해요"){
+      msg += " 확인 후 카카오톡으로 연락드릴게요.";
+    }else{
+      msg += " 다음 방문 때 뵙겠습니다.";
+    }
+    $("doneMsg").innerHTML = msg;
+
+    $("form").style.display = "none";
+    $("bar").style.display = "none";
+    $("foot").style.display = "none";
+    $("designerNote").hidden = true;
+    $("done").classList.add("on");
+    document.body.style.paddingBottom = "40px";
+    window.scrollTo({top: 0, behavior: "smooth"});
+  }
+
+  $("doneBack").addEventListener("click", function(){
+    $("done").classList.remove("on");
+    $("form").style.display = "";
+    $("bar").style.display = "";
+    $("foot").style.display = "";
+    document.body.style.paddingBottom = "";
+    initFromParams();
+    window.scrollTo({top: 0, behavior: "smooth"});
+  });
+
+  /* ---------- designer sheet ---------- */
+  var sheet = $("sheetWrap");
+  var dServices = [];
+
+  function openSheet(){
+    sheet.classList.add("on");
+    sheet.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    if(STATE.name && !$("dName").value) $("dName").value = STATE.name;
+    buildLink();
+  }
+  function closeSheet(){
+    sheet.classList.remove("on");
+    sheet.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+  $("openDesigner").addEventListener("click", openSheet);
+  sheet.querySelectorAll("[data-close]").forEach(function(el){
+    el.addEventListener("click", closeSheet);
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && sheet.classList.contains("on")) closeSheet();
+  });
+  if(params.get("designer") === "1") setTimeout(openSheet, 120);
+
+  // dServiceChips is not a data-multi group; collect its chips manually
+  $("dServiceChips").addEventListener("click", function(e){
+    var chip = e.target.closest(".chip");
+    if(!chip) return;
+    chip.classList.toggle("on");
+    dServices = Array.prototype.slice.call($("dServiceChips").querySelectorAll(".chip.on"))
+      .map(function(c){ return c.getAttribute("data-value"); });
+    buildLink();
+  });
+
+  function buildLink(){
+    var base = location.href.split("#")[0].split("?")[0];
+    var q = [];
+    var name = ($("dName").value || "").trim();
+    var note = ($("dNote").value || "").trim();
+    if(name) q.push("name=" + encodeURIComponent(name));
+    if(dServices.length) q.push("service=" + encodeURIComponent(dServices.join(",")));
+    if(note) q.push("note=" + encodeURIComponent(note));
+    q.push("v=1");
+    var url = base + "?" + q.join("&");
+    $("dLink").value = url;
+    return url;
+  }
+  ["dName","dNote"].forEach(function(id){
+    $(id).addEventListener("input", buildLink);
+  });
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error("copy failed"));
+      }catch(err){ reject(err); }
+    });
+  }
+
+  function copyLink(){
+    var url = buildLink();
+    if(!($("dNote").value || "").trim()){
+      toast("코멘트를 먼저 적어 주세요");
+      $("dNote").focus();
+      return;
+    }
+    copyText(url).then(function(){
+      toast("링크를 복사했어요 · 카톡에 붙여 넣어 주세요");
+    }).catch(function(){
+      $("dLink").select();
+      toast("링크를 길게 눌러 복사해 주세요");
+    });
+  }
+  $("dMake").addEventListener("click", copyLink);
+  $("dCopy").addEventListener("click", function(){
+    if(!$("dLink").value) buildLink();
+    copyText($("dLink").value).then(function(){ toast("링크를 복사했어요"); })
+      .catch(function(){ $("dLink").select(); });
+  });
+
+  /* ---------- toast ---------- */
+  var toastTimer;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 2400);
+  }
+
+  /* ---------- init ---------- */
+  initFromParams();
+  updateProgress();
+})();
+</script>
+</body>
+</html>
