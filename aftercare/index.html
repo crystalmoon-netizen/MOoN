@@ -226,7 +226,7 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
 }
 .done-row{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-size:14px;}
 .done-row:last-child{border-bottom:0;}
-.done-row dt{flex:0 0 84px;color:var(--muted);font-size:12px;letter-spacing:-0.01em;padding-top:2px;}
+.done-row dt{flex:0 0 100px;color:var(--muted);font-size:11.5px;letter-spacing:-0.02em;padding-top:3px;word-break:keep-all;}
 .done-row dd{margin:0;flex:1;letter-spacing:-0.02em;line-height:1.6;}
 .done-msg{
   margin:24px 0 0;font-size:14px;line-height:1.8;color:var(--ink-2);word-break:keep-all;
@@ -817,8 +817,8 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
     $("form").style.display = "";
     $("bar").style.display = "";
     $("foot").style.display = "";
+    if(STATE.note) $("designerNote").hidden = false;
     document.body.style.paddingBottom = "";
-    initFromParams();
     window.scrollTo({top: 0, behavior: "smooth"});
   });
 
