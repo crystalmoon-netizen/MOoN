@@ -1828,7 +1828,8 @@ function makeNamedRows(){
 /* ---------------- 사진(OCR)으로 명단 불러오기 ---------------- */
 /* Tesseract.js 를 그때그때 CDN에서 불러와 이 기기 안에서만 글자를 읽습니다. */
 var OCR_ENGINE_URL = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
-var OCR_TARGET_PX = 3000;       /* 글자 크기를 충분히 키운 상태로 인식 (목표한 긴 변 픽셀) */
+var OCR_TARGET_PX = 3600;       /* 글자 크기를 충분히 키운 뒤(긴 변 기준) 인식 */
+var OCR_THRESHOLD = 150;        /* 회색조 → 흑백으로 끊는 밝기 (종이 바탕 명단에 맞춤) */
 var OCR_MAX_NAMES = 60;
 var OCR = { busy:false, engineP:null, worker:null, hints:[], lastText:"" };
 var OCR_STOP = ("이름 성명 성함 명단 번호 연번 순번 번 레벨 레밸 래벨 급 지점 비고 합계 총원 인원 계 구분 "
@@ -1900,25 +1901,37 @@ function parseOcrText(text){
   return out;
 }
 function ocrScale(file){
-  return new Promise(function(res){     /* 사진을 캔버스에 줄이거나 키워 인식에 넘김 */
+  return new Promise(function(res){     /* 사진을 메모리에 올립니다 (캔버스는 그릴 때 만듦) */
     var url = URL.createObjectURL(file), img = new Image();
-    img.onload = function(){
-      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
-      if(!w || !h){ URL.revokeObjectURL(url); res(null); return; }
-      var scale = OCR_TARGET_PX / Math.max(w,h);
-      if(scale > 3.2) scale = 3.2;      /* 아주 작은 사진은 메모리를 보고 제한 */
-      if(scale < 0.5) scale = 0.5;
-      var cw = Math.max(1, Math.round(w*scale)), ch = Math.max(1, Math.round(h*scale));
-      var c = document.createElement("canvas"); c.width = cw; c.height = ch;
-      var ctx = c.getContext("2d");
-      ctx.fillStyle = "#fff"; ctx.fillRect(0,0,cw,ch);
-      ctx.drawImage(img, 0, 0, cw, ch);
-      res({canvas:c, url:url, w:cw, h:ch});
-      img.onload = null;
-    };
+    img.onload = function(){ res({img:img, url:url}); img.onload = null; };
     img.onerror = function(){ URL.revokeObjectURL(url); res(null); };
     img.src = url;
   });
+}
+/* 사진을 키우거나 줄여 캔버스에 그리고, 회색조·이진화(threshold)로 글자를 진하게 만듭니다.
+   종이 사진·화면 캡처처럼 바탕이 밝은 명단에서 특히 잘 읽혀서 기본으로 씁니다. */
+function ocrCanvas(img, mode){
+  var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+  if(!w || !h) return null;
+  var scale = OCR_TARGET_PX / Math.max(w,h);
+  if(scale > 3.2) scale = 3.2;      /* 아주 작은 사진은 메모리를 보고 제한 */
+  if(scale < 0.5) scale = 0.5;
+  var cw = Math.max(1, Math.round(w*scale)), ch = Math.max(1, Math.round(h*scale));
+  var c = document.createElement("canvas"); c.width = cw; c.height = ch;
+  var ctx = c.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0,0,cw,ch);
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(img, 0, 0, cw, ch);
+  try{
+    var d = ctx.getImageData(0,0,cw,ch), a = d.data, thr = OCR_THRESHOLD, i, g;
+    for(i=0;i<a.length;i+=4){
+      g = (0.299*a[i] + 0.587*a[i+1] + 0.114*a[i+2])|0;
+      if(mode === "thr") g = g < thr? 0 : 255;
+      a[i] = a[i+1] = a[i+2] = g;
+    }
+    ctx.putImageData(d,0,0);
+  }catch(e){ /* 캔버스를 읽을 수 없는 사진은 그대로 넘김 */ }
+  return c;
 }
 function ocrLoadEngine(){
   if(window.Tesseract) return Promise.resolve(window.Tesseract);
@@ -1970,18 +1983,19 @@ function ocrRun(file){
   ocrScale(file).then(function(pic){
     if(!pic) throw new Error("image");
     if(thumb){ thumb.src = pic.url; thumb.hidden = false; }
+    var first = ocrCanvas(pic.img, "thr");
+    if(!first) throw new Error("image");
     ocrSay("글자 인식 엔진을 준비하는 중...", 5);
     return ocrLoadEngine().then(ocrWorker).then(function(w){
       /* 표 모양을 한 덩어리로 읽는 모드(PSM 6)가 명단 표에서 가장 잘 맞습니다. */
       return w.setParameters({ tessedit_pageseg_mode:"6" }).catch(function(){}).then(function(){
-        return w.recognize(pic.canvas, {}, { text:true }).catch(function(){
-          return w.recognize(pic.canvas.toDataURL("image/jpeg", 0.92));
-        });
+        return w.recognize(first, {}, { text:true });
       }).then(function(res){
         if(parseOcrText((res && res.data && res.data.text) || "").length) return res;
-        /* 아무 이름도 못 찾으면 한 줄짜리 메모 느낍으로 한 번 더 */
-        return w.setParameters({ tessedit_pageseg_mode:"11" }).catch(function(){}).then(function(){
-          return w.recognize(pic.canvas, {}, { text:true });
+        /* 아무 이름도 못 찾으면 흑백 처리를 빼고 한 줄씩 보는 모드(PSM 4)로 다시 */
+        ocrSay("사진에서 이름을 다시 읽는 중...", 60);
+        return w.setParameters({ tessedit_pageseg_mode:"4" }).catch(function(){}).then(function(){
+          return w.recognize(ocrCanvas(pic.img, "gray") || first, {}, { text:true });
         }).catch(function(){ return res; });
       });
     }).then(function(res){ return {res:res, url:pic.url}; });
