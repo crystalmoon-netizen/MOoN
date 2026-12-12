@@ -559,7 +559,7 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
       <button type="button" id="dCopy">복사</button>
     </div>
     <button type="button" class="btn" id="dMake">카톡 전송용 링크 복사</button>
-    <p class="hint">복사한 링크를 카카오톡 대화창에 붙여 넣어 보내 주세요.</p>
+    <p class="hint">복사할 때 짧은 주소로 바꿔 드립니다. 그대로 카카오톡 대화창에 붙여 넣어 보내 주세요.</p>
   </div>
 </div>
 
@@ -1130,20 +1130,91 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
     });
   }
 
+  /* ---------- 짧은 주소 (is.gd) ---------- */
+  var shortCache = {long: "", short: ""};
+  var shortBusy = false;
+
+  function isgdFetch(longUrl){
+    return new Promise(function(resolve, reject){
+      var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); reject(new Error("timeout")); }, 7000);
+      fetch("https://is.gd/create.php?format=json&url=" + encodeURIComponent(longUrl),
+        ctrl ? {signal: ctrl.signal} : {})
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          clearTimeout(timer);
+          if(j && j.shorturl) resolve(j.shorturl);
+          else reject(new Error(j && j.errormessage ? j.errormessage : "no shorturl"));
+        })
+        .catch(function(e){ clearTimeout(timer); reject(e); });
+    });
+  }
+  function isgdJsonp(longUrl){
+    return new Promise(function(resolve, reject){
+      var cb = "__isgd" + Date.now() + Math.floor(Math.random() * 1000);
+      var s = document.createElement("script");
+      var done = false;
+      var finish = function(ok, val){
+        if(done) return;
+        done = true;
+        clearTimeout(timer);
+        try{ window[cb] = undefined; }catch(e){}
+        if(s.parentNode) s.parentNode.removeChild(s);
+        ok ? resolve(val) : reject(new Error("jsonp failed"));
+      };
+      var timer = setTimeout(function(){ finish(false); }, 7000);
+      window[cb] = function(j){
+        if(j && j.shorturl) finish(true, j.shorturl); else finish(false);
+      };
+      s.onerror = function(){ finish(false); };
+      s.src = "https://is.gd/create.php?format=json&callback=" + cb + "&url=" + encodeURIComponent(longUrl);
+      document.head.appendChild(s);
+    });
+  }
+  function shorten(longUrl){
+    if(shortCache.long === longUrl && shortCache.short) return Promise.resolve(shortCache.short);
+    return isgdFetch(longUrl).catch(function(){ return isgdJsonp(longUrl); })
+      .then(function(short){
+        if(!short || short.indexOf("http") !== 0) throw new Error("empty");
+        shortCache = {long: longUrl, short: short};
+        return short;
+      });
+  }
+
   function copyLink(){
+    if(shortBusy) return;
     var hasAny = ($("dName").value || "").trim() || ($("dService").value || "").trim() || ($("dNote").value || "").trim();
     if(!hasAny){
       toast("성함·시술 내용·코멘트 중 하나는 적어 주세요");
       $("dName").focus();
       return;
     }
-    var url = buildLink();
-    copyText(url).then(function(){
-      toast("링크를 복사했어요 · 카톡에 붙여 넣어 주세요");
+    var longUrl = buildLink();
+    var btn = $("dMake");
+    var label = btn.textContent;
+    shortBusy = true;
+    btn.disabled = true;
+    btn.textContent = "짧은 링크 만드는 중…";
+    var restore = function(){ shortBusy = false; btn.disabled = false; btn.textContent = label; };
+
+    shorten(longUrl).then(function(short){
+      $("dLink").value = short;
+      return copyText(short).then(function(){
+        toast("짧은 링크를 복사했어요");
+      }).catch(function(){
+        $("dLink").select();
+        toast("짧은 링크를 만들었어요 · 길게 눌러 복사해 주세요");
+      });
     }).catch(function(){
-      $("dLink").select();
-      toast("링크를 길게 눌러 복사해 주세요");
-    });
+      /* 단축 실패 → 전체 주소 그대로 복사 */
+      $("dLink").value = longUrl;
+      return copyText(longUrl).then(function(){
+        toast("짧은 링크를 만들지 못해 전체 링크를 복사했어요");
+      }).catch(function(){
+        $("dLink").select();
+        toast("링크를 길게 눌러 복사해 주세요");
+      });
+    }).then(restore, restore);
   }
   $("dMake").addEventListener("click", copyLink);
   $("dCopy").addEventListener("click", function(){
