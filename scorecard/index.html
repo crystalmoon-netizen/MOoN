@@ -2,6 +2,7 @@
 <!-- v7 (2026-12-12): 명단 일괄 추가에 «사진으로 명단 불러오기»(Tesseract.js OCR) 추가 -->
 <!-- v8 (2026-12-12): 기본 채점자 5명 고정 · 2026 상반기 20명 기본 명단 탑재 · 표 사진 OCR 개선(고배율 업스케일·격자선 제거·섹션 레벨 이어받기) -->
 <!-- v9 (2026-12-12): 최종 결과지를 사진(IMG_2935) 느낌의 발표용 가로 표로 · 최종 결과지 PDF 저장(html2canvas+jspdf) · 인쇄/사파리 PDF 가로 A4 · 합격 기준 조정 -->
+<!-- v10 (2026-12-12): 최종 결과지의 '인성'→'근무 태도', '근태(출결 감점)'→'지각·결석' 표기 변경 (표 머리글·점수기준·부제·복사/CSV 문구) -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8" />
@@ -1252,7 +1253,7 @@ function renderFinal(){
     + '<div class="sumcell"><span>전체 평균</span><b class="big">'+(avg===null? "–" : avg.toFixed(1))+'</b><em>/100</em></div>'
     + '</div>'
     + '<div class="finfo"><b>심사위원</b>' + esc(judgeListText())
-    + '<br /><b>계산</b>실기 = 심사위원 실기 1·2 평균 환산 · 근태 = 인성 5항목 − 출결 감점 · 과제 = 20점 · PPT = PPT 탭 평균'
+    + '<br /><b>계산</b>실기 = 심사위원 실기 1·2 평균 환산 · 근태 = 근무 태도 5항목 − 지각·결석 감점 · 과제 = 20점 · PPT = PPT 탭 평균'
     + '<br /><b>합격</b>최종합계 ' + passLine() + '점 이상 · 아래 칸에서 조정할 수 있어요</div>';
 
   if(!rows.length){
@@ -1291,7 +1292,7 @@ function renderFinal(){
     var today = new Date();
     var ds = today.getFullYear()+"."+(today.getMonth()+1)+"."+today.getDate();
     pm.innerHTML = "심사위원 — " + esc(judgeListText())
-      + "  ·  실기 = 심사위원 실기 1·2 평균 환산  ·  근태 = 인성 − 출결 감점  ·  출력 " + ds;
+      + "  ·  실기 = 심사위원 실기 1·2 평균 환산  ·  근태 = 근무 태도 − 지각·결석 감점  ·  출력 " + ds;
   }
 }
 
@@ -1360,8 +1361,8 @@ function finalTableHTML(){
     + '<thead><tr>'
     + '<th>레벨</th><th>지점</th><th>이름</th>'
     + '<th>실기1<em>평균</em></th><th>실기2<em>평균</em></th><th class="hred">실기 합계<em>환산</em></th>'
-    + '<th>인성<em>근태 내</em></th><th>과제<em>/ 20</em></th>'
-    + '<th>근태<em>출결 감점</em></th><th>S.N.S</th><th>P.T<em>/ 20</em></th>'
+    + '<th>근무 태도<em>5항목</em></th><th>과제<em>/ 20</em></th>'
+    + '<th>지각·결석<em>감점</em></th><th>S.N.S</th><th>P.T<em>/ 20</em></th>'
     + '<th class="hred">합계<em>실기 외</em></th><th class="hred">최종합계<em>/ 100</em></th><th>최종<em>합격 기준</em></th>'
     + '</tr></thead><tbody>';
   groups.forEach(function(g){
@@ -1412,8 +1413,8 @@ function finalTableHTML(){
   });
   h += '</tbody>'
     + '<tfoot><tr><th>점수기준</th>'
-    + '<td colspan="7">1~4Lv 실기 60 · 인성 20 · 과제 20 &nbsp;/&nbsp; 5~7Lv 실기 50 · 근태 10 · 과제 20 · PPT(SNS) 20</td>'
-    + '<td class="footmid">출결 감점</td>'
+    + '<td colspan="7">1~4Lv 실기 60 · 근무 태도 20 · 과제 20 &nbsp;/&nbsp; 5~7Lv 실기 50 · 근무 태도 10 · 과제 20 · PPT(SNS) 20</td>'
+    + '<td class="footmid">지각·결석</td>'
     + '<td colspan="5">교육 무단결석 −20 · 무단결석 −10 · 교육지각 −5 · 매장지각 −2'
     + '<span class="footpass">합격 기준 '+pass+'점</span></td>'
     + '</tr></tfoot></table>';
@@ -1430,7 +1431,7 @@ function sheetInner(){
   return '<div class="ressheet" id="resSheet">'
     + '<div class="rs-head">'
     + '<div class="rs-t"><b>2026 상반기 시험 · 최종 결과지</b>'
-    + '<span>실기 · 근태(인성·출결) · 과제 · PPT · 100점 만점</span></div>'
+    + '<span>실기 · 근태(근무 태도 − 지각·결석) · 과제 · PPT · 100점 만점</span></div>'
     + '<div class="rs-m">심사위원 '+esc(judgeListText())
     + '<br>채점 완료 '+done.length+' / '+rows.length+'명 · 평균 '+(avg===null? "–" : avg.toFixed(1))+'점 · 합격 '+passed+'명'
     + '<br><b>합격 기준 '+pass+'점</b> · '+ds+'</div>'
@@ -1913,8 +1914,8 @@ function copyText(){
   var avg = done.length? done.reduce(function(a,d){ return a+d.total; },0)/done.length : null;
   var out = ["2026 상반기 시험 채점표 · 최종 결과지", "=====================================", ""];
   out.push("심사위원 — " + judgeListText());
-  out.push("기준 — 1~4Lv 실기 60 · 근태 20 · 과제 20   |   5~7Lv 실기 50 · 근태 10 · 과제 20 · PPT(+SNS) 20");
-  out.push("       근태 = 인성 5항목 − 출결 감점   |   실기 = 심사위원 실기 1·2 평균 환산");
+  out.push("기준 — 1~4Lv 실기 60 · 근무 태도 20 · 과제 20   |   5~7Lv 실기 50 · 근무 태도 10 · 과제 20 · PPT(+SNS) 20");
+  out.push("       근태 = 근무 태도 5항목 − 지각·결석 감점   |   실기 = 심사위원 실기 1·2 평균 환산");
   out.push("지점 — 청담 = 꼼나나 청담점 · 한남 = 꼼나나비앙 한남점 · 판교 = 꼼나나비앙 판교점", "");
   if(done.length){
     out.push("전체 평균 " + avg.toFixed(1) + "점 · 채점 완료 " + done.length + "명 / 전체 " + rows.length + "명");
@@ -1936,7 +1937,7 @@ function copyText(){
       var r = rankIn(g, d);
       var pr = pracRowsFor(d.id, d.lv);
       var attTxt = d.att===null? "–" : f1(d.att);
-      if(attAuto(d.id)) attTxt += " (인성 "+f1(ihTotal(d.id,d.lv))+" − 출결 "+f1(abDeduct(d.id))+")";
+      if(attAuto(d.id)) attTxt += " (근무 태도 "+f1(ihTotal(d.id,d.lv))+" − 지각·결석 "+f1(abDeduct(d.id))+")";
       var parts = ["실기 1 평균 " + (d.prac1===null? "–" : f1(d.prac1))
                    + " · 실기 2 평균 " + (d.prac2===null? "–" : f1(d.prac2))
                    + " · 실기 총평균 " + (d.pracMean===null? "–" : f1(d.pracMean))
@@ -1998,10 +1999,10 @@ function makeCsv(){
     IH.forEach(function(it, i){ bits.push(it[0]+" "+Math.min(ihMax(d.lv), num(S.get(d.id+":ih"+i)||ihMax(d.lv)))); });
     var dbl = [];
     AB.forEach(function(a, i){ var n = abCount(d.id, i); if(n) dbl.push(a.t+" "+n+"회(−"+(n*a.d)+")"); });
-    lines.push(["근태", d.lv+"Lv", d.br||"", d.name, "인성 "+f1(ihTotal(d.id,d.lv))+" − 출결 "+f1(abDeduct(d.id)),
+    lines.push(["근태", d.lv+"Lv", d.br||"", d.name, "근무 태도 "+f1(ihTotal(d.id,d.lv))+" − 지각·결석 "+f1(abDeduct(d.id)),
       "", "", "", "", "", "", "", "", "",
       d.att===null? "" : f1(d.att), "", "", "", "",
-      "인성 " + bits.join(" / ") + (dbl.length? " | 출결 " + dbl.join(", ") : "")].map(csvCell).join(","));
+      "근무 태도 " + bits.join(" / ") + (dbl.length? " | 지각·결석 " + dbl.join(", ") : "")].map(csvCell).join(","));
   });
   return "\ufeff" + lines.join("\r\n") + "\r\n";
 }
