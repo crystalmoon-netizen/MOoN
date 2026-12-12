@@ -1828,13 +1828,14 @@ function makeNamedRows(){
 /* ---------------- 사진(OCR)으로 명단 불러오기 ---------------- */
 /* Tesseract.js 를 그때그때 CDN에서 불러와 이 기기 안에서만 글자를 읽습니다. */
 var OCR_ENGINE_URL = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
-var OCR_MAX_PX = 2200;          /* 너무 큰 사진은 줄여서 인식 속도를 올림 */
+var OCR_TARGET_PX = 3000;       /* 글자 크기를 충분히 키운 상태로 인식 (목표한 긴 변 픽셀) */
 var OCR_MAX_NAMES = 60;
 var OCR = { busy:false, engineP:null, worker:null, hints:[], lastText:"" };
 var OCR_STOP = ("이름 성명 성함 명단 번호 연번 순번 번 레벨 레밸 래벨 급 지점 비고 합계 총원 인원 계 구분 "
-  + "응시자 인턴 교육생 대상 점수 채점 시험 평가 심사 준비도 내용 전달력 근태 과제 실기 인성 출결 "
+  + "응시자 인턴 교육생 교육 대상 점수 채점 시험 평가 심사 준비도 내용 전달력 근태 과제 실기 인성 출결 "
   + "순위 결과 표 일시 장소 날짜 시간 상반기 하반기 성별 남자 여자 생년월일 연락처 전화 이메일 특이사항 "
-  + "청담 한남 판교 꼼나나 비앙 점 심사위원 소속 비율 만점 환산 총점 평균 명단표").split(" ");
+  + "문의 문의처 담당 담당자 안내 공지 일정 준비 참고 제출 확인 마감 접수 기간 지참 명찰 팀 교육팀 "
+  + "청담 한남 판교 꼼나나 비앙 점 심사위원 소속 비율 만점 환산 총점 평균 명단표 이름표 반 조 출석 결석 지각").split(" ");
 
 function ocrEl(id){ return document.getElementById(id); }
 function ocrSay(msg, pct, sub){
@@ -1899,13 +1900,14 @@ function parseOcrText(text){
   return out;
 }
 function ocrScale(file){
-  return new Promise(function(res){     /* 사진을 캔버스에 줄여 그려 인식에 넘김 */
+  return new Promise(function(res){     /* 사진을 캔버스에 줄이거나 키워 인식에 넘김 */
     var url = URL.createObjectURL(file), img = new Image();
     img.onload = function(){
       var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
       if(!w || !h){ URL.revokeObjectURL(url); res(null); return; }
-      var scale = Math.min(1, OCR_MAX_PX/Math.max(w,h));
-      if(Math.max(w,h)*scale < 1200) scale = Math.min(2.2, 1200/Math.max(w,h));   /* 작은 사진은 키워서 */
+      var scale = OCR_TARGET_PX / Math.max(w,h);
+      if(scale > 3.2) scale = 3.2;      /* 아주 작은 사진은 메모리를 보고 제한 */
+      if(scale < 0.5) scale = 0.5;
       var cw = Math.max(1, Math.round(w*scale)), ch = Math.max(1, Math.round(h*scale));
       var c = document.createElement("canvas"); c.width = cw; c.height = ch;
       var ctx = c.getContext("2d");
@@ -1970,8 +1972,17 @@ function ocrRun(file){
     if(thumb){ thumb.src = pic.url; thumb.hidden = false; }
     ocrSay("글자 인식 엔진을 준비하는 중...", 5);
     return ocrLoadEngine().then(ocrWorker).then(function(w){
-      return w.recognize(pic.canvas, {}, { text:true }).catch(function(){
-        return w.recognize(pic.canvas.toDataURL("image/jpeg", 0.92));
+      /* 표 모양을 한 덩어리로 읽는 모드(PSM 6)가 명단 표에서 가장 잘 맞습니다. */
+      return w.setParameters({ tessedit_pageseg_mode:"6" }).catch(function(){}).then(function(){
+        return w.recognize(pic.canvas, {}, { text:true }).catch(function(){
+          return w.recognize(pic.canvas.toDataURL("image/jpeg", 0.92));
+        });
+      }).then(function(res){
+        if(parseOcrText((res && res.data && res.data.text) || "").length) return res;
+        /* 아무 이름도 못 찾으면 한 줄짜리 메모 느낍으로 한 번 더 */
+        return w.setParameters({ tessedit_pageseg_mode:"11" }).catch(function(){}).then(function(){
+          return w.recognize(pic.canvas, {}, { text:true });
+        }).catch(function(){ return res; });
       });
     }).then(function(res){ return {res:res, url:pic.url}; });
   }).then(function(r){
