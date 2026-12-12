@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#F6F5F1">
 <meta name="format-detection" content="telephone=no">
 <title>시술 후 케어 체크 · MOoN</title>
-<meta name="description" content="이번 시술에서 걱정되셨던 부분이 집에 가신 뒤에는 어떠셨는지 편하게 알려 주세요.">
+<meta name="description" content="집에서 지내보시며 어떠셨는지, 다음 방문 때 챙겨 드릴 부분은 없는지 편하게 알려 주세요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="시술 후 케어 체크 · MOoN">
-<meta property="og:description" content="이번 시술에서 걱정되셨던 부분, 지내보시니 어떠셨는지 궁금합니다.">
+<meta property="og:description" content="집에서 지내보시며 어떠셨는지 편하게 알려 주세요. 다음 방문 때 챙겨 드릴게요.">
 <meta property="og:image" content="https://crystalmoon-netizen.github.io/MOoN/icon-192.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="../icon-192.png">
@@ -91,7 +91,7 @@ button{cursor:pointer;border:0;background:none;}
   display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
   font-size:12px;color:var(--muted);letter-spacing:-0.01em;
 }
-.note-meta b{font-weight:600;color:var(--ink-2);}
+.note-meta b{font-weight:600;color:var(--ink-2);word-break:keep-all;}
 .note-sign{margin-left:auto;font-family:var(--serif);font-size:12.5px;color:var(--accent);letter-spacing:.04em;}
 
 /* ---------- sections ---------- */
@@ -306,7 +306,7 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
       <span class="edition">After-Care Check</span>
     </div>
     <h1>시술 후 <em>케어 체크</em></h1>
-    <p class="lede">이번 시술에서 걱정되셨던 부분이,<br>집에 가신 뒤에는 어떠셨는지 궁금합니다.</p>
+    <p class="lede">집에서 지내보시면서 어떠셨는지,<br>다음 방문 때 챙겨 드릴 부분은 없는지 여쭤봅니다.</p>
     <div class="meta">2026 · SALON CARE NOTE</div>
   </header>
 
@@ -345,7 +345,8 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
     <!-- 03 -->
     <section class="card" id="sec-service">
       <div class="s-head"><span class="num">03</span><h2>받으신 시술</h2><span class="req">필수</span></div>
-      <p class="q">오늘 받으신 시술을 모두 골라 주세요.</p>
+      <p class="q">받으신 시술을 모두 골라 주세요.</p>
+      <p class="hint" id="servicePrefill" hidden></p>
       <div class="chips" data-multi="services">
         <button type="button" class="chip" data-value="컷"><i class="dot"></i>컷</button>
         <button type="button" class="chip" data-value="염색"><i class="dot"></i>염색</button>
@@ -357,8 +358,8 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
 
     <!-- 04 -->
     <section class="card" id="sec-worry">
-      <div class="s-head"><span class="num">04</span><h2>이번 시술에서 걱정·신경 쓰셨던 부분</h2><span class="req">필수</span></div>
-      <p class="q">시술 전이나 받으시면서, 마음에 걸리셨던 부분이 있었을까요?</p>
+      <div class="s-head"><span class="num">04</span><h2>시술 전에 마음에 두셨던 부분</h2><span class="req">필수</span></div>
+      <p class="q">시술 전이나 받으시면서 신경 쓰셨던 부분이 있었을까요? 다음 방문 때 참고하겠습니다.</p>
       <div class="chips" data-multi="worries">
         <button type="button" class="chip" data-value="기장·무게감"><i class="dot"></i>기장·무게감</button>
         <button type="button" class="chip" data-value="집에서 혼자 손질하기"><i class="dot"></i>집에서 혼자 손질하기</button>
@@ -366,7 +367,7 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
         <button type="button" class="chip" data-value="원하는 색감·밝기"><i class="dot"></i>원하는 색감·밝기</button>
         <button type="button" class="chip" data-value="모발 손상·건조함"><i class="dot"></i>모발 손상·건조함</button>
         <button type="button" class="chip" data-value="두피 자극·예민함"><i class="dot"></i>두피 자극·예민함</button>
-        <button type="button" class="chip" data-value="얼룩·경계"><i class="dot"></i>얼룩·경계</button>
+        <button type="button" class="chip" data-value="앞머리·옆머리 흐름"><i class="dot"></i>앞머리·옆머리 흐름</button>
         <button type="button" class="chip" data-value="특별히 없었음" data-exclusive><i class="dot"></i>특별히 없었음</button>
       </div>
     </section>
@@ -377,55 +378,54 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
       <p class="q" id="outcomeQ">집에서 머리를 만져 보시고, 거울을 보시면서 느끼신 그대로 골라 주세요.</p>
       <div class="chips" data-single="outcome">
         <button type="button" class="chip" data-value="걱정했던 것보다 훨씬 만족스러워요"><i class="dot"></i>걱정했던 것보다 훨씬 만족스러워요</button>
-        <button type="button" class="chip" data-value="대체로 괜찮고 무난해요"><i class="dot"></i>대체로 괜찮고 무난해요</button>
-        <button type="button" class="chip" data-value="조금 아쉽거나 신경 쓰이는 부분이 있어요"><i class="dot"></i>조금 아쉽거나 신경 쓰이는 부분이 있어요</button>
-        <button type="button" class="chip" data-value="손질이 어렵거나 불편해요"><i class="dot"></i>손질이 어렵거나 불편해요</button>
+        <button type="button" class="chip" data-value="대체로 괜찮고 편해요"><i class="dot"></i>대체로 괜찮고 편해요</button>
+        <button type="button" class="chip" data-value="집에서 손질할 때 조금 더 알고 싶은 부분이 있어요"><i class="dot"></i>집에서 손질할 때 조금 더 알고 싶은 부분이 있어요</button>
       </div>
     </section>
 
     <!-- 06 -->
     <section class="card" id="sec-feel">
-      <div class="s-head"><span class="num">06</span><h2>집에서 손질하시면서 느끼신 점</h2></div>
-      <p class="q">해당하는 부분을 모두 골라 주세요. 걱정하셨던 항목은 먼저 보여 드릴게요.</p>
+      <div class="s-head"><span class="num">06</span><h2>집에서 케어하시며 궁금하신 점</h2></div>
+      <p class="q">해당하는 부분을 모두 골라 주세요. 다음 방문 때 손질 팁으로 알려 드릴게요.</p>
       <div class="fgroups" id="feelGroups">
         <div class="fgroup" data-key="cut" data-match="기장·무게감,집에서 혼자 손질하기">
-          <h3>컷 · 스타일 <span class="rel">걱정하셨던 부분</span></h3>
+          <h3>컷 · 스타일 <span class="rel">마음에 두셨던 부분</span></h3>
           <div class="chips" data-multi="feelings" data-group="cut">
-            <button type="button" class="chip" data-value="손질이 어려워요"><i class="dot"></i>손질이 어려워요</button>
-            <button type="button" class="chip" data-value="기장이 생각과 달라요"><i class="dot"></i>기장이 생각과 달라요</button>
-            <button type="button" class="chip" data-value="무겁거나 숱이 많아요"><i class="dot"></i>무겁거나 숱이 많아요</button>
-            <button type="button" class="chip" data-value="볼륨이 없거나 너무 부해요"><i class="dot"></i>볼륨이 없거나 너무 부해요</button>
+            <button type="button" class="chip" data-value="스타일링·드라이 방법이 궁금해요"><i class="dot"></i>스타일링·드라이 방법이 궁금해요</button>
+            <button type="button" class="chip" data-value="기장·무게감 느낌이 궁금해요"><i class="dot"></i>기장·무게감 느낌이 궁금해요</button>
+            <button type="button" class="chip" data-value="볼륨을 살리는 손질 팁이 궁금해요"><i class="dot"></i>볼륨을 살리는 손질 팁이 궁금해요</button>
+            <button type="button" class="chip" data-value="레이어·숱 정리 팁이 궁금해요"><i class="dot"></i>레이어·숱 정리 팁이 궁금해요</button>
           </div>
         </div>
-        <div class="fgroup" data-key="color" data-match="원하는 색감·밝기,모발 손상·건조함,얼룩·경계">
-          <h3>염색 · 모발 <span class="rel">걱정하셨던 부분</span></h3>
+        <div class="fgroup" data-key="color" data-match="원하는 색감·밝기,모발 손상·건조함">
+          <h3>염색 · 모발 <span class="rel">마음에 두셨던 부분</span></h3>
           <div class="chips" data-multi="feelings" data-group="color">
-            <button type="button" class="chip" data-value="색감이 생각과 달라요"><i class="dot"></i>색감이 생각과 달라요</button>
-            <button type="button" class="chip" data-value="색 빠짐이 빨라요"><i class="dot"></i>색 빠짐이 빨라요</button>
-            <button type="button" class="chip" data-value="모발이 건조·부스스해요"><i class="dot"></i>모발이 건조·부스스해요</button>
-            <button type="button" class="chip" data-value="얼룩·경계가 보여요"><i class="dot"></i>얼룩·경계가 보여요</button>
+            <button type="button" class="chip" data-value="색감·밝기 유지 팁이 궁금해요"><i class="dot"></i>색감·밝기 유지 팁이 궁금해요</button>
+            <button type="button" class="chip" data-value="색 빠짐을 늦추는 방법이 궁금해요"><i class="dot"></i>색 빠짐을 늦추는 방법이 궁금해요</button>
+            <button type="button" class="chip" data-value="모발 건조감·홈케어 추천이 궁금해요"><i class="dot"></i>모발 건조감·홈케어 추천이 궁금해요</button>
+            <button type="button" class="chip" data-value="컬러 후 홈케어 순서가 궁금해요"><i class="dot"></i>컬러 후 홈케어 순서가 궁금해요</button>
           </div>
         </div>
         <div class="fgroup" data-key="perm" data-match="컬·볼륨 유지력">
-          <h3>펌 · 매직 <span class="rel">걱정하셨던 부분</span></h3>
+          <h3>펌 · 매직 <span class="rel">마음에 두셨던 부분</span></h3>
           <div class="chips" data-multi="feelings" data-group="perm">
-            <button type="button" class="chip" data-value="컬이 금방 풀렸어요"><i class="dot"></i>컬이 금방 풀렸어요</button>
-            <button type="button" class="chip" data-value="컬이 너무 강해요"><i class="dot"></i>컬이 너무 강해요</button>
-            <button type="button" class="chip" data-value="끝이 꺾이거나 엉켜요"><i class="dot"></i>끝이 꺾이거나 엉켜요</button>
-            <button type="button" class="chip" data-value="뿌리 볼륨이 아쉬워요"><i class="dot"></i>뿌리 볼륨이 아쉬워요</button>
+            <button type="button" class="chip" data-value="볼륨·컬 유지 손질 팁이 궁금해요"><i class="dot"></i>볼륨·컬 유지 손질 팁이 궁금해요</button>
+            <button type="button" class="chip" data-value="드라이 순서·방법이 궁금해요"><i class="dot"></i>드라이 순서·방법이 궁금해요</button>
+            <button type="button" class="chip" data-value="끝부분 정리 팁이 궁금해요"><i class="dot"></i>끝부분 정리 팁이 궁금해요</button>
+            <button type="button" class="chip" data-value="다음 펌 주기가 궁금해요"><i class="dot"></i>다음 펌 주기가 궁금해요</button>
           </div>
         </div>
         <div class="fgroup" data-key="scalp" data-match="두피 자극·예민함">
-          <h3>두피 · 자극 <span class="rel">걱정하셨던 부분</span></h3>
+          <h3>두피 · 케어 <span class="rel">마음에 두셨던 부분</span></h3>
           <div class="chips" data-multi="feelings" data-group="scalp">
-            <button type="button" class="chip" data-value="두피 가려움·따가움이 있어요"><i class="dot"></i>두피 가려움·따가움이 있어요</button>
-            <button type="button" class="chip" data-value="유분·각질이 신경 쓰여요"><i class="dot"></i>유분·각질이 신경 쓰여요</button>
-            <button type="button" class="chip" data-value="유지력이 아쉬워요"><i class="dot"></i>유지력이 아쉬워요</button>
+            <button type="button" class="chip" data-value="두피 컨디션 관리가 궁금해요"><i class="dot"></i>두피 컨디션 관리가 궁금해요</button>
+            <button type="button" class="chip" data-value="두피에 맞는 홈케어 제품이 궁금해요"><i class="dot"></i>두피에 맞는 홈케어 제품이 궁금해요</button>
+            <button type="button" class="chip" data-value="다음 방문 때 두피 케어 상담 받고 싶어요"><i class="dot"></i>다음 방문 때 두피 케어 상담 받고 싶어요</button>
           </div>
         </div>
         <div class="fgroup fgroup--none" data-key="none">
           <div class="chips" data-multi="feelings" data-group="none">
-            <button type="button" class="chip" data-value="불편한 점 없이 잘 유지되고 있어요" data-exclusive><i class="dot"></i>불편한 점 없이 잘 유지되고 있어요</button>
+            <button type="button" class="chip" data-value="불편함 없이 잘 지내고 있어요" data-exclusive><i class="dot"></i>불편함 없이 잘 지내고 있어요</button>
           </div>
         </div>
       </div>
@@ -437,16 +437,16 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
       <p class="q">알려 주신 내용을 바탕으로, 어떻게 도와드리면 좋을까요?</p>
       <div class="chips" data-single="follow">
         <button type="button" class="chip" data-value="괜찮아요, 다음 방문 때 뵐게요"><i class="dot"></i>괜찮아요, 다음 방문 때 뵐게요</button>
-        <button type="button" class="chip" data-value="손질 팁 카톡 안내 원해요"><i class="dot"></i>손질 팁 카톡 안내 원해요</button>
-        <button type="button" class="chip" data-value="보완·A/S 상담 원해요"><i class="dot"></i>보완·A/S 상담 원해요</button>
+        <button type="button" class="chip" data-value="집에서 하는 손질 팁 카톡으로 받을래요"><i class="dot"></i>집에서 하는 손질 팁 카톡으로 받을래요</button>
+        <button type="button" class="chip" data-value="다음 시술 방향 미리 상의하고 싶어요"><i class="dot"></i>다음 시술 방향 미리 상의하고 싶어요</button>
       </div>
     </section>
 
     <!-- 08 -->
     <section class="card" id="sec-comment">
       <div class="s-head"><span class="num">08</span><h2>남기실 말씀</h2></div>
-      <p class="q">좋았던 점도, 아쉬웠던 점도 편하게 적어 주세요.</p>
-      <textarea class="field" id="commentInput" placeholder="예) 집에서 말려 보니 끝부분이 조금 뻣뻣했어요. 다음엔 컬을 조금 약하게 해 주세요."></textarea>
+      <p class="q">궁금하신 점이나, 다음 방문 때 참고하면 좋을 부분을 편하게 적어 주세요.</p>
+      <textarea class="field" id="commentInput" placeholder="예) 집에서 말리는 순서나, 쓰면 좋을 에센스 추천해 주세요."></textarea>
       <p class="hint">적어 주신 내용은 디자이너가 직접 확인합니다.</p>
     </section>
   </main>
@@ -457,9 +457,9 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
     <p class="eyebrow">Thank you</p>
     <h2><span id="doneName">고객</span>님,<br>알려 주셔서 감사합니다.</h2>
     <div class="done-card">
-      <div class="done-row"><dt>걱정하셨던 부분</dt><dd id="doneWorry">—</dd></div>
-      <div class="done-row"><dt>지금 느끼시는 정도</dt><dd id="doneOutcome">—</dd></div>
-      <div class="done-row" id="doneFeelRow" hidden><dt>집에서 느끼신 점</dt><dd id="doneFeel"></dd></div>
+      <div class="done-row"><dt>마음에 두셨던 부분</dt><dd id="doneWorry">—</dd></div>
+      <div class="done-row"><dt>지내보시니 어떠셨는지</dt><dd id="doneOutcome">—</dd></div>
+      <div class="done-row" id="doneFeelRow" hidden><dt>궁금하신 부분</dt><dd id="doneFeel"></dd></div>
     </div>
     <p class="done-msg" id="doneMsg"></p>
     <p class="done-note">보내 주신 내용은 시술 후 케어 확인을 위해서만 사용됩니다.<br>궁금하신 점은 언제든 카카오톡으로 말씀 주세요.</p>
@@ -493,12 +493,13 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
       <h3 id="sheetTitle">링크 만들기</h3>
       <button type="button" class="sheet-close" data-close aria-label="닫기">×</button>
     </div>
-    <p class="sheet-desc">고객님께 보낼 링크에 코멘트를 담습니다. 링크를 열면 체크리스트 위에 코멘트가 먼저 보여요.</p>
+    <p class="sheet-desc">성함·시술 내용·코멘트를 적고 링크를 복사해 고객님께 보내 주세요. 링크를 열면 체크리스트 위에 디자이너 노트가 먼저 보입니다.</p>
 
-    <label class="lab" for="dName">고객님 성함 <i>선택</i></label>
-    <input class="field" id="dName" type="text" placeholder="예) 김민지">
+    <label class="lab" for="dName">고객님 성함 <i>직접 입력</i></label>
+    <input class="field" id="dName" type="text" placeholder="예) 김민지" autocomplete="off" enterkeyhint="next">
 
-    <label class="lab">시술 내용 <i>선택</i></label>
+    <label class="lab" for="dService">시술 내용 <i>자유롭게 적어 주세요</i></label>
+    <input class="field" id="dService" type="text" placeholder="예) 레이어드 컷 + 애쉬브라운 염색" autocomplete="off" enterkeyhint="next">
     <div class="chips" id="dServiceChips">
       <button type="button" class="chip" data-value="컷"><i class="dot"></i>컷</button>
       <button type="button" class="chip" data-value="염색"><i class="dot"></i>염색</button>
@@ -506,9 +507,10 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
       <button type="button" class="chip" data-value="클리닉"><i class="dot"></i>클리닉</button>
       <button type="button" class="chip" data-value="두피·헤드스파"><i class="dot"></i>두피·헤드스파</button>
     </div>
+    <p class="hint">칩을 누르면 입력칸에 더해집니다. 직접 타이핑해 고치셔도 돼요.</p>
 
-    <label class="lab" for="dNote">채원님 코멘트</label>
-    <textarea class="field" id="dNote" placeholder="예) 오늘 앞머리 볼륨이 걱정되셨는데, 집에서 손질해 보시니 어떠신가요?"></textarea>
+    <label class="lab" for="dNote">채원님 코멘트 <i>직접 입력</i></label>
+    <textarea class="field" id="dNote" placeholder="예) 오늘 앞머리 볼륨이 걱정되셨는데, 집에서 말려 보시니 어떠신가요?"></textarea>
 
     <div class="linkbox">
       <input id="dLink" type="text" readonly placeholder="링크가 여기에 만들어집니다">
@@ -539,7 +541,15 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
   };
 
   var SERVICES = ["컷","염색","펌","클리닉","두피·헤드스파"];
-  var STATE = {name:"", period:"", services:[], worries:[], outcome:"", feelings:[], follow:"", comment:"", note:""};
+  /* ?service= 로 들어온 자유 입력 시술 내용에서 체크리스트 항목을 찾아냄 */
+  var SERVICE_KEYS = {
+    "컷": ["컷","커트"],
+    "염색": ["염색","컬러","하이라이트","톤다운","발레야","애쉬","애시","브라운","블론드","블루","레드","핑크","그레이","매트","밝기"],
+    "펌": ["펌","매직","스트레이트","아이롱","s컬","c컬","웨이브"],
+    "클리닉": ["클리닉","트리트먼트","단백질"],
+    "두피·헤드스파": ["두피","헤드스파","스파","스케일링"]
+  };
+  var STATE = {name:"", period:"", services:[], worries:[], outcome:"", feelings:[], follow:"", comment:"", note:"", serviceText:""};
 
   var $ = function(id){ return document.getElementById(id); };
   var params = new URLSearchParams(location.search);
@@ -554,38 +564,44 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
     return v;
   }
   function parseServices(raw){
-    if(!raw) return [];
-    return String(raw).split(/[,·\/|]/).map(function(s){ return s.trim(); }).filter(Boolean)
-      .map(function(s){
-        if(s.indexOf("두피") > -1 || s.indexOf("헤드스파") > -1) return "두피·헤드스파";
-        for(var i=0;i<SERVICES.length;i++){ if(SERVICES[i] === s) return s; }
-        return null;
-      }).filter(Boolean).filter(function(v, i, a){ return a.indexOf(v) === i; });
+    var text = String(raw || "").trim().toLowerCase();
+    if(!text) return [];
+    return SERVICES.filter(function(key){
+      return SERVICE_KEYS[key].some(function(k){ return text.indexOf(k.toLowerCase()) > -1; });
+    });
   }
 
   function initFromParams(){
     var name = safeDecode(params.get("name") || "").trim();
     var note = safeDecode(params.get("note") || "").trim();
-    var service = params.get("service") || params.get("services") || "";
+    var serviceText = safeDecode(params.get("service") || params.get("services") || "").trim();
     STATE.note = note;
+    STATE.serviceText = serviceText;
 
     if(name){
       STATE.name = name;
       $("nameInput").value = name;
     }
-    var svc = parseServices(service);
+    var svc = parseServices(serviceText);
     if(svc.length){
       STATE.services = svc;
       svc.forEach(function(v){ setChip("services", v, true); });
     }
-    if(note){
+    if(serviceText){
+      var prefill = $("servicePrefill");
+      prefill.hidden = false;
+      prefill.textContent = svc.length
+        ? "디자이너 메모 · " + serviceText + " (" + svc.join(" · ") + " 표시해 두었어요)"
+        : "디자이너 메모 · " + serviceText + " — 받으신 시술을 아래에서 골라 주세요.";
+    }
+    if(note || serviceText){
       $("designerNote").hidden = false;
+      $("noteTo").hidden = !note;
       $("noteTo").textContent = name ? (name + " 님,") : "고객님,";
+      $("noteBody").hidden = !note;
       $("noteBody").textContent = note;
-      if(svc.length){
-        $("noteServiceWrap").hidden = false;
-        $("noteService").textContent = svc.join(" · ");
-      }
+      $("noteServiceWrap").hidden = !serviceText;
+      $("noteService").textContent = serviceText;
     }
     updateProgress();
   }
@@ -742,7 +758,7 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
     var body = new URLSearchParams();
     body.append(ENTRY.name, STATE.name);
     body.append(ENTRY.period, STATE.period);
-    body.append(ENTRY.service, STATE.services.join(", "));
+    body.append(ENTRY.service, STATE.serviceText || STATE.services.join(", "));
     body.append(ENTRY.worry, STATE.worries.join(", "));
     body.append(ENTRY.outcome, STATE.outcome);
     body.append(ENTRY.feel, feelings.length ? feelings.join(", ") : "선택 없음");
@@ -780,24 +796,22 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
     $("doneName").textContent = STATE.name || "고객";
     $("doneWorry").textContent = STATE.worries.join(", ");
     $("doneOutcome").textContent = STATE.outcome;
-    if(feelings.length && feelings.indexOf("불편한 점 없이 잘 유지되고 있어요") === -1){
+    if(feelings.length && feelings.indexOf("불편함 없이 잘 지내고 있어요") === -1){
       $("doneFeelRow").hidden = false;
       $("doneFeel").textContent = feelings.join(", ");
     }
     var msg = "";
     if(STATE.outcome === "걱정했던 것보다 훨씬 만족스러워요"){
-      msg = "걱정하셨던 부분이 <b>잘 마무리되어 다행입니다.</b> 다음 방문 때도 편하게 말씀 주세요.";
-    }else if(STATE.outcome === "대체로 괜찮고 무난해요"){
-      msg = "편하게 알려 주셔서 감사합니다. <b>조금 더 신경 쓸 부분</b>이 있으면 언제든 말씀 주세요.";
-    }else if(STATE.outcome === "조금 아쉽거나 신경 쓰이는 부분이 있어요"){
-      msg = "말씀 주신 부분은 <b>디자이너가 꼭 확인하겠습니다.</b>";
+      msg = "마음에 드셨다니 다행입니다. <b>집에서 지내시다 궁금한 점</b>이 생기면 언제든 말씀 주세요.";
+    }else if(STATE.outcome === "대체로 괜찮고 편해요"){
+      msg = "편하게 알려 주셔서 감사합니다. <b>조금 더 챙겨 드릴 부분</b>이 있으면 다음 방문 때 말씀해 주세요.";
     }else{
-      msg = "손질이 어렵게 느껴지셨다면, <b>집에서 쉽게 하는 방법</b>부터 알려 드릴게요.";
+      msg = "궁금하신 부분은 <b>다음 방문 때 하나씩 알려 드릴게요.</b>";
     }
-    if(STATE.follow === "손질 팁 카톡 안내 원해요"){
+    if(STATE.follow === "집에서 하는 손질 팁 카톡으로 받을래요"){
       msg += " 손질 팁을 카카오톡으로 보내 드릴게요.";
-    }else if(STATE.follow === "보완·A/S 상담 원해요"){
-      msg += " 확인 후 카카오톡으로 연락드릴게요.";
+    }else if(STATE.follow === "다음 시술 방향 미리 상의하고 싶어요"){
+      msg += " 다음 시술 방향은 편한 시기에 맞춰 상의드릴게요.";
     }else{
       msg += " 다음 방문 때 뵙겠습니다.";
     }
@@ -824,7 +838,6 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
 
   /* ---------- designer sheet ---------- */
   var sheet = $("sheetWrap");
-  var dServices = [];
 
   function openSheet(){
     sheet.classList.add("on");
@@ -847,31 +860,51 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
   });
   if(params.get("designer") === "1") setTimeout(openSheet, 120);
 
-  // dServiceChips is not a data-multi group; collect its chips manually
+  // quick chips for the free-text service field: tap appends the word
+  function syncServiceChips(){
+    var v = $("dService").value || "";
+    Array.prototype.slice.call($("dServiceChips").querySelectorAll(".chip")).forEach(function(c){
+      c.classList.toggle("on", v.indexOf(c.getAttribute("data-value")) > -1);
+    });
+  }
   $("dServiceChips").addEventListener("click", function(e){
     var chip = e.target.closest(".chip");
     if(!chip) return;
-    chip.classList.toggle("on");
-    dServices = Array.prototype.slice.call($("dServiceChips").querySelectorAll(".chip.on"))
-      .map(function(c){ return c.getAttribute("data-value"); });
+    var token = chip.getAttribute("data-value");
+    var input = $("dService");
+    var v = input.value;
+    if(v.indexOf(token) > -1){
+      toast("이미 들어 있어요 · 입력칸에서 직접 고치셔도 돼요");
+      input.focus();
+      return;
+    }
+    var trimmed = v.replace(/\s+$/, "");
+    input.value = trimmed ? (trimmed + " + " + token) : token;
+    syncServiceChips();
     buildLink();
+    input.focus();
   });
 
   function buildLink(){
     var base = location.href.split("#")[0].split("?")[0];
     var q = [];
     var name = ($("dName").value || "").trim();
+    var service = ($("dService").value || "").trim();
     var note = ($("dNote").value || "").trim();
     if(name) q.push("name=" + encodeURIComponent(name));
-    if(dServices.length) q.push("service=" + encodeURIComponent(dServices.join(",")));
+    if(service) q.push("service=" + encodeURIComponent(service));
     if(note) q.push("note=" + encodeURIComponent(note));
-    q.push("v=1");
+    q.push("v=2");
     var url = base + "?" + q.join("&");
     $("dLink").value = url;
     return url;
   }
   ["dName","dNote"].forEach(function(id){
     $(id).addEventListener("input", buildLink);
+  });
+  $("dService").addEventListener("input", function(){
+    syncServiceChips();
+    buildLink();
   });
 
   function copyText(text){
@@ -896,12 +929,13 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
   }
 
   function copyLink(){
-    var url = buildLink();
-    if(!($("dNote").value || "").trim()){
-      toast("코멘트를 먼저 적어 주세요");
-      $("dNote").focus();
+    var hasAny = ($("dName").value || "").trim() || ($("dService").value || "").trim() || ($("dNote").value || "").trim();
+    if(!hasAny){
+      toast("성함·시술 내용·코멘트 중 하나는 적어 주세요");
+      $("dName").focus();
       return;
     }
+    var url = buildLink();
     copyText(url).then(function(){
       toast("링크를 복사했어요 · 카톡에 붙여 넣어 주세요");
     }).catch(function(){
