@@ -412,8 +412,8 @@ main{padding:0 18px}
   letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .restable td small.ded{color:#b4796f}
 .restable td.att.abs small{color:#8f8f8f}
-.restable td.sns{color:#a9a9a9;font-weight:600;font-size:10px}
-.restable td.sns.on{color:#1f5fa9;font-weight:800}
+.restable td.snsc{color:#a9a9a9;font-weight:600;font-size:10px}
+.restable td.snsc.on{color:#1f5fa9;font-weight:800}
 .restable td.fin .pass{display:inline-block;font-size:11.5px;font-weight:900;color:#1f5fa9;letter-spacing:-.04em}
 .restable td.fin .fail{display:inline-block;font-size:11px;font-weight:800;color:#7f9dc4;letter-spacing:-.04em}
 .restable tfoot th,.restable tfoot td{background:#f7f3e9;font-size:9.5px;font-weight:600;color:#4a4336;text-align:left;padding:5px 6px}
@@ -1393,7 +1393,7 @@ function finalTableHTML(){
       h += attTd(d);
       if(w.ppt){
         var snsV = S.get(d.id+":sns");
-        h += '<td class="sns'+(snsV==="1"? " on":"")+'">'+(snsV==="1"? "충족":"–")+'</td>';
+        h += '<td class="snsc'+(snsV==="1"? " on":"")+'">'+(snsV==="1"? "충족":"–")+'</td>';
         h += (d.ppt===null? blankTd() : numTd(d.ppt));
         h += ((d.att!==null && d.task!==null && d.ppt!==null)
                 ? numTd(d.att + d.task + d.ppt, "red") : offTd("red"));
@@ -1549,7 +1549,8 @@ function savePdf(btn){
     var ih = canvas.height * iw / canvas.width;
     var img = canvas.toDataURL("image/jpeg", 0.94);
     var pageH = ph - m*2;
-    pdf.addImage(img, "JPEG", m, m, iw, ih, undefined, "FAST");
+    var y0 = (ih <= pageH)? (m + (pageH - ih)/2) : m;   /* 한 장에 들어가면 위아래 가운데 */
+    pdf.addImage(img, "JPEG", m, y0, iw, ih, undefined, "FAST");
     var rest = ih - pageH;
     while(rest > 0.4){
       pdf.addPage();
