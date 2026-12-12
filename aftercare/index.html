@@ -133,8 +133,7 @@ button{cursor:pointer;border:0;background:none;}
 .field::placeholder{color:#B5AFA6;}
 .field:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(30,29,27,.05);}
 textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
-.hint{margin:9px 0 0;font-size:12px;color:var(--muted);letter-spacing:-0.01em;}
-.hint--follow{margin-top:14px;line-height:1.65;word-break:keep-all;}
+.hint{margin:9px 0 0;font-size:12px;color:var(--muted);letter-spacing:-0.01em;line-height:1.65;word-break:keep-all;}
 
 /* ---------- chips ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
@@ -442,7 +441,6 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
         <button type="button" class="chip" data-value="집에서 하는 손질 팁 카톡으로 받을래요"><i class="dot"></i>집에서 하는 손질 팁 카톡으로 받을래요</button>
         <button type="button" class="chip" data-value="다음 시술 방향 미리 상의하고 싶어요"><i class="dot"></i>다음 시술 방향 미리 상의하고 싶어요</button>
       </div>
-      <p class="hint hint--follow">※ 시술 후 1주일 이내에는 무상 A/S 기간이 포함되어 있습니다. 신경 쓰이는 부분이 있으시면 편하게 말씀해 주세요.</p>
     </section>
 
     <!-- 08 -->
@@ -450,7 +448,7 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
       <div class="s-head"><span class="num">08</span><h2>남기실 말씀</h2></div>
       <p class="q">궁금하신 점이나, 다음 방문 때 참고하면 좋을 부분을 편하게 적어 주세요.</p>
       <textarea class="field" id="commentInput" placeholder="예) 집에서 말리는 순서나, 쓰면 좋을 에센스 추천해 주세요."></textarea>
-      <p class="hint">적어 주신 내용은 디자이너가 직접 확인합니다.</p>
+      <p class="hint">적어 주신 내용은 디자이너가 직접 확인합니다.<br>※ 시술 후 1주일 이내에는 무상 A/S 기간이 포함되어 있습니다. 신경 쓰이는 부분이 있으시면 편하게 말씀해 주세요.</p>
     </section>
   </main>
 
@@ -898,7 +896,7 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
     if(name) q.push("name=" + encodeURIComponent(name));
     if(service) q.push("service=" + encodeURIComponent(service));
     if(note) q.push("note=" + encodeURIComponent(note));
-    q.push("v=3");
+    q.push("v=4");
     var url = base + "?" + q.join("&");
     $("dLink").value = url;
     return url;
