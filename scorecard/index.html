@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v7 (2026-12-12): 명단 일괄 추가에 «사진으로 명단 불러오기»(Tesseract.js OCR) 추가 -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8" />
@@ -447,6 +448,37 @@ main{padding:0 18px}
 .bbtn.ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
 .bbtn:active{transform:translateY(1px)}
 
+/* ---------- 사진으로 명단 불러오기 (OCR) ---------- */
+.ocrpick{position:relative;display:block}
+.bbtn.ocr{display:flex;align-items:center;justify-content:center;gap:7px;
+  background:var(--band);border-color:var(--gold2);color:var(--on-band);cursor:pointer}
+.bbtn.ocr span{font-size:15px;line-height:1}
+.bbtn.ocr b{font-weight:700}
+.bbtn.ocr.busy{opacity:.62;pointer-events:none}
+.ocrpick input[type=file]{position:absolute;left:0;right:0;top:7px;height:44px;width:100%;
+  opacity:0;cursor:pointer;font-size:16px;-webkit-appearance:none;appearance:none}
+.ocrbox{margin-top:8px;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:var(--tile)}
+.ocrbox[hidden]{display:none}
+.ocrline{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.ocrline b{font-weight:700;min-width:0}
+.ocrline em{margin-left:auto;flex:none;font-style:normal;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--gold-strong)}
+.ocrspin{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--gold-strong);animation:ocrspin .8s linear infinite}
+.ocrspin[hidden]{display:none}
+@keyframes ocrspin{to{transform:rotate(360deg)}}
+.ocrbar{height:5px;margin-top:8px;border-radius:99px;background:var(--line2);overflow:hidden}
+.ocrbar i{display:block;height:100%;width:0;border-radius:99px;background:var(--gold-strong);transition:width .25s ease}
+.ocrsub{margin-top:6px;font-size:10px;line-height:1.45;color:var(--ink3)}
+.ocrbox.err{border-color:var(--danger)}
+.ocrbox.err .ocrline{color:var(--danger)}
+.ocrbox.err .ocrbar i{background:var(--danger)}
+.ocrstat{margin-top:7px;display:flex;flex-wrap:wrap;gap:4px}
+.ocrstat[hidden]{display:none}
+.ocrstat span{padding:3px 7px;border-radius:99px;border:1px solid var(--line);background:var(--card);
+  font-size:10px;font-weight:600;color:var(--ink2)}
+.ocrstat span b{color:var(--gold-strong);font-weight:700}
+.ocrthumb{display:block;margin-top:8px;max-width:100%;max-height:92px;border-radius:8px;border:1px solid var(--line2)}
+.ocrthumb[hidden]{display:none}
+
 @media (min-width:760px){
   .ppt-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start}
   .ppt-grid .card{margin-bottom:0}
@@ -631,7 +663,7 @@ main{padding:0 18px}
   <div class="back" data-act="bulkclose"></div>
   <div class="panel">
     <h2>명단 일괄 추가</h2>
-    <p class="hint">지점과 레벨을 고른 뒤 인원 수만큼 빈 칸을 만들거나, 이름을 한 번에 붙여 넣어 추가할 수 있어요. 5~7Lv는 PPT 발표 채점 탭에도 함께 생깁니다.</p>
+    <p class="hint">지점과 레벨을 고른 뒤 인원 수만큼 빈 칸을 만들거나, 이름을 한 번에 붙여 넣어 추가할 수 있어요. 명단이 적힌 사진을 올리면 이름을 읽어 칸을 채워 줍니다. 5~7Lv는 PPT 발표 채점 탭에도 함께 생깁니다.</p>
     <div class="bbody">
       <div class="bsec">
         <div class="bsec-h"><span>① 지점</span><i id="bBrHint">지점을 고르면 함께 저장됩니다</i></div>
@@ -647,7 +679,25 @@ main{padding:0 18px}
         <button class="bbtn" id="bMake" data-act="bmake">빈 칸 추가</button>
       </div>
       <div class="bsec">
-        <div class="bsec-h"><span>④ 이름으로 한 번에 추가</span><i id="bNameCount">줄바꿈·쉼표로 구분</i></div>
+        <div class="bsec-h"><span>④ 사진으로 명단 불러오기</span><i id="bOcrHint">표·명단 사진에서 이름을 읽어요</i></div>
+        <label class="ocrpick" id="bPhotoBtn">
+          <span class="bbtn ocr"><span aria-hidden="true">📷</span><b>사진으로 명단 불러오기</b></span>
+          <input type="file" id="bPhoto" accept="image/*" aria-label="명단 사진 선택" />
+        </label>
+        <div class="ocrbox" id="bOcrBox" hidden>
+          <div class="ocrline">
+            <span class="ocrspin" id="bOcrSpin" aria-hidden="true"></span>
+            <b id="bOcrMsg">사진에서 이름을 읽는 중...</b>
+            <em id="bOcrPct">0%</em>
+          </div>
+          <div class="ocrbar"><i id="bOcrBar"></i></div>
+          <div class="ocrsub" id="bOcrSub">사진을 고르면 이 기기 안에서 글자를 읽어요. 처음 한 번은 한글 인식 데이터(약 7MB)를 내려받아 조금 걸릴 수 있어요.</div>
+          <img class="ocrthumb" id="bOcrThumb" alt="고른 사진" hidden />
+        </div>
+        <div class="ocrstat" id="bOcrStat" hidden></div>
+      </div>
+      <div class="bsec">
+        <div class="bsec-h"><span>⑤ 이름으로 한 번에 추가</span><i id="bNameCount">줄바꿈·쉼표로 구분</i></div>
         <textarea class="bnames" id="bNames" aria-label="추가할 응시자 이름" placeholder="예) 김하늘, 이서준, 박다인&#10;한 줄에 한 명씩 적어도 됩니다"></textarea>
         <button class="bbtn ghost" id="bNamesBtn" data-act="bnames">이름 명단으로 추가</button>
       </div>
@@ -1680,7 +1730,8 @@ function countBulkNames(){
   var lbl = document.getElementById("bNameCount");
   if(lbl) lbl.textContent = !all.length? "줄바꿈·쉼표로 구분" : (all.length>60? "최대 60명" : all.length+"명");
   var b1 = document.getElementById("bNamesBtn");
-  if(b1) b1.textContent = n? "이름 "+n+"명 추가 → "+BULK.lv+"Lv" : "이름 명단으로 추가";
+  var hinted = OCR.hints.length>0;
+  if(b1) b1.textContent = n? ("이름 "+n+"명 추가" + (hinted? " · 사진 레벨 반영" : " → "+BULK.lv+"Lv")) : "이름 명단으로 추가";
 }
 function renderBulk(){
   var lvHtml = "", cHtml = "";
@@ -1717,14 +1768,18 @@ function closeBulk(){
   var sh = document.getElementById("bulkSheet");
   if(!sh) return;
   sh.classList.remove("on"); sh.setAttribute("aria-hidden","true");
+  ocrFreeWorker();   /* 인식 엔진은 닫을 때 메모리에서 내림 (다음에 열면 다시 준비) */
 }
-function addRowsAt(lv, names){
+function addRowsAt(lv, names, meta){
   var base = Date.now(), ids = [];
   names.forEach(function(nm, i){
-    var rid = "a"+lv+"-x"+(base+i);
+    var m = (meta && meta[i]) || null;
+    var nlv = (m && m.lv)? m.lv : lv;                 /* 사진에서 읽은 레벨이 있으면 그 레벨로 */
+    var nbr = (m && m.br)? m.br : BULK.br;             /* 지점 단서가 없으면 고른 지점으로 */
+    var rid = "a"+nlv+"-x"+(base+i);
     S.set(rid+":added","1");
-    S.set(rid+":lv", String(lv));
-    if(BULK.br) S.set(rid+":br", BULK.br);
+    S.set(rid+":lv", String(nlv));
+    if(nbr) S.set(rid+":br", nbr);
     if(nm) S.set(rid+":name", nm);
     ids.push(rid);
   });
@@ -1752,14 +1807,248 @@ function makeNamedRows(){
   if(!names.length){ toast("이름을 먼저 적어 주세요"); return; }
   var over = names.length > 60;
   names = names.slice(0, 60);
-  var lv = BULK.lv;
-  var ids = addRowsAt(lv, names);
+  var meta = [], hinted = 0;
+  names.forEach(function(nm){
+    var h = takeHint(nm);
+    if(h && (h.lv || h.br)) hinted++;
+    meta.push(h);
+  });
+  var ids = addRowsAt(BULK.lv, names, meta);
   var ta = document.getElementById("bNames");
   if(ta) ta.value = "";
   countBulkNames();
+  renderOcrStat([]);
   closeBulk();
-  toast(lv+"Lv "+names.length+"명을 추가했어요" + (over? " (한 번에 60명까지)" : ""));
+  toast(names.length+"명을 추가했어요"
+    + (hinted? " · 사진에서 읽은 레벨·지점 "+hinted+"명 반영" : "")
+    + (over? " (한 번에 60명까지)" : ""));
   focusRowName(ids[0], false);
+}
+
+/* ---------------- 사진(OCR)으로 명단 불러오기 ---------------- */
+/* Tesseract.js 를 그때그때 CDN에서 불러와 이 기기 안에서만 글자를 읽습니다. */
+var OCR_ENGINE_URL = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+var OCR_MAX_PX = 2200;          /* 너무 큰 사진은 줄여서 인식 속도를 올림 */
+var OCR_MAX_NAMES = 60;
+var OCR = { busy:false, engineP:null, worker:null, hints:[], lastText:"" };
+var OCR_STOP = ("이름 성명 성함 명단 번호 연번 순번 번 레벨 레밸 래벨 급 지점 비고 합계 총원 인원 계 구분 "
+  + "응시자 인턴 교육생 대상 점수 채점 시험 평가 심사 준비도 내용 전달력 근태 과제 실기 인성 출결 "
+  + "순위 결과 표 일시 장소 날짜 시간 상반기 하반기 성별 남자 여자 생년월일 연락처 전화 이메일 특이사항 "
+  + "청담 한남 판교 꼼나나 비앙 점 심사위원 소속 비율 만점 환산 총점 평균 명단표").split(" ");
+
+function ocrEl(id){ return document.getElementById(id); }
+function ocrSay(msg, pct, sub){
+  var box = ocrEl("bOcrBox"); if(box) box.hidden = false;
+  var m = ocrEl("bOcrMsg"); if(m) m.textContent = msg;
+  var p = ocrEl("bOcrPct"); if(p) p.textContent = (pct===null || pct===undefined)? "" : Math.max(0, Math.min(100, Math.round(pct)))+"%";
+  var b = ocrEl("bOcrBar"); if(b) b.style.width = Math.max(3, Math.min(100, pct||0))+"%";
+  if(sub!==undefined){ var s = ocrEl("bOcrSub"); if(s) s.textContent = sub; }
+}
+function ocrLineClean(raw){
+  return String(raw||"")
+    .replace(/[|│┃┆┊‖ㅣ]/g, " ")
+    .replace(/[·•∙ㅤ･※☆★○●◎◇◆□■△▲▽▼]/g, " ")
+    .replace(/[\[\](){}<>〈〉《》「」『』\"'`]/g, " ")
+    .replace(/[_\-–—~^*=+#\\]/g, " ")
+    .replace(/\s+/g, " ").trim();
+}
+function ocrLevelOf(line){
+  var m = line.match(/([1-7])\s*(?:[Ll][vVvVyY]\.?|[Ll][eE][vV][eE][lL]\.?|레벨|레밸|래벨|급)/);
+  if(m) return +m[1];
+  m = line.match(/(?:[Ll][vV]\.?|레벨|레밸|래벨)\s*([1-7])/);
+  if(m) return +m[1];
+  return 0;
+}
+function ocrBranchOf(line){
+  if(line.indexOf("청담") >= 0) return BR[0];
+  if(line.indexOf("한남") >= 0) return BR[1];
+  if(line.indexOf("판교") >= 0) return BR[2];
+  return "";
+}
+/* 한 줄에서 사람 이름 하나를 골라냅니다. 숫자·영문·기호·머리글 단어는 걷어냅니다. */
+function ocrNameOf(raw){
+  var line = ocrLineClean(raw);
+  if(!line) return null;
+  var lv = ocrLevelOf(line), br = ocrBranchOf(line);
+  var t = line.replace(/[0-9０-９]/g, " ").replace(/[A-Za-z]/g, " ").replace(/[^가-힣]/g, " ").replace(/\s+/g, " ").trim();
+  if(!t) return null;
+  OCR_STOP.forEach(function(w){ if(w) t = t.split(w).join(" "); });
+  var runs = t.split(" ").filter(Boolean);
+  var cands = [], buf = "";
+  runs.forEach(function(r){
+    if(r.length === 1){ buf += r; return; }        /* "김 민지"처럼 끊긴 이름은 이어 붙임 */
+    if(buf){ cands.push((buf+r).length<=4? buf+r : buf); buf = ""; }
+    if(r.length>=2 && r.length<=4) cands.push(r);
+  });
+  if(buf) cands.push(buf);
+  cands = cands.filter(function(s){ return s.length>=2 && s.length<=4 && OCR_STOP.indexOf(s)<0; });
+  if(!cands.length) return null;
+  var best = cands[0];
+  for(var i=1;i<cands.length;i++){ if(cands[i].length===3 && best.length!==3) best = cands[i]; }
+  return {name:best, lv:lv, br:br};
+}
+function parseOcrText(text){
+  var out = [], seen = {};
+  String(text||"").split(/\r?\n/).forEach(function(line){
+    if(out.length >= OCR_MAX_NAMES) return;
+    var o = ocrNameOf(line);
+    if(!o || seen[o.name]) return;
+    seen[o.name] = 1;
+    out.push(o);
+  });
+  return out;
+}
+function ocrScale(file){
+  return new Promise(function(res){     /* 사진을 캔버스에 줄여 그려 인식에 넘김 */
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){
+      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if(!w || !h){ URL.revokeObjectURL(url); res(null); return; }
+      var scale = Math.min(1, OCR_MAX_PX/Math.max(w,h));
+      if(Math.max(w,h)*scale < 1200) scale = Math.min(2.2, 1200/Math.max(w,h));   /* 작은 사진은 키워서 */
+      var cw = Math.max(1, Math.round(w*scale)), ch = Math.max(1, Math.round(h*scale));
+      var c = document.createElement("canvas"); c.width = cw; c.height = ch;
+      var ctx = c.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0,0,cw,ch);
+      ctx.drawImage(img, 0, 0, cw, ch);
+      res({canvas:c, url:url, w:cw, h:ch});
+      img.onload = null;
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); res(null); };
+    img.src = url;
+  });
+}
+function ocrLoadEngine(){
+  if(window.Tesseract) return Promise.resolve(window.Tesseract);
+  if(OCR.engineP) return OCR.engineP;
+  OCR.engineP = new Promise(function(res, rej){
+    var s = document.createElement("script");
+    s.src = OCR_ENGINE_URL; s.async = true;
+    s.onload = function(){ window.Tesseract? res(window.Tesseract) : rej(new Error("engine")); };
+    s.onerror = function(){ rej(new Error("engine")); };
+    document.head.appendChild(s);
+  }).catch(function(err){ OCR.engineP = null; throw err; });
+  return OCR.engineP;
+}
+function ocrWorker(T){
+  if(OCR.worker) return Promise.resolve(OCR.worker);
+  var opts = { logger:function(m){
+    var st = String((m && m.status)||""), p = (m && typeof m.progress==="number")? m.progress*100 : 0;
+    if(st.indexOf("core") >= 0 || st.indexOf("tesseract") >= 0) ocrSay("글자 인식 엔진을 준비하는 중...", Math.max(3,p));
+    else if(st.indexOf("language") >= 0 || st.indexOf("traineddata") >= 0) ocrSay("한글 인식 데이터를 준비하는 중...", p, "처음 한 번만 내려받아요. 다음부터는 더 빨라요.");
+    else if(st.indexOf("initializ") >= 0) ocrSay("인식을 시작할 준비를 하는 중...", p);
+    else if(st.indexOf("recogniz") >= 0) ocrSay("사진에서 이름을 읽는 중...", p);
+  }};
+  return T.createWorker("kor+eng", 1, opts).then(function(w){ OCR.worker = w; return w; });
+}
+function ocrFreeWorker(){
+  if(!OCR.worker || OCR.busy) return;
+  var w = OCR.worker; OCR.worker = null;
+  try{ w.terminate(); }catch(e){}
+}
+function ocrFail(msg, sub){
+  OCR.busy = false;
+  var btn = ocrEl("bPhotoBtn"); if(btn) btn.classList.remove("busy");
+  var spin = ocrEl("bOcrSpin"); if(spin) spin.hidden = true;
+  var box = ocrEl("bOcrBox"); if(box) box.classList.add("err");
+  ocrSay(msg, 100, sub);
+  var pct = ocrEl("bOcrPct"); if(pct) pct.textContent = "";
+  toast(msg);
+  ocrFreeWorker();
+}
+function ocrRun(file){
+  if(OCR.busy) return;
+  OCR.busy = true;
+  var btn = ocrEl("bPhotoBtn"); if(btn) btn.classList.add("busy");
+  var box = ocrEl("bOcrBox"); if(box){ box.hidden = false; box.classList.remove("err"); }
+  var spin = ocrEl("bOcrSpin"); if(spin) spin.hidden = false;
+  var stat = ocrEl("bOcrStat"); if(stat){ stat.hidden = true; stat.innerHTML = ""; }
+  var thumb = ocrEl("bOcrThumb"); if(thumb){ thumb.hidden = true; thumb.removeAttribute("src"); }
+  ocrSay("사진에서 이름을 읽는 중...", 0, "사진을 고르면 이 기기 안에서 글자를 읽어요. 처음 한 번은 한글 인식 데이터(약 7MB)를 내려받아 조금 걸릴 수 있어요.");
+  ocrScale(file).then(function(pic){
+    if(!pic) throw new Error("image");
+    if(thumb){ thumb.src = pic.url; thumb.hidden = false; }
+    ocrSay("글자 인식 엔진을 준비하는 중...", 5);
+    return ocrLoadEngine().then(ocrWorker).then(function(w){
+      return w.recognize(pic.canvas, {}, { text:true }).catch(function(){
+        return w.recognize(pic.canvas.toDataURL("image/jpeg", 0.92));
+      });
+    }).then(function(res){ return {res:res, url:pic.url}; });
+  }).then(function(r){
+    if(r.url) setTimeout(function(){ try{ URL.revokeObjectURL(r.url); }catch(e){} }, 4000);
+    var data = (r.res && r.res.data) || {};
+    var text = typeof data.text === "string"? data.text : "";
+    OCR.lastText = text;
+    window.__ocrDebug = { text:text, names:parseOcrText(text).length };   /* 확인용 (화면에는 안 보임) */
+    ocrDone(parseOcrText(text));
+  }).catch(function(err){
+    if(err && err.message === "image") ocrFail("사진을 열지 못했어요", "다른 사진으로 다시 시도해 주세요. 아이폰 HEIC 사진은 사파리에서 바로 열립니다.");
+    else ocrFail("글자 인식 엔진을 불러오지 못했어요", "인터넷 연결을 확인한 뒤 다시 시도해 주세요.");
+  });
+}
+function ocrDone(list){
+  OCR.busy = false;
+  var btn = ocrEl("bPhotoBtn"); if(btn) btn.classList.remove("busy");
+  var spin = ocrEl("bOcrSpin"); if(spin) spin.hidden = true;
+  var bar = ocrEl("bOcrBar"); if(bar) bar.style.width = "100%";
+  var pct = ocrEl("bOcrPct"); if(pct) pct.textContent = "";
+  var box = ocrEl("bOcrBox"); if(box) box.classList.remove("err");
+  if(!list.length){
+    if(box) box.classList.add("err");
+    ocrSay("이름을 찾지 못했어요", null, "명단 부분이 크고 또렷한 사진으로 다시 시도하거나, 아래 ⑤칸에 이름을 직접 적어 주세요.");
+    renderOcrStat([]);
+    toast("사진에서 이름을 찾지 못했어요");
+    ocrFreeWorker();
+    return;
+  }
+  var ta = ocrEl("bNames");
+  var have = parseNames(ta? ta.value : "");
+  var added = [];
+  list.forEach(function(o){
+    if(have.indexOf(o.name) >= 0) return;
+    have.push(o.name);
+    added.push(o);
+  });
+  if(added.length){
+    var base = ta.value.replace(/\s+$/, "");
+    ta.value = (base? base+"\n" : "") + added.map(function(o){ return o.name; }).join("\n");
+    OCR.hints = OCR.hints.concat(added.filter(function(o){ return o.lv || o.br; }));
+    countBulkNames();
+  }
+  var lvN = added.filter(function(o){ return o.lv; }).length;
+  var brN = added.filter(function(o){ return o.br; }).length;
+  ocrSay(added.length? ("사진에서 "+added.length+"명을 읽었어요") : "이미 명단에 있는 이름이에요", null,
+    added.length
+      ? "아래 ⑤칸에서 오인식된 글자를 고친 뒤 「이름 명단으로 추가」를 누르면 "
+        + (lvN||brN? "사진에 적힌 레벨·지점까지 함께 들어갑니다" : BULK.lv+"Lv로 들어갑니다") + "."
+      : "아래 ⑤칸의 이름을 확인해 주세요.");
+  renderOcrStat(added.length? added : list);
+  toast(added.length? ("사진에서 "+added.length+"명을 읽었어요 · 확인 후 추가해 주세요") : "새로 읽은 이름이 없어요");
+  ocrFreeWorker();
+}
+function renderOcrStat(list){
+  var box = ocrEl("bOcrStat");
+  if(!box) return;
+  if(!list || !list.length){ box.hidden = true; box.innerHTML = ""; return; }
+  var lvN = list.filter(function(o){ return o.lv; }).length;
+  var brN = list.filter(function(o){ return o.br; }).length;
+  var chips = ["<span><b>"+list.length+"명</b> 인식</span>"];
+  if(lvN) chips.push("<span>레벨 단서 <b>"+lvN+"명</b></span>");
+  if(brN) chips.push("<span>지점 단서 <b>"+brN+"명</b></span>");
+  list.forEach(function(o){
+    var bits = [];
+    if(o.lv) bits.push(o.lv+"Lv");
+    if(o.br) bits.push(brShort(o.br));
+    if(bits.length) chips.push("<span>"+esc(o.name)+" <b>"+bits.join(" · ")+"</b></span>");
+  });
+  box.innerHTML = chips.join("");
+  box.hidden = false;
+}
+function takeHint(name){
+  for(var i=0;i<OCR.hints.length;i++){
+    if(OCR.hints[i].name === name){ return OCR.hints.splice(i,1)[0]; }
+  }
+  return null;
 }
 
 /* "응시자 1"처럼 자동으로 넣은 이름은 누르면 바로 덮어쓸 수 있게 전체 선택 */
@@ -1789,6 +2078,7 @@ function resetNow(b){
   FILTER_BR = "all"; SS.set("filterbr","all");
   BRDEF = ""; S.set("brdef","");
   attOpen = {};
+  OCR.hints = [];
   renderAll(); renderPpt(); renderFinal();
   if(b){ b.classList.remove("armed"); b.textContent = "새 시험 초기화"; }
   toast("채점을 모두 비웠어요 · 심사위원 명단은 남겨 뒀어요");
@@ -1797,6 +2087,12 @@ function resetNow(b){
 document.getElementById("copyBtn").addEventListener("click", copyResults);
 document.getElementById("csvBtn").addEventListener("click", saveCsv);
 document.getElementById("addRow").addEventListener("click", openLvl);
+var bPhoto = document.getElementById("bPhoto");
+if(bPhoto) bPhoto.addEventListener("change", function(e){
+  var f = this.files && this.files[0];
+  if(f) ocrRun(f);
+  try{ this.value = ""; }catch(err){}   /* 같은 사진을 다시 고를 수 있게 초기화 */
+});
 document.getElementById("finalBack").addEventListener("click", function(){ setTab("all"); });
 
 /* ---------------- init ---------------- */
