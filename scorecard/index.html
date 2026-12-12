@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- v7 (2026-12-12): 명단 일괄 추가에 «사진으로 명단 불러오기»(Tesseract.js OCR) 추가 -->
 <!-- v8 (2026-12-12): 기본 채점자 5명 고정 · 2026 상반기 20명 기본 명단 탑재 · 표 사진 OCR 개선(고배율 업스케일·격자선 제거·섹션 레벨 이어받기) -->
+<!-- v9 (2026-12-12): 최종 결과지를 사진(IMG_2935) 느낌의 발표용 가로 표로 · 최종 결과지 PDF 저장(html2canvas+jspdf) · 인쇄/사파리 PDF 가로 A4 · 합격 기준 조정 -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8" />
@@ -374,6 +375,73 @@ main{padding:0 18px}
 .ftot i{font-style:normal;font-size:9.5px;color:var(--ink3);font-weight:500}
 .ftot.dim{color:var(--ink3);font-weight:400}
 
+/* ---------- v9 : 발표용 결과표 · PDF ---------- */
+.finalbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px;padding:0 2px}
+.finalbar .chip{padding:6px 11px}
+.passbox{display:flex;align-items:center;gap:5px;margin-left:auto;font-size:11px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.passbox input{width:54px;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);
+  text-align:center;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;padding:0}
+.passbox i{font-style:normal;color:var(--ink3);font-weight:600}
+.sheetwrap{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--shadow);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 14px}
+.ressheet{min-width:920px;color:#232323;background:#fff;
+  font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.rs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:0 2px 8px;border-bottom:2px solid #262626}
+.rs-t b{display:block;font-size:15px;font-weight:800;letter-spacing:-.03em;color:#1d1d1d}
+.rs-t span{display:block;margin-top:2px;font-size:9.5px;font-weight:600;color:#8a8a8a;letter-spacing:.01em}
+.rs-m{text-align:right;font-size:9.5px;line-height:1.55;color:#5f5f5f;font-weight:600;white-space:nowrap}
+.rs-m b{color:#b03528;font-weight:800}
+.restable{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:9px;font-variant-numeric:tabular-nums}
+.restable th,.restable td{border:1px solid #d9d4c7;padding:4px 3px;text-align:center;font-size:11px;line-height:1.25;vertical-align:middle}
+.restable thead th{background:#f3efe4;color:#3a352b;font-size:10px;font-weight:800;letter-spacing:-.03em;border-color:#cfc7b4;padding:5px 3px}
+.restable thead th em{display:block;font-style:normal;font-size:8px;font-weight:600;color:#8b8272;margin-top:1px;letter-spacing:-.02em}
+.restable thead th.hred{color:#c0392b}
+.restable .lvlcell{background:#faf7ef;font-weight:800;color:#3a352b}
+.restable .lvlcell b{display:block;font-size:16px;line-height:1.05;letter-spacing:-.04em}
+.restable .lvlcell span{display:block;font-size:9px;font-weight:700;color:#7c7361}
+.restable .brcell{background:#fdfcf8;font-weight:700;font-size:10.5px}
+.restable .brcell .none{color:#a9a9a9;font-weight:600}
+.restable td.n{font-weight:600;color:#2b2b2b}
+.restable td.red{color:#c0392b;font-weight:800}
+.restable td.total{color:#c0392b;font-weight:800;font-size:12.5px;background:#fdf6f4}
+.restable td.na{background:#dcdcdc;border-color:#d2d2d2}
+.restable td.nm{font-weight:700;color:#1d1d1d;font-size:12px;padding:4px 2px}
+.restable td.att b{display:block;font-weight:700}
+.restable td small{display:block;margin-top:1px;font-size:8px;font-weight:700;line-height:1.2;color:#9a9184;
+  letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.restable td small.ded{color:#b4796f}
+.restable td.att.abs small{color:#8f8f8f}
+.restable td.sns{color:#a9a9a9;font-weight:600;font-size:10px}
+.restable td.sns.on{color:#1f5fa9;font-weight:800}
+.restable td.fin .pass{display:inline-block;font-size:11.5px;font-weight:900;color:#1f5fa9;letter-spacing:-.04em}
+.restable td.fin .fail{display:inline-block;font-size:11px;font-weight:800;color:#7f9dc4;letter-spacing:-.04em}
+.restable tfoot th,.restable tfoot td{background:#f7f3e9;font-size:9.5px;font-weight:600;color:#4a4336;text-align:left;padding:5px 6px}
+.restable tfoot th{font-size:10px;font-weight:800;color:#3a352b;text-align:center;letter-spacing:-.02em}
+.restable tfoot .footmid{text-align:center;font-weight:800;color:#7a6f5b;font-size:9px}
+.restable tfoot .footpass{float:right;font-weight:800;color:#c0392b}
+.pdfhint{margin-top:8px;padding:8px 11px;border:1px dashed var(--line);border-radius:10px;
+  font-size:10.5px;line-height:1.55;color:var(--ink2)}
+.pdfhint b{color:var(--gold-strong);font-weight:700}
+
+/* PDF로 담을 때 쓰는 고정 폭 시트 (인쇄·화면 색과 무관하게 항상 흰 종이) */
+.pdfsheet{position:fixed;left:0;top:0;width:1480px;background:#fff;z-index:99999;padding:26px 26px 20px}
+.pdfsheet .ressheet{min-width:0;width:100%}
+.pdfsheet .rs-t b{font-size:19px}
+.pdfsheet .rs-t span{font-size:11px}
+.pdfsheet .rs-m{font-size:11px}
+.pdfsheet .restable th,.pdfsheet .restable td{font-size:13px;padding:5px 4px}
+.pdfsheet .restable thead th{font-size:11.5px}
+.pdfsheet .restable thead th em{font-size:9px}
+.pdfsheet .restable td.nm{font-size:14px}
+.pdfsheet .restable td.total{font-size:14.5px}
+.pdfsheet .restable .lvlcell b{font-size:19px}
+.pdfsheet .restable .lvlcell span{font-size:10.5px}
+.pdfsheet .restable td.fin .pass,.pdfsheet .restable td.fin .fail{font-size:13.5px}
+.pdfsheet .restable td small{font-size:9px}
+.pdfsheet .restable tfoot td{font-size:11px}
+.pdfsheet .restable tfoot th{font-size:11.5px}
+html.pdfmaking .mast,html.pdfmaking .tabs,html.pdfmaking main,html.pdfmaking .dock,html.pdfmaking .toast{visibility:hidden !important}
+
 .empty{padding:24px 12px;text-align:center;font-size:11.5px;line-height:1.6;color:var(--ink3)}
 .empty b{display:block;margin-bottom:3px;font-size:13.5px;font-weight:600;color:var(--ink2)}
 .empty em{font-style:normal;font-weight:600;color:var(--gold-strong)}
@@ -489,40 +557,33 @@ main{padding:0 18px}
 }
 
 /* ---------- final tab buttons & print ---------- */
-.fbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:14px}
-.fbtns .btn{height:42px;font-size:12px}
+.fbtns{display:grid;grid-template-columns:1.4fr 1.15fr .82fr;gap:7px;margin-top:14px}
+.fbtns .btn{height:42px;font-size:11.5px;padding:0 5px;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .print-h{display:none}
 
+/* 사파리 인쇄 / PDF : 가로 A4 한 장에 결과표만 */
 @media print{
-  :root{
-    --paper:#fff; --card:#fff; --ink:#111; --ink2:#333; --ink3:#6b6b6b;
-    --line:#b9b2a4; --line2:#ddd6c8; --tile:#faf7f0;
-    --gold:#8a6a1f; --gold-strong:#6b5216; --gold2:#c8ab6b;
-    --band:#f2e6c8; --band2:#e9d9b2; --on-band:#2a2114; --shadow:none;
-  }
-  @page{size:A4 portrait; margin:12mm 11mm}
+  @page{ size:A4 landscape; margin:7mm; }
   html,body{background:#fff !important}
-  body{padding:0 !important; font-size:9.5pt; -webkit-print-color-adjust:exact; print-color-adjust:exact}
-  .mast,.tabs,.dock,.toast,.sheet,.fold,.fbtns,.resetbtn,#pane-all,#pane-ppt,#finalBack{display:none !important}
+  body{padding:0 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .mast,.tabs,.dock,.toast,.sheet,.fold,.fbtns,.finalbar,.resetbtn,.print-h,.pdfhint,.pdfsheet,
+  #pane-all,#pane-ppt,#finalBack,.sumgrid,.finfo,.fsec-h,.fcard,.empty{display:none !important}
   main{padding:0 !important}
   #pane-final{display:block !important; padding:0}
-  .print-h{display:block; margin:0 0 9mm; border-bottom:1.2pt solid #6b5216; padding-bottom:3mm}
-  .print-h h2{margin:0;font-size:15pt;letter-spacing:-.02em}
-  .print-h p{margin:2mm 0 0;font-size:8.5pt;color:#444;line-height:1.5}
-  .sumgrid{margin:0 0 5mm;border:1pt solid var(--line);box-shadow:none;border-radius:0}
-  .sumcell{padding:3mm 3.5mm}
-  .sumcell b{font-size:14pt}
-  .finfo{margin:0 0 5mm;border:1pt solid var(--line2);border-radius:0;box-shadow:none;font-size:8pt;padding:3mm 3.5mm}
-  .fsec-h{margin:5mm 0 2mm; break-after:avoid; page-break-after:avoid}
-  .fsec-h b{font-size:11pt}
-  .fcard{border:1pt solid var(--line2);border-radius:0;box-shadow:none;padding:2mm 3mm;margin-bottom:0;
-    break-inside:avoid; page-break-inside:avoid; grid-template-columns:7mm minmax(0,1fr) auto}
-  .fcard+.fcard{border-top:0}
-  .frank{width:6mm;height:6mm;border-radius:3mm;border:1pt solid var(--line);font-size:8pt}
-  .fname{font-size:10pt}
-  .fsub{font-size:7.6pt}
-  .ftot{font-size:12pt}
-  .frank.top{background:var(--band)}
+  .sheetwrap{border:0;border-radius:0;box-shadow:none;padding:0;margin:0;overflow:visible;background:#fff}
+  .ressheet{min-width:0;width:100%;color:#232323}
+  .restable th,.restable td{font-size:7.3pt;padding:1.1mm .5mm;border-color:#b9b2a4}
+  .restable thead th{font-size:6.9pt}
+  .restable td.total{font-size:8.6pt}
+  .restable td.nm{font-size:8pt}
+  .restable .lvlcell b{font-size:10pt}
+  .restable td small{font-size:5.4pt}
+  .restable td.fin .pass,.restable td.fin .fail{font-size:7.8pt}
+  .rs-t b{font-size:13pt}
+  .rs-t span{font-size:7.5pt}
+  .rs-m{font-size:7pt}
+  .restable tfoot td{font-size:6.2pt}
+  tr{break-inside:avoid; page-break-inside:avoid}
 }
 </style>
 </head>
@@ -625,9 +686,15 @@ main{padding:0 18px}
   <section class="pane" id="pane-final" role="tabpanel" hidden>
     <div class="print-h"><h2>2026 상반기 시험 채점표 · 최종 결과지</h2><p id="printMeta"></p></div>
     <div class="fbtns">
-      <button class="btn ghost" data-act="fcopy">결과지 복사</button>
+      <button class="btn primary" data-act="fpdf">📄 최종 결과지 PDF 저장</button>
+      <button class="btn ghost" data-act="fprint">🖨️ 인쇄 / 사파리 PDF</button>
       <button class="btn ghost" data-act="fcsv">엑셀(CSV)</button>
-      <button class="btn primary" data-act="fprint">PDF(인쇄)</button>
+    </div>
+    <div class="finalbar" id="finalBar">
+      <button class="chip" data-act="fview" data-view="table">발표용 표</button>
+      <button class="chip" data-act="fview" data-view="card">카드 요약</button>
+      <button class="chip" data-act="fcopy">텍스트 복사</button>
+      <label class="passbox">합격 기준 <input id="passInput" inputmode="numeric" value="80" aria-label="합격 기준 점수" /> 점</label>
     </div>
     <div id="finalBody"></div>
     <button class="resetbtn" id="finalBack" style="margin-top:10px">전체 집계로 돌아가기</button>
@@ -1174,6 +1241,7 @@ function rankIn(list, d){
   return better + 1;
 }
 function renderFinal(){
+  if(FINAL_VIEW==="table"){ renderFinalTable(); return; }
   var rows = allRows();
   var done = rows.filter(function(d){ return d.complete; });
   var avg = done.length? done.reduce(function(a,d){ return a+d.total; },0)/done.length : null;
@@ -1184,7 +1252,7 @@ function renderFinal(){
     + '</div>'
     + '<div class="finfo"><b>심사위원</b>' + esc(judgeListText())
     + '<br /><b>계산</b>실기 = 심사위원 실기 1·2 평균 환산 · 근태 = 인성 5항목 − 출결 감점 · 과제 = 20점 · PPT = PPT 탭 평균'
-    + '<br /><b>지점</b>청담 = 꼼나나 청담점 · 한남 = 꼼나나비앙 한남점 · 판교 = 꼼나나비앙 판교점</div>';
+    + '<br /><b>합격</b>최종합계 ' + passLine() + '점 이상 · 아래 칸에서 조정할 수 있어요</div>';
 
   if(!rows.length){
     html += '<div class="empty"><b>아직 결과지가 없어요</b>전체 집계 탭에서 응시자를 추가하고 채점하면 여기에 최종 결과가 나옵니다.</div>';
@@ -1216,6 +1284,7 @@ function renderFinal(){
   var fb = document.getElementById("finalBody");
   fb.innerHTML = html;
   hydrate(fb);
+  syncFinalBar();
   var pm = document.getElementById("printMeta");
   if(pm){
     var today = new Date();
@@ -1223,6 +1292,276 @@ function renderFinal(){
     pm.innerHTML = "심사위원 — " + esc(judgeListText())
       + "  ·  실기 = 심사위원 실기 1·2 평균 환산  ·  근태 = 인성 − 출결 감점  ·  출력 " + ds;
   }
+}
+
+/* ======== v9 : 발표용 가로 결과표 + PDF 저장 ======== */
+var FINAL_VIEW = (SS.get("finalview")==="card")? "card" : "table";
+var PDF_BUSY = false;
+
+function passLine(){
+  var v = parseFloat(S.get("passline"));
+  return (v>0 && v<=100)? Math.round(v*10)/10 : 80;
+}
+function hasIhData(id){
+  for(var i=0;i<IH.length;i++){ if(S.get(id+":ih"+i)!==null) return true; }
+  return false;
+}
+/* 출결 감점 사유 (예: 무단결석 −10) */
+function attReason(id){
+  var bits = [];
+  for(var i=0;i<AB.length;i++){
+    var n = abCount(id, i);
+    if(!n) continue;
+    bits.push(AB[i].t + " −" + (n*AB[i].d) + (n>1? " "+n+"회":""));
+  }
+  return bits.join(" · ");
+}
+function numTd(v, cls){ return '<td class="'+(cls||"n")+'">'+f1(v)+'</td>'; }
+function naTd(cls){ return '<td class="na'+(cls? " "+cls : "")+'"></td>'; }
+function attTd(d){
+  if(d.att===null) return naTd();
+  var why = attReason(d.id);
+  var eduAbs = abCount(d.id, 0) > 0;
+  return '<td class="n att'+(eduAbs? " abs":"")+'"><b>'+f1(d.att)+'</b>'
+    + (why? '<small class="ded">'+esc(why)+'</small>' : '') + '</td>';
+}
+
+/* 레벨 → 지점 → 점수 순으로 묶어 표를 만듭니다 */
+function finalGroups(){
+  var rows = allRows(), groups = [];
+  for(var lv=1; lv<=7; lv++){
+    var g = rows.filter(function(d){ return d.lv===lv; });
+    if(!g.length) continue;
+    g.sort(function(a,b){
+      var ai = BR.indexOf(a.br); if(ai<0) ai = 9;
+      var bi = BR.indexOf(b.br); if(bi<0) bi = 9;
+      if(ai!==bi) return ai-bi;
+      var av = a.complete? a.total : -1, bv = b.complete? b.total : -1;
+      if(Math.abs(av-bv) > 1e-9) return bv-av;
+      return String(a.name).localeCompare(String(b.name));
+    });
+    groups.push({lv:lv, list:g});
+  }
+  return groups;
+}
+function finalTableHTML(){
+  var pass = passLine();
+  var groups = finalGroups();
+  var h = '<table class="restable">'
+    + '<colgroup>'
+    + '<col style="width:5.2%"><col style="width:6%"><col style="width:10.5%">'
+    + '<col style="width:7.4%"><col style="width:7.4%"><col style="width:8%">'
+    + '<col style="width:6.6%"><col style="width:6.6%"><col style="width:8.4%">'
+    + '<col style="width:6%"><col style="width:6.4%"><col style="width:7.6%">'
+    + '<col style="width:8.4%"><col style="width:5.5%">'
+    + '</colgroup>'
+    + '<thead><tr>'
+    + '<th>레벨</th><th>지점</th><th>이름</th>'
+    + '<th>실기1<em>평균</em></th><th>실기2<em>평균</em></th><th class="hred">실기 합계<em>환산</em></th>'
+    + '<th>인성<em>근태 내</em></th><th>과제<em>/ 20</em></th>'
+    + '<th>근태<em>출결 감점</em></th><th>S.N.S</th><th>P.T<em>/ 20</em></th>'
+    + '<th class="hred">합계<em>실기 외</em></th><th class="hred">최종합계<em>/ 100</em></th><th>최종<em>합격 기준</em></th>'
+    + '</tr></thead><tbody>';
+  groups.forEach(function(g){
+    var list = g.list, n = list.length;
+    var spans = [], i = 0;
+    while(i < n){
+      var j = i;
+      while(j+1 < n && list[j+1].br === list[i].br) j++;
+      spans.push({at:i, len:(j-i+1), br:list[i].br});
+      i = j+1;
+    }
+    list.forEach(function(d, idx){
+      var w = d.w;
+      h += '<tr>';
+      if(idx===0) h += '<td class="lvlcell" rowspan="'+n+'"><b>'+g.lv+'</b><span>레벨</span></td>';
+      for(var s=0;s<spans.length;s++){
+        if(spans[s].at===idx){
+          h += '<td class="brcell" rowspan="'+spans[s].len+'">'
+             + (brShort(spans[s].br) || '<span class="none">–</span>') + '</td>';
+          break;
+        }
+      }
+      h += '<td class="nm"><span data-txt="'+esc(d.name || "이름 없음")+'"></span></td>';
+      h += (d.prac1===null? naTd() : numTd(d.prac1));
+      h += (d.prac2===null? naTd() : numTd(d.prac2));
+      h += (d.prac===null? naTd("red") : numTd(d.prac, "red"));
+      h += (d.att!==null? numTd(ihTotal(d.id, d.lv)) : naTd());
+      h += (d.task===null? naTd() : numTd(d.task));
+      h += attTd(d);
+      if(w.ppt){
+        var snsV = S.get(d.id+":sns");
+        h += '<td class="sns'+(snsV==="1"? " on":"")+'">'+(snsV==="1"? "충족":"–")+'</td>';
+        h += (d.ppt===null? naTd() : numTd(d.ppt));
+        h += ((d.att!==null && d.task!==null && d.ppt!==null)
+                ? numTd(d.att + d.task + d.ppt, "red") : naTd("red"));
+      }else{
+        h += naTd();  /* S.N.S 해당 없음 */
+        h += naTd();  /* P.T 해당 없음 */
+        h += ((d.att!==null && d.task!==null)
+                ? numTd(d.att + d.task, "red") : naTd("red"));
+      }
+      h += (d.complete? numTd(d.total, "total") : naTd("total"));
+      h += d.complete
+        ? '<td class="fin"><span class="'+(d.total>=pass? "pass":"fail")+'">'+(d.total>=pass? "합격":"불합격")+'</span></td>'
+        : naTd("fin");
+      h += '</tr>';
+    });
+  });
+  h += '</tbody>'
+    + '<tfoot><tr><th>점수기준</th>'
+    + '<td colspan="7">1~4Lv 실기 60 · 인성 20 · 과제 20 &nbsp;/&nbsp; 5~7Lv 실기 50 · 근태 10 · 과제 20 · PPT(SNS) 20</td>'
+    + '<td class="footmid">출결 감점</td>'
+    + '<td colspan="5">교육 무단결석 −20 · 무단결석 −10 · 교육지각 −5 · 매장지각 −2'
+    + '<span class="footpass">합격 기준 '+pass+'점</span></td>'
+    + '</tr></tfoot></table>';
+  return h;
+}
+function sheetInner(){
+  var rows = allRows();
+  var done = rows.filter(function(d){ return d.complete; });
+  var pass = passLine();
+  var avg = done.length? done.reduce(function(a,d){ return a+d.total; },0)/done.length : null;
+  var passed = done.filter(function(d){ return d.total >= pass; }).length;
+  var t = new Date();
+  var ds = t.getFullYear()+". "+(t.getMonth()+1)+". "+t.getDate();
+  return '<div class="ressheet" id="resSheet">'
+    + '<div class="rs-head">'
+    + '<div class="rs-t"><b>2026 상반기 시험 · 최종 결과지</b>'
+    + '<span>실기 · 근태(인성·출결) · 과제 · PPT · 100점 만점</span></div>'
+    + '<div class="rs-m">심사위원 '+esc(judgeListText())
+    + '<br>채점 완료 '+done.length+' / '+rows.length+'명 · 평균 '+(avg===null? "–" : avg.toFixed(1))+'점 · 합격 '+passed+'명'
+    + '<br><b>합격 기준 '+pass+'점</b> · '+ds+'</div>'
+    + '</div>'
+    + finalTableHTML()
+    + '</div>';
+}
+function syncFinalBar(){
+  document.querySelectorAll('#finalBar .chip[data-act="fview"]').forEach(function(b){
+    b.classList.toggle("on", b.getAttribute("data-view")===FINAL_VIEW);
+  });
+  var pi = document.getElementById("passInput");
+  if(pi && document.activeElement!==pi) pi.value = String(passLine());
+}
+function renderFinalTable(){
+  var rows = allRows();
+  var done = rows.filter(function(d){ return d.complete; });
+  var avg = done.length? done.reduce(function(a,d){ return a+d.total; },0)/done.length : null;
+  var html = '<div class="sumgrid">'
+    + '<div class="sumcell"><span>응시</span><b>'+rows.length+'</b><em>명</em></div>'
+    + '<div class="sumcell"><span>채점 완료</span><b>'+done.length+'</b><em>/ '+rows.length+'</em></div>'
+    + '<div class="sumcell"><span>전체 평균</span><b class="big">'+(avg===null? "–" : avg.toFixed(1))+'</b><em>/100</em></div>'
+    + '</div>';
+  if(!rows.length){
+    html += '<div class="empty"><b>아직 결과지가 없어요</b>전체 집계 탭에서 응시자를 추가하고 채점하면 여기에 최종 결과가 나옵니다.</div>';
+  }else{
+    html += '<div class="sheetwrap">' + sheetInner() + '</div>'
+      + '<div class="pdfhint">📄 <b>최종 결과지 PDF 저장</b>은 위 표 그대로 가로 A4 .pdf 파일로 저장해요. '
+      + '사파리에서 새 탭으로 열리면 <b>공유 → 파일에 저장</b>을 눌러 주세요. 🖨️ 인쇄는 인쇄 창에서 PDF로 저장하면 됩니다.</div>';
+  }
+  var fb = document.getElementById("finalBody");
+  fb.innerHTML = html;
+  hydrate(fb);
+  syncFinalBar();
+  var pm = document.getElementById("printMeta");
+  if(pm){
+    var t0 = new Date();
+    pm.textContent = "심사위원 — " + judgeListText() + " · 합격 기준 " + passLine() + "점 · 출력 "
+      + t0.getFullYear()+"."+(t0.getMonth()+1)+"."+t0.getDate();
+  }
+}
+function printSheet(){
+  if(FINAL_VIEW!=="table"){ FINAL_VIEW = "table"; SS.set("finalview", "table"); renderFinal(); }
+  setTimeout(function(){
+    try{ window.print(); }catch(err){ toast("인쇄 창을 열지 못했어요"); }
+  }, 160);
+}
+
+/* ---- PDF : html2canvas + jsPDF (CDN은 처음 한 번만 내려받습니다) ---- */
+function loadScriptOnce(url){
+  return new Promise(function(res, rej){
+    var s = document.createElement("script");
+    s.src = url;
+    s.async = true;
+    s.onload = function(){ res(); };
+    s.onerror = function(){ rej(new Error("script")); };
+    document.head.appendChild(s);
+  });
+}
+function ensurePdfLibs(){
+  var jobs = [];
+  if(typeof window.html2canvas !== "function"){
+    jobs.push(loadScriptOnce("https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"));
+  }
+  if(!(window.jspdf && window.jspdf.jsPDF)){
+    jobs.push(loadScriptOnce("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"));
+  }
+  return Promise.all(jobs);
+}
+function buildPdfNode(){
+  var src = document.getElementById("resSheet");
+  if(!src) return null;
+  var box = document.createElement("div");
+  box.className = "pdfsheet";
+  box.innerHTML = src.outerHTML;
+  var inner = box.firstChild;
+  if(inner) inner.removeAttribute("id");
+  document.documentElement.classList.add("pdfmaking");
+  document.body.appendChild(box);
+  return box;
+}
+function savePdf(btn){
+  if(PDF_BUSY) return;
+  if(!allRows().length){ toast("먼저 응시자를 추가해 주세요"); return; }
+  PDF_BUSY = true;
+  var label = btn? btn.textContent : "";
+  if(btn){ btn.disabled = true; btn.textContent = "PDF 만드는 중…"; }
+  toast("결과지 PDF를 만드는 중이에요");
+  var box = null;
+  function done(){
+    PDF_BUSY = false;
+    document.documentElement.classList.remove("pdfmaking");
+    if(box && box.parentNode) box.parentNode.removeChild(box);
+    if(btn){ btn.disabled = false; btn.textContent = label; }
+  }
+  ensurePdfLibs().then(function(){
+    if(FINAL_VIEW!=="table"){ FINAL_VIEW = "table"; SS.set("finalview", "table"); renderFinal(); }
+    box = buildPdfNode();
+    if(!box) throw new Error("no sheet");
+    return new Promise(function(r){ setTimeout(r, 120); });
+  }).then(function(){
+    var el = box.querySelector(".ressheet");
+    var w = Math.ceil(el.offsetWidth), hh = Math.ceil(el.offsetHeight);
+    return window.html2canvas(el, {
+      backgroundColor:"#ffffff", scale:2, useCORS:true, logging:false,
+      width:w, height:hh,
+      windowWidth:Math.max(1520, w+40), windowHeight:Math.max(1000, hh+40),
+      scrollX:0, scrollY:0
+    });
+  }).then(function(canvas){
+    var JsPDF = window.jspdf.jsPDF;
+    var pdf = new JsPDF({orientation:"landscape", unit:"mm", format:"a4", compress:true});
+    var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+    var m = 8;
+    var iw = pw - m*2;
+    var ih = canvas.height * iw / canvas.width;
+    var img = canvas.toDataURL("image/jpeg", 0.94);
+    var pageH = ph - m*2;
+    pdf.addImage(img, "JPEG", m, m, iw, ih, undefined, "FAST");
+    var rest = ih - pageH;
+    while(rest > 0.4){
+      pdf.addPage();
+      pdf.addImage(img, "JPEG", m, m - (ih - rest), iw, ih, undefined, "FAST");
+      rest -= pageH;
+    }
+    pdf.save("2026-상반기-최종-결과지.pdf");
+    done();
+    toast("최종 결과지 PDF를 저장했어요");
+  }).catch(function(){
+    done();
+    toast("PDF 저장이 안 돼서 인쇄 창으로 넘어갈게요");
+    setTimeout(function(){ printSheet(); }, 500);
+  });
 }
 
 /* ---------------- 삭제 (두 번 탭) ---------------- */
@@ -1280,7 +1619,14 @@ document.addEventListener("click", function(e){
   if(act==="gotab"){ setTab(btn.dataset.tab || "ppt"); return; }
   if(act==="fcopy"){ copyResults(); return; }
   if(act==="fcsv"){ saveCsv(); return; }
-  if(act==="fprint"){ try{ window.print(); }catch(err){ toast("인쇄 창을 열지 못했어요"); } return; }
+  if(act==="fprint"){ printSheet(); return; }
+  if(act==="fpdf"){ savePdf(btn); return; }
+  if(act==="fview"){
+    FINAL_VIEW = btn.dataset.view==="card"? "card" : "table";
+    SS.set("finalview", FINAL_VIEW);
+    renderFinal();
+    return;
+  }
   if(act==="attdet"){
     var aid = btn.dataset.row;
     var aEl = document.querySelector('.arow[data-row="'+aid+'"]');
@@ -1501,6 +1847,13 @@ document.addEventListener("input", function(e){
 document.addEventListener("change", function(e){
   var el = e.target;
 
+  if(el.id==="passInput"){
+    var pv0 = parseFloat(el.value);
+    if(!(pv0>0 && pv0<=100)){ el.value = String(passLine()); toast("합격 기준은 1~100점 사이로 넣어 주세요"); }
+    else S.set("passline", String(pv0));
+    renderFinal();
+    return;
+  }
   if(el.dataset && el.dataset.act==="jname"){
     var j = el.dataset.j;
     if(String(el.value).trim()==="") S.del("jn"+j); else S.set("jn"+j, el.value);
