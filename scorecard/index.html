@@ -404,7 +404,8 @@ main{padding:0 18px}
 .restable td.n{font-weight:600;color:#2b2b2b}
 .restable td.red{color:#c0392b;font-weight:800}
 .restable td.total{color:#c0392b;font-weight:800;font-size:12.5px;background:#fdf6f4}
-.restable td.na{background:#dcdcdc;border-color:#d2d2d2}
+.restable td.off{background:#dcdcdc;border-color:#d2d2d2}
+.restable td.blank{background:#fff}
 .restable td.nm{font-weight:700;color:#1d1d1d;font-size:12px;padding:4px 2px}
 .restable td.att b{display:block;font-weight:700}
 .restable td small{display:block;margin-top:1px;font-size:8px;font-weight:700;line-height:1.2;color:#9a9184;
@@ -1317,9 +1318,10 @@ function attReason(id){
   return bits.join(" · ");
 }
 function numTd(v, cls){ return '<td class="'+(cls||"n")+'">'+f1(v)+'</td>'; }
-function naTd(cls){ return '<td class="na'+(cls? " "+cls : "")+'"></td>'; }
+function blankTd(){ return '<td class="n blank"></td>'; }
+function offTd(cls){ return '<td class="off'+(cls? " "+cls : "")+'"></td>'; }
 function attTd(d){
-  if(d.att===null) return naTd();
+  if(d.att===null) return blankTd();
   var why = attReason(d.id);
   var eduAbs = abCount(d.id, 0) > 0;
   return '<td class="n att'+(eduAbs? " abs":"")+'"><b>'+f1(d.att)+'</b>'
@@ -1383,28 +1385,28 @@ function finalTableHTML(){
         }
       }
       h += '<td class="nm"><span data-txt="'+esc(d.name || "이름 없음")+'"></span></td>';
-      h += (d.prac1===null? naTd() : numTd(d.prac1));
-      h += (d.prac2===null? naTd() : numTd(d.prac2));
-      h += (d.prac===null? naTd("red") : numTd(d.prac, "red"));
-      h += (d.att!==null? numTd(ihTotal(d.id, d.lv)) : naTd());
-      h += (d.task===null? naTd() : numTd(d.task));
+      h += (d.prac1===null? blankTd() : numTd(d.prac1));
+      h += (d.prac2===null? blankTd() : numTd(d.prac2));
+      h += (d.prac===null? blankTd() : numTd(d.prac, "red"));
+      h += (d.att!==null && (attAuto(d.id) || hasIhData(d.id))? numTd(ihTotal(d.id, d.lv)) : blankTd());
+      h += (d.task===null? blankTd() : numTd(d.task));
       h += attTd(d);
       if(w.ppt){
         var snsV = S.get(d.id+":sns");
         h += '<td class="sns'+(snsV==="1"? " on":"")+'">'+(snsV==="1"? "충족":"–")+'</td>';
-        h += (d.ppt===null? naTd() : numTd(d.ppt));
+        h += (d.ppt===null? blankTd() : numTd(d.ppt));
         h += ((d.att!==null && d.task!==null && d.ppt!==null)
-                ? numTd(d.att + d.task + d.ppt, "red") : naTd("red"));
+                ? numTd(d.att + d.task + d.ppt, "red") : offTd("red"));
       }else{
-        h += naTd();  /* S.N.S 해당 없음 */
-        h += naTd();  /* P.T 해당 없음 */
+        h += offTd();  /* S.N.S 해당 없음 */
+        h += offTd();  /* P.T 해당 없음 */
         h += ((d.att!==null && d.task!==null)
-                ? numTd(d.att + d.task, "red") : naTd("red"));
+                ? numTd(d.att + d.task, "red") : offTd("red"));
       }
-      h += (d.complete? numTd(d.total, "total") : naTd("total"));
+      h += (d.complete? numTd(d.total, "total") : offTd("total"));
       h += d.complete
         ? '<td class="fin"><span class="'+(d.total>=pass? "pass":"fail")+'">'+(d.total>=pass? "합격":"불합격")+'</span></td>'
-        : naTd("fin");
+        : offTd("fin");
       h += '</tr>';
     });
   });
