@@ -424,6 +424,7 @@ main{padding:0 18px}
 .restable tfoot th{font-size:10px;font-weight:800;color:#3a352b;text-align:center;letter-spacing:-.02em}
 .restable tfoot .footmid{text-align:center;font-weight:800;color:#7a6f5b;font-size:9px}
 .restable tfoot .footpass{float:right;font-weight:800;color:#c0392b}
+.rs-note{margin-top:7px;padding:0 2px;font-size:8.5px;line-height:1.5;font-weight:600;color:#b9b3a6;letter-spacing:-.02em}
 .pdfhint{margin-top:8px;padding:8px 11px;border:1px dashed var(--line);border-radius:10px;
   font-size:10.5px;line-height:1.55;color:var(--ink2)}
 .pdfhint b{color:var(--gold-strong);font-weight:700}
@@ -445,6 +446,7 @@ main{padding:0 18px}
 .pdfsheet .restable td small{font-size:9px}
 .pdfsheet .restable tfoot td{font-size:11px}
 .pdfsheet .restable tfoot th{font-size:11.5px}
+.pdfsheet .rs-note{font-size:10px;color:#b6b0a3;margin-top:8px}
 html.pdfmaking .mast,html.pdfmaking .tabs,html.pdfmaking main,html.pdfmaking .dock,html.pdfmaking .toast{visibility:hidden !important}
 
 .empty{padding:24px 12px;text-align:center;font-size:11.5px;line-height:1.6;color:var(--ink3)}
@@ -1426,7 +1428,7 @@ function finalTableHTML(){
     + '<tfoot><tr><th>점수기준</th>'
     + '<td colspan="7">1~4Lv 실기 60 · 근무 태도 20 · 과제 20 &nbsp;/&nbsp; 5~7Lv 실기 50 · 근무 태도 10 · 과제 20 · PPT(SNS) 20</td>'
     + '<td class="footmid">지각·결석</td>'
-    + '<td colspan="5">교육 무단결석 −20 · 무단결석 −10 · 교육지각 −5 · 매장지각 −2'
+    + '<td colspan="5">감점 기준은 아래 각주 참고'
     + '<span class="footpass">합격 기준 '+pass+'점</span></td>'
     + '</tr></tfoot></table>';
   return h;
@@ -1448,6 +1450,7 @@ function sheetInner(){
     + '<br><b>합격 기준 '+pass+'점</b> · '+ds+'</div>'
     + '</div>'
     + finalTableHTML()
+    + '<div class="rs-note">지각·결석 감점 — 교육 무단결석 −20(벌스 10회 · 시말서) · 무단결석 −10 · 교육지각 −5(벌스 5회 · 교육일지 태도점수 0점) · 매장지각 −2</div>'
     + '</div>';
 }
 function syncFinalBar(){
@@ -1927,6 +1930,7 @@ function copyText(){
   out.push("심사위원 — " + judgeListText());
   out.push("기준 — 1~4Lv 실기 60 · 근무 태도 20 · 과제 20   |   5~7Lv 실기 50 · 근무 태도 10 · 과제 20 · PPT(+SNS) 20");
   out.push("       근태 = 근무 태도 5항목 − 지각·결석 감점   |   실기 = 심사위원 실기 1·2 평균 환산");
+  out.push("       지각·결석 감점 — 교육 무단결석 −20(벌스 10회 · 시말서) · 무단결석 −10 · 교육지각 −5(벌스 5회 · 교육일지 태도점수 0점) · 매장지각 −2");
   out.push("지점 — 청담 = 꼼나나 청담점 · 한남 = 꼼나나비앙 한남점 · 판교 = 꼼나나비앙 판교점", "");
   if(done.length){
     out.push("전체 평균 " + avg.toFixed(1) + "점 · 채점 완료 " + done.length + "명 / 전체 " + rows.length + "명");
