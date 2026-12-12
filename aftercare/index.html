@@ -1023,7 +1023,7 @@ textarea.field{min-height:112px;line-height:1.7;resize:vertical;}
     var sub = "";
     if(keys === null) sub = "전체";
     else if(keys.length) sub = keys.map(function(k){ return Q_LABEL[k]; }).join(", ");
-    else sub = "불편함 없음 항목만";
+    else sub = "체크한 질문 없음";
     items.push({label: "집에서 케어하시며 궁금하신 점", sub: sub, req: false, on: true});
     items.push({label: "원하시는 후속 케어", req: true, on: true});
     items.push({label: "남기실 말씀", req: false, on: true});
