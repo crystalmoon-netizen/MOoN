@@ -2,7 +2,7 @@
 <!-- v7 (2026-12-12): 명단 일괄 추가에 «사진으로 명단 불러오기»(Tesseract.js OCR) 추가 -->
 <!-- v8 (2026-12-12): 기본 채점자 5명 고정 · 2026 상반기 20명 기본 명단 탑재 · 표 사진 OCR 개선(고배율 업스케일·격자선 제거·섹션 레벨 이어받기) -->
 <!-- v9 (2026-12-12): 최종 결과지를 사진(IMG_2935) 느낌의 발표용 가로 표로 · 최종 결과지 PDF 저장(html2canvas+jspdf) · 인쇄/사파리 PDF 가로 A4 · 합격 기준 조정 -->
-<!-- v10 (2026-12-12): 최종 결과지의 '인성'→'근무 태도', '근태(출결 감점)'→'지각·결석' 표기 변경 (표 머리글·점수기준·부제·복사/CSV 문구) -->
+<!-- v10 (2026-12-12): 최종 결과지 명칭·합산 정리 — '인성'→'근무 태도', '근태(출결 감점)'→'지각·결석'(감점만 −로 표시), 합계(실기 외) = 근무 태도 + 과제 (+P.T) − 지각·결석 -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8" />
@@ -409,6 +409,9 @@ main{padding:0 18px}
 .restable td.blank{background:#fff}
 .restable td.nm{font-weight:700;color:#1d1d1d;font-size:12px;padding:4px 2px}
 .restable td.att b{display:block;font-weight:700}
+.restable td.att.neg b{color:#b03528}
+.restable td.att.zero b{color:#a9a9a9}
+.restable td.att.manual b{color:#a9a9a9}
 .restable td small{display:block;margin-top:1px;font-size:8px;font-weight:700;line-height:1.2;color:#9a9184;
   letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .restable td small.ded{color:#b4796f}
@@ -1308,13 +1311,13 @@ function hasIhData(id){
   for(var i=0;i<IH.length;i++){ if(S.get(id+":ih"+i)!==null) return true; }
   return false;
 }
-/* 출결 감점 사유 (예: 무단결석 −10) */
-function attReason(id){
+/* 출결 감점 사유 (예: 무단결석 −10 → 지각·결석 칸 밑에는 '무단결석'만) */
+function attReason(id, withAmount){
   var bits = [];
   for(var i=0;i<AB.length;i++){
     var n = abCount(id, i);
     if(!n) continue;
-    bits.push(AB[i].t + " −" + (n*AB[i].d) + (n>1? " "+n+"회":""));
+    bits.push(AB[i].t + (withAmount? " −" + (n*AB[i].d) : "") + (n>1? " "+n+"회":""));
   }
   return bits.join(" · ");
 }
@@ -1323,9 +1326,15 @@ function blankTd(){ return '<td class="n blank"></td>'; }
 function offTd(cls){ return '<td class="off'+(cls? " "+cls : "")+'"></td>'; }
 function attTd(d){
   if(d.att===null) return blankTd();
+  /* v10 : 지각·결석 칸은 출결 감점만 마이너스로 보여 줍니다 (근무 태도 − 감점 = 근태) */
+  if(!attAuto(d.id)){
+    return '<td class="n att manual"><b>–</b><small class="ded">근태 직접 입력</small></td>';
+  }
+  var ded = abDeduct(d.id);
   var why = attReason(d.id);
   var eduAbs = abCount(d.id, 0) > 0;
-  return '<td class="n att'+(eduAbs? " abs":"")+'"><b>'+f1(d.att)+'</b>'
+  return '<td class="n att'+(eduAbs? " abs":"")+(ded? " neg":" zero")+'">'
+    + '<b>'+(ded? "−"+f1(ded) : "0")+'</b>'
     + (why? '<small class="ded">'+esc(why)+'</small>' : '') + '</td>';
 }
 
@@ -1396,11 +1405,13 @@ function finalTableHTML(){
         var snsV = S.get(d.id+":sns");
         h += '<td class="snsc'+(snsV==="1"? " on":"")+'">'+(snsV==="1"? "충족":"–")+'</td>';
         h += (d.ppt===null? blankTd() : numTd(d.ppt));
+        /* v10 : 합계(실기 외) = 근무 태도 + 과제 + P.T − 지각·결석 (d.att가 이미 근무 태도 − 감점) */
         h += ((d.att!==null && d.task!==null && d.ppt!==null)
                 ? numTd(d.att + d.task + d.ppt, "red") : offTd("red"));
       }else{
         h += offTd();  /* S.N.S 해당 없음 */
         h += offTd();  /* P.T 해당 없음 */
+        /* v10 : 합계(실기 외) = 근무 태도 + 과제 − 지각·결석 */
         h += ((d.att!==null && d.task!==null)
                 ? numTd(d.att + d.task, "red") : offTd("red"));
       }
@@ -1937,7 +1948,10 @@ function copyText(){
       var r = rankIn(g, d);
       var pr = pracRowsFor(d.id, d.lv);
       var attTxt = d.att===null? "–" : f1(d.att);
-      if(attAuto(d.id)) attTxt += " (근무 태도 "+f1(ihTotal(d.id,d.lv))+" − 지각·결석 "+f1(abDeduct(d.id))+")";
+      if(attAuto(d.id)){
+        var dedC = abDeduct(d.id);
+        attTxt += " (근무 태도 "+f1(ihTotal(d.id,d.lv))+" · 지각·결석 "+(dedC? "−"+f1(dedC) : "0")+")";
+      }
       var parts = ["실기 1 평균 " + (d.prac1===null? "–" : f1(d.prac1))
                    + " · 실기 2 평균 " + (d.prac2===null? "–" : f1(d.prac2))
                    + " · 실기 총평균 " + (d.pracMean===null? "–" : f1(d.pracMean))
@@ -1999,7 +2013,8 @@ function makeCsv(){
     IH.forEach(function(it, i){ bits.push(it[0]+" "+Math.min(ihMax(d.lv), num(S.get(d.id+":ih"+i)||ihMax(d.lv)))); });
     var dbl = [];
     AB.forEach(function(a, i){ var n = abCount(d.id, i); if(n) dbl.push(a.t+" "+n+"회(−"+(n*a.d)+")"); });
-    lines.push(["근태", d.lv+"Lv", d.br||"", d.name, "근무 태도 "+f1(ihTotal(d.id,d.lv))+" − 지각·결석 "+f1(abDeduct(d.id)),
+    var dedCsv = abDeduct(d.id);
+    lines.push(["근태", d.lv+"Lv", d.br||"", d.name, "근무 태도 "+f1(ihTotal(d.id,d.lv))+" · 지각·결석 "+(dedCsv? "−"+f1(dedCsv) : "0"),
       "", "", "", "", "", "", "", "", "",
       d.att===null? "" : f1(d.att), "", "", "", "",
       "근무 태도 " + bits.join(" / ") + (dbl.length? " | 지각·결석 " + dbl.join(", ") : "")].map(csvCell).join(","));
