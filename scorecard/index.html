@@ -411,7 +411,7 @@ main{padding:0 18px}
 .restable td.att b{display:block;font-weight:700}
 .restable td.att.neg b{color:#b03528}
 .restable td.att.zero b{color:#a9a9a9}
-.restable td.att.manual b{color:#a9a9a9}
+.restable td.mt b{display:block;font-weight:700}
 .restable td small{display:block;margin-top:1px;font-size:8px;font-weight:700;line-height:1.2;color:#9a9184;
   letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .restable td small.ded{color:#b4796f}
@@ -1330,7 +1330,7 @@ function attTd(d){
   if(d.att===null) return blankTd();
   /* v10 : 지각·결석 칸은 출결 감점만 마이너스로 보여 줍니다 (근무 태도 − 감점 = 근태) */
   if(!attAuto(d.id)){
-    return '<td class="n att manual"><b>–</b><small class="ded">근태 직접 입력</small></td>';
+    return '<td class="n att zero"><b>0</b></td>';   /* 근태를 직접 넣은 경우 감점 내역 없음 */
   }
   var ded = abDeduct(d.id);
   var why = attReason(d.id);
@@ -1400,7 +1400,9 @@ function finalTableHTML(){
       h += (d.prac1===null? blankTd() : numTd(d.prac1));
       h += (d.prac2===null? blankTd() : numTd(d.prac2));
       h += (d.prac===null? blankTd() : numTd(d.prac, "red"));
-      h += (d.att!==null && (attAuto(d.id) || hasIhData(d.id))? numTd(ihTotal(d.id, d.lv)) : blankTd());
+      h += (d.att!==null && (attAuto(d.id) || hasIhData(d.id))
+              ? numTd(ihTotal(d.id, d.lv))
+              : (d.att!==null? '<td class="n mt"><b>'+f1(d.att)+'</b><small class="ded">직접 입력</small></td>' : blankTd()));
       h += (d.task===null? blankTd() : numTd(d.task));
       h += attTd(d);
       if(w.ppt){
