@@ -1909,7 +1909,7 @@ var OCR_STOP = ("이름 성명 성함 명단 번호 연번 순번 번 레벨 레
   + "응시자 인턴 교육생 교육 대상 점수 채점 시험 평가 심사 준비도 내용 전달력 근태 과제 실기 인성 출결 "
   + "순위 결과 표 일시 장소 날짜 시간 상반기 하반기 성별 남자 여자 생년월일 연락처 전화 이메일 특이사항 "
   + "문의 문의처 담당 담당자 안내 공지 일정 준비 참고 제출 확인 마감 접수 기간 지참 명찰 팀 교육팀 "
-  + "청담 한남 판교 꼼나나 꼼나나비앙 비앙 점 심사위원 비율 만점 환산 총점 평균 명단표 이름표 반 조 출석 결석 지각").split(" ");
+  + "청담 한남 판교 꼼나나 꼼나나비앙 비앙 티앙 티암 나나 점 심사위원 비율 만점 환산 총점 평균 명단표 이름표 반 조 출석 결석 지각").split(" ");
 
 function ocrEl(id){ return document.getElementById(id); }
 function ocrSay(msg, pct, sub){
@@ -1948,6 +1948,33 @@ function ocrLevelOf(line){
   if(m) return +m[1];
   return 0;
 }
+/* "소속 지점 이름" 같은 열 머리 줄 — 레벨 섹션이 시작되는 지점 */
+function ocrIsColHead(t){
+  var s = ocrLineClean(t);
+  if(!s) return false;
+  return (/소속/.test(s) && /(지점|이름|성명)/.test(s)) || (/지점/.test(s) && /(이름|성명)/.test(s));
+}
+/* 레벨 머리 글자가 깨졌을 때(1레벨→"148", 6레벨→"6:48") 숫자만 보고 되짚기.
+   레벨은 위에서 아래로 1→7 순서로 나오므로 지금 레벨과 2 안쪽 숫자만 받아들입니다. */
+function ocrHeaderLevelLoose(t, curLv){
+  var d = ocrLineClean(t).replace(/[^0-9]/g, "");
+  if(!d) return 0;
+  for(var i=0;i<d.length;i++){
+    var n = +d.charAt(i);
+    if(n>=1 && n<=7 && n>=curLv && n<=curLv+2) return n;
+  }
+  return 0;
+}
+function ocrHeaderLevel(t, prevT, curLv){
+  var lv = ocrLevelHeader(t);
+  if(lv) return lv;
+  lv = ocrHeaderLevelLoose(t, curLv);
+  if(lv) return lv;
+  /* 숫자가 아예 안 읽힌 레벨 머리(5레벨→"SiH'E")는 열 머리 바로 위 짧은 줄이므로 다음 레벨로 */
+  var p = ocrLineClean(prevT || "");
+  if(p && p.length <= 6 && curLv > 0 && curLv < 7) return curLv + 1;
+  return 0;
+}
 function ocrBranchOf(line){
   var t = String(line||"");
   if(t.indexOf("청담") >= 0 || t.indexOf("정담") >= 0 || t.indexOf("청답") >= 0) return BR[0];
@@ -1970,7 +1997,8 @@ function ocrNameText(line){
   });
   if(buf) cands.push(buf);
   cands = cands.filter(function(s){
-    return s.length>=2 && s.length<=4 && OCR_STOP.indexOf(s)<0 && !/[점씨님표부]$/.test(s);
+    return s.length>=2 && s.length<=4 && OCR_STOP.indexOf(s)<0 && !/[점씨님표부]$/.test(s)
+      && "꼼나나비앙".indexOf(s) < 0;     /* "나나"처럼 상호가 쪼개져 남은 조각은 버림 */
   });
   if(!cands.length) return "";
   var best = cands[0];
@@ -1984,12 +2012,15 @@ function ocrNameFromWords(ln){
     var b = ocrBranchOf(ws[i].t);
     if(b && bi < 0){ br = b; bi = i; }
   }
-  var nm = "";
+  var nm = "", all = ln? ln.text : ws.map(function(w){ return w.t; }).join(" ");
   if(bi >= 0){
-    nm = ocrNameText(ws.slice(bi+1).map(function(w){ return w.t; }).join(" "));
-    if(!nm && bi > 0) nm = ocrNameText(ws.slice(0, bi).map(function(w){ return w.t; }).join(" "));
+    var right = ws.slice(bi+1).map(function(w){ return w.t; }).join(" ").trim();
+    /* 이름 칸이 비어 있으면(지점과 붙여 읽힌 줄) 줄 전체에서 다시 찾고,
+       이름 칸에 읽을 수 없는 글자만 있으면 이름 없이 넘깁니다(상호 조각을 이름으로 쓰지 않도록) */
+    nm = ocrNameText(right || all);
+  }else{
+    nm = ocrNameText(all);
   }
-  if(!nm) nm = ocrNameText(ln? ln.text : ws.map(function(w){ return w.t; }).join(" "));
   return {name:nm, br:br};
 }
 /* Tesseract TSV(단어별 좌표)를 줄 단위로 묶습니다 */
@@ -2017,29 +2048,49 @@ function ocrTsvLines(tsv){
 }
 /* 좌표가 있는 줄들로 이름·레벨·지점 정리 (섹션 머리 아래 줄은 그 레벨을 이어 받음) */
 function parseOcrLines(lines){
-  var out = [], seen = {}, curLv = 0;
+  var out = [], seen = {}, curLv = 0, prevT = "";
   (lines||[]).forEach(function(ln){
-    if(out.length >= OCR_MAX_NAMES) return;
-    var hd = ocrLevelHeader(ln.text);
-    if(hd){ curLv = hd; return; }                     /* "1레벨" 머리 줄 */
-    var o = ocrNameFromWords(ln);
-    if(!o.name || seen[o.name]) return;
-    seen[o.name] = 1;
-    out.push({name:o.name, lv:(curLv || ocrLevelOf(ln.text)), br:o.br});
+    var t = ln.text || "";
+    if(ocrIsColHead(t)){                     /* "소속 지점 이름" 줄 → 바로 위 줄의 레벨을 확정 */
+      var lv0 = ocrHeaderLevel(prevT, prevT, curLv);
+      if(lv0) curLv = lv0;
+      prevT = t;
+      return;
+    }
+    var hd = ocrLevelHeader(t);
+    if(hd){ curLv = hd; prevT = t; return; }  /* "1레벨" 머리 줄 */
+    if(out.length < OCR_MAX_NAMES){
+      var o = ocrNameFromWords(ln);
+      if(o.name && !seen[o.name]){
+        seen[o.name] = 1;
+        out.push({name:o.name, lv:(curLv || ocrLevelOf(t)), br:o.br});
+      }
+    }
+    prevT = t;
   });
   return out;
 }
 /* 좌표가 없을 때(TSV 없음) 쓰는 줄 단위 파서 — 섹션 레벨을 이어 받는 것은 같습니다 */
 function parseOcrText(text){
-  var out = [], seen = {}, curLv = 0;
+  var out = [], seen = {}, curLv = 0, prevT = "";
   String(text||"").split(/\r?\n/).forEach(function(line){
-    if(out.length >= OCR_MAX_NAMES) return;
-    var hd = ocrLevelHeader(line);
-    if(hd){ curLv = hd; return; }
-    var nm = ocrNameText(line);
-    if(!nm || seen[nm]) return;
-    seen[nm] = 1;
-    out.push({name:nm, lv:(curLv || ocrLevelOf(line)), br:ocrBranchOf(line)});
+    var t = ocrLineClean(line);
+    if(ocrIsColHead(t)){
+      var lv0 = ocrHeaderLevel(prevT, prevT, curLv);
+      if(lv0) curLv = lv0;
+      prevT = t;
+      return;
+    }
+    var hd = ocrLevelHeader(t);
+    if(hd){ curLv = hd; prevT = t; return; }
+    if(out.length < OCR_MAX_NAMES){
+      var nm = ocrNameText(t);
+      if(nm && !seen[nm]){
+        seen[nm] = 1;
+        out.push({name:nm, lv:(curLv || ocrLevelOf(t)), br:ocrBranchOf(t)});
+      }
+    }
+    prevT = t;
   });
   return out;
 }
@@ -2237,10 +2288,15 @@ function ocrRun(file){
           }).then(function(res){
             var data = (res && res.data) || {};
             var lines = ocrTsvLines(typeof data.tsv === "string"? data.tsv : "");
-            var list = (lines && lines.length)? parseOcrLines(lines) : parseOcrText(data.text || "");
-            OCR.tries.push({mode:pl.mode, psm:pl.psm, n:list.length});
-            if(list.length > best.score) best = {list:list, text:(data.text || ""), score:list.length};
-            if(best.score >= OCR_GOOD || best.score >= DEFAULT_ROSTER.length) return {list:best.list, text:best.text};
+            var byText = parseOcrText(data.text || "");
+            var byTsv = (lines && lines.length)? parseOcrLines(lines) : null;
+            /* 이름을 더 많이, 레벨을 더 많이 붙인 쪽을 씁니다 (좌표 결과가 늘 좋지는 않음) */
+            var scoreOf = function(a){ return a? a.length*2 + a.filter(function(o){ return o.lv; }).length : -1; };
+            var list = (scoreOf(byTsv) > scoreOf(byText))? byTsv : byText;
+            OCR.tries.push({mode:pl.mode, psm:pl.psm, n:list.length, tsv:(byTsv? byTsv.length : -1), text:byText.length});
+            OCR.lastLines = lines? lines.slice(0, 16).map(function(l){ return l.text; }) : null;
+            if(scoreOf(list) > best.score) best = {list:list, text:(data.text || ""), score:scoreOf(list)};
+            if(best.list.length >= OCR_GOOD || best.list.length >= DEFAULT_ROSTER.length) return {list:best.list, text:best.text};
             return step();
           }).catch(function(){ return step(); });
       }
@@ -2249,7 +2305,7 @@ function ocrRun(file){
   }).then(function(r){
     if(r.url) setTimeout(function(){ try{ URL.revokeObjectURL(r.url); }catch(e){} }, 4000);
     OCR.lastText = r.text;
-    window.__ocrDebug = { text:r.text, names:r.list.length, tries:OCR.tries };
+    window.__ocrDebug = { text:r.text, names:r.list.length, tries:OCR.tries, lines:OCR.lastLines, levels:r.list.map(function(o){ return o.lv; }) };
     ocrDone(r.list);
   }).catch(function(err){
     if(err && err.message === "image") ocrFail("사진을 열지 못했어요", "다른 사진으로 다시 시도해 주세요. 아이폰 HEIC 사진은 사파리에서 바로 열립니다.");
