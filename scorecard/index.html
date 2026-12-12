@@ -379,6 +379,7 @@ main{padding:0 18px}
 /* ---------- v9 : 발표용 결과표 · PDF ---------- */
 .finalbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px;padding:0 2px}
 .finalbar .chip{padding:6px 11px}
+.finalbar .fbsep{width:1px;height:18px;background:var(--line);margin:0 3px;align-self:center}
 .passbox{display:flex;align-items:center;gap:5px;margin-left:auto;font-size:11px;font-weight:700;color:var(--ink2);white-space:nowrap}
 .passbox input{width:54px;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);
   text-align:center;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;padding:0}
@@ -701,6 +702,11 @@ html.pdfmaking .mast,html.pdfmaking .tabs,html.pdfmaking main,html.pdfmaking .do
       <button class="chip" data-act="fview" data-view="table">발표용 표</button>
       <button class="chip" data-act="fview" data-view="card">카드 요약</button>
       <button class="chip" data-act="fcopy">텍스트 복사</button>
+      <span class="fbsep" aria-hidden="true"></span>
+      <button class="chip" data-act="fbr" data-br="all">전체</button>
+      <button class="chip" data-act="fbr" data-br="청담">청담</button>
+      <button class="chip" data-act="fbr" data-br="한남">한남</button>
+      <button class="chip" data-act="fbr" data-br="판교">판교</button>
       <label class="passbox">합격 기준 <input id="passInput" inputmode="numeric" value="80" aria-label="합격 기준 점수" /> 점</label>
     </div>
     <div id="finalBody"></div>
@@ -1249,7 +1255,7 @@ function rankIn(list, d){
 }
 function renderFinal(){
   if(FINAL_VIEW==="table"){ renderFinalTable(); return; }
-  var rows = allRows();
+  var rows = finalRows();
   var done = rows.filter(function(d){ return d.complete; });
   var avg = done.length? done.reduce(function(a,d){ return a+d.total; },0)/done.length : null;
   var html = '<div class="sumgrid">'
@@ -1257,12 +1263,13 @@ function renderFinal(){
     + '<div class="sumcell"><span>채점 완료</span><b>'+done.length+'</b><em>/ '+rows.length+'</em></div>'
     + '<div class="sumcell"><span>전체 평균</span><b class="big">'+(avg===null? "–" : avg.toFixed(1))+'</b><em>/100</em></div>'
     + '</div>'
-    + '<div class="finfo"><b>심사위원</b>' + esc(judgeListText())
+    + '<div class="finfo"><b>지점</b>' + (FINAL_BR==="all"? "전체" : FINAL_BR)
+    + '<br /><b>심사위원</b>' + esc(judgeListText())
     + '<br /><b>계산</b>실기 = 심사위원 실기 1·2 평균 환산 · 근태 = 근무 태도 5항목 − 지각·결석 감점 · 과제 = 20점 · PPT = PPT 탭 평균'
     + '<br /><b>합격</b>최종합계 ' + passLine() + '점 이상 · 아래 칸에서 조정할 수 있어요</div>';
 
   if(!rows.length){
-    html += '<div class="empty"><b>아직 결과지가 없어요</b>전체 집계 탭에서 응시자를 추가하고 채점하면 여기에 최종 결과가 나옵니다.</div>';
+    html += '<div class="empty"><b>'+emptyHead()+'</b>'+emptyBody()+'</div>';
   }
   for(var lv=1; lv<=7; lv++){
     var g = rows.filter(function(d){ return d.lv===lv; });
@@ -1303,7 +1310,20 @@ function renderFinal(){
 
 /* ======== v9 : 발표용 가로 결과표 + PDF 저장 ======== */
 var FINAL_VIEW = (SS.get("finalview")==="card")? "card" : "table";
+var FINAL_BR = SS.get("finalbr") || "all";   /* v10 : 최종 결과지 지점 필터 (all | 청담 | 한남 | 판교) */
 var PDF_BUSY = false;
+
+/* 최종 결과지에 쓸 응시자 (지점 필터 적용) */
+function finalRows(){
+  var rows = allRows();
+  if(FINAL_BR==="all") return rows;
+  return rows.filter(function(d){ return brShort(d.br)===FINAL_BR; });
+}
+function finalBrLabel(){ return FINAL_BR==="all"? "" : " ("+FINAL_BR+")"; }
+function emptyHead(){ return FINAL_BR==="all"? "아직 결과지가 없어요" : FINAL_BR+" 응시자가 없어요"; }
+function emptyBody(){ return FINAL_BR==="all"
+  ? "전체 집계 탭에서 응시자를 추가하고 채점하면 여기에 최종 결과가 나옵니다."
+  : "전체 집계 탭에서 지점을 "+FINAL_BR+"으로 고른 응시자를 추가하면 여기에 나옵니다."; }
 
 function passLine(){
   var v = parseFloat(S.get("passline"));
@@ -1342,7 +1362,7 @@ function attTd(d){
 
 /* 레벨 → 지점 → 점수 순으로 묶어 표를 만듭니다 */
 function finalGroups(){
-  var rows = allRows(), groups = [];
+  var rows = finalRows(), groups = [];
   for(var lv=1; lv<=7; lv++){
     var g = rows.filter(function(d){ return d.lv===lv; });
     if(!g.length) continue;
@@ -1436,7 +1456,7 @@ function finalTableHTML(){
   return h;
 }
 function sheetInner(){
-  var rows = allRows();
+  var rows = finalRows();
   var done = rows.filter(function(d){ return d.complete; });
   var pass = passLine();
   var avg = done.length? done.reduce(function(a,d){ return a+d.total; },0)/done.length : null;
@@ -1445,7 +1465,7 @@ function sheetInner(){
   var ds = t.getFullYear()+". "+(t.getMonth()+1)+". "+t.getDate();
   return '<div class="ressheet" id="resSheet">'
     + '<div class="rs-head">'
-    + '<div class="rs-t"><b>2026 상반기 시험 · 최종 결과지</b>'
+    + '<div class="rs-t"><b>2026 상반기 시험 · 최종 결과지'+finalBrLabel()+'</b>'
     + '<span>실기 · 근태(근무 태도 − 지각·결석) · 과제 · PPT · 100점 만점</span></div>'
     + '<div class="rs-m">심사위원 '+esc(judgeListText())
     + '<br>채점 완료 '+done.length+' / '+rows.length+'명 · 평균 '+(avg===null? "–" : avg.toFixed(1))+'점 · 합격 '+passed+'명'
@@ -1459,11 +1479,14 @@ function syncFinalBar(){
   document.querySelectorAll('#finalBar .chip[data-act="fview"]').forEach(function(b){
     b.classList.toggle("on", b.getAttribute("data-view")===FINAL_VIEW);
   });
+  document.querySelectorAll('#finalBar .chip[data-act="fbr"]').forEach(function(b){
+    b.classList.toggle("on", b.getAttribute("data-br")===FINAL_BR);
+  });
   var pi = document.getElementById("passInput");
   if(pi && document.activeElement!==pi) pi.value = String(passLine());
 }
 function renderFinalTable(){
-  var rows = allRows();
+  var rows = finalRows();
   var done = rows.filter(function(d){ return d.complete; });
   var avg = done.length? done.reduce(function(a,d){ return a+d.total; },0)/done.length : null;
   var html = '<div class="sumgrid">'
@@ -1472,7 +1495,7 @@ function renderFinalTable(){
     + '<div class="sumcell"><span>전체 평균</span><b class="big">'+(avg===null? "–" : avg.toFixed(1))+'</b><em>/100</em></div>'
     + '</div>';
   if(!rows.length){
-    html += '<div class="empty"><b>아직 결과지가 없어요</b>전체 집계 탭에서 응시자를 추가하고 채점하면 여기에 최종 결과가 나옵니다.</div>';
+    html += '<div class="empty"><b>'+emptyHead()+'</b>'+emptyBody()+'</div>';
   }else{
     html += '<div class="sheetwrap">' + sheetInner() + '</div>'
       + '<div class="pdfhint">📄 <b>최종 결과지 PDF 저장</b>은 위 표 그대로 가로 A4 .pdf 파일로 저장해요. '
@@ -1486,7 +1509,7 @@ function renderFinalTable(){
   if(pm){
     var t0 = new Date();
     pm.textContent = "심사위원 — " + judgeListText() + " · 합격 기준 " + passLine() + "점 · 출력 "
-      + t0.getFullYear()+"."+(t0.getMonth()+1)+"."+t0.getDate();
+      + t0.getFullYear()+"."+(t0.getMonth()+1)+"."+t0.getDate() + (FINAL_BR==="all"? "" : " · "+FINAL_BR);
   }
 }
 function printSheet(){
@@ -1531,7 +1554,7 @@ function buildPdfNode(){
 }
 function savePdf(btn){
   if(PDF_BUSY) return;
-  if(!allRows().length){ toast("먼저 응시자를 추가해 주세요"); return; }
+  if(!finalRows().length){ toast(FINAL_BR==="all"? "먼저 응시자를 추가해 주세요" : FINAL_BR+" 응시자가 없어요"); return; }
   PDF_BUSY = true;
   var label = btn? btn.textContent : "";
   if(btn){ btn.disabled = true; btn.textContent = "PDF 만드는 중…"; }
@@ -1574,7 +1597,7 @@ function savePdf(btn){
       pdf.addImage(img, "JPEG", m, m - (ih - rest), iw, ih, undefined, "FAST");
       rest -= pageH;
     }
-    pdf.save("2026-상반기-최종-결과지.pdf");
+    pdf.save("2026-상반기-최종-결과지" + (FINAL_BR==="all"? "" : "-"+FINAL_BR) + ".pdf");
     done();
     toast("최종 결과지 PDF를 저장했어요");
   }).catch(function(){
@@ -1644,6 +1667,12 @@ document.addEventListener("click", function(e){
   if(act==="fview"){
     FINAL_VIEW = btn.dataset.view==="card"? "card" : "table";
     SS.set("finalview", FINAL_VIEW);
+    renderFinal();
+    return;
+  }
+  if(act==="fbr"){
+    FINAL_BR = btn.dataset.br || "all";
+    SS.set("finalbr", FINAL_BR);
     renderFinal();
     return;
   }
@@ -1925,10 +1954,10 @@ function applyAtt(id, lv){
 
 /* ---------------- 복사 · CSV ---------------- */
 function copyText(){
-  var rows = allRows();
+  var rows = finalRows();
   var done = rows.filter(function(d){ return d.complete; });
   var avg = done.length? done.reduce(function(a,d){ return a+d.total; },0)/done.length : null;
-  var out = ["2026 상반기 시험 채점표 · 최종 결과지", "=====================================", ""];
+  var out = ["2026 상반기 시험 채점표 · 최종 결과지"+finalBrLabel(), "=====================================", ""];
   out.push("심사위원 — " + judgeListText());
   out.push("기준 — 1~4Lv 실기 60 · 근무 태도 20 · 과제 20   |   5~7Lv 실기 50 · 근무 태도 10 · 과제 20 · PPT(+SNS) 20");
   out.push("       근태 = 근무 태도 5항목 − 지각·결석 감점   |   실기 = 심사위원 실기 1·2 평균 환산");
