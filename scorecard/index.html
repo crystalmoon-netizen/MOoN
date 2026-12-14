@@ -3,6 +3,7 @@
 <!-- v8 (2026-12-12): 기본 채점자 5명 고정 · 2026 상반기 20명 기본 명단 탑재 · 표 사진 OCR 개선(고배율 업스케일·격자선 제거·섹션 레벨 이어받기) -->
 <!-- v9 (2026-12-12): 최종 결과지를 사진(IMG_2935) 느낌의 발표용 가로 표로 · 최종 결과지 PDF 저장(html2canvas+jspdf) · 인쇄/사파리 PDF 가로 A4 · 합격 기준 조정 -->
 <!-- v10 (2026-12-12): 최종 결과지 명칭·합산 정리 — '인성'→'근무 태도', '근태(출결 감점)'→'지각·결석'(감점만 −로 표시), 합계(실기 외) = 근무 태도 + 과제 (+P.T) − 지각·결석 -->
+<!-- v11 (2026-12-14): 채점단 분리 — 1~5Lv 채점단 5명 고정(추가·삭제 없음), 6~7Lv 심사위원 기본 5명 + 인원 추가. 명단·점수도 두 묶음으로 나눠 서로 간섭하지 않음 -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8" />
@@ -161,6 +162,12 @@ main{padding:0 18px}
 .jrow .jn{flex:0 0 13px;font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--ink3)}
 .jrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:7px;background:var(--tile);padding:6px 8px;font-size:14px;font-weight:500}
 .jrow em{flex:0 0 auto;font-style:normal;font-size:8.5px;font-weight:600;color:var(--ink3)}
+.rgroup+.rgroup{margin-top:2px}
+.rg-h{display:flex;align-items:baseline;gap:6px;padding:9px 13px 0}
+.rg-h b{font-size:11px;font-weight:700;letter-spacing:-.01em}
+.rg-h i{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--ink3);letter-spacing:-.02em}
+.rgroup .rlist{border-top:0;padding-top:6px;padding-bottom:0}
+.rgroup:last-child .rlist{padding-bottom:11px}
 .rbtns{display:flex;gap:6px;margin-top:3px}
 .rbtns button{flex:1;height:32px;border-radius:8px;border:1px dashed var(--line);background:transparent;
   font-size:10.5px;font-weight:700;color:var(--ink2);cursor:pointer}
@@ -662,10 +669,17 @@ html.pdfmaking .mast,html.pdfmaking .tabs,html.pdfmaking main,html.pdfmaking .do
 
     <details class="fold" id="rosterBox">
       <summary>
-        <span class="fold-t"><b>심사위원 명단</b><i id="rosterHint">모든 레벨 같은 명단으로 채점</i></span>
+        <span class="fold-t"><b>심사위원 명단</b><i id="rosterHint">1~5Lv 5명 고정 · 6~7Lv 5명</i></span>
         <span class="fold-more"></span>
       </summary>
-      <div class="rlist" id="rosterList"></div>
+      <div class="rgroup">
+        <div class="rg-h"><b>1~5Lv 채점단</b><i>5명 고정</i></div>
+        <div class="rlist" id="rosterList15"></div>
+      </div>
+      <div class="rgroup">
+        <div class="rg-h"><b>6~7Lv 심사위원</b><i id="rg67n">인원 추가</i></div>
+        <div class="rlist" id="rosterList67"></div>
+      </div>
     </details>
 
     <div class="filters" id="filters"></div>
@@ -846,34 +860,99 @@ var AB = [
   {t:"매장 지각", g:"일반", d:2}
 ];
 
-/* ---------------- 심사위원 명단 ---------------- */
-var JDEF = 5, JMAX = 20;
-function jCount(){ var n = parseInt(S.get("jN"),10); if(isNaN(n)) return JDEF; return Math.min(JMAX, Math.max(1, n)); }
-function jName(i){ var v = S.get("jn"+i); return v===null? "" : String(v).trim(); }
-function jLabel(i){ return jName(i) || ("평가자 "+i); }
-function judgesFor(lv){ return jCount(); }
-function judgeListText(){ var a=[]; for(var i=1;i<=jCount();i++) a.push(jLabel(i)); return a.join(", "); }
-/* 예전에 늘려 둔 빈 심사위원 칸(이름이 없는 칸)이 있으면 기본 5명으로 되돌립니다 */
+/* ---------------- 심사위원 명단 : 1~5Lv 5명 고정 · 6~7Lv 인원 추가 ---------------- */
+var J15 = 5, JDEF = 5, JMAX = 20;
+function grpOf(lv){ return num(lv)>=6? "67" : "15"; }
+function jCount(grp){
+  if(grp==="67"){ var n = parseInt(S.get("j67n"),10); if(isNaN(n)) return JDEF; return Math.min(JMAX, Math.max(1, n)); }
+  return J15;
+}
+function judgesFor(lv){ return jCount(grpOf(lv)); }
+function jNameKey(grp,i){ return (grp==="67"? "j67n" : "j15n")+i; }
+function jName(i, grp){ var v = S.get(jNameKey(grp||"15", i)); return v===null? "" : String(v).trim(); }
+function jLabel(i, grp){ return jName(i, grp) || ("평가자 "+i); }
+function setJName(i, grp, val){
+  var k = jNameKey(grp||"15", i);
+  if(String(val).trim()==="") S.del(k); else S.set(k, val);
+}
+function judgeList(grp){ var a=[]; for(var i=1;i<=jCount(grp);i++) a.push(jLabel(i, grp)); return a.join(", "); }
+function judgeListText(){
+  var t15 = judgeList("15"), t67 = judgeList("67");
+  if(t15 === t67) return t15 + " · 모든 레벨 같은 명단";
+  return "1~5Lv " + t15 + " / 6~7Lv " + t67;
+}
+/* 카드·CSV에서 그 응시자 레벨의 점수 칸으로 쓸 키 앞글자 (두 묶음이 서로 섞이지 않게) */
+function pracKey(lv){ return num(lv)>=6? "m" : "j"; }
+function pptKey(lv){ return num(lv)>=6? "qq" : "pp"; }
+function lvOf(id){
+  var v = S.get(id+":lv");
+  if(v!==null && String(v).trim()!=="") return num(v);
+  var el = document.querySelector('.arow[data-row="'+id+'"]');
+  return el? num(el.dataset.base) : 5;
+}
+/* 예전에는 모든 레벨이 jn1~ 명단 하나를 같이 썼습니다 — 두 명단으로 한 번만 옮깁니다 */
+function migrateJudges(){
+  if(S.get("migv11")==="1") return;
+  for(var i=1;i<=JMAX;i++){
+    var old = S.get("jn"+i);
+    if(old===null) continue;
+    if(i<=J15 && S.get("j15n"+i)===null) S.set("j15n"+i, old);
+    if(S.get("j67n"+i)===null) S.set("j67n"+i, old);
+  }
+  var n = parseInt(S.get("jN"),10);
+  if(!isNaN(n) && n>JDEF && n<=JMAX) S.set("j67n", String(n));
+  S.set("migv11","1");
+}
+/* 예전에는 6~7Lv 점수도 j·pp 칸에 있었습니다 — 6~7Lv 응시자 점수를 m·qq 칸으로 한 번만 옮깁니다 */
+function copyJudgeScores(id, fromLv, toLv){
+  if(grpOf(fromLv)===grpOf(toLv)) return;
+  var fp = pracKey(fromLv), tp = pracKey(toLv), fq = pptKey(fromLv), tq = pptKey(toLv);
+  var pf = ["p1","p2"], qf = ["prep","cont","deliv"];
+  for(var i=1;i<=JMAX;i++){
+    pf.forEach(function(f){
+      var v = S.get(id+":"+fp+i+":"+f);
+      if(v!==null && v!=="" && S.get(id+":"+tp+i+":"+f)===null) S.set(id+":"+tp+i+":"+f, v);
+    });
+    qf.forEach(function(f2){
+      var v2 = S.get(id+":"+fq+i+":"+f2);
+      if(v2!==null && v2!=="" && S.get(id+":"+tq+i+":"+f2)===null) S.set(id+":"+tq+i+":"+f2, v2);
+    });
+  }
+}
+function migrateJudgeScores(){
+  if(S.get("migscore11")==="1") return;
+  allSlots().forEach(function(s){
+    var lv = num(S.get(s.id+":lv") || s.base);
+    if(grpOf(lv)==="67") copyJudgeScores(s.id, 5, lv);
+  });
+  S.set("migscore11","1");
+}
+/* 6~7Lv에 이름 없는 빈 칸만 늘어나 있으면 기본 5명으로 되돌립니다 */
 function normalizeJudges(){
-  var n = jCount();
+  var n = jCount("67");
   if(n <= JDEF) return;
-  for(var i=JDEF+1;i<=n;i++){ if(jName(i)) return; }
-  S.set("jN", String(JDEF));
+  for(var i=JDEF+1;i<=n;i++){ if(jName(i, "67")) return; }
+  S.set("j67n", String(JDEF));
 }
 
+function jRowHTML(i, grp){
+  return '<label class="jrow"><span class="jn">'+i+'</span>'
+    + '<input data-act="jname" data-grp="'+grp+'" data-j="'+i+'" value="'+esc(jName(i, grp))+'" placeholder="평가자 '+i+'" aria-label="심사위원 '+i+' 이름" /></label>';
+}
 function renderRoster(){
-  var n = jCount(), html = "";
-  for(var i=1;i<=n;i++){
-    html += '<label class="jrow"><span class="jn">'+i+'</span>'
-      + '<input data-act="jname" data-j="'+i+'" value="'+esc(jName(i))+'" placeholder="평가자 '+i+'" aria-label="심사위원 '+i+' 이름" /></label>';
-  }
-  html += '<div class="rbtns"><button data-act="jadd">＋ 심사위원 추가</button>'
-    + '<button data-act="jdel">마지막 삭제</button>'
-    + (n !== JDEF? '<button data-act="jbase">기본 '+JDEF+'명으로</button>' : '')
+  var h15 = "", h67 = "", i, n67 = jCount("67");
+  for(i=1;i<=J15;i++) h15 += jRowHTML(i, "15");
+  document.getElementById("rosterList15").innerHTML = h15;
+  for(i=1;i<=n67;i++) h67 += jRowHTML(i, "67");
+  h67 += '<div class="rbtns"><button data-act="jadd" data-grp="67">＋ 심사위원 추가</button>'
+    + '<button data-act="jdel" data-grp="67">마지막 삭제</button>'
+    + (n67 !== JDEF? '<button data-act="jbase" data-grp="67">기본 '+JDEF+'명으로</button>' : '')
     + '</div>';
-  document.getElementById("rosterList").innerHTML = html;
-  document.getElementById("rosterHint").textContent = n + "명 · 모든 레벨 같은 명단으로 채점"
-    + (n === JDEF? " (기본)" : "");
+  document.getElementById("rosterList67").innerHTML = h67;
+  var g67 = document.getElementById("rg67n");
+  if(g67) g67.textContent = "지금 "+n67+"명 · 추가 가능";
+  var hint = document.getElementById("rosterHint");
+  if(hint) hint.textContent = "1~5Lv "+J15+"명 고정 · 6~7Lv "+n67+"명";
 }
 
 /* ---------------- 응시자 ---------------- */
@@ -893,9 +972,9 @@ function allSlots(){
 
 function pracRowsFor(id, lv){
   var n = judgesFor(lv), w = W(lv), rows = [], sum = 0, raw = 0, cnt = 0;
-  var s1 = 0, c1 = 0, s2 = 0, c2 = 0;
+  var s1 = 0, c1 = 0, s2 = 0, c2 = 0, kp = pracKey(lv);
   for(var i=1;i<=n;i++){
-    var p1 = S.get(id+":j"+i+":p1"), p2 = S.get(id+":j"+i+":p2");
+    var p1 = S.get(id+":"+kp+i+":p1"), p2 = S.get(id+":"+kp+i+":p2");
     var conv = (has(p1) && has(p2))? ((num(p1)+num(p2))/200)*w.prac : null;
     if(conv!==null){ sum += conv; raw += (num(p1)+num(p2)); cnt++; }
     if(has(p1)){ s1 += num(p1); c1++; }
@@ -923,9 +1002,9 @@ function attAutoValue(id, lv){ return Math.max(0, ihTotal(id, lv) - abDeduct(id)
 function attAuto(id){ return S.get(id+":attauto")==="1"; }
 
 function pptRowsFor(id, lv){
-  var n = judgesFor(lv), rows = [], sum = 0, cnt = 0;
+  var n = judgesFor(lv), rows = [], sum = 0, cnt = 0, kp = pptKey(lv);
   for(var i=1;i<=n;i++){
-    var a = S.get(id+":pp"+i+":prep"), b = S.get(id+":pp"+i+":cont"), c = S.get(id+":pp"+i+":deliv");
+    var a = S.get(id+":"+kp+i+":prep"), b = S.get(id+":"+kp+i+":cont"), c = S.get(id+":"+kp+i+":deliv");
     var full = has(a) && has(b) && has(c);
     var tot = full? (num(a)+num(b)+num(c)) : null;
     if(full){ sum += tot; cnt++; }
@@ -967,32 +1046,37 @@ function pk2(id, j, n, val){
     + '</span>';
 }
 
-/* 카드 안에서 바로 평가자 이름을 적고, 아래 버튼으로 평가자를 늘립니다 */
-function judgeNameHTML(i){
-  return '<input class="jnm" data-jnm="'+i+'" value="'+esc(jName(i))+'" placeholder="평가자 '+i+'"'
-    + ' autocomplete="off" aria-label="심사위원 '+i+' 이름" />';
+/* 카드 안에서 바로 평가자 이름을 적고, 6~7Lv 카드만 아래 버튼으로 평가자를 늘립니다 */
+function judgeNameHTML(i, lv){
+  var g = grpOf(lv);
+  return '<input class="jnm" data-jnm="'+i+'" data-grp="'+g+'" value="'+esc(jName(i, g))+'"'
+    + ' placeholder="평가자 '+i+'" autocomplete="off" aria-label="심사위원 '+i+' 이름" />';
 }
-function jaddHTML(id){
-  return '<div class="jaddrow"><button data-act="jadd" data-from="card" data-card="'+id+'">'
+function jaddHTML(id, lv){
+  if(grpOf(lv)!=="67") return "";
+  return '<div class="jaddrow"><button data-act="jadd" data-from="card" data-grp="67" data-card="'+id+'">'
     + '<span>＋</span> 평가자 추가</button><i>명단에도 함께 추가됩니다</i></div>';
 }
-function syncJudgeName(i, val, src){
-  document.querySelectorAll('[data-jnm="'+i+'"]').forEach(function(el){
+function syncJudgeName(i, grp, val, src){
+  document.querySelectorAll('[data-jnm="'+i+'"][data-grp="'+grp+'"]').forEach(function(el){
     if(el!==src && el.value!==val) el.value = val;
   });
-  var ro = document.querySelector('#rosterList input[data-j="'+i+'"]');
-  if(ro && ro!==src && ro.value!==val) ro.value = val;
+  var ro = document.getElementById(grp==="67"? "rosterList67" : "rosterList15");
+  if(ro){
+    var inp = ro.querySelector('input[data-j="'+i+'"]');
+    if(inp && inp!==src && inp.value!==val) inp.value = val;
+  }
 }
 
 function jgHTML(id, lv){
   var pr = pracRowsFor(id, lv);
   var head = '<div class="jg-h"><span>심사위원 '+pr.n+'/'+pr.rows.length+'</span><span>실기 1</span><span>실기 2</span><span>환산</span></div>';
   var rows = pr.rows.map(function(r){
-    return '<div class="jgrow">' + judgeNameHTML(r.i)
+    return '<div class="jgrow">' + judgeNameHTML(r.i, lv)
       + pk2(id, r.i, 1, r.p1) + pk2(id, r.i, 2, r.p2)
       + '<span class="jconv'+(r.conv===null?" dim":"")+'">'+(r.conv===null? "–" : f1(r.conv))+'</span></div>';
   }).join("");
-  return '<div class="jg">'+head+rows+jaddHTML(id)+'</div>';
+  return '<div class="jg">'+head+rows+jaddHTML(id, lv)+'</div>';
 }
 
 function attDetHTML(id, lv){
@@ -1193,7 +1277,7 @@ function pptCardHTML(d){
   var pr = pptRowsFor(id, lv);
   var head = '<div class="prow ph"><span>심사위원 '+pr.n+'/'+pr.rows.length+'</span><span>준비</span><span>내용</span><span>전달</span><span>합</span></div>';
   var rows = pr.rows.map(function(r){
-    return '<div class="prow">' + judgeNameHTML(r.i)
+    return '<div class="prow">' + judgeNameHTML(r.i, lv)
       + pin(id, r.i, "prep", r.prep, 4, '준비도 4점')
       + pin(id, r.i, "cont", r.cont, 8, '내용 8점')
       + pin(id, r.i, "deliv", r.deliv, 8, '전달력 8점')
@@ -1204,7 +1288,7 @@ function pptCardHTML(d){
     + '<em style="font-style:normal;font-size:9.5px;color:var(--ink3)">'+lv+'Lv</em>'
     + (d.br? '<span class="fbr">'+esc(brShort(d.br))+'</span>' : '') + '</b>'
     + '<span class="cavg" data-cavg>'+(pr.avg===null? "–" : f1(pr.avg))+'<i>/20</i></span></div>'
-    + '<div class="pgrid">'+head+rows+jaddHTML(id)+'</div>'
+    + '<div class="pgrid">'+head+rows+jaddHTML(id, lv)+'</div>'
     + '</article>';
 }
 function renderPpt(){
@@ -1647,7 +1731,7 @@ document.addEventListener("click", function(e){
 
   if(act==="jp"){
     var id = btn.dataset.row, j = btn.dataset.j, n = btn.dataset.n, v = btn.dataset.v;
-    var k = id+":j"+j+":p"+n;
+    var k = id+":"+pracKey(lvOf(id))+j+":p"+n;
     if(S.get(k)===v) S.del(k); else S.set(k, v);
     rerenderRow(id);
     if(!document.getElementById("pane-ppt").hidden) renderPpt();
@@ -1726,35 +1810,37 @@ document.addEventListener("click", function(e){
     return;
   }
   if(act==="jadd"){
-    var jn = jCount();
+    var grp = btn.dataset.grp === "15"? "15" : "67";
+    var jn = jCount(grp);
+    if(grp!=="67"){ toast("1~5Lv 채점단은 5명 고정이에요"); return; }
     if(jn>=JMAX){ toast("심사위원은 "+JMAX+"명까지예요"); return; }
     var fromCard = btn.dataset.from === "card";
     var cardEl = btn.closest("[data-pptcard]") || btn.closest(".arow");
     var cardId = cardEl? (cardEl.dataset.pptcard || cardEl.dataset.row) : null;
-    S.set("jN", String(jn+1));
+    S.set("j67n", String(jn+1));
     renderRoster(); renderAll(); renderPpt();
     if(fromCard && cardId){
       var cardNow = document.querySelector('[data-pptcard="'+cardId+'"]');
       if(!cardNow || !cardNow.offsetParent) cardNow = document.querySelector('.arow[data-row="'+cardId+'"]');
-      var nIn = cardNow? cardNow.querySelector('[data-jnm="'+(jn+1)+'"]') : null;
+      var nIn = cardNow? cardNow.querySelector('[data-jnm="'+(jn+1)+'"][data-grp="67"]') : null;
       if(nIn){
         try{ nIn.scrollIntoView({block:"center", behavior:"smooth"}); }catch(err){}
         nIn.focus();
-        toast("평가자 "+(jn+1)+"을 추가했어요 · 이름을 적어 주세요");
+        toast("6~7Lv 심사위원 "+(jn+1)+"명째를 추가했어요 · 이름을 적어 주세요");
         return;
       }
     }
-    var lst = document.getElementById("rosterList");
-    var last = lst.querySelector('.jrow:last-of-type input');
+    var lst = document.getElementById("rosterList67");
+    var last = lst? lst.querySelector('.jrow:last-of-type input') : null;
     if(last) last.focus();
-    toast("평가자 "+(jn+1)+"을 추가했어요 · 이름을 적어 주세요");
+    toast("6~7Lv 심사위원 "+(jn+1)+"명째를 추가했어요 · 이름을 적어 주세요");
     return;
   }
   if(act==="jdel"){
-    var jm = jCount();
+    var jm = jCount("67");
     if(jm<=1){ toast("심사위원은 최소 1명이에요"); return; }
-    S.del("jn"+jm);
-    S.set("jN", String(jm-1));
+    S.del("j67n"+jm);
+    S.set("j67n", String(jm-1));
     renderRoster(); renderAll(); renderPpt();
     return;
   }
@@ -1788,9 +1874,9 @@ document.addEventListener("click", function(e){
     return;
   }
   if(act==="jbase"){
-    S.set("jN", String(JDEF));
+    S.set("j67n", String(JDEF));
     renderRoster(); renderAll(); renderPpt(); renderFinal();
-    toast("심사위원을 기본 "+JDEF+"명으로 맞췄어요 · 적어 둔 이름은 지우지 않았어요");
+    toast("6~7Lv 심사위원을 기본 "+JDEF+"명으로 맞췄어요 · 적어 둔 이름은 지우지 않았어요");
     return;
   }
   if(act==="picklv"){ closeLvl(); addRow(+btn.dataset.lv, BRDEF); return; }
@@ -1843,16 +1929,17 @@ document.addEventListener("input", function(e){
     var pid = el.dataset.row, pj = +el.dataset.j, pf = el.dataset.ppt;
     var pmax = +el.getAttribute("max");
     var pv = norm(el.value, pmax);
-    if(el.value.trim()===""){ S.del(pid+":pp"+pj+":"+pf); }
-    else if(pv!==null){ S.set(pid+":pp"+pj+":"+pf, String(pv)); }
+    var pq = pptKey(lvOf(pid));
+    if(el.value.trim()===""){ S.del(pid+":"+pq+pj+":"+pf); }
+    else if(pv!==null){ S.set(pid+":"+pq+pj+":"+pf, String(pv)); }
     refreshPptCard(pid);
     return;
   }
 
   if(el.dataset && el.dataset.jnm){
-    var ji = el.dataset.jnm, jv = el.value;
-    if(String(jv).trim()==="") S.del("jn"+ji); else S.set("jn"+ji, jv);
-    syncJudgeName(ji, jv, el);
+    var ji = el.dataset.jnm, jv = el.value, jg = el.dataset.grp === "67"? "67" : "15";
+    setJName(ji, jg, jv);
+    syncJudgeName(ji, jg, jv, el);
     return;
   }
 
@@ -1904,8 +1991,9 @@ document.addEventListener("change", function(e){
     return;
   }
   if(el.dataset && el.dataset.act==="jname"){
-    var j = el.dataset.j;
-    if(String(el.value).trim()==="") S.del("jn"+j); else S.set("jn"+j, el.value);
+    var j = el.dataset.j, jgrp = el.dataset.grp === "67"? "67" : "15";
+    setJName(j, jgrp, el.value);
+    syncJudgeName(j, jgrp, el.value, el);
     renderAll(); renderPpt();
     return;
   }
@@ -1922,11 +2010,14 @@ document.addEventListener("change", function(e){
   }
   if(el.dataset && el.dataset.field==="lv" && el.dataset.row){
     var id = el.dataset.row;
+    var oldLv = lvOf(id);
     S.set(id+":lv", el.value);
+    copyJudgeScores(id, oldLv, +el.value);   /* 1~5Lv ↔ 6~7Lv로 옮겨도 적어 둔 점수가 남아 있게 */
     clampIH(id, +el.value);
     rerenderRow(id);
     renderPpt();
     summary();
+    renderRoster();
     return;
   }
   if(el.dataset && el.dataset.row && ["att","task"].indexOf(el.dataset.field)>=0){
@@ -2029,7 +2120,7 @@ function makeCsv(){
   rows.forEach(function(d){
     pracRowsFor(d.id, d.lv).rows.forEach(function(jr){
       if(jr.p1===null && jr.p2===null) return;
-      lines.push(["실기", d.lv+"Lv", d.br||"", d.name, jLabel(jr.i), jr.p1===null? "" : jr.p1, jr.p2===null? "" : jr.p2,
+      lines.push(["실기", d.lv+"Lv", d.br||"", d.name, jLabel(jr.i, grpOf(d.lv)), jr.p1===null? "" : jr.p1, jr.p2===null? "" : jr.p2,
         "", "", "", jr.conv===null? "" : f1(jr.conv), "", "", "", "", "", "", "", "", ""].map(csvCell).join(","));
     });
   });
@@ -2037,7 +2128,7 @@ function makeCsv(){
     if(!d.w.ppt) return;
     pptRowsFor(d.id, d.lv).rows.forEach(function(jr){
       if(jr.prep===null && jr.cont===null && jr.deliv===null) return;
-      lines.push(["PPT", d.lv+"Lv", d.br||"", d.name, jLabel(jr.i), "", "", "", "", "", "",
+      lines.push(["PPT", d.lv+"Lv", d.br||"", d.name, jLabel(jr.i, grpOf(d.lv)), "", "", "", "", "", "",
         jr.prep===null? "" : jr.prep, jr.cont===null? "" : jr.cont, jr.deliv===null? "" : jr.deliv,
         "", "", jr.tot===null? "" : f1(jr.tot), "", "", ""].map(csvCell).join(","));
     });
@@ -2841,14 +2932,17 @@ if(rosterBox){
   rosterBox.addEventListener("toggle", function(){ SS.set("roster", rosterBox.open? "1":"0"); });
 }
 
+migrateJudges();
 renderRoster();
 normalizeJudges();
+renderRoster();
 /* 처음 여는 기기(저장된 응시자가 없을 때)에는 2026 상반기 20명 명단을 바로 채워 둡니다.
    이미 쓰던 기기는 그대로 두고, '새 시험 초기화' 뒤에도 다시 채우지 않습니다(seeded). */
 if(S.get("seeded")===null){
   if(allSlots().length) S.set("seeded","1");
   else seedRoster(true);
 }
+migrateJudgeScores();
 renderAll();
 renderPpt();
 setTab(SS.get("tab")==="ppt"? "ppt" : (SS.get("tab")==="final"? "final" : "all"));
