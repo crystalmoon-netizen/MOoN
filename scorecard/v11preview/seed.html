@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>v11 이어받기 검증용</title>
+<p style="font:14px/1.6 -apple-system,sans-serif;padding:20px">v10 저장값을 넣고 채점표로 넘어갑니다…</p>
+<script>
+/* ?v=10 기기에서 쓰던 localStorage 를 그대로 만들어 v11 이 어떻게 이어받는지 확인하는 테스트 페이지 */
+var q = location.search.replace(/[?&]v=/, "").trim();
+var P = "ex27:";
+var base = {
+  "jn1": "김원장", "jn2": "이실장", "jn3": "박디자", "jn4": "최디자", "jn5": "한디자",
+  "jN": "5",
+  "a6-x111:added": "1", "a6-x111:lv": "6", "a6-x111:name": "테스트식",
+  "a6-x111:j1:p1": "60", "a6-x111:j1:p2": "100",
+  "a6-x111:j6:p1": "100", "a6-x111:j6:p2": "60",
+  "a6-x111:pp1:prep": "4", "a6-x111:pp1:cont": "8", "a6-x111:pp1:deliv": "8",
+  "a6-x111:pp6:prep": "2", "a6-x111:pp6:cont": "4", "a6-x111:pp6:deliv": "4",
+  "a2-x222:added": "1", "a2-x222:lv": "2", "a2-x222:name": "테스트이",
+  "a2-x222:j1:p1": "60", "a2-x222:j1:p2": "60",
+  "seeded": "1"
+};
+/* a: 8명으로 늘려 둔 기기 (6번째까지 이름 있음) */
+if(q === "8"){
+  base["jn6"] = "서추가"; base["jn7"] = "정추가"; base["jn8"] = "오추가";
+  base["jN"] = "8";
+}
+/* b: 8명으로 늘렸지만 이름 없는 빈 칸만 남은 기기 */
+if(q === "blank"){
+  base["jN"] = "8";
+}
+try{ localStorage.clear(); }catch(e){}
+for(var k in base){ try{ localStorage.setItem(P+k, base[k]); }catch(e){} }
+location.replace("./?v=11&case=" + (q || "5"));
+</script>
