@@ -1279,7 +1279,7 @@ function drawEmptyState(){
   });
   ctx.restore();
 }
-function drawShot(i, scale, alpha){
+function drawShot(i, scale, alpha, withText){
   const p = state.photos[i];
   if (!p) return;
   const img = ensurePrepared(p);
@@ -1316,20 +1316,22 @@ function drawShot(i, scale, alpha){
   ctx.restore();
 
   // text block moves slightly with fade
-  const rise = (1 - alpha) * 16;
-  ctx.save();
-  ctx.translate(0, rise);
+  if (withText !== false){
+    const rise = (1 - alpha) * 16;
+    ctx.save();
+    ctx.translate(0, rise);
 
-  if (state.monthStamp){
-    spacedText(ctx, MONTHS[i], CW / 2, 484, {
-      size: 38, spacing: 17, color: 'rgba(246,236,222,0.92)', family: SERIF, weight: 400, maxWidth: 700
-    });
-    const dt = p.date ? p.date.replace(/-/g, '.') : '2026 · ' + MONTHS[i];
-    spacedText(ctx, dt, CW / 2, 1348, {
-      size: 22, spacing: 6, color: 'rgba(243,233,218,0.44)', family: SANS, weight: 400, maxWidth: 600
-    });
+    if (state.monthStamp){
+      spacedText(ctx, MONTHS[i], CW / 2, 484, {
+        size: 38, spacing: 17, color: 'rgba(246,236,222,0.92)', family: SERIF, weight: 400, maxWidth: 700
+      });
+      const dt = p.date ? p.date.replace(/-/g, '.') : '2026 · ' + MONTHS[i];
+      spacedText(ctx, dt, CW / 2, 1348, {
+        size: 22, spacing: 6, color: 'rgba(243,233,218,0.44)', family: SANS, weight: 400, maxWidth: 600
+      });
+    }
+    ctx.restore();
   }
-  ctx.restore();
 
   ctx.restore();
 }
@@ -1378,10 +1380,11 @@ function drawScene(t){
   const local = t - idx * SEG;
   const p = clamp(local / SEG, 0, 1);
   drawOrnaments(1);
-  drawShot(idx, 1 + 0.045 * EASE(p), 1);
-  if (idx < n - 1 && local > SEG - FADE){
-    const q = clamp((local - (SEG - FADE)) / FADE, 0, 1);
-    drawShot(idx + 1, 1.005 + 0.015 * q, q);
+  const inFade = idx < n - 1 && local > SEG - FADE;
+  const q = inFade ? clamp((local - (SEG - FADE)) / FADE, 0, 1) : 0;
+  drawShot(idx, 1 + 0.045 * EASE(p), 1, !inFade || q < 0.5);
+  if (inFade){
+    drawShot(idx + 1, 1.005 + 0.015 * q, q, q >= 0.5);
   }
   drawPager(clamp(t / dur, 0, 0.999));
   drawBottomText();
