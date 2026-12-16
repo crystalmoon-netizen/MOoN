@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100C0A">
+<meta name="format-detection" content="telephone=no">
+<title>GOOD BYE, 2026 · 빈티지 필름 리캡</title>
+<meta name="description" content="한 해의 열두 장면을 하나의 빈티지 필름 리캡 영상으로. 사진 12장을 담고, 톤을 고르고, 18초 영상으로 저장하세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GOOD BYE, 2026 · 빈티지 필름 리캡">
+<meta property="og:description" content="12 months · 12 memories — 열두 장면을 하나의 필름으로.">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+  :root{
+    --ink:#0C0908;
+    --espresso:#171210;
+    --cream:#F3E9DA;
+    --cream-dim:#D6C7B2;
+    --muted:#918375;
+    --line:rgba(232,214,188,0.13);
+    --line-soft:rgba(232,214,188,0.08);
+    --copper:#C69763;
+    --panel:rgba(243,233,218,0.045);
+    --serif:"Baskerville","Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Helvetica Neue",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    min-height:100vh;
+    color:var(--cream);
+    font-family:var(--sans);
+    background:
+      radial-gradient(120% 55% at 12% -8%, rgba(158,110,62,0.20), transparent 62%),
+      radial-gradient(95% 45% at 102% 4%, rgba(112,72,42,0.16), transparent 60%),
+      radial-gradient(130% 60% at 50% 112%, rgba(96,64,38,0.18), transparent 62%),
+      #100C0A;
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+  img{-webkit-user-drag:none;user-select:none}
+
+  /* ---------- COVER ---------- */
+  #cover{
+    position:relative;min-height:100vh;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:calc(env(safe-area-inset-top) + 34px) 30px calc(env(safe-area-inset-bottom) + 30px);
+    text-align:center;overflow:hidden;
+    transition:opacity .62s ease, transform .62s ease, visibility .62s;
+  }
+  #cover::before,#cover::after{
+    content:"";position:absolute;top:0;bottom:0;width:30px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='44'%3E%3Crect x='6' y='11' width='18' height='20' rx='4' fill='%23f3e9da' fill-opacity='0.09'/%3E%3C/svg%3E");
+    background-repeat:repeat-y;background-position:center 8px;
+    border-left:1px solid rgba(232,214,188,.06);
+    border-right:1px solid rgba(232,214,188,.06);
+  }
+  #cover::before{left:0}
+  #cover::after{right:0}
+  #cover.gone{opacity:0;transform:translateY(-16px) scale(.985);visibility:hidden;pointer-events:none;position:absolute;inset:0;min-height:0}
+  .cover-kicker{
+    font-size:10.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--muted);
+    margin-bottom:34px;
+  }
+  .cover-mark{
+    width:44px;height:44px;border-radius:50%;border:1px solid rgba(232,214,188,.22);
+    display:grid;place-items:center;margin:0 auto 30px;position:relative;
+  }
+  .cover-mark::before{content:"";width:13px;height:13px;border-radius:50%;border:1px solid rgba(198,151,99,.7)}
+  .cover-mark::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(232,214,188,.06)}
+  .cover-title{
+    font-family:var(--serif);font-weight:400;line-height:.92;letter-spacing:-.012em;
+    font-size:clamp(46px,15.4vw,74px);margin:0;
+  }
+  .cover-title .l1{display:block;font-style:italic;color:var(--cream-dim);font-size:.62em;letter-spacing:.01em;margin-bottom:.12em}
+  .cover-title .l2{display:block;color:var(--cream)}
+  .cover-rule{width:52px;height:1px;background:rgba(232,214,188,.28);margin:26px auto 22px}
+  .cover-sub{font-size:11px;letter-spacing:.30em;color:var(--cream-dim);text-transform:uppercase;margin:0}
+  .cover-desc{margin:20px 0 0;font-size:13.5px;line-height:1.85;color:var(--muted);letter-spacing:.01em}
+  .cover-cta{
+    margin-top:38px;display:inline-flex;align-items:center;gap:12px;
+    background:var(--cream);color:#191310;border:0;border-radius:999px;
+    padding:16px 30px 16px 34px;font-size:14.5px;font-weight:600;letter-spacing:.02em;
+    box-shadow:0 18px 38px -18px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.65);
+    transition:transform .18s ease, box-shadow .3s ease;
+  }
+  .cover-cta:active{transform:scale(.972)}
+  .cover-cta .arrow{font-size:15px;opacity:.72}
+  .cover-foot{
+    position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 26px);
+    padding-top:0;font-size:10.5px;letter-spacing:.16em;color:rgba(232,214,188,.34);
+    text-transform:uppercase;
+  }
+
+  /* ---------- BUILDER ---------- */
+  #app{display:none;opacity:0;transition:opacity .55s ease .05s}
+  #app.live{display:block;opacity:1}
+  .wrap{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 60px)}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 4px 10px}
+  .brand{display:flex;flex-direction:column;gap:3px}
+  .brand .b1{font-family:var(--serif);font-size:12.5px;letter-spacing:.20em;text-transform:uppercase;color:var(--cream-dim)}
+  .brand .b2{font-size:9.5px;letter-spacing:.24em;color:rgba(232,214,188,.32);text-transform:uppercase}
+  .ghost-btn{
+    display:inline-flex;align-items:center;gap:7px;background:transparent;color:var(--cream-dim);
+    border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:11.5px;letter-spacing:.06em;
+  }
+  .ghost-btn:active{background:rgba(243,233,218,.06)}
+
+  .intro{text-align:center;padding:18px 6px 26px}
+  .intro .i1{font-size:10.5px;letter-spacing:.30em;color:var(--muted);text-transform:uppercase}
+  .intro .i2{font-family:var(--serif);font-size:30px;line-height:1.14;margin:13px 0 0;letter-spacing:-.01em}
+  .intro .i2 em{font-style:italic;color:var(--cream-dim)}
+  .intro .i3{font-size:13px;line-height:1.8;color:var(--muted);margin:14px auto 0;max-width:300px}
+
+  .card{
+    background:linear-gradient(180deg,rgba(243,233,218,.055),rgba(243,233,218,.022));
+    border:1px solid var(--line);border-radius:22px;padding:18px 16px 17px;
+    margin-bottom:14px;
+    box-shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 26px 48px -34px rgba(0,0,0,.9);
+  }
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  .sec-no{
+    font-family:var(--serif);font-size:12px;letter-spacing:.16em;color:var(--copper);
+  }
+  .sec-head h2{
+    font-family:var(--serif);font-size:18.5px;font-weight:400;letter-spacing:.01em;margin:0;
+  }
+  .sec-desc{font-size:12.5px;line-height:1.75;color:var(--muted);margin:0 0 15px;letter-spacing:.005em}
+
+  .pick-row{display:flex;gap:8px;align-items:stretch;margin-bottom:9px}
+  select#monthPick{
+    -webkit-appearance:none;appearance:none;
+    background:rgba(10,8,7,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%23cdbba4' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 13px center;
+    border:1px solid var(--line);border-radius:13px;color:var(--cream);
+    padding:12px 30px 12px 14px;font-size:13.5px;letter-spacing:.14em;min-width:96px;font-family:var(--serif);
+  }
+  .btn{
+    -webkit-appearance:none;appearance:none;border:1px solid var(--line);
+    background:rgba(243,233,218,.055);color:var(--cream);
+    border-radius:13px;padding:12px 15px;font-size:13.5px;letter-spacing:.01em;
+    transition:transform .14s ease,background .2s ease;
+  }
+  .btn:active{transform:scale(.985);background:rgba(243,233,218,.1)}
+  .btn.flex{flex:1}
+  .btn.wide{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+  .btn.soft{background:transparent;color:var(--cream-dim);border-color:var(--line-soft)}
+  .btn.primary{
+    background:var(--cream);color:#191310;border-color:transparent;font-weight:700;
+    box-shadow:0 14px 28px -18px rgba(0,0,0,.9);
+  }
+  .btn.primary:active{background:#fff6e8}
+  .btn[disabled]{opacity:.42;pointer-events:none}
+  .btn .em{font-size:12px;opacity:.6}
+
+  .status-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 13px}
+  .count{font-size:11.5px;letter-spacing:.10em;color:var(--muted)}
+  .count b{color:var(--cream-dim);font-weight:600}
+  .clear-all{background:none;border:0;padding:2px;font-size:11px;color:rgba(232,214,188,.36);letter-spacing:.06em}
+
+  /* grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .month{display:flex;flex-direction:column;gap:5px}
+  .m-label{font-size:9.5px;letter-spacing:.20em;color:rgba(232,214,188,.42);text-align:center;transition:color .2s}
+  .month.filled .m-label{color:var(--cream-dim)}
+  .m-box{
+    position:relative;aspect-ratio:5/4;border-radius:12px;
+    border:1px dashed rgba(243,233,218,.17);
+    background:linear-gradient(160deg,rgba(243,233,218,.045),rgba(243,233,218,.012));
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    transition:border-color .2s ease, transform .16s ease;
+  }
+  .m-box:active{transform:scale(.97)}
+  .month.filled .m-box{border:1px solid rgba(243,233,218,.16);background:#0b0807}
+  .m-box img{width:100%;height:100%;object-fit:cover;display:block}
+  .m-box .plus{
+    font-family:var(--serif);font-size:19px;color:rgba(243,233,218,.28);line-height:1;
+    transform:translateY(-1px);
+  }
+  .m-box .edit-hint{display:none}
+
+  /* chips */
+  .block-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(232,214,188,.44);margin:18px 0 9px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    -webkit-appearance:none;appearance:none;border:1px solid var(--line);
+    background:transparent;color:var(--cream-dim);border-radius:999px;
+    padding:8px 13px;font-size:12px;letter-spacing:.01em;
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .chip[aria-pressed="true"]{
+    background:rgba(198,151,99,.17);border-color:rgba(198,151,99,.55);color:#F8EFE2;
+  }
+  .toggles{margin-top:4px}
+  .toggle-row{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:11px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .toggle-row:last-child{border-bottom:0;padding-bottom:2px}
+  .toggle-row .t-label{font-size:13px;color:var(--cream-dim);letter-spacing:.01em}
+  .toggle-row .t-sub{font-size:10.5px;color:rgba(232,214,188,.34);margin-top:3px;letter-spacing:.02em}
+  .switch{
+    -webkit-appearance:none;appearance:none;flex:none;width:46px;height:27px;border-radius:999px;
+    background:rgba(243,233,218,.12);border:1px solid transparent;position:relative;transition:background .22s ease;
+  }
+  .switch::after{
+    content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;
+    background:#EFE4D3;transition:transform .22s cubic-bezier(.3,.7,.3,1);
+    box-shadow:0 2px 5px rgba(0,0,0,.4);
+  }
+  .switch[aria-checked="true"]{background:rgba(198,151,99,.72)}
+  .switch[aria-checked="true"]::after{transform:translateX(19px);background:#FFF8EC}
+
+  .texts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field span{font-size:9.5px;letter-spacing:.18em;color:rgba(232,214,188,.4);text-transform:uppercase}
+  .field input{
+    -webkit-appearance:none;appearance:none;width:100%;
+    background:rgba(10,8,7,.5);border:1px solid var(--line);border-radius:11px;
+    color:var(--cream);padding:11px 11px;font-size:16px;letter-spacing:.02em;
+    font-family:var(--sans);
+  }
+  .field input::placeholder{color:rgba(232,214,188,.24)}
+  .field input:focus{outline:none;border-color:rgba(198,151,99,.5);background:rgba(10,8,7,.72)}
+
+  /* audio */
+  .file-row{display:flex;align-items:center;gap:10px}
+  .file-name{
+    flex:1;font-size:12.5px;color:var(--cream-dim);letter-spacing:.01em;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .file-name.empty{color:rgba(232,214,188,.3)}
+  .mini-btn{
+    -webkit-appearance:none;appearance:none;background:transparent;border:1px solid var(--line-soft);
+    color:rgba(232,214,188,.5);border-radius:9px;padding:7px 10px;font-size:11px;letter-spacing:.04em;
+  }
+  .note{font-size:11px;line-height:1.7;color:rgba(232,214,188,.34);margin:11px 0 0;letter-spacing:.01em}
+
+  /* film */
+  .film-stage{
+    border-radius:16px;border:1px solid rgba(232,214,188,.10);background:#080606;
+    padding:10px;display:flex;justify-content:center;
+    box-shadow:inset 0 0 40px rgba(0,0,0,.8);
+  }
+  #film{
+    display:block;height:min(56vh,470px);width:auto;max-width:100%;
+    border-radius:8px;background:#0a0706;
+  }
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+  .prog-wrap{margin-top:12px;display:none}
+  .prog-wrap.on{display:block}
+  .prog-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .prog-label{font-size:11px;letter-spacing:.06em;color:var(--cream-dim)}
+  .prog-time{font-size:10.5px;letter-spacing:.08em;color:rgba(232,214,188,.4);font-variant-numeric:tabular-nums}
+  .prog-track{height:3px;border-radius:2px;background:rgba(243,233,218,.12);overflow:hidden}
+  .prog-bar{height:100%;width:0%;background:linear-gradient(90deg,#B9855A,#E9D3B4);border-radius:2px;transition:width .08s linear}
+
+  .result{margin-top:14px;display:none}
+  .result.on{display:block}
+  .result-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:9px}
+  .result-head .rh{font-family:var(--serif);font-size:14.5px;letter-spacing:.03em}
+  .result-head .rs{font-size:10.5px;color:rgba(232,214,188,.4);letter-spacing:.06em}
+  #resultVideo{width:100%;border-radius:12px;background:#000;display:block;border:1px solid var(--line-soft)}
+  .result-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+  .result-actions .help{grid-column:1/-1;font-size:11px;line-height:1.7;color:rgba(232,214,188,.42);letter-spacing:.01em;margin:2px 0 0}
+  .save-hint{font-size:11px;line-height:1.7;color:rgba(232,214,188,.38);margin:11px 1px 0;letter-spacing:.01em}
+
+  .footer{padding:26px 8px 0;text-align:center}
+  .footer .f1{font-family:var(--serif);font-size:10.5px;letter-spacing:.28em;color:rgba(232,214,188,.3);text-transform:uppercase}
+  .footer .f2{font-size:10px;letter-spacing:.1em;color:rgba(232,214,188,.22);margin-top:7px}
+
+  /* crop modal */
+  #crop{
+    position:fixed;inset:0;z-index:80;display:none;
+    background:rgba(6,4,3,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 14px);
+  }
+  #crop.on{display:flex;align-items:center;justify-content:center}
+  .crop-panel{
+    width:100%;max-width:440px;background:#15100D;border:1px solid var(--line);
+    border-radius:20px;padding:16px 15px 15px;box-shadow:0 40px 80px -30px #000;
+  }
+  .crop-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+  .crop-title{font-family:var(--serif);font-size:15.5px;letter-spacing:.06em}
+  .crop-sub{font-size:10.5px;color:rgba(232,214,188,.4);letter-spacing:.06em}
+  .crop-canvas-wrap{position:relative;border-radius:12px;overflow:hidden;background:#0a0706;border:1px solid var(--line-soft)}
+  #cropCanvas{display:block;width:100%;aspect-ratio:5/4;touch-action:none;cursor:grab}
+  #cropCanvas:active{cursor:grabbing}
+  .crop-guide{position:absolute;inset:0;pointer-events:none;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(243,233,218,.14)}
+  .crop-guide::before,.crop-guide::after{
+    content:"";position:absolute;background:rgba(243,233,218,.09);
+  }
+  .crop-guide::before{left:33.33%;right:33.33%;top:0;bottom:0;border-left:1px solid rgba(243,233,218,.09);border-right:1px solid rgba(243,233,218,.09);background:none}
+  .crop-guide::after{top:33.33%;bottom:33.33%;left:0;right:0;border-top:1px solid rgba(243,233,218,.09);border-bottom:1px solid rgba(243,233,218,.09);background:none}
+  .zoom-row{display:flex;align-items:center;gap:12px;margin:14px 2px 4px}
+  .zoom-row .z-icon{font-size:11px;color:rgba(232,214,188,.4);letter-spacing:.06em;font-family:var(--serif)}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;flex:1;height:22px;background:transparent;
+  }
+  input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:rgba(243,233,218,.16)}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#F1E6D4;
+    margin-top:-8.5px;box-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.15);
+  }
+  input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:rgba(243,233,218,.16)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#F1E6D4}
+  .crop-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .crop-links{display:flex;justify-content:space-between;margin-top:11px;padding:0 3px}
+  .crop-links button{background:none;border:0;padding:4px 2px;font-size:11.5px;color:rgba(232,214,188,.45);letter-spacing:.04em}
+  .crop-links button.danger{color:rgba(214,132,110,.75)}
+
+  /* toast */
+  #toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translate(-50%,14px);
+    background:rgba(243,233,218,.95);color:#1A1310;font-size:12.5px;font-weight:600;letter-spacing:.01em;
+    padding:12px 18px;border-radius:999px;z-index:120;opacity:0;pointer-events:none;
+    transition:opacity .24s ease,transform .24s ease;max-width:88vw;text-align:center;
+    box-shadow:0 16px 34px -14px rgba(0,0,0,.8);
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+
+  .hidden{display:none !important}
+  @media (min-width:520px){
+    .wrap{padding-left:22px;padding-right:22px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section id="cover">
+  <div class="cover-kicker">Moon Film Lab</div>
+  <div class="cover-mark"></div>
+  <h1 class="cover-title">
+    <span class="l1">Good bye,</span>
+    <span class="l2">2026</span>
+  </h1>
+  <div class="cover-rule"></div>
+  <p class="cover-sub">12 Months · 12 Memories</p>
+  <p class="cover-desc">잊고 싶지 않은 열두 장면을<br>하나의 빈티지 필름으로 남겨 보세요.</p>
+  <button class="cover-cta" id="startBtn">
+    필름 만들기 <span class="arrow">→</span>
+  </button>
+  <div class="cover-foot">Photos stay on your device</div>
+</section>
+
+<!-- ============ BUILDER ============ -->
+<main id="app">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="b1">Moon Film Lab</span>
+        <span class="b2">Recap · 2026</span>
+      </div>
+      <button class="ghost-btn" id="homeBtn">← 처음으로</button>
+    </div>
+
+    <div class="intro">
+      <div class="i1">12 Months · 12 Memories</div>
+      <h1 class="i2">Good bye,<br><em>2026</em></h1>
+      <p class="i3">월별 한 장씩, 열두 장면을 담으면<br>18초짜리 필름 리캡이 완성돼요.</p>
+    </div>
+
+    <!-- 01 -->
+    <section class="card" id="sec01">
+      <div class="sec-head"><span class="sec-no">01 /</span><h2>사진 가져오기</h2></div>
+      <p class="sec-desc">월별 한 장, 총 12장. 한 번에 고르면 촬영 날짜(EXIF)의 달에 담기고, 남는 사진은 빈 칸에 순서대로 담겨요.</p>
+
+      <div class="pick-row">
+        <select id="monthPick" aria-label="담을 달"></select>
+        <button class="btn flex" id="pickMonthBtn">이 달에 사진 담기</button>
+      </div>
+      <button class="btn wide soft" id="pickBulkBtn">한 번에 여러 장 고르기</button>
+
+      <div class="status-line">
+        <span class="count"><b id="countNum">0</b> / 12장 담김</span>
+        <button class="clear-all" id="clearAll">모두 지우기</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="block-label">필름 톤</div>
+      <div class="chips" id="toneChips"></div>
+
+      <div class="block-label">필름 디테일</div>
+      <div class="toggles">
+        <div class="toggle-row">
+          <div>
+            <div class="t-label">그레인 &amp; 비네팅</div>
+            <div class="t-sub">은은한 입자와 가장자리 어둠</div>
+          </div>
+          <button class="switch" id="swGrain" role="switch" aria-checked="true" aria-label="그레인과 비네팅"></button>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="t-label">월 스탬프</div>
+            <div class="t-sub">JAN ~ DEC · 촬영 날짜 표시</div>
+          </div>
+          <button class="switch" id="swMonth" role="switch" aria-checked="true" aria-label="월 스탬프"></button>
+        </div>
+      </div>
+
+      <div class="block-label">필름 문구</div>
+      <div class="texts">
+        <label class="field"><span>위 · Top</span><input id="topText" type="text" maxlength="28" value="2026 RECAP" autocomplete="off" spellcheck="false"></label>
+        <label class="field"><span>아래 · Bottom</span><input id="bottomText" type="text" maxlength="34" value="12 MONTHS · 12 MEMORIES" autocomplete="off" spellcheck="false"></label>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="card">
+      <div class="sec-head"><span class="sec-no">02 /</span><h2>사운드</h2></div>
+      <p class="sec-desc">음악 파일을 고르면 처음 구간이 필름에 함께 담겨요. 고르지 않으면 무음으로 만들어져요.</p>
+      <div class="file-row">
+        <span class="file-name empty" id="audioName">선택한 파일 없음</span>
+        <button class="mini-btn" id="audioClear">삭제</button>
+      </div>
+      <div class="file-row" style="margin-top:9px">
+        <button class="btn flex" id="pickAudioBtn">음악 파일 고르기</button>
+      </div>
+      <p class="note" id="durNote">지금 담긴 0장 · 영상 길이 0.0초</p>
+    </section>
+
+    <!-- 03 -->
+    <section class="card">
+      <div class="sec-head"><span class="sec-no">03 /</span><h2>Your Film</h2></div>
+      <p class="sec-desc">5:4 둥근 필름 프레임 · 부드러운 컷 전환 · 월 표시. 미리보기로 확인하고 영상으로 저장하세요.</p>
+
+      <div class="film-stage">
+        <canvas id="film" width="1080" height="1920" aria-label="필름 미리보기"></canvas>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="previewBtn">▶︎ 미리보기</button>
+        <button class="btn primary" id="recordBtn">영상 저장</button>
+      </div>
+
+      <div class="prog-wrap" id="progWrap">
+        <div class="prog-top">
+          <span class="prog-label" id="progLabel">미리보기</span>
+          <span class="prog-time" id="progTime">0:00 / 0:19</span>
+        </div>
+        <div class="prog-track"><div class="prog-bar" id="progBar"></div></div>
+      </div>
+
+      <div class="result" id="result">
+        <div class="result-head">
+          <span class="rh">필름이 완성됐어요</span>
+          <span class="rs" id="resultMeta"></span>
+        </div>
+        <video id="resultVideo" controls playsinline preload="metadata"></video>
+        <div class="result-actions">
+          <button class="btn primary" id="shareBtn">아이폰에 저장</button>
+          <button class="btn" id="downloadBtn">파일로 내려받기</button>
+          <p class="help">‘아이폰에 저장’을 누르고 공유 시트에서 <b>비디오 저장</b>을 고르면 사진첩에 담겨요.</p>
+        </div>
+      </div>
+
+      <p class="save-hint" id="saveHint">영상 저장은 실제 재생 속도로 만들어져요. 화면을 켜 둔 채 잠시 기다려 주세요.</p>
+    </section>
+
+    <div class="footer">
+      <div class="f1">Moon Film · 400</div>
+      <div class="f2">사진과 음악은 기기 안에서만 처리돼요</div>
+    </div>
+  </div>
+</main>
+
+<!-- crop modal -->
+<div id="crop">
+  <div class="crop-panel">
+    <div class="crop-head">
+      <span class="crop-title" id="cropTitle">JAN</span>
+      <span class="crop-sub">드래그로 위치 · 슬라이더로 확대</span>
+    </div>
+    <div class="crop-canvas-wrap">
+      <canvas id="cropCanvas"></canvas>
+      <div class="crop-guide"></div>
+    </div>
+    <div class="zoom-row">
+      <span class="z-icon">–</span>
+      <input type="range" id="zoomRange" min="100" max="320" value="100" aria-label="확대">
+      <span class="z-icon">＋</span>
+    </div>
+    <div class="crop-actions">
+      <button class="btn" id="cropCancel">취소</button>
+      <button class="btn primary" id="cropApply">적용</button>
+    </div>
+    <div class="crop-links">
+      <button id="cropReplace">다른 사진으로 교체</button>
+      <button id="cropReset">가운데로</button>
+      <button class="danger" id="cropDelete">이 칸 비우기</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<input type="file" id="fileBulk" accept="image/*" multiple class="hidden">
+<input type="file" id="fileMonth" accept="image/*" class="hidden">
+<input type="file" id="fileSlot" accept="image/*" class="hidden">
+<input type="file" id="fileAudio" accept="audio/*" class="hidden">
+
+<script>
+(function(){
+'use strict';
+
+/* ================= constants ================= */
+const CW = 1080, CH = 1920;            // output canvas
+const FW = 900,  FH = 720;             // 5:4 photo frame
+const FX = (CW - FW) / 2, FY = 545;    // frame box
+const PADF = 1.08;                     // prepare headroom for ken-burns
+const PW = Math.round(FW * PADF), PH = Math.round(FH * PADF);
+const SEG = 1.5;                       // seconds per photo
+const FADE = 0.42;                     // crossfade
+const OUTRO = 0.55;                    // black-out tail
+const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const SERIF = 'Baskerville, "Iowan Old Style", Palatino, "Times New Roman", serif';
+const SANS  = '-apple-system, "Apple SD Gothic Neo", "Helvetica Neue", system-ui, sans-serif';
+
+/* ================= state ================= */
+const state = {
+  photos: new Array(12).fill(null),   // {img,name,date,crop:{zoom,ox,oy},_prepared,_key,thumb}
+  tone: 'original',
+  grain: true,
+  monthStamp: true,
+  topText: '2026 RECAP',
+  bottomText: '12 MONTHS · 12 MEMORIES',
+  topEdited: false,
+  bottomEdited: false,
+  playing: false,
+  recording: false,
+  t: 0,
+  t0: 0
+};
+
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a, b) => v < a ? a : (v > b ? b : v);
+const nz = (v) => (v || 0);
+
+/* ================= dom ================= */
+const cover = $('cover'), app = $('app');
+const grid = $('grid'), monthPick = $('monthPick');
+const countNum = $('countNum'), durNote = $('durNote');
+const canvas = $('film'), ctx = canvas.getContext('2d');
+const previewBtn = $('previewBtn'), recordBtn = $('recordBtn');
+const progWrap = $('progWrap'), progBar = $('progBar'), progLabel = $('progLabel'), progTime = $('progTime');
+const result = $('result'), resultVideo = $('resultVideo'), resultMeta = $('resultMeta');
+const shareBtn = $('shareBtn'), downloadBtn = $('downloadBtn'), saveHint = $('saveHint');
+const toastEl = $('toast');
+
+/* ================= helpers ================= */
+let toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2600);
+}
+function roundRect(c, x, y, w, h, r){
+  const rr = Math.min(r, w / 2, h / 2);
+  c.beginPath();
+  c.moveTo(x + rr, y);
+  c.arcTo(x + w, y, x + w, y + h, rr);
+  c.arcTo(x + w, y + h, x, y + h, rr);
+  c.arcTo(x, y + h, x, y, rr);
+  c.arcTo(x, y, x + w, y, rr);
+  c.closePath();
+}
+function spacedText(c, text, x, y, opt){
+  const size = opt.size || 30, spacing = opt.spacing || 0;
+  const weight = opt.weight || 400;
+  const family = opt.family || SERIF;
+  c.save();
+  c.font = weight + ' ' + size + 'px ' + family;
+  c.fillStyle = opt.color || '#F3E9DA';
+  c.textAlign = 'left';
+  c.textBaseline = 'alphabetic';
+  const chars = Array.from(String(text));
+  const widths = chars.map((ch) => c.measureText(ch).width);
+  let total = widths.reduce((a, b) => a + b, 0) + spacing * Math.max(0, chars.length - 1);
+  let cx = x - total / 2;
+  const maxW = opt.maxWidth || 0;
+  if (maxW && total > maxW){
+    const k = maxW / total;
+    c.save();
+    c.translate(x, y);
+    c.scale(k, 1);
+    cx = -total / 2;
+    for (let i = 0; i < chars.length; i++){ c.fillText(chars[i], cx, 0); cx += widths[i] + spacing; }
+    c.restore();
+    c.restore();
+    return;
+  }
+  for (let i = 0; i < chars.length; i++){
+    c.fillText(chars[i], cx, y);
+    cx += widths[i] + spacing;
+  }
+  c.restore();
+}
+
+/* ================= static canvas layers ================= */
+let baseCanvas = null, grainPattern = null, vignetteCanvas = null;
+
+function buildBase(){
+  baseCanvas = document.createElement('canvas');
+  baseCanvas.width = CW; baseCanvas.height = CH;
+  const b = baseCanvas.getContext('2d');
+  b.fillStyle = '#0B0807';
+  b.fillRect(0, 0, CW, CH);
+  const g = b.createRadialGradient(CW * 0.5, CH * 0.42, 40, CW * 0.5, CH * 0.5, CH * 0.66);
+  g.addColorStop(0, 'rgba(104,70,42,0.30)');
+  g.addColorStop(0.45, 'rgba(58,38,25,0.16)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  b.fillStyle = g;
+  b.fillRect(0, 0, CW, CH);
+
+  // film edge: perforations + hairlines
+  const holeW = 22, holeH = 34, step = 92, gap = (step - holeH) / 2;
+  for (let y = 34; y < CH - 20; y += step){
+    for (const x of [16, CW - 16 - holeW]){
+      roundRect(b, x, y, holeW, holeH, 6);
+      b.fillStyle = 'rgba(243,233,218,0.055)';
+      b.fill();
+    }
+  }
+  b.fillStyle = 'rgba(243,233,218,0.05)';
+  b.fillRect(58, 0, 1, CH);
+  b.fillRect(CW - 59, 0, 1, CH);
+}
+function buildGrain(){
+  const size = 180;
+  const g = document.createElement('canvas');
+  g.width = size; g.height = size;
+  const gc = g.getContext('2d');
+  const img = gc.createImageData(size, size);
+  for (let i = 0; i < img.data.length; i += 4){
+    const v = 118 + Math.random() * 74;
+    img.data[i] = v; img.data[i + 1] = v; img.data[i + 2] = v;
+    img.data[i + 3] = 255;
+  }
+  gc.putImageData(img, 0, 0);
+  grainPattern = ctx.createPattern(g, 'repeat');
+}
+function buildVignette(){
+  vignetteCanvas = document.createElement('canvas');
+  vignetteCanvas.width = CW; vignetteCanvas.height = CH;
+  const v = vignetteCanvas.getContext('2d');
+  const g = v.createRadialGradient(CW / 2, CH / 2, CH * 0.20, CW / 2, CH / 2, CH * 0.68);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(0.62, 'rgba(0,0,0,0.20)');
+  g.addColorStop(1, 'rgba(0,0,0,0.70)');
+  v.fillStyle = g;
+  v.fillRect(0, 0, CW, CH);
+  const g2 = v.createLinearGradient(0, 0, 0, CH);
+  g2.addColorStop(0, 'rgba(0,0,0,0.30)');
+  g2.addColorStop(0.28, 'rgba(0,0,0,0)');
+  g2.addColorStop(0.74, 'rgba(0,0,0,0)');
+  g2.addColorStop(1, 'rgba(0,0,0,0.34)');
+  v.fillStyle = g2;
+  v.fillRect(0, 0, CW, CH);
+}
+
+/* ================= image prep ================= */
+function drawCoverInto(c, img, w, h, crop){
+  const iw = img.naturalWidth || img.width;
+  const ih = img.naturalHeight || img.height;
+  const cover = Math.max(w / iw, h / ih);
+  const s = cover * crop.zoom;
+  const dw = iw * s, dh = ih * s;
+  const maxX = Math.max(0, (dw - w) / 2), maxY = Math.max(0, (dh - h) / 2);
+  const ox = clamp(crop.ox, -1, 1) * maxX;
+  const oy = clamp(crop.oy, -1, 1) * maxY;
+  c.drawImage(img, (w - dw) / 2 + ox, (h - dh) / 2 + oy, dw, dh);
+}
+const LUT_CACHE = {};
+function curveF(x, gamma, lo, hi){
+  // film-like transfer: lifted black point, soft shoulder, no clipping at white
+  return lo + (hi - lo) * Math.pow(clamp(x, 0, 1), gamma);
+}
+function toneLUT(tone){
+  if (LUT_CACHE[tone]) return LUT_CACHE[tone];
+  const R = new Float32Array(256), G = new Float32Array(256), B = new Float32Array(256);
+  for (let v = 0; v < 256; v++){
+    const x = v / 255;
+    let r, g, b;
+    if (tone === '1986'){
+      // faded black, cream-warm highlights, cool-teal shadows (1986 negative feel)
+      r = curveF(x, 1.00, 0.052, 0.985) + 0.020 * x * x;
+      g = curveF(x, 0.99, 0.050, 0.972) + 0.008 * x * x;
+      b = curveF(x, 1.07, 0.058, 0.938);
+      g += 0.018 * (1 - x) * (1 - x);
+      b += 0.040 * (1 - x) * (1 - x);
+    } else if (tone === 'kodak'){
+      // golden highlights, richer mids
+      r = curveF(x, 0.95, 0.032, 0.995) + 0.022 * (1 - Math.abs(2 * x - 1));
+      g = curveF(x, 0.98, 0.030, 0.975);
+      b = curveF(x, 1.05, 0.022, 0.905);
+    } else if (tone === 'mono'){
+      const s = curveF(x, 1.04, 0.030, 0.965);
+      r = s * 1.020 + 0.014;
+      g = s * 0.990 + 0.011;
+      b = s * 0.900 + 0.007;
+    } else {
+      r = x; g = x; b = x;
+    }
+    R[v] = r * 255; G[v] = g * 255; B[v] = b * 255;
+  }
+  const lut = { R, G, B, sat: tone === '1986' ? 0.90 : (tone === 'kodak' ? 1.08 : 1) };
+  LUT_CACHE[tone] = lut;
+  return lut;
+}
+function applyTone(c, w, h, tone){
+  if (tone === 'original') return;
+  let img;
+  try { img = c.getImageData(0, 0, w, h); } catch (e) { return; }
+  const d = img.data;
+  const L = toneLUT(tone);
+  const mono = tone === 'mono';
+  for (let i = 0; i < d.length; i += 4){
+    const r0 = d[i], g0 = d[i + 1], b0 = d[i + 2];
+    if (mono){
+      const l = (r0 * 0.299 + g0 * 0.587 + b0 * 0.114) | 0;
+      d[i] = L.R[l]; d[i + 1] = L.G[l]; d[i + 2] = L.B[l];
+    } else {
+      let r = L.R[r0], g = L.G[g0], b = L.B[b0];
+      if (L.sat !== 1){
+        const lum = r * 0.299 + g * 0.587 + b * 0.114;
+        r = lum + (r - lum) * L.sat;
+        g = lum + (g - lum) * L.sat;
+        b = lum + (b - lum) * L.sat;
+      }
+      d[i] = r; d[i + 1] = g; d[i + 2] = b;
+    }
+  }
+  c.putImageData(img, 0, 0);
+}
+function keyOf(p){
+  return state.tone + '|' + p.crop.zoom.toFixed(3) + '|' + p.crop.ox.toFixed(3) + '|' + p.crop.oy.toFixed(3);
+}
+function ensurePrepared(p){
+  if (!p) return null;
+  if (p._prepared && p._key === keyOf(p)) return p._prepared;
+  const c = document.createElement('canvas');
+  c.width = PW; c.height = PH;
+  const cc = c.getContext('2d');
+  drawCoverInto(cc, p.img, PW, PH, p.crop);
+  applyTone(cc, PW, PH, state.tone);
+  p._prepared = c;
+  p._key = keyOf(p);
+  p.thumb = makeThumb(c);
+  return c;
+}
+function makeThumb(srcCanvas){
+  const t = document.createElement('canvas');
+  t.width = 320; t.height = Math.round(320 * FH / FW);
+  t.getContext('2d').drawImage(srcCanvas, 0, 0, t.width, t.height);
+  try { return t.toDataURL('image/jpeg', 0.72); } catch (e) { return ''; }
+}
+
+/* ================= EXIF ================= */
+function parseTiffDate(dv, base){
+  try {
+    const order = dv.getUint16(base);
+    let le;
+    if (order === 0x4949) le = true;
+    else if (order === 0x4D4D) le = false;
+    else return null;
+    const u16 = (o) => dv.getUint16(o, le);
+    const u32 = (o) => dv.getUint32(o, le);
+    const readIfd = (off, tags) => {
+      const p = base + off;
+      if (p + 2 > dv.byteLength) return null;
+      const count = u16(p);
+      for (let i = 0; i < count; i++){
+        const e = p + 2 + i * 12;
+        if (e + 12 > dv.byteLength) break;
+        const tag = u16(e);
+        if (!tags.includes(tag)) continue;
+        const type = u16(e + 2), n = u32(e + 4);
+        let valOff = e + 8;
+        const bytes = (type === 2 ? n : 4);
+        if (bytes > 4) valOff = base + u32(e + 8);
+        if (valOff + Math.min(bytes, 20) > dv.byteLength) continue;
+        let s = '';
+        for (let k = 0; k < Math.min(bytes, 20); k++){
+          const ch = dv.getUint8(valOff + k);
+          if (ch === 0) break;
+          s += String.fromCharCode(ch);
+        }
+        const m = s.match(/(\d{4})[:\-](\d{2})[:\-](\d{2})/);
+        if (m) return m[1] + '-' + m[2] + '-' + m[3];
+      }
+      return null;
+    };
+    const ifd0 = u32(base + 4);
+    const d0 = readIfd(ifd0, [0x0132]);
+    // exif sub-ifd pointer
+    const p0 = base + ifd0;
+    if (p0 + 2 <= dv.byteLength){
+      const count = u16(p0);
+      for (let i = 0; i < count; i++){
+        const e = p0 + 2 + i * 12;
+        if (e + 12 > dv.byteLength) break;
+        if (u16(e) === 0x8769){
+          const sub = u32(e + 8);
+          const d1 = readIfd(sub, [0x9003, 0x9004]);
+          if (d1) return d1;
+        }
+      }
+    }
+    return d0;
+  } catch (e) { return null; }
+}
+async function readExifDate(file){
+  try {
+    const buf = await file.slice(0, 256 * 1024).arrayBuffer();
+    const dv = new DataView(buf);
+    if (dv.byteLength < 4 || dv.getUint16(0) !== 0xFFD8) return null;
+    let off = 2;
+    while (off + 4 < dv.byteLength){
+      if (dv.getUint8(off) !== 0xFF){ off++; continue; }
+      const marker = dv.getUint8(off + 1);
+      if (marker === 0xDA || marker === 0xD9) break;
+      const size = dv.getUint16(off + 2);
+      if (size < 2) break;
+      if (marker === 0xE1){
+        const st = off + 4;
+        if (st + 6 <= dv.byteLength && dv.getUint32(st) === 0x45786966){
+          return parseTiffDate(dv, st + 6);
+        }
+      }
+      off += 2 + size;
+    }
+  } catch (e) {}
+  return null;
+}
+
+/* ================= file -> image ================= */
+function loadImage(url){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('decode'));
+    img.src = url;
+  });
+}
+async function fileToPhoto(file){
+  const url = URL.createObjectURL(file);
+  let img;
+  try { img = await loadImage(url); }
+  catch (e){ URL.revokeObjectURL(url); throw e; }
+
+  // downscale to keep memory sane on iPhone
+  const MAX = 1800;
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  const m = Math.max(iw, ih);
+  let source = img;
+  if (m > MAX){
+    const k = MAX / m;
+    const c = document.createElement('canvas');
+    c.width = Math.round(iw * k); c.height = Math.round(ih * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise((res) => { try { c.toBlob(res, 'image/jpeg', 0.92); } catch (e) { res(null); } });
+    if (blob){
+      const u2 = URL.createObjectURL(blob);
+      try {
+        const small = await loadImage(u2);
+        URL.revokeObjectURL(url);
+        source = small;
+      } catch (e) {
+        URL.revokeObjectURL(u2);
+      }
+    }
+  }
+  const date = await readExifDate(file);
+  return {
+    img: source,
+    name: file.name || 'photo',
+    date: date,
+    crop: { zoom: 1, ox: 0, oy: 0 },
+    _prepared: null, _key: '', thumb: ''
+  };
+}
+
+/* ================= slots / grid ================= */
+function count(){ return state.photos.filter(Boolean).length; }
+function totalDuration(){ return count() * SEG + OUTRO; }
+
+function buildGrid(){
+  grid.innerHTML = '';
+  for (let i = 0; i < 12; i++){
+    const el = document.createElement('div');
+    el.className = 'month';
+    el.innerHTML = '<div class="m-label">' + MONTHS[i] + '</div>' +
+      '<div class="m-box" role="button" tabindex="0" aria-label="' + MONTHS[i] + ' 사진"><span class="plus">+</span><i class="edit-hint">조정</i></div>';
+    el.querySelector('.m-box').addEventListener('click', () => onSlotClick(i));
+    grid.appendChild(el);
+  }
+  monthPick.innerHTML = MONTHS.map((m, i) => '<option value="' + i + '">' + m + '</option>').join('');
+}
+function renderSlot(i){
+  const el = grid.children[i];
+  if (!el) return;
+  const p = state.photos[i];
+  const box = el.querySelector('.m-box');
+  el.classList.toggle('filled', !!p);
+  if (p){
+    ensurePrepared(p);
+    let img = box.querySelector('img');
+    if (!img){
+      box.innerHTML = '<img alt="' + MONTHS[i] + '" src="' + (p.thumb || '') + '"><i class="edit-hint">조정</i>';
+    } else if (img.getAttribute('src') !== p.thumb){
+      img.setAttribute('src', p.thumb || '');
+    }
+  } else {
+    if (!box.querySelector('.plus')) box.innerHTML = '<span class="plus">+</span><i class="edit-hint">조정</i>';
+  }
+}
+function renderAllSlots(){
+  for (let i = 0; i < 12; i++) renderSlot(i);
+  updateCount();
+}
+function updateCount(){
+  const n = count();
+  countNum.textContent = n;
+  durNote.textContent = '지금 담긴 ' + n + '장 · 영상 길이 ' + totalDuration().toFixed(1) + '초';
+  if (!state.playing && !state.recording){
+    progTime.textContent = '0:00 / ' + fmtTime(totalDuration());
+    drawScene(0);
+  }
+}
+function fmtTime(s){
+  s = Math.max(0, s);
+  const m = Math.floor(s / 60);
+  const r = Math.floor(s % 60);
+  return m + ':' + (r < 10 ? '0' : '') + r;
+}
+
+/* ================= adding photos ================= */
+let slotTarget = null;
+let bulkBusy = false;
+
+function onSlotClick(i){
+  if (state.recording) return;
+  if (state.photos[i]) openCrop(i);
+  else { slotTarget = i; $('fileSlot').click(); }
+}
+
+async function addToMonth(i, file){
+  try {
+    const photo = await fileToPhoto(file);
+    state.photos[i] = photo;
+    renderSlot(i);
+    updateCount();
+  } catch (e){
+    toast('이 사진은 열 수 없어요. 다른 사진으로 시도해 주세요.');
+  }
+}
+
+async function addBulk(files){
+  const list = Array.from(files || []).filter((f) => f && f.type && f.type.indexOf('image/') === 0);
+  if (!list.length) return;
+  if (bulkBusy) return;
+  bulkBusy = true;
+  const processed = [];
+  for (let i = 0; i < list.length; i++){
+    if (processed.length >= 12) break;
+    try {
+      const photo = await fileToPhoto(list[i]);
+      const month = photo.date ? parseInt(photo.date.slice(5, 7), 10) - 1 : -1;
+      processed.push({ photo, month });
+      if (list.length > 3) toast('사진 불러오는 중… ' + (i + 1) + ' / ' + list.length);
+    } catch (e) { /* skip unreadable */ }
+  }
+  const pending = [];
+  processed.forEach((it) => {
+    if (it.month >= 0 && it.month < 12 && !state.photos[it.month]) state.photos[it.month] = it.photo;
+    else pending.push(it.photo);
+  });
+  let cursor = 0;
+  pending.forEach((p) => {
+    while (cursor < 12 && state.photos[cursor]) cursor++;
+    if (cursor < 12){ state.photos[cursor] = p; cursor++; }
+  });
+  renderAllSlots();
+  bulkBusy = false;
+  const n = count();
+  toast(n + '장을 담았어요' + (list.length > processed.length ? ' · ' + (list.length - processed.length) + '장은 열지 못했어요' : ''));
+}
+
+/* ================= crop modal ================= */
+const crop = {
+  index: -1,
+  zoom: 1, ox: 0, oy: 0,
+  ptrs: new Map(),
+  pinchStart: 0, zoomStart: 1,
+  base: null
+};
+const cropEl = $('crop'), cropCanvas = $('cropCanvas'), cropCtx = cropCanvas.getContext('2d');
+const zoomRange = $('zoomRange');
+
+function openCrop(i){
+  const p = state.photos[i];
+  if (!p) return;
+  crop.index = i;
+  crop.zoom = p.crop.zoom; crop.ox = p.crop.ox; crop.oy = p.crop.oy;
+  crop.base = p.crop;
+  $('cropTitle').textContent = MONTHS[i] + (p.date ? ' · ' + p.date.replace(/-/g, '.') : '');
+  zoomRange.value = String(Math.round(crop.zoom * 100));
+  cropEl.classList.add('on');
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => { sizeCropCanvas(); drawCrop(); });
+}
+function closeCrop(){
+  cropEl.classList.remove('on');
+  document.body.style.overflow = '';
+  crop.index = -1;
+  crop.ptrs.clear();
+}
+function sizeCropCanvas(){
+  const rect = cropCanvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  cropCanvas.width = Math.max(1, Math.round(rect.width * dpr));
+  cropCanvas.height = Math.max(1, Math.round(rect.height * dpr));
+  crop.cw = rect.width; crop.ch = rect.height; crop.dpr = dpr;
+}
+function limitsIn(zoom, w, h, img){
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  const cover = Math.max(w / iw, h / ih);
+  const s = cover * zoom;
+  return { maxX: Math.max(0, (iw * s - w) / 2), maxY: Math.max(0, (ih * s - h) / 2) };
+}
+function clampCrop(){
+  const p = state.photos[crop.index];
+  if (!p) return;
+  const l = limitsIn(crop.zoom, crop.cw || 300, crop.ch || 240, p.img);
+  if (l.maxX <= 0.5) crop.ox = 0;
+  if (l.maxY <= 0.5) crop.oy = 0;
+  crop.ox = clamp(crop.ox, -1, 1);
+  crop.oy = clamp(crop.oy, -1, 1);
+}
+function drawCrop(){
+  const p = state.photos[crop.index];
+  if (!p || !crop.cw) return;
+  const dpr = crop.dpr || 1;
+  cropCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cropCtx.clearRect(0, 0, crop.cw, crop.ch);
+  cropCtx.fillStyle = '#0a0706';
+  cropCtx.fillRect(0, 0, crop.cw, crop.ch);
+  drawCoverInto(cropCtx, p.img, crop.cw, crop.ch, { zoom: crop.zoom, ox: crop.ox, oy: crop.oy });
+  if (state.tone !== 'original'){
+    cropCtx.save();
+    cropCtx.globalAlpha = 0.9;
+    applyTone(cropCtx, crop.cw, crop.ch, state.tone);
+    cropCtx.restore();
+  }
+}
+function pointerDist(){
+  const arr = Array.from(crop.ptrs.values());
+  if (arr.length < 2) return 0;
+  return Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y);
+}
+cropCanvas.addEventListener('pointerdown', (e) => {
+  cropCanvas.setPointerCapture && cropCanvas.setPointerCapture(e.pointerId);
+  crop.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (crop.ptrs.size === 2){ crop.pinchStart = pointerDist(); crop.zoomStart = crop.zoom; }
+});
+cropCanvas.addEventListener('pointermove', (e) => {
+  const prev = crop.ptrs.get(e.pointerId);
+  if (!prev) return;
+  const cur = { x: e.clientX, y: e.clientY };
+  crop.ptrs.set(e.pointerId, cur);
+  const p = state.photos[crop.index];
+  if (!p) return;
+
+  if (crop.ptrs.size >= 2){
+    const d = pointerDist();
+    if (crop.pinchStart > 4){
+      crop.zoom = clamp(crop.zoomStart * (d / crop.pinchStart), 1, 3.2);
+      zoomRange.value = String(Math.round(crop.zoom * 100));
+    }
+  } else {
+    const dx = cur.x - prev.x, dy = cur.y - prev.y;
+    const l = limitsIn(crop.zoom, crop.cw, crop.ch, p.img);
+    if (l.maxX > 0) crop.ox = clamp(crop.ox + dx / l.maxX, -1, 1);
+    if (l.maxY > 0) crop.oy = clamp(crop.oy + dy / l.maxY, -1, 1);
+  }
+  clampCrop();
+  drawCrop();
+});
+function endPointer(e){
+  crop.ptrs.delete(e.pointerId);
+  if (crop.ptrs.size < 2) crop.pinchStart = 0;
+}
+cropCanvas.addEventListener('pointerup', endPointer);
+cropCanvas.addEventListener('pointercancel', endPointer);
+cropCanvas.addEventListener('pointerleave', endPointer);
+
+zoomRange.addEventListener('input', () => {
+  crop.zoom = clamp(parseInt(zoomRange.value, 10) / 100, 1, 3.2);
+  clampCrop();
+  drawCrop();
+});
+
+$('cropCancel').addEventListener('click', closeCrop);
+$('cropReset').addEventListener('click', () => {
+  crop.zoom = 1; crop.ox = 0; crop.oy = 0;
+  zoomRange.value = '100';
+  drawCrop();
+});
+$('cropApply').addEventListener('click', () => {
+  const p = state.photos[crop.index];
+  if (p){
+    p.crop = { zoom: crop.zoom, ox: crop.ox, oy: crop.oy };
+    p._key = '';
+    renderSlot(crop.index);
+    if (!state.playing && !state.recording) drawScene(0);
+  }
+  closeCrop();
+});
+$('cropDelete').addEventListener('click', () => {
+  const i = crop.index;
+  state.photos[i] = null;
+  closeCrop();
+  renderAllSlots();
+  toast(MONTHS[i] + ' 사진을 비웠어요');
+});
+$('cropReplace').addEventListener('click', () => {
+  slotTarget = crop.index;
+  const i = crop.index;
+  closeCrop();
+  $('fileSlot').dataset.month = String(i);
+  $('fileSlot').click();
+});
+
+/* ================= audio ================= */
+let audioEl = null, audioName = null;
+let audioCtx = null, audioSrc = null, audioGain = null, audioDest = null, audioGraphOk = false;
+
+async function setAudio(file){
+  if (!file) return;
+  if (file.type && file.type.indexOf('audio/') !== 0 && !/\.(mp3|m4a|aac|wav|ogg|flac|mp4)$/i.test(file.name || '')){
+    toast('음악 파일을 골라 주세요');
+    return;
+  }
+  clearAudio();
+  const url = URL.createObjectURL(file);
+  audioEl = new Audio();
+  audioEl.preload = 'auto';
+  audioEl.src = url;
+  audioEl.loop = true;
+  audioName = file.name || '음악';
+  const nameEl = $('audioName');
+  nameEl.textContent = audioName;
+  nameEl.classList.remove('empty');
+  audioEl.addEventListener('loadedmetadata', () => {
+    if (isFinite(audioEl.duration)) toast('음악을 담았어요 · ' + fmtTime(Math.min(audioEl.duration, 60)));
+  }, { once: true });
+}
+function clearAudio(){
+  if (audioEl){ try { audioEl.pause(); } catch (e) {} audioEl = null; }
+  audioName = null;
+  const nameEl = $('audioName');
+  nameEl.textContent = '선택한 파일 없음';
+  nameEl.classList.add('empty');
+}
+function ensureAudioGraph(){
+  if (!audioEl || audioGraphOk) return audioGraphOk;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    if (!audioCtx){
+      audioCtx = new AC();
+      audioDest = audioCtx.createMediaStreamDestination();
+      audioGain = audioCtx.createGain();
+      audioGain.gain.value = 1;
+      audioSrc = audioCtx.createMediaElementSource(audioEl);
+      audioSrc.connect(audioGain);
+      audioGain.connect(audioCtx.destination);
+      audioGain.connect(audioDest);
+      audioGraphOk = true;
+    } else {
+      audioSrc = audioCtx.createMediaElementSource(audioEl);
+      audioSrc.connect(audioGain);
+      audioGraphOk = true;
+    }
+  } catch (e){ audioGraphOk = false; }
+  return audioGraphOk;
+}
+async function primeAudio(){
+  if (!audioEl) return;
+  ensureAudioGraph();
+  if (audioCtx && audioCtx.state === 'suspended'){ try { await audioCtx.resume(); } catch (e) {} }
+  if (audioGain) audioGain.gain.value = 1;
+}
+function startAudioForPlayback(){
+  if (!audioEl) return;
+  try {
+    audioEl.currentTime = 0;
+    const pr = audioEl.play();
+    if (pr && pr.catch) pr.catch(() => {});
+  } catch (e) {}
+}
+function stopAudioPlayback(){
+  if (!audioEl) return;
+  try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {}
+  if (audioGain) audioGain.gain.value = 1;
+}
+
+/* ================= render ================= */
+const EASE = (p) => 1 - Math.pow(1 - p, 3);
+
+function paintBackground(){
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.drawImage(baseCanvas, 0, 0);
+}
+function drawTopText(){
+  if (!state.topText) return;
+  spacedText(ctx, state.topText, CW / 2, 300, {
+    size: 34, spacing: 13, color: 'rgba(243,233,218,0.86)', family: SANS, weight: 500, maxWidth: 760
+  });
+}
+function drawBottomText(){
+  if (!state.bottomText) return;
+  spacedText(ctx, state.bottomText, CW / 2, 1642, {
+    size: 27, spacing: 9, color: 'rgba(243,233,218,0.62)', family: SANS, weight: 400, maxWidth: 760
+  });
+}
+function drawEdgeMarks(){
+  spacedText(ctx, 'MOON FILM 400 · 36 EXP', CW / 2, 1838, {
+    size: 17, spacing: 7, color: 'rgba(243,233,218,0.26)', family: SANS, weight: 400, maxWidth: 560
+  });
+}
+function drawOrnaments(alpha){
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = 'rgba(198,151,99,0.5)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(CW / 2 - 26, 416);
+  ctx.lineTo(CW / 2 + 26, 416);
+  ctx.stroke();
+  ctx.restore();
+}
+function drawEmptyState(){
+  ctx.save();
+  ctx.setLineDash([10, 10]);
+  roundRect(ctx, FX, FY, FW, FH, 18);
+  ctx.strokeStyle = 'rgba(243,233,218,0.16)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.setLineDash([]);
+  spacedText(ctx, '사진을 담으면 여기에 나타나요', CW / 2, FY + FH / 2 + 10, {
+    size: 28, spacing: 1, color: 'rgba(243,233,218,0.32)', family: SANS
+  });
+  ctx.restore();
+}
+function drawShot(i, scale, alpha){
+  const p = state.photos[i];
+  if (!p) return;
+  const img = ensurePrepared(p);
+  if (!img) return;
+
+  ctx.save();
+  ctx.globalAlpha = alpha;
+
+  // frame shadow
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.55)';
+  ctx.shadowBlur = 40;
+  ctx.shadowOffsetY = 14;
+  roundRect(ctx, FX, FY, FW, FH, 18);
+  ctx.fillStyle = '#000';
+  ctx.fill();
+  ctx.restore();
+
+  // photo
+  ctx.save();
+  roundRect(ctx, FX, FY, FW, FH, 18);
+  ctx.clip();
+  ctx.translate(FX + FW / 2, FY + FH / 2);
+  ctx.scale(scale, scale);
+  ctx.drawImage(img, -FW / 2, -FH / 2, FW, FH);
+  ctx.restore();
+
+  // hairline
+  ctx.save();
+  roundRect(ctx, FX + 0.75, FY + 0.75, FW - 1.5, FH - 1.5, 18);
+  ctx.strokeStyle = 'rgba(246,236,222,0.17)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.restore();
+
+  // text block moves slightly with fade
+  const rise = (1 - alpha) * 16;
+  ctx.save();
+  ctx.translate(0, rise);
+
+  if (state.monthStamp){
+    spacedText(ctx, MONTHS[i], CW / 2, 484, {
+      size: 38, spacing: 17, color: 'rgba(246,236,222,0.92)', family: SERIF, weight: 400, maxWidth: 700
+    });
+    const dt = p.date ? p.date.replace(/-/g, '.') : '2026 · ' + MONTHS[i];
+    spacedText(ctx, dt, CW / 2, 1348, {
+      size: 22, spacing: 6, color: 'rgba(243,233,218,0.44)', family: SANS, weight: 400, maxWidth: 600
+    });
+  }
+  ctx.restore();
+
+  ctx.restore();
+}
+function drawPager(progress){
+  const n = count();
+  if (n < 2) return;
+  const gap = 24;
+  const total = (n - 1) * gap;
+  const cur = clamp(Math.floor(progress * n), 0, n - 1);
+  ctx.save();
+  for (let i = 0; i < n; i++){
+    const x = CW / 2 - total / 2 + i * gap;
+    ctx.beginPath();
+    ctx.arc(x, 1472, i === cur ? 5 : 3.4, 0, Math.PI * 2);
+    ctx.fillStyle = i === cur ? 'rgba(214,168,120,0.95)' : 'rgba(243,233,218,0.20)';
+    ctx.fill();
+  }
+  ctx.restore();
+}
+function paintOverlay(){
+  if (!state.grain) return;
+  const ox = Math.random() * 180, oy = Math.random() * 180;
+  ctx.save();
+  ctx.globalAlpha = 0.085;
+  ctx.globalCompositeOperation = 'overlay';
+  ctx.translate(-ox, -oy);
+  ctx.fillStyle = grainPattern;
+  ctx.fillRect(0, 0, CW + 180, CH + 180);
+  ctx.restore();
+
+  ctx.drawImage(vignetteCanvas, 0, 0);
+}
+function drawScene(t){
+  paintBackground();
+  drawTopText();
+  const n = count();
+  if (n === 0){
+    drawEmptyState();
+    drawBottomText();
+    drawEdgeMarks();
+    paintOverlay();
+    return;
+  }
+  const dur = n * SEG;
+  const idx = clamp(Math.floor(t / SEG), 0, n - 1);
+  const local = t - idx * SEG;
+  const p = clamp(local / SEG, 0, 1);
+  drawOrnaments(1);
+  drawShot(idx, 1 + 0.045 * EASE(p), 1);
+  if (idx < n - 1 && local > SEG - FADE){
+    const q = clamp((local - (SEG - FADE)) / FADE, 0, 1);
+    drawShot(idx + 1, 1.005 + 0.015 * q, q);
+  }
+  drawPager(clamp(t / dur, 0, 0.999));
+  drawBottomText();
+  drawEdgeMarks();
+
+  // outro fade-out
+  const outro = t - dur;
+  if (outro > 0){
+    const a = clamp(outro / OUTRO, 0, 1);
+    ctx.save();
+    ctx.globalAlpha = EASE(a) * 0.96;
+    ctx.fillStyle = '#0B0807';
+    ctx.fillRect(0, 0, CW, CH);
+    ctx.restore();
+  }
+  paintOverlay();
+}
+
+/* ================= playback ================= */
+function currentTotal(){ return totalDuration(); }
+function tick(){
+  if (!state.playing && !state.recording) return;
+  const total = currentTotal();
+  const t = (performance.now() - state.t0) / 1000;
+  state.t = Math.min(t, total);
+  drawScene(state.t);
+
+  const dur = count() * SEG;
+  // audio fade in outro
+  if (audioGain && audioGraphOk){
+    const remain = total - state.t;
+    audioGain.gain.value = remain < 0.8 ? clamp(remain / 0.8, 0, 1) : 1;
+  }
+  const pct = total > 0 ? clamp(state.t / total, 0, 1) : 0;
+  progBar.style.width = (pct * 100).toFixed(2) + '%';
+  progTime.textContent = fmtTime(state.t) + ' / ' + fmtTime(total);
+  if (state.recording) progLabel.textContent = '렌더링 중… ' + Math.round(pct * 100) + '%';
+
+  if (state.recording && state.t >= total - 0.02){ finishRecording(); return; }
+  if (state.playing && state.t >= total - 0.01){ stopPlayback(); return; }
+  requestAnimationFrame(tick);
+}
+
+async function startPlayback(){
+  if (state.recording) return;
+  if (count() === 0){ toast('사진을 먼저 담아 주세요'); return; }
+  stopResultPlayback();
+  await primeAudio();
+  startAudioForPlayback();
+  state.playing = true;
+  state.t0 = performance.now();
+  state.t = 0;
+  progWrap.classList.add('on');
+  progLabel.textContent = '미리보기';
+  previewBtn.textContent = '■ 정지';
+  recordBtn.disabled = true;
+  requestAnimationFrame(tick);
+}
+function stopPlayback(){
+  state.playing = false;
+  stopAudioPlayback();
+  previewBtn.textContent = '▶︎ 미리보기';
+  recordBtn.disabled = false;
+  progLabel.textContent = '미리보기';
+  drawScene(0);
+  progBar.style.width = '0%';
+  progTime.textContent = '0:00 / ' + fmtTime(currentTotal());
+}
+function stopResultPlayback(){
+  try { resultVideo.pause(); } catch (e) {}
+}
+
+/* ================= recording ================= */
+let recorder = null, chunks = [], resultBlob = null, resultURL = null, recMime = '';
+
+function pickMime(){
+  const cands = [
+    'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+    'video/mp4;codecs=avc1',
+    'video/mp4',
+    'video/webm;codecs=vp9,opus',
+    'video/webm;codecs=vp8,opus',
+    'video/webm'
+  ];
+  for (let i = 0; i < cands.length; i++){
+    try { if (window.MediaRecorder && MediaRecorder.isTypeSupported(cands[i])) return cands[i]; } catch (e) {}
+  }
+  return '';
+}
+
+async function startRecording(){
+  if (state.recording || state.playing) return;
+  if (count() === 0){ toast('사진을 먼저 담아 주세요'); return; }
+  if (!canvas.captureStream || !window.MediaRecorder){
+    toast('이 브라우저에서는 영상 저장이 어려워요. iOS 15 이상 사파리에서 다시 시도해 주세요.');
+    return;
+  }
+  recordBtn.disabled = true;
+  previewBtn.disabled = true;
+  progWrap.classList.add('on');
+  progLabel.textContent = '준비 중…';
+
+  hideResult();
+  stopResultPlayback();
+
+  // prepare all frames up-front so recording runs smoothly
+  for (let i = 0; i < 12; i++) if (state.photos[i]) ensurePrepared(state.photos[i]);
+  drawScene(0);
+
+  await primeAudio();
+
+  const mime = pickMime();
+  const stream = canvas.captureStream(30);
+  const tracks = stream.getVideoTracks().slice();
+  if (audioGraphOk && audioDest){
+    const at = audioDest.stream.getAudioTracks();
+    for (let i = 0; i < at.length; i++) tracks.push(at[i]);
+  }
+  const mixed = new MediaStream(tracks);
+
+  let rec = null;
+  try {
+    rec = new MediaRecorder(mixed, mime
+      ? { mimeType: mime, videoBitsPerSecond: 7000000, audioBitsPerSecond: 128000 }
+      : { videoBitsPerSecond: 7000000 });
+  } catch (e){
+    try {
+      rec = new MediaRecorder(stream, { videoBitsPerSecond: 7000000 });
+    } catch (e2){
+      toast('영상 녹화를 시작할 수 없어요');
+      recordBtn.disabled = false;
+      previewBtn.disabled = false;
+      return;
+    }
+  }
+
+  recorder = rec;
+  chunks = [];
+  recMime = rec.mimeType || mime || 'video/mp4';
+  rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+  rec.onstop = onRecorderStop;
+
+  try { rec.start(1000); }
+  catch (e){
+    toast('영상 녹화를 시작할 수 없어요');
+    recordBtn.disabled = false;
+    previewBtn.disabled = false;
+    return;
+  }
+
+  state.recording = true;
+  state.t0 = performance.now();
+  state.t = 0;
+  progBar.style.width = '0%';
+  progLabel.textContent = '렌더링 중… 0%';
+  startAudioForPlayback();
+  requestAnimationFrame(tick);
+}
+
+function finishRecording(){
+  if (!state.recording) return;
+  state.recording = false;
+  stopAudioPlayback();
+  try {
+    if (recorder && recorder.state !== 'inactive') recorder.stop();
+  } catch (e) {}
+  drawScene(currentTotal());
+  progLabel.textContent = '마무리 중…';
+  progBar.style.width = '100%';
+  clearTimeout(stopWatchdog);
+  stopWatchdog = setTimeout(() => {
+    if (!result.classList.contains('on')){
+      toast('영상 마무리가 늦어지고 있어요. 잠시 뒤에 다시 시도해 주세요.');
+      recorder = null;
+      recordBtn.disabled = false;
+      previewBtn.disabled = false;
+      progLabel.textContent = '미리보기';
+    }
+  }, 7000);
+}
+let stopWatchdog = null;
+
+function abortRecording(){
+  state.recording = false;
+  stopAudioPlayback();
+  try {
+    if (recorder){
+      recorder.onstop = null;
+      if (recorder.state !== 'inactive') recorder.stop();
+    }
+  } catch (e) {}
+  recorder = null;
+  chunks = [];
+  recordBtn.disabled = false;
+  previewBtn.disabled = false;
+  previewBtn.textContent = '▶︎ 미리보기';
+  progWrap.classList.remove('on');
+  drawScene(0);
+  toast('화면이 꺼져 저장이 중단됐어요. 다시 시도해 주세요.');
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) return;
+  if (state.playing) stopPlayback();
+  if (state.recording) abortRecording();
+});
+
+function onRecorderStop(){
+  clearTimeout(stopWatchdog);
+  try {
+    const type = (recMime || 'video/mp4').split(';')[0];
+    resultBlob = new Blob(chunks, { type: type });
+    if (resultURL) URL.revokeObjectURL(resultURL);
+    resultURL = URL.createObjectURL(resultBlob);
+    resultVideo.src = resultURL;
+    const mb = resultBlob.size / (1024 * 1024);
+    resultMeta.textContent = currentTotal().toFixed(1) + '초 · ' + mb.toFixed(1) + 'MB';
+    result.classList.add('on');
+    progLabel.textContent = '완성';
+    progBar.style.width = '100%';
+    saveHint.textContent = '저장이 끝났어요. 아래에서 바로 재생하거나 사진첩에 담아 보세요.';
+    setTimeout(() => result.scrollIntoView({ behavior: 'smooth', block: 'center' }), 220);
+  } catch (e){
+    toast('영상 파일을 만드는 데 실패했어요');
+  }
+  recorder = null;
+  recordBtn.disabled = false;
+  previewBtn.disabled = false;
+  previewBtn.textContent = '▶︎ 미리보기';
+}
+
+function hideResult(){
+  result.classList.remove('on');
+  try { resultVideo.removeAttribute('src'); resultVideo.load(); } catch (e) {}
+  if (resultURL){ URL.revokeObjectURL(resultURL); resultURL = null; }
+  resultBlob = null;
+  saveHint.textContent = '영상 저장은 실제 재생 속도로 만들어져요. 화면을 켜 둔 채 잠시 기다려 주세요.';
+}
+
+/* ================= result actions ================= */
+function fileName(){
+  const t = (state.topText || 'RECAP').replace(/[^0-9A-Za-z]+/g, '_').replace(/^_|_$/g, '') || 'RECAP';
+  const ext = (recMime.indexOf('mp4') >= 0) ? 'mp4' : 'webm';
+  return 'MOON_' + t + '.' + ext;
+}
+shareBtn.addEventListener('click', async () => {
+  if (!resultBlob) return;
+  const name = fileName();
+  const type = (resultBlob.type || 'video/mp4');
+  try {
+    const file = new File([resultBlob], name, { type: type });
+    if (navigator.canShare && navigator.canShare({ files: [file] })){
+      await navigator.share({ files: [file], title: 'MY VINTAGE FILM', text: '12 months · 12 memories' });
+    } else {
+      toast('공유가 지원되지 않아요. ‘파일로 내려받기’를 눌러 주세요.');
+      triggerDownload();
+    }
+  } catch (e){
+    if (e && e.name === 'AbortError') return;
+    triggerDownload();
+  }
+});
+downloadBtn.addEventListener('click', triggerDownload);
+function triggerDownload(){
+  if (!resultURL) return;
+  const a = document.createElement('a');
+  a.href = resultURL;
+  a.download = fileName();
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => a.remove(), 400);
+  toast('파일 앱에 저장되면 사진 앱으로 옮길 수 있어요');
+}
+
+/* ================= ui wiring ================= */
+const TONES = [
+  { id: 'original', label: 'Original' },
+  { id: '1986', label: '1986 Negative' },
+  { id: 'kodak', label: 'Warm Kodak' },
+  { id: 'mono', label: 'B&W Mono' }
+];
+function buildToneChips(){
+  const wrap = $('toneChips');
+  wrap.innerHTML = '';
+  TONES.forEach((t) => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.type = 'button';
+    b.textContent = t.label;
+    b.setAttribute('aria-pressed', String(state.tone === t.id));
+    b.addEventListener('click', () => {
+      if (state.tone === t.id) return;
+      state.tone = t.id;
+      Array.from(wrap.children).forEach((c) => c.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      // invalidate prepared frames
+      for (let i = 0; i < 12; i++) if (state.photos[i]){ state.photos[i]._key = ''; }
+      for (let i = 0; i < 12; i++) if (state.photos[i]) renderSlot(i);
+      if (!state.playing && !state.recording) drawScene(0);
+      toast(t.label + ' 톤');
+    });
+    wrap.appendChild(b);
+  });
+}
+$('swGrain').addEventListener('click', (e) => {
+  state.grain = !state.grain;
+  e.currentTarget.setAttribute('aria-checked', String(state.grain));
+  if (!state.playing && !state.recording) drawScene(0);
+});
+$('swMonth').addEventListener('click', (e) => {
+  state.monthStamp = !state.monthStamp;
+  e.currentTarget.setAttribute('aria-checked', String(state.monthStamp));
+  if (!state.playing && !state.recording) drawScene(0);
+});
+
+$('topText').addEventListener('input', (e) => {
+  state.topText = e.target.value;
+  state.topEdited = true;
+  if (!state.playing && !state.recording) drawScene(0);
+});
+$('bottomText').addEventListener('input', (e) => {
+  state.bottomText = e.target.value;
+  state.bottomEdited = true;
+  if (!state.playing && !state.recording) drawScene(0);
+});
+
+$('pickMonthBtn').addEventListener('click', () => {
+  slotTarget = parseInt(monthPick.value, 10);
+  $('fileMonth').click();
+});
+$('pickBulkBtn').addEventListener('click', () => $('fileBulk').click());
+$('pickAudioBtn').addEventListener('click', () => $('fileAudio').click());
+$('audioClear').addEventListener('click', () => { clearAudio(); toast('음악을 비웠어요'); });
+
+$('fileBulk').addEventListener('change', (e) => {
+  const files = Array.from(e.target.files || []);
+  if (files.length) addBulk(files);
+  e.target.value = '';
+});
+$('fileMonth').addEventListener('change', async (e) => {
+  const f = (e.target.files || [])[0];
+  const i = parseInt(monthPick.value, 10);
+  if (f && !isNaN(i)) await addToMonth(i, f);
+  e.target.value = '';
+});
+$('fileSlot').addEventListener('change', async (e) => {
+  const f = (e.target.files || [])[0];
+  if (f && slotTarget != null) await addToMonth(slotTarget, f);
+  e.target.value = '';
+});
+$('fileAudio').addEventListener('change', (e) => {
+  const f = (e.target.files || [])[0];
+  if (f) setAudio(f);
+  e.target.value = '';
+});
+
+$('clearAll').addEventListener('click', () => {
+  if (count() === 0) return;
+  if (!confirm('담은 사진을 모두 비울까요?')) return;
+  state.photos = new Array(12).fill(null);
+  renderAllSlots();
+  toast('모두 비웠어요');
+});
+
+previewBtn.addEventListener('click', () => {
+  if (state.playing) stopPlayback();
+  else startPlayback();
+});
+recordBtn.addEventListener('click', () => { startRecording(); });
+
+/* cover -> builder */
+$('startBtn').addEventListener('click', () => {
+  cover.classList.add('gone');
+  app.classList.add('live');
+  window.scrollTo(0, 0);
+  setTimeout(() => { drawScene(0); }, 60);
+});
+$('homeBtn').addEventListener('click', () => {
+  if (state.recording) { toast('영상을 만드는 중이에요'); return; }
+  if (state.playing) stopPlayback();
+  app.classList.remove('live');
+  cover.classList.remove('gone');
+  window.scrollTo(0, 0);
+});
+
+window.addEventListener('resize', () => {
+  if (cropEl.classList.contains('on')){ sizeCropCanvas(); drawCrop(); }
+});
+
+/* ================= init ================= */
+buildBase();
+buildGrain();
+buildVignette();
+buildGrid();
+buildToneChips();
+renderAllSlots();
+drawScene(0);
+
+})();
+</script>
+</body>
+</html>
