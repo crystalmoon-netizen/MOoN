@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MOoN · 헤어 컨설테이션 v20 · 2026-12-24 -->
+<!-- MOoN · 헤어 컨설테이션 v21 · 2026-12-24 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -645,6 +645,8 @@ body.report-mode .wrap{max-width:820px;padding-top:0;}
 .va-kwnow.has{color:var(--ink);font-weight:600;}
 .va-tip{margin:12px 0 0;font-size:12.5px;color:var(--accent);font-weight:500;min-height:0;}
 .va-facesel{margin:6px 0 0;font-size:12px;color:var(--muted);}
+.sc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media (max-width:520px){.sc-grid2{grid-template-columns:1fr;gap:0;}}
 .va-foot{margin:20px 0 0;padding:12px 14px;border-radius:12px;background:var(--paper-2);font-size:12.5px;color:var(--ink-2);text-align:center;letter-spacing:-.01em;}
 
 /* 얼굴형 컨설팅 — 달걀형 가이드 촬영 + 스케치 캔버스 */
@@ -662,6 +664,27 @@ body.report-mode .wrap{max-width:820px;padding-top:0;}
 .skx-state{font-size:11.5px;color:var(--muted);margin-left:2px;}
 .skx-fig{background:var(--paper-2);border-radius:12px;overflow:hidden;}
 .skx-fig > svg{display:block;width:100%;height:auto;}
+
+/* ==== 2026-12-24 · v=21 — 사진 맞추기(위치·크기) 모드 · 비율 계란형 가이드 ==== */
+.skx-modebar{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;padding:4px 4px 8px;}
+.skx-modebar .skx-modes{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden;background:#fff;}
+.skx-modebar .skx-modes button{border:0;background:transparent;min-height:36px;padding:0 13px;font-size:12.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.02em;}
+.skx-modebar .skx-modes button.on{background:var(--ink);color:#fff;}
+.skx-modebar .skx-fit{display:none;align-items:center;gap:6px;flex-wrap:wrap;flex:1 1 auto;}
+.skx.skx-photo .skx-modebar .skx-fit{display:flex;}
+.skx-modebar .skx-fit .tbtn{min-height:34px;font-size:12px;padding:0 11px;}
+.skx-modebar .skx-fit .tbtn.skx-zbtn{width:34px;padding:0;justify-content:center;font-size:17px;font-weight:600;}
+.skx-modebar .skx-fit .tbtn.skx-done{background:var(--accent);border-color:var(--accent);color:#fff;min-height:36px;font-weight:600;}
+.skx-modebar .skx-slider{width:104px;height:30px;accent-color:#A07E5C;}
+.skx-modebar .skx-zval{font-size:11.5px;color:var(--muted);min-width:40px;text-align:center;font-variant-numeric:tabular-nums;}
+.skx-modebar .skx-hintline{flex-basis:100%;margin:0;font-size:11.5px;line-height:1.45;color:var(--accent);}
+.skx.skx-photo .hm-tools{opacity:.36;pointer-events:none;}
+.skx.skx-photo .dgx-ftools{display:none !important;}
+.skx.skx-photo .dgx-legend{opacity:.45;}
+.skx.skx-photo .dgx-canvas{cursor:grab;}
+.skx.skx-photo .dgx-zoomtools .zlab,
+.skx.skx-photo .dgx-zoomtools .tbtn.zoom{display:none;}
+.skx.skx-photo .dgx-scroll{overflow:hidden;}
 
 /* 이전 퍼스널 컬러 */
 .pc-detail{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line-2);}
@@ -3484,6 +3507,9 @@ window.DATA = (function(){
   /* 2026-12-24 · v=20 — 얼굴형 컨설팅: 달걀형 가이드 촬영 + 애플펜슬 스케치 캔버스 */
   B.faceSketch = {t:'sketch', id:'faceSketch', zoneKey:'faceSketch', q:'얼굴형 컨설팅 스케치 · 메모',
     hint:'사진 위에 또는 달걀형 윤곽 위에 광대 · 턱라인 · 비율 · 대칭을 직접 그려 보세요', pens:'design', guide:'face'};
+  /* 2026-12-24 · v=21 — 옆모습 사진 · 입 · 턱 돌출 체크 (선택) */
+  B.sideSketch = {t:'sketch', id:'sideSketch', zoneKey:'sideSketch', q:'옆모습 사진 · 입 · 턱 돌출 체크 (선택)',
+    hint:'옆모습 사진을 E-라인 가이드에 맞춘 뒤 입 · 턱 돌출을 선으로 그려 보세요', pens:'design', guide:'eline'};
   /* 2026-12-24 · v=20 — 비주얼 분석 4가지 (비율 · 이목구비 · 얼굴형 · 두상) */
   B.visual = {t:'visual', id:'visual', q:'비주얼 분석', hint:'4가지 객관적 데이터로 강점은 극대화하고, 약점은 보완합니다'};
   /* 2026-12-24 · v=20 — 염색 상담: 이전 퍼스널 컬러 진단 결과 (선택) */
@@ -3773,6 +3799,9 @@ window.DATA = (function(){
     jaw: ['턱 있음(각)','턱 △','턱 없음'],
     sym: ['대칭','비대칭'],
     headZone: ['앞 두상','옆 두상','뒤통수'],
+    chinLen: ['0.8 기준비율','턱이 short','턱 long'],
+    lipOut: ['기준 위치','돌출입'],
+    chinOut: ['기준 턱위치','턱 돌출(주걱턱)','턱 들어감(무턱)'],
     keywords: ['시크 · 카리스마','러블리 · 발랄','모던 · 지적','페미닌 · 세련'],
     kwMap: { 'straight|강':'시크 · 카리스마', 'curve|강':'러블리 · 발랄', 'straight|약':'모던 · 지적',
       'curve|약':'페미닌 · 세련', 'balance|강':'시크 · 발랄', 'balance|약':'모던 · 세련' },
@@ -4643,7 +4672,7 @@ window.DATA = (function(){
 
     if (T.length){
       steps.push({key:'look', nav:'얼굴형·두상', title:'얼굴형 · 두상 · 모발 파악',
-        blocks:[B.face, B.faceSketch, B.visual, B.head, B.side, B.neckLen, B.neckThick, B.shoulderW, B.shoulderShape,
+        blocks:[B.face, B.faceSketch, B.sideSketch, B.visual, B.head, B.side, B.neckLen, B.neckThick, B.shoulderW, B.shoulderShape,
           {group:'CURRENT HAIR · 현재 모발 상태', blocks:[B.hairLevel, B.hairChroma, B.damage, B.hairVolume, B.texture, B.thickness]}]});
     }
     if (has('cut')){
@@ -4871,7 +4900,8 @@ window.DATA = (function(){
   function isOn(id, v){ const a = state.answers[id]; return Array.isArray(a) ? a.indexOf(v) > -1 : a === v; }
   /* 단일 선택 · 「없음」 전용 (2026-12-24 · v=20) */
   const SINGLE_ANS = {selfAge:1, selfMorning:1, pcStatus:1, pcSeason:1, pcTone:1,
-    vaRatio:1, vaThird:1, vaBangs:1, vaLine:1, vaContrast:1, vaCheek:1, vaJaw:1, vaSym:1};
+    vaRatio:1, vaThird:1, vaBangs:1, vaLine:1, vaContrast:1, vaCheek:1, vaJaw:1, vaSym:1,
+    vaChinLen:1, vaLipOut:1, vaChinOut:1};
   const EXCL_ANS = {selfHistory:'없음', selfColorTone:'컬러 안 함'};
   function toggle(id, v){
     const a = arrOf(id);
@@ -5623,6 +5653,12 @@ window.DATA = (function(){
         '<div class="sc-label" style="margin-top:12px">확인한 두상</div>' + chips('vaHeadZone', V.headZone) +
         flds([{k:'volUp', label:'띄울 곳', ph:'예: 앞 두상 · 옆 뿌리'},{k:'volDown', label:'눌러줄 곳', ph:'예: 뒤통수 아래 · 옆 볼륨'}]) +
       '</div>' +
+      '<div class="va-card"><div class="sc-sec-head"><span class="sc-no">05</span><span class="sc-ko">하관 부각</span><span class="sc-en">Front &amp; Side</span></div>' +
+        '<p class="va-desc">턱 길이는 정면으로, 입 · 턱 돌출은 옆모습으로 봅니다 (선택)</p>' +
+        '<div class="sc-label" style="margin-top:12px">정면 · 턱 길이 (0.8 기준비율)</div>' + chips('vaChinLen', V.chinLen) +
+        '<div class="sc-grid2"><div><div class="sc-label" style="margin-top:12px">옆모습 · 입 돌출</div>' + chips('vaLipOut', V.lipOut) + '</div>' +
+        '<div><div class="sc-label" style="margin-top:12px">옆모습 · 턱 돌출</div>' + chips('vaChinOut', V.chinOut) + '</div></div>' +
+      '</div>' +
       '<p class="va-foot">' + esc(V.sumline) + '</p>' +
     '</div>';
   }
@@ -5643,96 +5679,259 @@ window.DATA = (function(){
       '</div></div>';
   }
 
-  /* 얼굴형 컨설팅 — 달걀형 가이드 촬영 + 애플펜슬 스케치 캔버스 (2026-12-24 · v=20) */
-  function eggGuideInner(){
-    const EGG = 'M150,30 C212,30 252,100 252,190 C252,290 206,372 150,372 C94,372 48,290 48,190 C48,100 88,30 150,30 Z';
-    const line = (y) => '<line x1="52" y1="' + y + '" x2="248" y2="' + y + '" stroke="rgba(255,255,255,.9)" stroke-width="4.5"/>' +
-      '<line x1="52" y1="' + y + '" x2="248" y2="' + y + '" stroke="#A07E5C" stroke-width="1.5" stroke-dasharray="5 5"/>';
-    return '<path d="' + EGG + '" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="5.5"/>' +
-      '<path d="' + EGG + '" fill="none" stroke="#A07E5C" stroke-width="2" stroke-dasharray="7 5"/>' +
-      line(144) + line(258) +
-      '<g font-size="11" font-weight="600" fill="#A07E5C" text-anchor="middle" font-family="inherit">' +
-      '<text x="272" y="90">상</text><text x="272" y="205">중</text><text x="272" y="318">하</text></g>';
+  /* 얼굴형 컨설팅 — 비율에 맞는 계란형 가이드 + 애플펜슬 스케치 캔버스
+     2026-12-24 · v=20 (신규) → v=21 (비율 계란형 틀 · 사진 맞추기)
+     비율 기준(참고 슬라이드 IMG_0472): 세로 Front hair line → 턱끝선 = 1.0 : 1.0 : 0.8 (2.8),
+     가로 눈높이 폭 = 0.5 : 1.0 : 1.0 : 1.0 : 0.5 (4.0). 300×400 좌표계. */
+  const SKX_EGG = (function(){
+    const top = 38, bot = 362, cx = 150, half = 116, widest = 175;
+    const H = bot - top;                       /* 324 — 가로 232 : 세로 324 = 1 : 1.397 */
+    return { cx: cx, top: top, bot: bot, half: half, widest: widest, H: H,
+      y1: top + H / 2.8, y2: top + H * 2 / 2.8 };
+  })();
+  function eggGuideInner(ts){
+    const t = ts || 1, cx = SKX_EGG.cx, top = SKX_EGG.top, bot = SKX_EGG.bot;
+    const R = cx + SKX_EGG.half, L = cx - SKX_EGG.half, W = SKX_EGG.widest;
+    const y1 = SKX_EGG.y1, y2 = SKX_EGG.y2, cop = '#A07E5C';
+    const egg = 'M' + cx + ',' + top +
+      ' C' + (cx + 66) + ',' + top + ' ' + R + ',' + (top + 54) + ' ' + R + ',' + W +
+      ' C' + R + ',' + (W + 76) + ' ' + (cx + 71) + ',' + (bot - 62) + ' ' + (cx + 38) + ',' + (bot - 22) +
+      ' C' + (cx + 26) + ',' + (bot - 8) + ' ' + (cx + 13) + ',' + bot + ' ' + cx + ',' + bot +
+      ' C' + (cx - 13) + ',' + bot + ' ' + (cx - 26) + ',' + (bot - 8) + ' ' + (cx - 38) + ',' + (bot - 22) +
+      ' C' + (cx - 71) + ',' + (bot - 62) + ' ' + L + ',' + (W + 76) + ' ' + L + ',' + W +
+      ' C' + L + ',' + (top + 54) + ' ' + (cx - 66) + ',' + top + ' ' + cx + ',' + top + ' Z';
+    const txt = (x, y, str, size, fill, anchor, weight) =>
+      '<text transform="translate(' + x + ' ' + y + ') scale(' + t + ')" text-anchor="' + (anchor || 'middle') +
+      '" font-size="' + size + '" font-weight="' + (weight || 600) + '" fill="' + fill +
+      '" stroke="rgba(255,255,255,.93)" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" font-family="inherit">' + str + '</text>';
+    /* 가로 기준선 — y0 헤어라인 / y1 눈썹 시작점 / y2 코·인중 경계 / y3 턱끝선 */
+    const hline = (y, strong) =>
+      '<line x1="22" y1="' + y.toFixed(2) + '" x2="278" y2="' + y.toFixed(2) + '" stroke="rgba(255,255,255,.9)" stroke-width="' + (strong ? 3.6 : 3) + '" stroke-linecap="round"/>' +
+      '<line x1="22" y1="' + y.toFixed(2) + '" x2="278" y2="' + y.toFixed(2) + '" stroke="' + cop + '" stroke-width="' + (strong ? 1.5 : 1.1) + '" stroke-dasharray="' + (strong ? '6 4' : '2 5') + '" opacity="' + (strong ? '.95' : '.8') + '"/>';
+    /* 세로 5분할 — 0.5 : 1.0 : 1.0 : 1.0 : 0.5 */
+    const xs = [0.5, 1.5, 2.5, 3.5].map(u => L + (u / 4) * (R - L));
+    const vlines = xs.map(x =>
+      '<line x1="' + x.toFixed(2) + '" y1="' + top + '" x2="' + x.toFixed(2) + '" y2="' + bot + '" stroke="rgba(255,255,255,.62)" stroke-width="2.2"/>' +
+      '<line x1="' + x.toFixed(2) + '" y1="' + top + '" x2="' + x.toFixed(2) + '" y2="' + bot + '" stroke="' + cop + '" stroke-width=".9" stroke-dasharray="3 5" opacity=".62"/>').join('');
+    const axis = '<line x1="' + cx + '" y1="' + top + '" x2="' + cx + '" y2="' + bot + '" stroke="rgba(255,255,255,.72)" stroke-width="2.4"/>' +
+      '<line x1="' + cx + '" y1="' + top + '" x2="' + cx + '" y2="' + bot + '" stroke="' + cop + '" stroke-width="1" stroke-dasharray="1 4" opacity=".8"/>';
+    /* 하안부 1/3 · 2/3 (입술 위치 참고) */
+    const sub = [y2 + (bot - y2) / 3, y2 + (bot - y2) * 2 / 3];
+    const subticks = sub.map((y, i) =>
+      '<line x1="' + (cx - 15) + '" y1="' + y.toFixed(2) + '" x2="' + (cx + 15) + '" y2="' + y.toFixed(2) + '" stroke="rgba(255,255,255,.7)" stroke-width="2.2"/>' +
+      '<line x1="' + (cx - 15) + '" y1="' + y.toFixed(2) + '" x2="' + (cx + 15) + '" y2="' + y.toFixed(2) + '" stroke="' + cop + '" stroke-width=".9" stroke-dasharray="2 2" opacity=".7"/>' +
+      txt(cx + 19, y + 2.3, i ? '2/3' : '1/3', 6.4, cop, 'start', 600)).join('');
+    /* 중심선 랜드마크 점 */
+    const dots = [top, y1, y2, bot].map(y =>
+      '<circle cx="' + cx + '" cy="' + y.toFixed(2) + '" r="4.2" fill="#FFFFFF"/>' +
+      '<circle cx="' + cx + '" cy="' + y.toFixed(2) + '" r="2.9" fill="#D0442F"/>').join('');
+    /* 눈썹선 위 가로 비율 숫자 */
+    const wl = [[0.25, '0.5'], [1.0, '1.0'], [2.0, '1.0'], [3.0, '1.0'], [3.75, '0.5']].map(function(p){
+      const x = L + (p[0] / 4) * (R - L);
+      return txt(x.toFixed(1), (y1 - 4.2).toFixed(2), p[1], 6.8, cop, 'middle', 600);
+    }).join('');
+    /* 왼쪽 세로 비율 숫자 · 오른쪽 랜드마크 이름 */
+    const bandL = txt(L - 4, ((top + y1) / 2 + 3).toFixed(2), '1.0', 8.8, cop, 'end', 700) +
+      txt(L - 4, ((y1 + y2) / 2 + 3).toFixed(2), '1.0', 8.8, cop, 'end', 700) +
+      txt(L - 4, ((y2 + bot) / 2 + 3).toFixed(2), '0.8', 8.8, cop, 'end', 700);
+    const names = txt(R + 4, top + 2.6, '헤어라인', 7.2, cop, 'start', 600) +
+      txt(R + 4, y1 + 2.6, '눈썹', 7.2, cop, 'start', 600) +
+      txt(R + 4, y2 + 2.6, '코밑', 7.2, cop, 'start', 600) +
+      txt(R + 4, bot + 2.6, '턱끝', 7.2, cop, 'start', 600);
+    return '<path d="' + egg + '" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="5.2"/>' +
+      '<path d="' + egg + '" fill="none" stroke="' + cop + '" stroke-width="2" stroke-dasharray="7 5"/>' +
+      hline(top, false) + hline(y1, true) + hline(y2, true) + hline(bot, false) +
+      vlines + axis + subticks + dots +
+      '<g font-family="inherit">' + wl + bandL + names + '</g>';
   }
   function sketchGuideGroup(){
-    return '<g class="skx-egg" transform="translate(197.5,10) scale(1.35)" pointer-events="none">' + eggGuideInner() + '</g>';
+    return '<g class="skx-egg" transform="translate(197.5,10) scale(1.35)" pointer-events="none">' + eggGuideInner(1.55) + '</g>';
   }
-  function sketchBG(photo, guide){
-    const img = photo ? '<image href="' + esc(photo) + '" x="0" y="0" width="800" height="560" preserveAspectRatio="xMidYMid slice"/>' : '';
+  /* ==== v=21 — 사진 위치 · 크기(사진 맞추기) — 정면(faceSketch) · 옆모습(sideSketch) 공용 ==== */
+  const SKX = {
+    faceSketch: { photoKey: 'faceShot', kind: 'egg',
+      shoot: '📷 달걀형 가이드로 사진 찍기', shotHint: '얼굴을 달걀형 틀 안에 맞추고, 가로선에 이마 · 눈 · 코 · 턱을 맞춰 주세요',
+      photoHint: '한 손가락으로 끌어 옮기고 · 두 손가락으로 늘리거나 줄여 계란형 틀에 맞춘 뒤 「맞춤 완료 → 그리기」를 누르세요',
+      photoState: '사진을 계란형 비율 틀에 맞춰 주세요', drawState: '촬영한 사진 위에 광대 · 턱라인 · 비율을 그려 보세요',
+      noPhoto: '사진 없이 비율 계란형 윤곽 위에 그려 보세요', uploadToast: '사진을 넣었습니다 · 사진 맞추기에서 계란형 틀에 맞춰 보세요',
+      shotToast: '사진을 찍었습니다 · 사진 맞추기에서 계란형 틀에 맞춰 보세요', camHint: '달걀형 가이드에 얼굴을 맞춰 주세요',
+      navToast: '옆모습은 아래 「옆모습 사진 · 입 · 턱 돌출 체크」에서 맞춰요' },
+    sideSketch: { photoKey: 'sideShot', kind: 'eline',
+      shoot: '📷 옆모습 가이드로 촬영', shotHint: '옆모습을 맞추고 E-라인(코끝 — 턱끝) 점선에 얼굴선을 맞춰 주세요',
+      photoHint: '한 손가락으로 끌어 옮기고 · 두 손가락으로 늘리거나 줄여 E-라인 가이드에 맞춘 뒤 「맞춤 완료 → 그리기」를 누르세요',
+      photoState: '옆모습 사진을 E-라인 가이드에 맞춰 주세요', drawState: '옆모습 사진 위에 입 · 턱 돌출 정도를 선으로 그려 보세요',
+      noPhoto: '사진 없이 옆모습 기준선 위에 그려 보세요', uploadToast: '옆모습 사진을 넣었습니다 · 사진 맞추기에서 E-라인에 맞춰 보세요',
+      shotToast: '옆모습 사진을 찍었습니다 · 사진 맞추기에서 E-라인에 맞춰 보세요', camHint: 'E-라인 가이드에 옆모습을 맞춰 주세요',
+      navToast: '' }
+  };
+  const SKX_BY_PHOTO = { faceShot: 'faceSketch', sideShot: 'sideSketch' };
+  function skxCfg(key){ return SKX[key] || SKX.faceSketch; }
+  function faceTf(key){
+    key = key || 'faceSketch';
+    const d = drawState(key);
+    let tf = d.tf;
+    if (!tf || typeof tf !== 'object') tf = d.tf = { s: 1, x: 0, y: 0 };
+    if (!(tf.s >= 0.4 && tf.s <= 4)) tf.s = 1;
+    if (!isFinite(tf.x)) tf.x = 0;
+    if (!isFinite(tf.y)) tf.y = 0;
+    return tf;
+  }
+  function skxTfAttr(tf){
+    const t = tf || { s: 1, x: 0, y: 0 };
+    const s = (t.s >= 0.4 && t.s <= 4) ? t.s : 1;
+    const x = isFinite(t.x) ? t.x : 0, y = isFinite(t.y) ? t.y : 0;
+    return 'translate(' + (400 + x).toFixed(2) + ' ' + (280 + y).toFixed(2) + ') scale(' + s.toFixed(4) + ') translate(-400 -280)';
+  }
+  function skxMode(key){
+    key = key || 'faceSketch';
+    const d = drawState(key);
+    if (d.mode === 'photo' || d.mode === 'draw') return d.mode;
+    const ph = (state.photos || {})[skxCfg(key).photoKey] || '';
+    return (ph && !(d.strokes || []).length) ? 'photo' : 'draw';
+  }
+  /* 옆모습 E-라인 가이드 — 코끝에서 턱끝으로 내려오는 기울기 점선 (300×400 좌표계) */
+  function elineGuideInner(ts){
+    const t = ts || 1, cop = '#A07E5C';
+    const txt = (x, y, str, size, fill, anchor, weight) =>
+      '<text transform="translate(' + x + ' ' + y + ') scale(' + t + ')" text-anchor="' + (anchor || 'middle') +
+      '" font-size="' + size + '" font-weight="' + (weight || 600) + '" fill="' + fill +
+      '" stroke="rgba(255,255,255,.93)" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" font-family="inherit">' + str + '</text>';
+    const N = [196, 146], C = [168, 340];
+    const hline = (y, label) =>
+      '<line x1="20" y1="' + y + '" x2="280" y2="' + y + '" stroke="rgba(255,255,255,.85)" stroke-width="3"/>' +
+      '<line x1="20" y1="' + y + '" x2="280" y2="' + y + '" stroke="' + cop + '" stroke-width="1.1" stroke-dasharray="2 5" opacity=".8"/>' +
+      txt(16, y + 2.6, label, 7.4, cop, 'end', 600);
+    return '<line x1="150" y1="44" x2="150" y2="358" stroke="rgba(255,255,255,.8)" stroke-width="2.8"/>' +
+      '<line x1="150" y1="44" x2="150" y2="358" stroke="' + cop + '" stroke-width="1" stroke-dasharray="1 4" opacity=".75"/>' +
+      hline(146, '코끝') + hline(244, '입') + hline(340, '턱끝') +
+      '<line x1="' + N[0] + '" y1="' + N[1] + '" x2="' + C[0] + '" y2="' + C[1] + '" stroke="rgba(255,255,255,.92)" stroke-width="5"/>' +
+      '<line x1="' + N[0] + '" y1="' + N[1] + '" x2="' + C[0] + '" y2="' + C[1] + '" stroke="' + cop + '" stroke-width="2" stroke-dasharray="8 5"/>' +
+      '<circle cx="' + N[0] + '" cy="' + N[1] + '" r="4.2" fill="#FFFFFF"/><circle cx="' + N[0] + '" cy="' + N[1] + '" r="2.9" fill="#D0442F"/>' +
+      '<circle cx="' + C[0] + '" cy="' + C[1] + '" r="4.2" fill="#FFFFFF"/><circle cx="' + C[0] + '" cy="' + C[1] + '" r="2.9" fill="#D0442F"/>' +
+      txt(214, 236, 'E-line', 8, cop, 'start', 700) +
+      txt(150, 30, '옆모습 · 입 · 턱 돌출', 8.2, cop, 'middle', 600);
+  }
+  function sketchSideGuideGroup(){
+    return '<g class="skx-eline" transform="translate(197.5,10) scale(1.35)" pointer-events="none">' + elineGuideInner(1.55) + '</g>';
+  }
+  function sketchGuideFor(kind){
+    return kind === 'eline' ? sketchSideGuideGroup() : sketchGuideGroup();
+  }
+  function sketchBG(key, photo, guide, tf){
+    const cfg = skxCfg(key);
+    const img = photo ? '<image class="skx-img" href="' + esc(photo) + '" x="0" y="0" width="800" height="560" preserveAspectRatio="xMidYMid slice" transform="' + skxTfAttr(tf) + '"/>' : '';
     return '<svg class="hm-svg skx-svg" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
-      img + (guide ? sketchGuideGroup() : '') + '</svg>';
+      img + (guide ? sketchGuideFor(cfg.kind) : '') + '</svg>';
   }
-  function sketchReportSVG(strokes, photo){
-    const img = photo ? '<rect x="0" y="0" width="800" height="560" fill="#FFFFFF"/><image href="' + esc(photo) + '" x="0" y="0" width="800" height="560" preserveAspectRatio="xMidYMid slice"/>' : '';
-    const egg = (!photo) ? '<g transform="translate(197.5,10) scale(1.35)" opacity=".35">' + eggGuideInner() + '</g>' : '';
-    return '<svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + img + egg + ILLO.strokeSVG(strokes || []) + '</svg>';
+  function sketchReportSVG(key, strokes, photo, tf){
+    const cfg = skxCfg(key);
+    const img = photo ? '<rect x="0" y="0" width="800" height="560" fill="#FFFFFF"/><image href="' + esc(photo) + '" x="0" y="0" width="800" height="560" preserveAspectRatio="xMidYMid slice" transform="' + skxTfAttr(tf) + '"/>' : '';
+    const bg = (!photo && cfg.kind === 'egg') ? '<g transform="translate(197.5,10) scale(1.35)" opacity=".35">' + eggGuideInner() + '</g>' : '';
+    return '<svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + img + bg + ILLO.strokeSVG(strokes || []) + '</svg>';
+  }
+  function skxModeBarHTML(key, ph, tf, mode){
+    const cfg = skxCfg(key);
+    const photo = mode === 'photo' && !!ph;
+    const pct = Math.round((tf ? tf.s : 1) * 100);
+    return '<div class="skx-modebar" data-skx-bar data-skx-key="' + key + '">' +
+      '<div class="skx-modes" role="group" aria-label="사진 맞추기와 그리기">' +
+        (ph ? '<button type="button" data-skx-mode="photo" class="' + (photo ? 'on' : '') + '" aria-pressed="' + photo + '">사진 맞추기</button>' : '') +
+        '<button type="button" data-skx-mode="draw" class="' + (photo ? '' : 'on') + '" aria-pressed="' + (!photo) + '">그리기</button>' +
+      '</div>' +
+      '<div class="skx-fit">' +
+        '<button type="button" class="tbtn skx-zbtn" data-skx-z="-" aria-label="사진 축소">−</button>' +
+        '<input type="range" class="skx-slider" data-skx-slider min="40" max="400" step="1" value="' + pct + '" aria-label="사진 크기">' +
+        '<button type="button" class="tbtn skx-zbtn" data-skx-z="+" aria-label="사진 확대">+</button>' +
+        '<span class="skx-zval" data-skx-zval>' + pct + '%</span>' +
+        '<button type="button" class="tbtn" data-skx-reset="1">초기화</button>' +
+        '<button type="button" class="tbtn skx-done" data-skx-mode="draw">맞춤 완료 → 그리기</button>' +
+        '<p class="skx-hintline">' + esc(cfg.photoHint) + '</p>' +
+      '</div>' +
+    '</div>';
   }
   function sketchHTML(b){
     DIAG_BLOCKS[b.zoneKey] = b;
     const key = b.zoneKey;
+    const cfg = skxCfg(key);
     const z = zoomOf(key);
-    const ph = (state.photos || {}).faceShot || '';
+    const ph = (state.photos || {})[cfg.photoKey] || '';
     const guide = guideOn(b);
+    const tf = faceTf(key);
+    const mode = (ph && skxMode(key) === 'photo') ? 'photo' : 'draw';
     const shotGuideOn = ui().shotGuide !== false;
     const zooms = [[1, '100%'], [1.5, '150%'], [2, '200%']].map(x =>
       '<button type="button" class="tbtn zoom' + (z === x[0] ? ' on' : '') + '" data-diag-zoom="' + key +
       '" data-v="' + x[0] + '" aria-pressed="' + (z === x[0]) + '">' + x[1] + '</button>').join('');
+    const guideInner = cfg.kind === 'eline' ? elineGuideInner() : eggGuideInner();
     const cam = '<div class="skx-cam">' +
       '<div class="skx-actions">' +
-        '<button type="button" class="btn mini solid" data-shot-open="1">📷 달걀형 가이드로 사진 찍기</button>' +
-        '<label class="btn mini" for="faceShotFile">사진 선택 / 카메라 앱 촬영</label>' +
-        (ph ? '<button type="button" class="btn mini ghost" data-act="delPhoto" data-key="faceShot">사진 삭제</button>' : '') +
-        '<input id="faceShotFile" type="file" accept="image/*" capture="user" data-photo="faceShot" hidden>' +
+        '<button type="button" class="btn mini solid" data-shot-open="' + key + '">' + cfg.shoot + '</button>' +
+        '<label class="btn mini" for="' + cfg.photoKey + 'File">사진 선택 / 카메라 앱 촬영</label>' +
+        (ph ? '<button type="button" class="btn mini ghost" data-act="delPhoto" data-key="' + cfg.photoKey + '">사진 삭제</button>' : '') +
+        '<input id="' + cfg.photoKey + 'File" type="file" accept="image/*" capture="user" data-photo="' + cfg.photoKey + '" hidden>' +
       '</div>' +
-      '<div class="skx-view" data-shot-view hidden>' +
+      '<div class="skx-view" data-shot-view="' + key + '" hidden>' +
         '<div class="skx-frame"><video class="skx-video" playsinline autoplay muted></video>' +
-          '<svg class="skx-guide' + (shotGuideOn ? '' : ' off') + '" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet" data-shot-guide aria-hidden="true">' + eggGuideInner() + '</svg></div>' +
+          '<svg class="skx-guide' + (shotGuideOn ? '' : ' off') + '" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet" data-shot-guide aria-hidden="true">' + guideInner + '</svg></div>' +
         '<div class="skx-camctl">' +
           '<button type="button" class="tbtn" data-shot-guide-toggle="1">' + (shotGuideOn ? '가이드선 끄기' : '가이드선 켜기') + '</button>' +
-          '<button type="button" class="btn solid" data-shot-take="1">촬영</button>' +
+          '<button type="button" class="btn solid" data-shot-take="' + key + '">촬영</button>' +
           '<button type="button" class="tbtn" data-shot-close="1">닫기</button>' +
         '</div>' +
-        '<p class="skx-hint">얼굴을 달걀형 테두리 안에 맞추고, 가로선에 이마 · 눈 · 코 · 턱을 맞춰 주세요</p>' +
+        '<p class="skx-hint">' + esc(cfg.shotHint) + '</p>' +
       '</div>' +
       '<p class="skx-priv">사진은 서버로 전송되지 않아요 · 이 아이패드 브라우저 안에만 저장됩니다</p>' +
     '</div>';
-    return '<div class="q dgx skx" id="q-' + b.id + '">' + qHead(b) + cam +
+    const legend = cfg.kind === 'eline'
+      ? '<div class="dgx-legend">' +
+          '<span><i class="ln solid"></i>실선</span><span><i class="ln dashed"></i>점선</span>' +
+          '<span>자유 · 직선 · <b>곡선</b> · 화살표</span>' +
+          '<span><b>사진 맞추기</b>에서 옆모습을 E-라인에 맞춘 뒤 <b>그리기</b></span>' +
+          '<span style="color:#B5AFA5">빨강 · 초록 · 파랑 · 검정 · 노랑</span></div>' +
+        '<p class="hm-note">E-라인(코끝 — 턱끝)과 입 · 턱 돌출 정도를 옆모습 사진 위에 직접 그려 보세요 · 애플펜슬 · 손가락 모두 됩니다 · 그린 선은 결과지에 함께 나갑니다</p>'
+      : '<div class="dgx-legend">' +
+          '<span><i class="ln solid"></i>실선</span><span><i class="ln dashed"></i>점선</span>' +
+          '<span>자유 · 직선 · <b>곡선</b> · 화살표</span>' +
+          '<span><b>사진 맞추기</b>에서 사진을 계란형 틀에 맞춘 뒤 <b>그리기</b></span>' +
+          '<span><b>화면 이동</b>은 확대(150·200%)했을 때만 · 선 끝점(●)을 끌면 늘리기 · 줄이기</span>' +
+          '<span style="color:#B5AFA5">빨강 · 초록 · 파랑 · 검정 · 노랑</span></div>' +
+        '<p class="hm-note">비율 틀 — 세로 헤어라인 : 눈썹 : 코밑 : 턱끝 = 1.0 : 1.0 : 0.8 · 가로 눈높이 0.5 : 1 : 1 : 1 : 0.5 · 광대 · 턱라인 · 비율 · 대칭을 직접 그려 보세요 · 애플펜슬 · 손가락 모두 됩니다 · 그린 선은 결과지에 함께 나갑니다</p>';
+    return '<div class="q dgx skx' + (mode === 'photo' ? ' skx-photo' : '') + '" id="q-' + b.id + '">' + qHead(b) + cam +
       '<div class="dgx-bar">' +
-        '<button type="button" class="tbtn' + (guide ? ' on' : '') + '" data-diag-guide="' + key + '">가이드선</button>' +
-        '<span class="skx-state">' + (ph ? '촬영한 사진 위에 광대 · 턱라인 · 비율을 그려 보세요' : '사진 없이 달걀형 윤곽 위에 그려 보세요') + '</span>' +
+        '<button type="button" class="tbtn' + (guide ? ' on' : '') + '" data-diag-guide="' + key + '">' + (cfg.kind === 'eline' ? 'E-라인 가이드' : '비율 가이드선') + '</button>' +
+        '<span class="skx-state">' + (ph ? (mode === 'photo' ? cfg.photoState : cfg.drawState) : cfg.noPhoto) + '</span>' +
       '</div>' +
       drawToolbar(b, key) +
       '<div class="dgx-stage" data-stage="' + key + '">' +
+        skxModeBarHTML(key, ph, tf, mode) +
         '<div class="dgx-zoomtools" role="group" aria-label="확대">' +
           '<span class="zlab">확대</span>' + zooms +
           '<button type="button" class="tbtn zfull" data-diag-fs="' + key + '">🔍 전체화면</button>' +
           '<button type="button" class="tbtn zclose" data-diag-fsclose="1">닫기</button>' +
         '</div>' +
         '<div class="dgx-scroll"><div class="dgx-zoom" style="width:' + (z * 100) + '%">' +
-          '<div class="dgx-fig skx-fig">' + sketchBG(ph, guide) +
-            '<canvas class="hm-canvas dgx-canvas" data-draw-canvas="' + key + '" aria-label="얼굴형 컨설팅 스케치 캔버스"></canvas>' +
+          '<div class="dgx-fig skx-fig">' + sketchBG(key, ph, guide, tf) +
+            '<canvas class="hm-canvas dgx-canvas" data-draw-canvas="' + key + '" aria-label="' + esc(b.q) + ' 캔버스"></canvas>' +
           '</div></div></div>' +
         diagPenBar(b, key) +
       '</div>' +
-      '<div class="dgx-legend">' +
-        '<span><i class="ln solid"></i>실선</span><span><i class="ln dashed"></i>점선</span>' +
-        '<span>자유 · 직선 · <b>곡선</b> · 화살표</span>' +
-        '<span><b>이동</b> · 선 끝점(●)을 끌면 늘리기 · 줄이기</span>' +
-        '<span style="color:#B5AFA5">빨강 · 초록 · 파랑 · 검정 · 노랑</span></div>' +
-      '<p class="hm-note">광대 · 턱라인 · 비율 · 대칭을 직접 그리거나 글씨를 써 보세요 · 애플펜슬 · 손가락 모두 됩니다 · 그린 선은 결과지에 함께 나갑니다</p>' +
+      legend +
     '</div>';
   }
 
-  /* 달걀형 가이드 카메라 (getUserMedia) */
-  const faceCam = { stream: null };
-  async function openFaceCam(){
-    const box = $('[data-shot-view]');
+  /* 가이드 카메라 (getUserMedia) — 정면(달걀형) · 옆모습(E-라인) 공용 */
+  const faceCam = { stream: null, key: 'faceSketch' };
+  async function openFaceCam(key){
+    key = SKX[key] ? key : 'faceSketch';
+    const cfg = skxCfg(key);
+    const box = $('[data-shot-view="' + key + '"]');
     if (!box) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
       toast('이 브라우저에서는 카메라를 열 수 없어요 · 「사진 선택 / 카메라 앱 촬영」을 눌러 주세요');
       return;
     }
     stopFaceCam();
+    faceCam.key = key;
     try {
       faceCam.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false });
       const v = box.querySelector('video');
@@ -5740,7 +5939,7 @@ window.DATA = (function(){
       v.srcObject = faceCam.stream;
       box.hidden = false;
       try { await v.play(); } catch(e){}
-      toast('달걀형 가이드에 얼굴을 맞춰 주세요');
+      toast(cfg.camHint);
     } catch(e){
       stopFaceCam();
       toast('카메라 권한이 없어요 · 「사진 선택 / 카메라 앱 촬영」을 눌러 주세요');
@@ -5751,13 +5950,15 @@ window.DATA = (function(){
       try { faceCam.stream.getTracks().forEach(t => t.stop()); } catch(e){}
       faceCam.stream = null;
     }
-    const v = $('[data-shot-view] video');
-    if (v){ try { v.pause(); v.srcObject = null; } catch(e){} }
+    $$('[data-shot-view] video').forEach(v => { try { v.pause(); v.srcObject = null; } catch(e){} });
     $$('[data-shot-view]').forEach(el => { el.hidden = true; });
   }
   function closeFaceCam(){ stopFaceCam(); }
-  function takeFaceShot(){
-    const v = $('[data-shot-view] video');
+  function takeFaceShot(key){
+    key = SKX[key] ? key : (faceCam.key || 'faceSketch');
+    const cfg = skxCfg(key);
+    const box = $('[data-shot-view="' + key + '"]');
+    const v = box && box.querySelector('video');
     if (!v || !v.videoWidth){ toast('카메라 화면이 아직 준비되지 않았어요 · 잠시 후 다시 눌러 주세요'); return; }
     const max = 900, sc = Math.min(1, max / Math.max(v.videoWidth, v.videoHeight));
     const cv = document.createElement('canvas');
@@ -5766,11 +5967,14 @@ window.DATA = (function(){
     ctx.translate(cv.width, 0); ctx.scale(-1, 1);
     ctx.drawImage(v, 0, 0, cv.width, cv.height);
     state.photos = state.photos || {};
-    state.photos.faceShot = cv.toDataURL('image/jpeg', 0.76);
+    state.photos[cfg.photoKey] = cv.toDataURL('image/jpeg', 0.76);
+    const tfd = drawState(key);
+    tfd.tf = { s: 1, x: 0, y: 0 };
+    tfd.mode = (tfd.strokes || []).length ? 'draw' : 'photo';
     changed();
     stopFaceCam();
-    rebuildBlock('faceSketch');
-    toast('사진을 찍었습니다 · 아래 캔버스에 바로 들어가요');
+    rebuildBlock(key);
+    toast(cfg.shotToast);
   }
 
   function blockHTML(b){
@@ -5946,7 +6150,7 @@ window.DATA = (function(){
     'cutDiagram.two': { w:1000, h:1000 }, 'cutDiagram.five': { w:1000, h:1000 },
     'permDiagram.diamond': { w:1000, h:1000 }, 'permDiagram.five': { w:1000, h:1000 },
     'colorDiagram.wide': { w:749, h:1097 },
-    'faceSketch': { w:800, h:560 }
+    'faceSketch': { w:800, h:560 }, 'sideSketch': { w:800, h:560 }
   };
   const MODE_LABEL = { two:'2면', diamond:'4면', five:'5면', wide:'옆면' };
   const DIAG_VIEWS = [
@@ -5985,7 +6189,7 @@ window.DATA = (function(){
     saveDraft();
   }
   function guideOn(b){
-    if (b.guide === 'face') return (ui().guide || {})[b.zoneKey] !== false;   /* 얼굴형 스케치 — 가이드선 기본 켜짐 */
+    if (b.guide === 'face' || b.guide === 'eline') return (ui().guide || {})[b.zoneKey] !== false;   /* 얼굴형 · 옆모습 스케치 — 가이드선 기본 켜짐 */
     return !!(b.guide && (ui().guide || {})[b.zoneKey]);
   }
 
@@ -6031,7 +6235,7 @@ window.DATA = (function(){
           ' data-draw-tool="' + key + '" data-v="' + t.k + '" aria-pressed="' + (d.tool === t.k) + '">' +
           '<span>' + (t.short || t.label) + '</span></button>').join('') +
         '<button type="button" class="wbtn tool' + (panOn ? ' on' : '') + '" data-draw-tool="' + key +
-          '" data-v="pan" aria-pressed="' + panOn + '"><span>이동</span></button>' +
+          '" data-v="pan" aria-pressed="' + panOn + '"><span>' + (key === 'faceSketch' ? '화면 이동' : '이동') + '</span></button>' +
       '</div>' : '') +
       '<div class="hm-group hm-widths" role="group" aria-label="펜 굵기">' +
         DRAW_WIDTHS.map((w, i) => '<button type="button" class="wbtn' + (d.w === i ? ' on' : '') + '"' +
@@ -6072,7 +6276,7 @@ window.DATA = (function(){
           ' data-draw-tool="' + key + '" data-v="' + t.k + '" aria-pressed="' + (d.tool === t.k) + '">' +
           '<span>' + (t.short || t.label) + '</span></button>').join('') +
         '<button type="button" class="wbtn tool' + (d.tool === 'pan' ? ' on' : '') + '" data-draw-tool="' + key +
-          '" data-v="pan" aria-pressed="' + (d.tool === 'pan') + '"><span>이동</span></button>' +
+          '" data-v="pan" aria-pressed="' + (d.tool === 'pan') + '"><span>' + (key === 'faceSketch' ? '화면 이동' : '이동') + '</span></button>' +
       '</div>' +
       '<div class="hm-group hm-widths" role="group" aria-label="펜 굵기">' +
         DRAW_WIDTHS.map((w, i) => '<button type="button" class="wbtn' + (d.w === i ? ' on' : '') + '"' +
@@ -6382,6 +6586,7 @@ window.DATA = (function(){
     };
     cv.addEventListener('pointerdown', e => {
       if (e.button !== undefined && e.button > 0) return;
+      if (SKX[key] && skxMode(key) === 'photo') return;   /* v=21 — 사진 맞추기는 bindFaceFit 이 처리 */
       e.preventDefault();
       const d = drawState(key);
       const pens = PEN_SET[key] || PENS_CLASSIC;
@@ -6544,12 +6749,150 @@ window.DATA = (function(){
     cv.addEventListener('lostpointercapture', end);
     cv.addEventListener('pointerleave', e => { if (drawing && !e.buttons && phase !== 'pan' && phase !== 'handle') end(e); });
   }
+  /* ==== 2026-12-24 · v=21 — 사진 맞추기: 한 손가락 끌기 · 두 손가락 핀치 · 휠 ==== */
+  function applyFaceTf(key, live){
+    key = key || 'faceSketch';
+    const tf = faceTf(key);
+    const stage = $('[data-stage="' + key + '"]');
+    if (stage){
+      const img = stage.querySelector('image.skx-img');
+      if (img) img.setAttribute('transform', skxTfAttr(tf));
+      stage.querySelectorAll('[data-skx-slider]').forEach(sl => { sl.value = String(Math.round(tf.s * 100)); });
+      stage.querySelectorAll('[data-skx-zval]').forEach(el => { el.textContent = Math.round(tf.s * 100) + '%'; });
+    }
+    if (!live) changed();
+  }
+  function setFaceTf(key, s, x, y, live){
+    const tf = faceTf(key);
+    tf.s = Math.min(4, Math.max(0.4, +s));
+    tf.x = Math.max(-900, Math.min(900, +x));
+    tf.y = Math.max(-900, Math.min(900, +y));
+    applyFaceTf(key, live);
+  }
+  function skxZoomAt(key, factor, mx, my, live){
+    const tf = faceTf(key);
+    const s0 = tf.s, s1 = Math.min(4, Math.max(0.4, s0 * factor));
+    if (Math.abs(s1 - s0) < 0.0005) return;
+    const k = s1 / s0;
+    setFaceTf(key, s1, mx - 400 - (mx - 400 - tf.x) * k, my - 280 - (my - 280 - tf.y) * k, live);
+  }
+  function bindFaceFit(cv, key){
+    key = key || 'faceSketch';
+    const pts = new Map();
+    let base = null;
+    const vbPt = e => {
+      const r = cv.getBoundingClientRect();
+      if (!r.width || !r.height) return [400, 280];
+      return [(e.clientX - r.left) / r.width * 800, (e.clientY - r.top) / r.height * 560];
+    };
+    const two = () => {
+      const arr = Array.from(pts.values());
+      if (arr.length < 2) return null;
+      const a = arr[0], b = arr[1];
+      return { mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], dist: Math.max(1, Math.hypot(a[0] - b[0], a[1] - b[1])) };
+    };
+    const baseSingle = p => {
+      const tf = faceTf(key);
+      base = { kind: 'one', s: tf.s, x: tf.x, y: tf.y, from: p };
+    };
+    const basePinch = () => {
+      const tf = faceTf(key), m = two();
+      if (!m) return;
+      base = { kind: 'pinch', s: tf.s, x: tf.x, y: tf.y, mid: m.mid, dist: m.dist };
+    };
+    cv.addEventListener('pointerdown', e => {
+      if (skxMode(key) !== 'photo') return;
+      if (e.button !== undefined && e.button > 0) return;
+      e.preventDefault();
+      try { cv.setPointerCapture(e.pointerId); } catch(err){}
+      const p = vbPt(e);
+      pts.set(e.pointerId, p);
+      if (pts.size === 1){ baseSingle(p); cv.classList.add('panning'); }
+      else { basePinch(); }
+    }, { passive:false });
+    cv.addEventListener('pointermove', e => {
+      if (skxMode(key) !== 'photo' || !pts.has(e.pointerId)) return;
+      e.preventDefault();
+      const p = vbPt(e);
+      pts.set(e.pointerId, p);
+      if (!base) return;
+      if (base.kind === 'pinch'){
+        const m = two();
+        if (!m) return;
+        const s1 = Math.min(4, Math.max(0.4, base.s * (m.dist / base.dist)));
+        const k = s1 / base.s;
+        setFaceTf(key, s1, m.mid[0] - 400 - (base.mid[0] - 400 - base.x) * k, m.mid[1] - 280 - (base.mid[1] - 280 - base.y) * k, true);
+      } else {
+        setFaceTf(key, base.s, base.x + (p[0] - base.from[0]), base.y + (p[1] - base.from[1]), true);
+      }
+    }, { passive:false });
+    const up = e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.delete(e.pointerId);
+      if (!pts.size){
+        base = null;
+        cv.classList.remove('panning');
+        changed();
+      } else {
+        baseSingle(Array.from(pts.values())[0]);
+      }
+    };
+    cv.addEventListener('pointerup', up);
+    cv.addEventListener('pointercancel', up);
+    cv.addEventListener('lostpointercapture', up);
+    cv.addEventListener('wheel', e => {
+      if (skxMode(key) !== 'photo') return;
+      e.preventDefault();
+      const p = vbPt(e);
+      skxZoomAt(key, e.deltaY < 0 ? 1.12 : 1 / 1.12, p[0], p[1], true);
+      clearTimeout(bindFaceFit._t);
+      bindFaceFit._t = setTimeout(() => changed(), 200);
+    }, { passive:false });
+  }
+  function setSkxMode(key, mode){
+    key = key || 'faceSketch';
+    const cfg = skxCfg(key);
+    const d = drawState(key);
+    d.mode = mode === 'photo' ? 'photo' : 'draw';
+    if (d.mode === 'draw' && d.tool === 'pan') d.tool = 'free';
+    const q = $('#q-' + key);
+    if (q){
+      q.classList.toggle('skx-photo', d.mode === 'photo');
+      const bar = q.querySelector('[data-skx-bar]');
+      if (bar){
+        const ph = (state.photos || {})[cfg.photoKey] || '';
+        bar.outerHTML = skxModeBarHTML(key, ph, faceTf(key), d.mode);
+      }
+      const st = q.querySelector('.skx-state');
+      if (st && (state.photos || {})[cfg.photoKey]) st.textContent = d.mode === 'photo' ? cfg.photoState : cfg.drawState;
+      if (d.mode === 'photo' && zoomOf(key) !== 1){
+        /* 사진 맞추기로 들어오면 캔버스 확대는 100%로 되돌린다 */
+        ui().zoom = ui().zoom || {};
+        ui().zoom[key] = 1;
+        const stage = q.querySelector('[data-stage]');
+        const zz = stage && stage.querySelector('.dgx-zoom');
+        if (zz) zz.style.width = '100%';
+        $$('[data-diag-zoom="' + key + '"]').forEach(b => {
+          const on = +b.dataset.v === 1;
+          b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+    }
+    repaintDraw(key);
+    syncDrawButtons(key);
+    changed();
+  }
+  document.addEventListener('gesturestart', e => {
+    if (e.target && e.target.closest && e.target.closest('.skx.skx-photo')) e.preventDefault();
+  });
+
   function initDraw(){
     $$('[data-draw-canvas]').forEach(cv => {
       const key = cv.dataset.drawCanvas;
       if (!cv.dataset.bound){
         cv.dataset.bound = '1';
         bindCanvas(cv, key);
+        if (SKX[key]) bindFaceFit(cv, key);
         if ('ResizeObserver' in window){
           const ro = new ResizeObserver(() => {
             sizeCanvas(cv);
@@ -7326,6 +7669,10 @@ window.DATA = (function(){
     if (gf('volUp')) vol.push('띄움 ' + gf('volUp'));
     if (gf('volDown')) vol.push('누름 ' + gf('volDown'));
     if (fd.length || vol.length) add('얼굴형 · 두상', [fd.join(', '), vol.join(' · ')].filter(Boolean).join(' / '));
+    const cl = A2(ans.vaChinLen)[0] || '', lo = A2(ans.vaLipOut)[0] || '', co = A2(ans.vaChinOut)[0] || '';
+    if (cl) add('하관 · 턱 길이 (정면)', cl);
+    if (lo) add('하관 · 입 돌출 (옆모습)', lo);
+    if (co) add('하관 · 턱 돌출 (옆모습)', co);
     const note = String((rec.text || {}).vaFixNote || '');
     return { rows: rows, note: note };
   }
@@ -7339,13 +7686,20 @@ window.DATA = (function(){
     html += '<p class="r-sumline">' + esc((D.VISUAL || {}).sumline || '비율 · 이목구비로 이미지를 정하고, 얼굴형 · 두상으로 단점을 보완합니다') + '</p></section>';
     return html;
   }
-  function faceSketchReport(rec){
-    const st = (((rec.draw || {}).faceSketch || {}).strokes || []);
-    if (!st.length) return '';
-    const photo = (rec.photos || {}).faceShot || '';
-    return '<section class="r-sec"><h3>얼굴형 컨설팅 스케치</h3><div class="r-draws"><figure class="r-draw">' +
-      sketchReportSVG(st, photo) + '<figcaption>얼굴형 컨설팅 스케치 · 광대 · 턱라인 · 비율</figcaption></figure></div></section>';
+  function sketchReportFor(rec, key){
+    const cfg = skxCfg(key);
+    const fd = ((rec.draw || {})[key] || {});
+    const st = fd.strokes || [];
+    const photo = (rec.photos || {})[cfg.photoKey] || '';
+    if (!st.length && (key === 'faceSketch' || !photo)) return '';
+    const tf = fd.tf || null;
+    const title = key === 'sideSketch' ? '옆모습 · 입 · 턱 돌출 스케치' : '얼굴형 컨설팅 스케치';
+    const cap = key === 'sideSketch' ? '옆모습 스케치 · E-라인(코끝 — 턱끝) · 입 · 턱 돌출' : '얼굴형 컨설팅 스케치 · 광대 · 턱라인 · 비율';
+    return '<section class="r-sec"><h3>' + title + '</h3><div class="r-draws"><figure class="r-draw">' +
+      sketchReportSVG(key, st, photo, tf) + '<figcaption>' + cap + '</figcaption></figure></div></section>';
   }
+  function faceSketchReport(rec){ return sketchReportFor(rec, 'faceSketch'); }
+  function sideSketchReport(rec){ return sketchReportFor(rec, 'sideSketch'); }
   function pcolorReport(rec){
     const ans = rec.answers || {}, txt = rec.text || {};
     const st = A2(ans.pcStatus)[0] || '';
@@ -7378,6 +7732,8 @@ window.DATA = (function(){
     if (r.face.length || r.txt.solFace) sec.push('<section class="r-sec"><h3>얼굴형 특징</h3><div class="r-grid">' + faceCards(r.face) + '</div>' + (r.txt.solFace ? '<p class="r-text">' + esc(r.txt.solFace) + '</p>' : '') + '</section>');
     const fsSec = faceSketchReport(rec);
     if (fsSec) sec.push(fsSec);
+    const ssSec = sideSketchReport(rec);
+    if (ssSec) sec.push(ssSec);
     if (r.head.length || r.side.length || r.txt.solHead) sec.push('<section class="r-sec"><h3>두상 특징</h3><div class="r-grid">' +
       (r.head.length ? '<div class="auto-card"><div class="fig">' + ILLO.partsSVG('head', sexOf(rec), r.head, D.PARTS.head, {zones:false}) +
         '</div><div class="ac-body"><b>옆모습 두상</b><p>' + esc(r.headText) + '</p></div></div>' : '') +
@@ -8037,16 +8393,32 @@ window.DATA = (function(){
         return;
       }
       const shotOpen = e.target.closest('[data-shot-open]');
-      if (shotOpen){ openFaceCam(); return; }
+      if (shotOpen){ openFaceCam(shotOpen.dataset.shotOpen); return; }
       const shotTake = e.target.closest('[data-shot-take]');
-      if (shotTake){ takeFaceShot(); return; }
+      if (shotTake){ takeFaceShot(shotTake.dataset.shotTake); return; }
       const shotClose = e.target.closest('[data-shot-close]');
       if (shotClose){ closeFaceCam(); return; }
       const shotGuide = e.target.closest('[data-shot-guide-toggle]');
       if (shotGuide){
         ui().shotGuide = ui().shotGuide === false ? true : false;
-        const g = $('[data-shot-guide]'); if (g) g.classList.toggle('off', ui().shotGuide === false);
+        const boxG = shotGuide.closest('[data-shot-view]');
+        const g = (boxG && boxG.querySelector('[data-shot-guide]')) || $('[data-shot-guide]');
+        if (g) g.classList.toggle('off', ui().shotGuide === false);
         shotGuide.textContent = ui().shotGuide === false ? '가이드선 켜기' : '가이드선 끄기';
+        return;
+      }
+      const skxBarOf = el => { const b = el.closest('[data-skx-bar]'); return (b && b.dataset.skxKey) || 'faceSketch'; };
+      const skxModeBtn = e.target.closest('[data-skx-mode]');
+      if (skxModeBtn){ setSkxMode(skxBarOf(skxModeBtn), skxModeBtn.dataset.skxMode); return; }
+      const skxZ = e.target.closest('[data-skx-z]');
+      if (skxZ){
+        skxZoomAt(skxBarOf(skxZ), skxZ.dataset.skxZ === '+' ? 1.15 : 1 / 1.15, 400, 280, false);
+        return;
+      }
+      const skxReset = e.target.closest('[data-skx-reset]');
+      if (skxReset){
+        setFaceTf(skxBarOf(skxReset), 1, 0, 0, false);
+        toast('사진을 처음 위치 · 크기로 되돌렸습니다');
         return;
       }
       const penBtn = e.target.closest('[data-draw-pen]');
@@ -8219,9 +8591,15 @@ window.DATA = (function(){
         if (a === 'delPhoto'){
           state.photos = state.photos || {};
           delete state.photos[act.dataset.key];
+          const skDel = SKX_BY_PHOTO[act.dataset.key];
+          if (skDel){
+            const tfd = drawState(skDel);
+            tfd.tf = { s: 1, x: 0, y: 0 };
+            tfd.mode = 'draw';
+          }
           changed();
           refreshPhotos(act.dataset.key);
-          if (act.dataset.key === 'faceShot' && BLOCKS.faceSketch) rebuildBlock('faceSketch');
+          if (skDel && BLOCKS[skDel]) rebuildBlock(skDel);
           toast('사진을 지웠습니다');
         }
         if (a === 'closeReport'){ show('main'); }
@@ -8307,18 +8685,32 @@ window.DATA = (function(){
     });
 
     document.addEventListener('input', (e) => {
+      const skxSl = e.target.closest('[data-skx-slider]');
+      if (skxSl){
+        const sb = skxSl.closest('[data-skx-bar]');
+        const sk = (sb && sb.dataset.skxKey) || 'faceSketch';
+        const cur = faceTf(sk).s, want = Math.min(4, Math.max(0.4, +skxSl.value / 100));
+        skxZoomAt(sk, want / cur, 400, 280, true);
+        return;
+      }
       const ph = e.target.closest('input[data-photo]');
       if (ph && ph.files && ph.files[0]){
         const key = ph.dataset.photo;
         compressImage(ph.files[0], (dataURL) => {
           state.photos = state.photos || {};
           state.photos[key] = dataURL;
+          const skUp = SKX_BY_PHOTO[key];
+          if (skUp){
+            const tfd = drawState(skUp);
+            tfd.tf = { s: 1, x: 0, y: 0 };
+            tfd.mode = (tfd.strokes || []).length ? 'draw' : 'photo';
+          }
           changed();
           refreshPhotos(key);
-          if (key === 'faceShot'){
-            const fb = BLOCKS.faceSketch;
-            if (fb) rebuildBlock('faceSketch');
-            toast('사진을 캔버스에 넣었습니다');
+          if (skUp){
+            const fb = BLOCKS[skUp];
+            if (fb) rebuildBlock(skUp);
+            toast(skxCfg(skUp).uploadToast);
             return;
           }
           toast((key.toLowerCase().indexOf('before') > -1 ? 'Before' : 'After') + ' 사진을 넣었습니다');
@@ -8344,6 +8736,7 @@ window.DATA = (function(){
     });
 
     document.addEventListener('change', (e) => {
+      if (e.target.closest && e.target.closest('[data-skx-slider]')){ changed(); return; }
       const crl = e.target.closest('[data-crline]');
       if (crl){
         const v = crl.value;
