@@ -5064,8 +5064,9 @@ window.DATA = (function(){
   }
   function toggleGuide(zoneKey){
     ui().guide = ui().guide || {};
-    ui().guide[zoneKey] = !ui().guide[zoneKey];
     const b = DIAG_BLOCKS[zoneKey];
+    /* 얼굴형 스케치 가이드선은 기본 켜짐 — 지금 보이는 상태의 반대로 바꾼다 */
+    ui().guide[zoneKey] = !(b ? guideOn(b) : ui().guide[zoneKey]);
     if (b) rebuildBlock(b.id);
     saveDraft();
   }
