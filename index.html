@@ -690,6 +690,7 @@ body.report-mode .wrap{max-width:820px;padding-top:0;}
 .skx-hint-far{margin-top:2px;color:var(--accent);font-weight:500;}
 .skx .dgx-scroll{max-height:80vh;}
 .skx .dgx-fig{max-width:min(540px, calc(78vh * 0.8));margin:0 auto;}
+.skx.skx-zoomed .dgx-fig{max-width:none;}
 .dgx-stage.fs .skx .dgx-fig{max-width:none;}
 .dgx-stage.fs .dgx-scroll{min-height:0;}
 .r-draw.sketch{max-width:min(100%,520px);justify-self:center;}
@@ -5930,7 +5931,7 @@ window.DATA = (function(){
           '<span><b>화면 이동</b>은 확대(150·200%)했을 때만 · 선 끝점(●)을 끌면 늘리기 · 줄이기</span>' +
           '<span style="color:#B5AFA5">빨강 · 초록 · 파랑 · 검정 · 노랑</span></div>' +
         '<p class="hm-note">비율 틀 — 세로 헤어라인 : 눈썹 : 코밑 : 턱끝 = 1.0 : 1.0 : 0.8 · 가로 눈높이 0.5 : 1 : 1 : 1 : 0.5 · 광대 · 턱라인 · 비율 · 대칭을 직접 그려 보세요 · 애플펜슬 · 손가락 모두 됩니다 · 그린 선은 결과지에 함께 나갑니다</p>';
-    return '<div class="q dgx skx' + (mode === 'photo' ? ' skx-photo' : '') + '" id="q-' + b.id + '">' + qHead(b) + cam +
+    return '<div class="q dgx skx' + (mode === 'photo' ? ' skx-photo' : '') + (z > 1 ? ' skx-zoomed' : '') + '" id="q-' + b.id + '">' + qHead(b) + cam +
       '<div class="dgx-bar">' +
         '<button type="button" class="tbtn' + (guide ? ' on' : '') + '" data-diag-guide="' + key + '">' + (cfg.kind === 'eline' ? 'E-라인 가이드' : '비율 가이드선') + '</button>' +
         '<span class="skx-state">' + (ph ? (mode === 'photo' ? cfg.photoState : cfg.drawState) : cfg.noPhoto) + '</span>' +
@@ -6911,6 +6912,7 @@ window.DATA = (function(){
         /* 사진 맞추기로 들어오면 캔버스 확대는 100%로 되돌린다 */
         ui().zoom = ui().zoom || {};
         ui().zoom[key] = 1;
+        q.classList.remove('skx-zoomed');
         const stage = q.querySelector('[data-stage]');
         const zz = stage && stage.querySelector('.dgx-zoom');
         if (zz) zz.style.width = '100%';
@@ -6979,6 +6981,9 @@ window.DATA = (function(){
     if (stage){
       const zz = stage.querySelector('.dgx-zoom');
       if (zz) zz.style.width = (z * 100) + '%';
+      const skxQ = stage.closest('.skx');
+      if (skxQ) skxQ.classList.toggle('skx-zoomed', z !== 1);   /* v=22 — 확대(150·200%) 때는 폭 제한을 풀어 스크롤 확대 */
+      if (stage.classList.contains('fs')) setTimeout(() => fitFsCanvas(fullKey), 30);
     }
     $$('[data-diag-zoom="' + fullKey + '"]').forEach(b => {
       const on = +b.dataset.v === z;
@@ -7009,9 +7014,10 @@ window.DATA = (function(){
       return;
     }
     if (isSkx && sc.clientHeight > 120){
-      /* v=22 — 세로 4:5 스케치 무대가 전체화면의 남는 세로 공간을 채우도록 폭을 맞춘다 */
-      const wFit = Math.max(220, Math.min(sc.clientWidth, Math.floor(sc.clientHeight * 0.8) - 2));
-      fig.style.maxWidth = wFit + 'px';
+      /* v=22 — 세로 4:5 스케치 무대가 전체화면의 남는 세로 공간을 채우도록 폭을 맞춘다 (확대 시 그 배율만큼) */
+      const z = zoomOf(fullKey) || 1;
+      const wFit = Math.max(220, Math.min(sc.clientWidth, Math.floor(sc.clientHeight * 0.8) - 2)) * z;
+      fig.style.maxWidth = Math.round(wFit) + 'px';
     }
     const h = fig ? fig.offsetHeight : zoom.offsetHeight;
     zoom.style.marginTop = Math.max(0, Math.round((sc.clientHeight - h) / 2)) + 'px';
