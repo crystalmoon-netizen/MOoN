@@ -3641,7 +3641,7 @@ window.DATA = (function(){
   B.visitRoute = {t:'q', id:'visitRoute', q:'오늘은 어떻게 알게 되어 오셨나요?', cols:2, tight:true,
     opts:['인스타그램','네이버 블로그·플레이스','지인 추천','워킹','기타']};
   B.newProfile = {t:'fields', id:'newProfile', label:'조금 더 알려 주세요',
-    fields:[{k:'job', label:'직업', ph:'예: 사무직 · 프리랜서'}, {k:'lastSalon', label:'마지막 미용실 방문일', ph:'예: 2026-08 · 3개월 전'}]};
+    fields:[{k:'job', label:'직업', ph:'예: 사무직 · 프리랜서'}, {k:'lastSalon', label:'마지막 미용실 방문일', ph:'예: 2026-08 · 3개월 전'}, {k:'sns', label:'SNS / 인스타 아이디 (선택)', ph:'예: @instagram_id', wide:true}]};
   B.portfolio = {t:'portfolio', id:'portfolio', q:'옆모습 · 뒷모습 사진·영상, 포트폴리오로 사용해도 괜찮을까요?'};
 
   /* ---------- 컷 · 펌 워크플로우 (염색 8단계와 같은 톤) ---------- */
@@ -6863,11 +6863,12 @@ window.DATA = (function(){
     });
     const nf = r.flds.newProfile || {};
     const visit = arrOf2(r.ans.visitRoute), port = arrOf2(r.ans.portfolio);
-    if (visit.length || nf.job || nf.lastSalon || port.length){
+    if (visit.length || nf.job || nf.lastSalon || nf.sns || port.length){
       sec.push('<section class="r-sec"><h3>첫 방문 정보</h3>' +
         (visit.length ? '<div class="r-qa"><b>방문 경로</b><span>' + esc(visit.join(' · ')) + '</span></div>' : '') +
         (nf.job ? '<div class="r-qa"><b>직업</b><span>' + esc(nf.job) + '</span></div>' : '') +
         (nf.lastSalon ? '<div class="r-qa"><b>마지막 미용실 방문일</b><span>' + esc(nf.lastSalon) + '</span></div>' : '') +
+        (nf.sns ? '<div class="r-qa"><b>SNS 아이디</b><span>' + esc(nf.sns) + '</span></div>' : '') +
         (port.length ? '<div class="r-qa"><b>포트폴리오 사진·영상</b><span>' + esc(port.join(' · ')) + '</span></div>' : '') +
         '</section>');
     }
