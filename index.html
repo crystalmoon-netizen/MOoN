@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MOoN · 헤어 컨설테이션 v18 · 2026-12-08 -->
+<!-- MOoN · 헤어 컨설테이션 v20 · 2026-12-24 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -604,6 +604,79 @@ body.report-mode .wrap{max-width:820px;padding-top:0;}
 /* ---------- auto filled illustration rows ---------- */
 .auto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;max-width:640px;}
 .auto-grid .auto-card{max-width:none;}
+
+/* ===== 2026-12-24 · v=20 — 3분 셀프 체크 · 비주얼 분석 · 얼굴형 스케치 · 퍼스널 컬러 ===== */
+.sc-head{padding-bottom:16px;border-bottom:1px solid var(--ink);}
+.sc-eyebrow{font:10.5px/1 var(--serif);letter-spacing:.24em;text-transform:uppercase;color:var(--accent);}
+.sc-title{margin:11px 0 0;font-size:21px;font-weight:600;letter-spacing:-.035em;line-height:1.38;color:var(--ink);}
+.sc-title b{font-weight:600;color:var(--accent);}
+.sc-sub{margin:7px 0 0;font-size:13px;color:var(--muted);letter-spacing:-.01em;line-height:1.55;}
+.sc-sec{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);}
+.sc-sec-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
+.sc-no{font:11px/1 var(--serif);letter-spacing:.16em;color:var(--accent);}
+.sc-ko{font-size:16px;font-weight:600;letter-spacing:-.03em;color:var(--ink);}
+.sc-en{font:10.5px/1 var(--serif);letter-spacing:.16em;color:var(--muted);text-transform:none;}
+.sc-row{margin-top:13px;}
+.sc-label{font-size:13px;font-weight:600;letter-spacing:-.02em;color:var(--ink-2);}
+.sc-label span{margin-left:8px;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:0;}
+.sc-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:7px;margin-top:8px;}
+.sc-opts .chip{min-height:44px;padding:8px 9px;font-size:13.5px;letter-spacing:-.03em;line-height:1.25;}
+.sc-opts .chip.on{box-shadow:0 3px 10px -6px rgba(30,29,27,.5);}
+.sc-flds{margin-top:8px;}
+.sc-note{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.6;}
+.sc-note b{color:var(--ink-2);font-weight:600;}
+.sc-etc{display:none;margin-top:7px;}
+.sc-etc.on{display:block;}
+.sc-etc input{width:100%;height:44px;border:1px solid var(--line);border-radius:11px;padding:0 13px;font-size:14px;background:var(--paper-2);}
+.sc-etc input:focus{outline:none;border-color:var(--ink);background:#fff;}
+.sc-avoid{margin-top:14px;padding:13px 14px 12px;border:1px solid #E3D2BC;border-radius:14px;background:#FBF7F1;}
+.sc-avoid label{display:block;font-size:13px;font-weight:600;color:var(--ink);letter-spacing:-.02em;}
+.sc-avoid-mark{color:var(--accent);margin-right:4px;}
+.sc-avoid .memo{margin-top:8px;min-height:64px;background:#fff;border-color:#E3D2BC;}
+.sc-foot{margin:20px 0 0;padding-top:13px;border-top:1px solid var(--line);font-size:11.5px;color:#B5AFA5;letter-spacing:0;}
+
+/* 비주얼 분석 */
+.va-desc{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55;}
+.va-card{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);}
+.va-kws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px;}
+.va-kw{display:flex;align-items:center;justify-content:center;min-height:42px;padding:6px 4px;border:1px solid var(--line);border-radius:11px;background:var(--paper-2);font-size:12.5px;color:var(--muted);text-align:center;line-height:1.25;letter-spacing:-.03em;transition:background .16s ease,color .16s ease,border-color .16s ease;}
+.va-kw.on{border-color:var(--ink);background:var(--ink);color:#fff;font-weight:600;}
+.va-kwnow{margin-top:8px;font-size:12px;color:var(--muted);}
+.va-kwnow.has{color:var(--ink);font-weight:600;}
+.va-tip{margin:12px 0 0;font-size:12.5px;color:var(--accent);font-weight:500;min-height:0;}
+.va-facesel{margin:6px 0 0;font-size:12px;color:var(--muted);}
+.va-foot{margin:20px 0 0;padding:12px 14px;border-radius:12px;background:var(--paper-2);font-size:12.5px;color:var(--ink-2);text-align:center;letter-spacing:-.01em;}
+
+/* 얼굴형 컨설팅 — 달걀형 가이드 촬영 + 스케치 캔버스 */
+.skx-cam{margin-top:14px;}
+.skx-actions{display:flex;flex-wrap:wrap;gap:7px;}
+.skx-view{margin-top:12px;}
+.skx-view[hidden]{display:none;}
+.skx-frame{position:relative;max-width:400px;margin:0 auto;border-radius:16px;overflow:hidden;background:#1E1D1B;aspect-ratio:3/4;}
+.skx-video{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1);}
+.skx-guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .2s ease;}
+.skx-guide.off{opacity:0;}
+.skx-camctl{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.skx-hint{margin:8px 0 0;font-size:11.5px;color:var(--muted);text-align:center;}
+.skx-priv{margin:10px 0 0;font-size:11.5px;color:#B5AFA5;}
+.skx-state{font-size:11.5px;color:var(--muted);margin-left:2px;}
+.skx-fig{background:var(--paper-2);border-radius:12px;overflow:hidden;}
+.skx-fig > svg{display:block;width:100%;height:auto;}
+
+/* 이전 퍼스널 컬러 */
+.pc-detail{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line-2);}
+.pc-detail.open{display:block;}
+
+/* 결과지 — 셀프 체크 · 비주얼 분석 · 스케치 */
+.r-sub{margin:16px 0 2px;font:10.5px/1 var(--serif);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);}
+.r-avoid{margin-top:10px;padding:11px 14px 12px;border:1px solid #E3D2BC;border-radius:12px;background:#FBF7F1;}
+.r-avoid b{display:block;font-size:12.5px;font-weight:600;color:var(--ink);}
+.r-avoid span{display:block;margin-top:3px;font-size:14px;color:var(--ink-2);line-height:1.7;}
+.r-bva{width:100%;border-collapse:collapse;margin-top:4px;}
+.r-bva th{width:112px;text-align:left;vertical-align:top;padding:9px 10px 9px 0;font-size:12.5px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line);white-space:nowrap;}
+.r-bva td{padding:9px 0;font-size:14px;color:var(--ink-2);line-height:1.65;border-bottom:1px solid var(--line);}
+.r-bva tr:last-child th,.r-bva tr:last-child td{border-bottom:0;}
+.r-sumline{margin:12px 0 0;padding:11px 14px;border-radius:12px;background:var(--paper-2);font-size:13px;color:var(--ink-2);text-align:center;letter-spacing:-.01em;}
 
 /* ---------- print ---------- */
 @media print{
@@ -3408,6 +3481,13 @@ window.DATA = (function(){
   /* STEP 2 */
   B.face = {t:'cards', id:'face', q:'얼굴형은 어떤 편인가요?', hint:'해당하는 그림을 모두 선택해 주세요', cols:4,
     items: FACE_ORDER.map(v => ({v, svg: ILLO.faceSVG(v)}))};
+  /* 2026-12-24 · v=20 — 얼굴형 컨설팅: 달걀형 가이드 촬영 + 애플펜슬 스케치 캔버스 */
+  B.faceSketch = {t:'sketch', id:'faceSketch', zoneKey:'faceSketch', q:'얼굴형 컨설팅 스케치 · 메모',
+    hint:'사진 위에 또는 달걀형 윤곽 위에 광대 · 턱라인 · 비율 · 대칭을 직접 그려 보세요', pens:'design', guide:'face'};
+  /* 2026-12-24 · v=20 — 비주얼 분석 4가지 (비율 · 이목구비 · 얼굴형 · 두상) */
+  B.visual = {t:'visual', id:'visual', q:'비주얼 분석', hint:'4가지 객관적 데이터로 강점은 극대화하고, 약점은 보완합니다'};
+  /* 2026-12-24 · v=20 — 염색 상담: 이전 퍼스널 컬러 진단 결과 (선택) */
+  B.personalColor = {t:'pcolor', id:'personalColor', q:'이전 퍼스널 컬러 진단 결과 (선택)'};
   B.head = {t:'parts', id:'head', q:'두상은 어떤 편인가요?', view:'head',
     hint:'볼륨이 필요한 부위를 두상에서 직접 눌러 주세요 · 볼륨은 아웃라인(점선)으로 표시됩니다',
     note:'볼륨 = 아웃라인으로 볼륨을 더하는 부위 · 플랫 = 볼륨 없이 밀착되는 부위',
@@ -3641,7 +3721,73 @@ window.DATA = (function(){
   B.visitRoute = {t:'q', id:'visitRoute', q:'오늘은 어떻게 알게 되어 오셨나요?', cols:2, tight:true,
     opts:['인스타그램','네이버 블로그·플레이스','지인 추천','워킹','기타']};
   B.newProfile = {t:'fields', id:'newProfile', label:'조금 더 알려 주세요',
-    fields:[{k:'job', label:'직업', ph:'예: 사무직 · 프리랜서'}, {k:'lastSalon', label:'마지막 미용실 방문일', ph:'예: 2026-08 · 3개월 전'}, {k:'sns', label:'SNS / 인스타 아이디 (선택)', ph:'예: @instagram_id', wide:true}]};
+    fields:[{k:'job', label:'직업', ph:'예: 사무직 · 프리랜서'}, {k:'lastSalon', label:'마지막 미용실 방문일', ph:'예: 2026-08 · 3개월 전'}]};
+
+  /* ---------- 3분 셀프 체크 (2026-12-24 · v=20) ----------
+     고객이 직접 칩으로 3분 안에 체크하는 사전 체크지. 답은 기존 state.answers / state.fields / state.text 로 저장한다. */
+  const SELFCHECK = {
+    sub: '고객님이 직접 가볍게 체크해 주시면 디자이너가 확인 후 상담을 도와드려요',
+    foot: '체크지는 고객님이 직접 씁니다 · 디자이너는 읽고 확인만 합니다',
+    sections: [
+      {no:'01', ko:'기본 정보', en:'Information', rows:[
+        {kind:'note', text:'성함 · 연락처는 화면 맨 위 <b>고객명 · 연락처</b>에 적어 주세요.'},
+        {kind:'chips', id:'selfAge', label:'연령대', opts:['10대','20대','30대','40대','50대','60대 이상']},
+        {kind:'fields', fields:[{gid:'newProfile', k:'sns', label:'인스타그램 · SNS 아이디 (선택)', ph:'@instagram_id', wide:true}]},
+        {kind:'chips', id:'selfVisit', label:'오늘 방문 목적', hint:'복수 선택 가능', opts:['기분전환','이미지 변신','손질 편하게','특별한 일정'],
+          etc:{v:'특별한 일정', gid:'newProfile', k:'visitEtc', ph:'어떤 특별한 일정인지 적어 주세요 (선택)'}},
+        {kind:'fields', fields:[{gid:'newProfile', k:'job', label:'직업', ph:'예: 사무직 · 프리랜서'}, {gid:'newProfile', k:'lastSalon', label:'마지막 미용실 방문일', ph:'예: 2026-08 · 3개월 전'}]},
+        {kind:'chips', id:'visitRoute', label:'오늘은 어떻게 알게 되어 오셨나요?', opts:['인스타그램','네이버 블로그·플레이스','지인 추천','워킹','기타']}
+      ]},
+      {no:'02', ko:'스타일링 니즈', en:'Styling', rows:[
+        {kind:'chips', id:'selfMood', label:'오늘 원하는 분위기 (추구미)', opts:['내추럴 · 편안함','세련 · 시크','여성스러움','동안 · 발랄함','기타'],
+          etc:{v:'기타', gid:'newProfile', k:'moodEtc', ph:'원하는 분위기를 직접 적어 주세요 (선택)'}},
+        {kind:'chips', id:'selfLength', label:'선호하는 기장', opts:['기장 유지','조금 정리','과감하게 컷']},
+        {kind:'chips', id:'selfCurl', label:'선호하는 컬감', opts:['생머리','굵은 웨이브','탄력 컬']},
+        {kind:'chips', id:'selfColorTone', label:'원하는 컬러 톤', opts:['톤다운 (차분함)','자연스러운 브라운','밝고 화사한 톤','컬러 안 함']},
+        {kind:'avoid', label:'절대 피할 요소 (마지노선)', key:'selfAvoid', ph:'예: 기장 많이 자르는 것, 너무 밝은 컬러, 뽀글거리는 컬'}
+      ]},
+      {no:'03', ko:'라이프 스타일', en:'Life Style', rows:[
+        {kind:'chips', id:'selfPersona', label:'성격 · 취향 키워드', opts:['차분함','활발함','깔끔함','트렌디함']},
+        {kind:'chips', id:'selfActivity', label:'활동 환경', opts:['실내 근무','야외 활동 많음','자유로운 복장','단정한 복장']},
+        {kind:'chips', id:'selfMorning', label:'아침 손질 루틴', opts:['5분 이내 (털어 말리기)','10~15분 (드라이)','고데기 · 아이롱']},
+        {kind:'chips', id:'selfHistory', label:'최근 6개월 시술 이력', opts:['펌','염색','탈색','매직 · 볼륨매직','없음']}
+      ]},
+      {no:'04', ko:'헤어 고민', en:'Hair Concern', rows:[
+        {kind:'chips', id:'selfPain', label:'손질이 어려운 부분', opts:['볼륨 죽음','곱슬 · 부스스함','뻗침','갈라짐 · 건조함','숱 많음/적음']},
+        {kind:'chips', id:'selfFix', label:'보완하고 싶은 점', opts:['얼굴형 · 광대','이마 · 헤어라인','납작한 뒤통수','긴/짧은 목선']}
+      ]}
+    ]
+  };
+
+  /* ---------- 비주얼 분석 4가지 (2026-12-24 · v=20, STEP 3 슬라이드) ---------- */
+  const VISUAL = {
+    ratio: ['세로 길이 강조 (모던 · 시크)','가로 폭 강조 (러블리 · 페미닌)','균형'],
+    third: ['상안부','중안부','하안부','균형'],
+    bangs: ['유','무'],
+    line: ['Straight 직선형','Curve 곡선형','Balance 밸런스형'],
+    contrast: ['강','약'],
+    points: ['이마','눈','코','입술','광대','턱'],
+    cheek: ['광대 있음','광대 없음'],
+    jaw: ['턱 있음(각)','턱 △','턱 없음'],
+    sym: ['대칭','비대칭'],
+    headZone: ['앞 두상','옆 두상','뒤통수'],
+    keywords: ['시크 · 카리스마','러블리 · 발랄','모던 · 지적','페미닌 · 세련'],
+    kwMap: { 'straight|강':'시크 · 카리스마', 'curve|강':'러블리 · 발랄', 'straight|약':'모던 · 지적',
+      'curve|약':'페미닌 · 세련', 'balance|강':'시크 · 발랄', 'balance|약':'모던 · 세련' },
+    faceTip: [
+      {cheek:'광대 있음', jaw:['턱 없음'], tip:'다이아몬드형 계열'},
+      {cheek:'광대 있음', jaw:['턱 있음(각)','턱 △'], tip:'하트형 · 땅콩형 · 육각형 계열'},
+      {cheek:'광대 없음', jaw:['턱 있음(각)','턱 △'], tip:'계란형 · 둥근형 계열'}
+    ],
+    sumline: '비율 · 이목구비로 이미지를 정하고, 얼굴형 · 두상으로 단점을 보완합니다'
+  };
+
+  /* ---------- 이전 퍼스널 컬러 진단 결과 (선택) ---------- */
+  const PCOLOR = {
+    status: ['받은 적 없음','잘 모름','진단 받음'],
+    season: ['봄 웜','여름 쿨','가을 웜','겨울 쿨'],
+    tone: ['라이트','뮤트','브라이트','딥','스트롱','트루']
+  };
   B.portfolio = {t:'portfolio', id:'portfolio', q:'옆모습 · 뒷모습 사진·영상, 포트폴리오로 사용해도 괜찮을까요?'};
 
   /* ---------- 컷 · 펌 워크플로우 (염색 8단계와 같은 톤) ---------- */
@@ -4483,10 +4629,10 @@ window.DATA = (function(){
           {group:'SATISFACTION · 지난 시술 만족도', blocks:[B.prevSat, B.prevIssue]},
           {group:'CHANGE · 지난 방문 대비', blocks:[B.changes, B.changeMemo]}]});
     } else {
-      steps.push({key:'base', nav:'기본 컨설팅', title:'헤어 루틴과 기본 컨설팅',
-        blocks:[B.gender,
-          {group:'FIRST VISIT · 처음 방문', blocks:[B.visitRoute, B.newProfile]},
-          B.shampoo, B.dry, B.styling, B.fashion, B.visitCycle, B.lastColor, B.lastPerm, B.concerns, B.interest]});
+      steps.push({key:'base', nav:'3분 셀프 체크', title:'오늘 나에게 딱 맞는 스타일을 찾기 위한 3분 체크',
+        blocks:[B.gender, B.selfcheck,
+          {acc:'추가 질문 · 조금 더 자세히 알려 주기 (선택)', id:'extraQ',
+            blocks:[B.shampoo, B.dry, B.styling, B.fashion, B.visitCycle, B.lastColor, B.lastPerm, B.concerns, B.interest]}]});
     }
     steps.push({key:'consent', nav:'사진 동의', title:'포트폴리오 사진·영상 사용 동의',
       blocks:[B.portfolio]});
@@ -4495,7 +4641,7 @@ window.DATA = (function(){
 
     if (T.length){
       steps.push({key:'look', nav:'얼굴형·두상', title:'얼굴형 · 두상 · 모발 파악',
-        blocks:[B.face, B.head, B.side, B.neckLen, B.neckThick, B.shoulderW, B.shoulderShape,
+        blocks:[B.face, B.faceSketch, B.visual, B.head, B.side, B.neckLen, B.neckThick, B.shoulderW, B.shoulderShape,
           {group:'CURRENT HAIR · 현재 모발 상태', blocks:[B.hairLevel, B.hairChroma, B.damage, B.hairVolume, B.texture, B.thickness]}]});
     }
     if (has('cut')){
@@ -4505,7 +4651,7 @@ window.DATA = (function(){
     if (has('color')){
       steps.push({key:'color', nav:'염색 상담', title:'염색 상담 — 모발 이력과 목표 톤',
         blocks:[{group:'HAIR HISTORY · 시술 이력', blocks:[B.magicHistory, B.keratinHistory, B.dyeSpecial]},
-          {group:'PERSONAL · 퍼스널 톤', blocks:[B.personalTone, B.skinTone, B.skinTexture, B.eyeColor, B.naturalColor, B.grayHair]},
+          {group:'PERSONAL · 퍼스널 톤', blocks:[B.personalTone, B.personalColor, B.skinTone, B.skinTexture, B.eyeColor, B.naturalColor, B.grayHair]},
           {group:'TARGET · 목표 톤 설계', blocks:[B.toneScale, B.targetLevel, B.targetChroma, B.toneDir, B.colorType, B.avoidColor, B.colorMenu]},
           {group:'AFTER CARE · 컬러 후 홈케어', blocks:[B.colorCaution, B.colorProducts, B.colorProductName, B.colorCycle]}]});
     }
@@ -4551,7 +4697,7 @@ window.DATA = (function(){
     PARTS:{head:B.head.parts, side:B.side.parts}, LEVELS, CHROMAS, TONE_SCALE,
     TARGET_LEVELS, TARGET_CHROMAS, ZONES5, SCALP: SP, LV_RED, LV_YELLOW,
     NEEDS, CARE_TIPS, STYLE_TIPS, CAUTION_TIPS, HAIR_EXTRA, CARE_PRODUCTS, B, CLINIC, CL_STEPS, CL_STEPS_HAIR, clinicLines, clNote, NOTE4,
-    HOMECARE};
+    HOMECARE, SELFCHECK, VISUAL, PCOLOR};
 })();
 
 </script>
@@ -4721,8 +4867,26 @@ window.DATA = (function(){
   }
   function val(id){ const a = arrOf(id); return a.length ? a[0] : undefined; }
   function isOn(id, v){ const a = state.answers[id]; return Array.isArray(a) ? a.indexOf(v) > -1 : a === v; }
+  /* 단일 선택 · 「없음」 전용 (2026-12-24 · v=20) */
+  const SINGLE_ANS = {selfAge:1, selfMorning:1, pcStatus:1, pcSeason:1, pcTone:1,
+    vaRatio:1, vaThird:1, vaBangs:1, vaLine:1, vaContrast:1, vaCheek:1, vaJaw:1, vaSym:1};
+  const EXCL_ANS = {selfHistory:'없음', selfColorTone:'컬러 안 함'};
   function toggle(id, v){
     const a = arrOf(id);
+    if (SINGLE_ANS[id]){
+      state.answers[id] = a.indexOf(v) > -1 ? null : [v];
+      changed();
+      return;
+    }
+    if (EXCL_ANS[id]){
+      const ex = EXCL_ANS[id];
+      if (v === ex){ state.answers[id] = a.indexOf(ex) > -1 ? null : [ex]; changed(); return; }
+      const i2 = a.indexOf(v); if (i2 > -1) a.splice(i2, 1); else a.push(v);
+      const exI = a.indexOf(ex); if (exI > -1) a.splice(exI, 1);
+      state.answers[id] = a.length ? a : null;
+      changed();
+      return;
+    }
     if (id === 'scalp06'){
       /* 「없음」은 다른 증상과 함께 고를 수 없다 */
       if (v === '없음'){
@@ -4837,6 +5001,9 @@ window.DATA = (function(){
       const a = arrOf(el.dataset.lvsel);
       el.innerHTML = a.length ? '선택 <b>' + esc(a.join(' · ')) + '</b>' : '위아래 줄을 따로 밀어 고객 모발과 비교해 보세요';
     });
+    $$('.sc-etc[data-etc-q]').forEach(el => el.classList.toggle('on', isOn(el.dataset.etcQ, el.dataset.etcV)));
+    $$('.pc-detail').forEach(el => el.classList.toggle('open', isOn('pcStatus', '진단 받음')));
+    updateVisualTips();
   }
 
   /* ---------- 성별 · 언어 ---------- */
@@ -4876,6 +5043,7 @@ window.DATA = (function(){
     window.scrollTo(0, y);
   }
   function rebuildBlock(id){
+    stopFaceCam();
     const b = BLOCKS[id];
     const el = $('#q-' + id);
     if (!b || !el) return;
@@ -5041,7 +5209,7 @@ window.DATA = (function(){
       '<div class="qline"><span class="qmark">01</span><span class="qtext">오늘 오신 고객님은</span></div>' +
       '<div class="qhint">신규 · 재방에 따라 이어지는 체크리스트가 달라집니다</div>' +
       '<div class="picks">' +
-        opt('new', 'NEW', '신규고객', '첫 방문 · 기본 정보와 기본 컨설팅') +
+        opt('new', 'NEW', '신규고객', '첫 방문 · 3분 셀프 체크부터') +
         opt('return', 'RETURN', '재방고객', '지난 시술 만족도 · 변화부터 확인') +
       '</div></div>';
   }
@@ -5360,6 +5528,248 @@ window.DATA = (function(){
     if (c.is) return a.indexOf(c.is) > -1;
     return true;
   }
+  /* ===== 2026-12-24 · v=20 — 3분 셀프 체크 · 비주얼 분석 · 얼굴형 스케치 · 퍼스널 컬러 ===== */
+  function fldVal(gid, k){ return ((state.fields || {})[gid] || {})[k] || ''; }
+  function etcWrapHTML(id, v, gid, k, ph){
+    return '<div class="sc-etc' + (isOn(id, v) ? ' on' : '') + '" data-etc-q="' + esc(id) + '" data-etc-v="' + esc(v) + '">' +
+      '<input type="text" data-f="' + gid + '" data-k="' + k + '" placeholder="' + esc(ph) + '" value="' + esc(fldVal(gid, k)) + '"></div>';
+  }
+  function selfcheckHTML(b){
+    const SC = D.SELFCHECK;
+    const secs = SC.sections.map(sec =>
+      '<div class="sc-sec"><div class="sc-sec-head"><span class="sc-no">' + sec.no + '</span>' +
+      '<span class="sc-ko">' + esc(sec.ko) + '</span><span class="sc-en">' + esc(sec.en) + '</span></div>' +
+      sec.rows.map(r => {
+        if (r.kind === 'note') return '<p class="sc-note">' + r.text + '</p>';
+        if (r.kind === 'fields') return '<div class="flds sc-flds">' + r.fields.map(f =>
+          '<div class="fld' + (f.wide ? ' wide' : '') + '"><label>' + esc(f.label) + '</label>' +
+          '<input type="text" data-f="' + f.gid + '" data-k="' + f.k + '" placeholder="' + esc(f.ph) + '" value="' + esc(fldVal(f.gid, f.k)) + '"></div>').join('') + '</div>';
+        if (r.kind === 'avoid') return '<div class="sc-avoid"><label><span class="sc-avoid-mark">*</span>' + esc(r.label) + '</label>' +
+          '<textarea class="memo" data-t="' + r.key + '" placeholder="' + esc(r.ph) + '">' + esc(textOf(r.key)) + '</textarea></div>';
+        return '<div class="sc-row"><div class="sc-label">' + esc(r.label) + (r.hint ? '<span>' + esc(r.hint) + '</span>' : '') + '</div>' +
+          '<div class="sc-opts">' + r.opts.map(v => chipHTML(r.id, v)).join('') + '</div>' +
+          (r.etc ? etcWrapHTML(r.id, r.etc.v, r.etc.gid, r.etc.k, r.etc.ph) : '') + '</div>';
+      }).join('') + '</div>').join('');
+    return '<div class="q sc" id="q-' + b.id + '">' +
+      '<div class="sc-head"><div class="sc-eyebrow">STEP 1 · SELF CHECK LIST</div>' +
+      '<h3 class="sc-title">오늘 나에게 딱 맞는 스타일을 찾기 위한 <b>3분 체크</b></h3>' +
+      '<p class="sc-sub">' + esc(SC.sub) + '</p></div>' + secs +
+      '<p class="sc-foot">' + esc(SC.foot) + '</p></div>';
+  }
+
+  /* 비주얼 분석 — 자동 키워드와 광대 · 턱 조합 팁 */
+  function visualStateInfo(){
+    const V = D.VISUAL;
+    const line = arrOf('vaLine')[0] || '', con = arrOf('vaContrast')[0] || '';
+    const kw = (line && con) ? ((V.kwMap || {})[line.split(' ')[0].toLowerCase() + '|' + con] || '') : '';
+    const ck = arrOf('vaCheek')[0] || '', jw = arrOf('vaJaw')[0] || '';
+    const tip = (V.faceTip || []).filter(t => t.cheek === ck && t.jaw.indexOf(jw) > -1)[0];
+    const faces = arrOf('face');
+    return { kw: kw, tip: tip ? '광대 · 턱 조합으로 보면 — ' + tip.tip : '',
+      faces: faces.length ? '위에서 고른 얼굴형 — ' + faces.join(' · ') : '위 「얼굴형은 어떤 편인가요?」에서 얼굴형을 고르면 여기에 함께 표시됩니다' };
+  }
+  function updateVisualTips(){
+    const v = visualStateInfo();
+    $$('[data-vakw]').forEach(el => el.classList.toggle('on', el.dataset.vakw === v.kw));
+    const now = $('[data-vakwnow]');
+    if (now){ now.textContent = v.kw || '선과 대비를 고르면 이미지 키워드가 표시됩니다'; now.classList.toggle('has', !!v.kw); }
+    const tip = $('[data-vatip]'); if (tip) tip.textContent = v.tip;
+    const fs = $('[data-vafacesel]'); if (fs) fs.textContent = v.faces;
+  }
+  function visualHTML(b){
+    const V = D.VISUAL;
+    const inf = visualStateInfo();
+    const chips = (id, opts) => '<div class="sc-opts">' + opts.map(v => chipHTML(id, v)).join('') + '</div>';
+    const flds = (fields) => '<div class="flds sc-flds">' + fields.map(f =>
+      '<div class="fld' + (f.wide ? ' wide' : '') + '"><label>' + esc(f.label) + '</label>' +
+      '<input type="text" data-f="visual" data-k="' + f.k + '" placeholder="' + esc(f.ph) + '" value="' + esc(fldVal('visual', f.k)) + '"></div>').join('') + '</div>';
+    return '<div class="q va" id="q-' + b.id + '">' +
+      '<div class="sc-head"><div class="sc-eyebrow">STEP 3 · 비주얼 분석</div>' +
+      '<h3 class="sc-title">주관적인 원함을 <b>객관적인 근거</b>로</h3>' +
+      '<p class="sc-sub">4가지 객관적 데이터로 강점은 극대화하고, 약점은 보완합니다</p></div>' +
+
+      '<div class="va-card"><div class="sc-sec-head"><span class="sc-no">01</span><span class="sc-ko">비율</span><span class="sc-en">Balance</span></div>' +
+        '<p class="va-desc">세로가 길면 모던 · 시크, 가로가 넓으면 러블리 · 페미닌</p>' +
+        '<div class="sc-label" style="margin-top:12px">가로 · 세로 비율</div>' + chips('vaRatio', V.ratio) +
+        '<div class="sc-label" style="margin-top:12px">상 · 중 · 하안부 비율</div>' + chips('vaThird', V.third) +
+        '<div class="sc-label" style="margin-top:12px">앞머리 유무</div>' + chips('vaBangs', V.bangs) +
+        flds([{k:'bangsLen', label:'앞머리 랭스', ph:'예: 눈썹 위 · 속눈썹선'},{k:'bangsWide', label:'앞머리 넓이', ph:'예: 옆선까지'},{k:'bangsAmt', label:'앞머리 양', ph:'예: 시스루 얇게'}]) +
+      '</div>' +
+
+      '<div class="va-card"><div class="sc-sec-head"><span class="sc-no">02</span><span class="sc-ko">이목구비</span><span class="sc-en">Line &amp; Contrast</span></div>' +
+        '<p class="va-desc">선은 분위기를, 대비는 화려함을 결정합니다</p>' +
+        '<div class="sc-label" style="margin-top:12px">선</div>' + chips('vaLine', V.line) +
+        '<div class="sc-label" style="margin-top:12px">대비 (눈 · 코 · 입의 크기 차이)</div>' + chips('vaContrast', V.contrast) +
+        '<div class="va-kws">' + V.keywords.map(k => '<span class="va-kw' + (inf.kw === k ? ' on' : '') + '" data-vakw="' + esc(k) + '">' + esc(k) + '</span>').join('') + '</div>' +
+        '<div class="va-kwnow' + (inf.kw ? ' has' : '') + '" data-vakwnow>' + esc(inf.kw || '선과 대비를 고르면 이미지 키워드가 표시됩니다') + '</div>' +
+        '<div class="sc-label" style="margin-top:12px">체크 포인트</div>' + chips('vaPoints', V.points) +
+      '</div>' +
+
+      '<div class="va-card"><div class="sc-sec-head"><span class="sc-no">03</span><span class="sc-ko">얼굴형</span><span class="sc-en">광대 · 턱 라인</span></div>' +
+        '<p class="va-desc">광대 · 턱 라인으로 보완 포인트를 정합니다</p>' +
+        '<div class="sc-label" style="margin-top:12px">광대</div>' + chips('vaCheek', V.cheek) +
+        '<div class="sc-label" style="margin-top:12px">턱 라인</div>' + chips('vaJaw', V.jaw) +
+        '<div class="sc-label" style="margin-top:12px">대칭 · 비대칭</div>' + chips('vaSym', V.sym) +
+        '<p class="va-tip" data-vatip>' + esc(inf.tip) + '</p>' +
+        '<p class="va-facesel" data-vafacesel>' + esc(inf.faces) + '</p>' +
+        '<div class="sc-avoid"><label>보완할 부분 메모</label><textarea class="memo" data-t="vaFixNote" placeholder="예: 광대 옆 볼륨으로 커버 · 턱선은 C컬로 부드럽게">' + esc(textOf('vaFixNote')) + '</textarea></div>' +
+      '</div>' +
+
+      '<div class="va-card"><div class="sc-sec-head"><span class="sc-no">04</span><span class="sc-ko">두상</span><span class="sc-en">볼륨 위치</span></div>' +
+        '<p class="va-desc">두상을 보고 볼륨 위치를 정합니다 — 앞면 · 옆면 · 뒤에서 확인</p>' +
+        '<div class="sc-label" style="margin-top:12px">확인한 두상</div>' + chips('vaHeadZone', V.headZone) +
+        flds([{k:'volUp', label:'띄울 곳', ph:'예: 앞 두상 · 옆 뿌리'},{k:'volDown', label:'눌러줄 곳', ph:'예: 뒤통수 아래 · 옆 볼륨'}]) +
+      '</div>' +
+      '<p class="va-foot">' + esc(V.sumline) + '</p>' +
+    '</div>';
+  }
+
+  /* 이전 퍼스널 컬러 진단 결과 (선택) */
+  function pcolorHTML(b){
+    const P = D.PCOLOR;
+    const chips = (id, opts) => '<div class="sc-opts">' + opts.map(v => chipHTML(id, v)).join('') + '</div>';
+    return '<div class="q pc" id="q-' + b.id + '">' +
+      '<div class="qline"><span class="qmark">Q.</span><span class="qtext">이전 퍼스널 컬러 진단 결과 (선택)</span></div>' +
+      '<div class="qhint">받아 보신 적이 있으면 결과를 골라 주세요 · 없으면 넘어가도 됩니다</div>' +
+      chips('pcStatus', P.status) +
+      '<div class="pc-detail' + (isOn('pcStatus', '진단 받음') ? ' open' : '') + '">' +
+        '<div class="sc-label">시즌</div>' + chips('pcSeason', P.season) +
+        '<div class="sc-label" style="margin-top:12px">세부 톤</div>' + chips('pcTone', P.tone) +
+        '<div class="sc-avoid" style="border-color:var(--line);background:var(--paper-2)"><label>베스트 · 워스트 · 2nd 톤 메모</label>' +
+        '<textarea class="memo" data-t="pcMemo" placeholder="예: 베스트 — 아이보리 · 코랄 / 워스트 — 형광 컬러 / 2nd 톤 — 여름 뮤트">' + esc(textOf('pcMemo')) + '</textarea></div>' +
+      '</div></div>';
+  }
+
+  /* 얼굴형 컨설팅 — 달걀형 가이드 촬영 + 애플펜슬 스케치 캔버스 (2026-12-24 · v=20) */
+  function eggGuideInner(){
+    const EGG = 'M150,30 C212,30 252,100 252,190 C252,290 206,372 150,372 C94,372 48,290 48,190 C48,100 88,30 150,30 Z';
+    const line = (y) => '<line x1="52" y1="' + y + '" x2="248" y2="' + y + '" stroke="rgba(255,255,255,.9)" stroke-width="4.5"/>' +
+      '<line x1="52" y1="' + y + '" x2="248" y2="' + y + '" stroke="#A07E5C" stroke-width="1.5" stroke-dasharray="5 5"/>';
+    return '<path d="' + EGG + '" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="5.5"/>' +
+      '<path d="' + EGG + '" fill="none" stroke="#A07E5C" stroke-width="2" stroke-dasharray="7 5"/>' +
+      line(144) + line(258) +
+      '<g font-size="11" font-weight="600" fill="#A07E5C" text-anchor="middle" font-family="inherit">' +
+      '<text x="272" y="90">상</text><text x="272" y="205">중</text><text x="272" y="318">하</text></g>';
+  }
+  function sketchGuideGroup(){
+    return '<g class="skx-egg" transform="translate(197.5,10) scale(1.35)" pointer-events="none">' + eggGuideInner() + '</g>';
+  }
+  function sketchBG(photo, guide){
+    const img = photo ? '<image href="' + esc(photo) + '" x="0" y="0" width="800" height="560" preserveAspectRatio="xMidYMid slice"/>' : '';
+    return '<svg class="hm-svg skx-svg" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+      img + (guide ? sketchGuideGroup() : '') + '</svg>';
+  }
+  function sketchReportSVG(strokes, photo){
+    const img = photo ? '<rect x="0" y="0" width="800" height="560" fill="#FFFFFF"/><image href="' + esc(photo) + '" x="0" y="0" width="800" height="560" preserveAspectRatio="xMidYMid slice"/>' : '';
+    const egg = (!photo) ? '<g transform="translate(197.5,10) scale(1.35)" opacity=".35">' + eggGuideInner() + '</g>' : '';
+    return '<svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + img + egg + ILLO.strokeSVG(strokes || []) + '</svg>';
+  }
+  function sketchHTML(b){
+    DIAG_BLOCKS[b.zoneKey] = b;
+    const key = b.zoneKey;
+    const z = zoomOf(key);
+    const ph = (state.photos || {}).faceShot || '';
+    const guide = guideOn(b);
+    const shotGuideOn = ui().shotGuide !== false;
+    const zooms = [[1, '100%'], [1.5, '150%'], [2, '200%']].map(x =>
+      '<button type="button" class="tbtn zoom' + (z === x[0] ? ' on' : '') + '" data-diag-zoom="' + key +
+      '" data-v="' + x[0] + '" aria-pressed="' + (z === x[0]) + '">' + x[1] + '</button>').join('');
+    const cam = '<div class="skx-cam">' +
+      '<div class="skx-actions">' +
+        '<button type="button" class="btn mini solid" data-shot-open="1">📷 달걀형 가이드로 사진 찍기</button>' +
+        '<label class="btn mini" for="faceShotFile">사진 선택 / 카메라 앱 촬영</label>' +
+        (ph ? '<button type="button" class="btn mini ghost" data-act="delPhoto" data-key="faceShot">사진 삭제</button>' : '') +
+        '<input id="faceShotFile" type="file" accept="image/*" capture="user" data-photo="faceShot" hidden>' +
+      '</div>' +
+      '<div class="skx-view" data-shot-view hidden>' +
+        '<div class="skx-frame"><video class="skx-video" playsinline autoplay muted></video>' +
+          '<svg class="skx-guide' + (shotGuideOn ? '' : ' off') + '" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet" data-shot-guide aria-hidden="true">' + eggGuideInner() + '</svg></div>' +
+        '<div class="skx-camctl">' +
+          '<button type="button" class="tbtn" data-shot-guide-toggle="1">' + (shotGuideOn ? '가이드선 끄기' : '가이드선 켜기') + '</button>' +
+          '<button type="button" class="btn solid" data-shot-take="1">촬영</button>' +
+          '<button type="button" class="tbtn" data-shot-close="1">닫기</button>' +
+        '</div>' +
+        '<p class="skx-hint">얼굴을 달걀형 테두리 안에 맞추고, 가로선에 이마 · 눈 · 코 · 턱을 맞춰 주세요</p>' +
+      '</div>' +
+      '<p class="skx-priv">사진은 서버로 전송되지 않아요 · 이 아이패드 브라우저 안에만 저장됩니다</p>' +
+    '</div>';
+    return '<div class="q dgx skx" id="q-' + b.id + '">' + qHead(b) + cam +
+      '<div class="dgx-bar">' +
+        '<button type="button" class="tbtn' + (guide ? ' on' : '') + '" data-diag-guide="' + key + '">가이드선</button>' +
+        '<span class="skx-state">' + (ph ? '촬영한 사진 위에 광대 · 턱라인 · 비율을 그려 보세요' : '사진 없이 달걀형 윤곽 위에 그려 보세요') + '</span>' +
+      '</div>' +
+      drawToolbar(b, key) +
+      '<div class="dgx-stage" data-stage="' + key + '">' +
+        '<div class="dgx-zoomtools" role="group" aria-label="확대">' +
+          '<span class="zlab">확대</span>' + zooms +
+          '<button type="button" class="tbtn zfull" data-diag-fs="' + key + '">🔍 전체화면</button>' +
+          '<button type="button" class="tbtn zclose" data-diag-fsclose="1">닫기</button>' +
+        '</div>' +
+        '<div class="dgx-scroll"><div class="dgx-zoom" style="width:' + (z * 100) + '%">' +
+          '<div class="dgx-fig skx-fig">' + sketchBG(ph, guide) +
+            '<canvas class="hm-canvas dgx-canvas" data-draw-canvas="' + key + '" aria-label="얼굴형 컨설팅 스케치 캔버스"></canvas>' +
+          '</div></div></div>' +
+        diagPenBar(b, key) +
+      '</div>' +
+      '<div class="dgx-legend">' +
+        '<span><i class="ln solid"></i>실선</span><span><i class="ln dashed"></i>점선</span>' +
+        '<span>자유 · 직선 · <b>곡선</b> · 화살표</span>' +
+        '<span><b>이동</b> · 선 끝점(●)을 끌면 늘리기 · 줄이기</span>' +
+        '<span style="color:#B5AFA5">빨강 · 초록 · 파랑 · 검정 · 노랑</span></div>' +
+      '<p class="hm-note">광대 · 턱라인 · 비율 · 대칭을 직접 그리거나 글씨를 써 보세요 · 애플펜슬 · 손가락 모두 됩니다 · 그린 선은 결과지에 함께 나갑니다</p>' +
+    '</div>';
+  }
+
+  /* 달걀형 가이드 카메라 (getUserMedia) */
+  const faceCam = { stream: null };
+  async function openFaceCam(){
+    const box = $('[data-shot-view]');
+    if (!box) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      toast('이 브라우저에서는 카메라를 열 수 없어요 · 「사진 선택 / 카메라 앱 촬영」을 눌러 주세요');
+      return;
+    }
+    stopFaceCam();
+    try {
+      faceCam.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false });
+      const v = box.querySelector('video');
+      if (!v){ stopFaceCam(); return; }
+      v.srcObject = faceCam.stream;
+      box.hidden = false;
+      try { await v.play(); } catch(e){}
+      toast('달걀형 가이드에 얼굴을 맞춰 주세요');
+    } catch(e){
+      stopFaceCam();
+      toast('카메라 권한이 없어요 · 「사진 선택 / 카메라 앱 촬영」을 눌러 주세요');
+    }
+  }
+  function stopFaceCam(){
+    if (faceCam.stream){
+      try { faceCam.stream.getTracks().forEach(t => t.stop()); } catch(e){}
+      faceCam.stream = null;
+    }
+    const v = $('[data-shot-view] video');
+    if (v){ try { v.pause(); v.srcObject = null; } catch(e){} }
+    $$('[data-shot-view]').forEach(el => { el.hidden = true; });
+  }
+  function closeFaceCam(){ stopFaceCam(); }
+  function takeFaceShot(){
+    const v = $('[data-shot-view] video');
+    if (!v || !v.videoWidth){ toast('카메라 화면이 아직 준비되지 않았어요 · 잠시 후 다시 눌러 주세요'); return; }
+    const max = 900, sc = Math.min(1, max / Math.max(v.videoWidth, v.videoHeight));
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(v.videoWidth * sc); cv.height = Math.round(v.videoHeight * sc);
+    const ctx = cv.getContext('2d');
+    ctx.translate(cv.width, 0); ctx.scale(-1, 1);
+    ctx.drawImage(v, 0, 0, cv.width, cv.height);
+    state.photos = state.photos || {};
+    state.photos.faceShot = cv.toDataURL('image/jpeg', 0.76);
+    changed();
+    stopFaceCam();
+    rebuildBlock('faceSketch');
+    toast('사진을 찍었습니다 · 아래 캔버스에 바로 들어가요');
+  }
+
   function blockHTML(b){
     /* dup — 같은 블록을 「디자이너 진단」 쪽에도 한 번 더 그릴 때 (v=18).
        답은 같은 id(state)로 저장하고, 화면 안의 DOM id만 '-d'를 붙여 나눈다. */
@@ -5461,6 +5871,10 @@ window.DATA = (function(){
     }
     if (b.t === 'fields') return '<div class="q" id="q-' + b.id + '"><div class="qline"><span class="qtext">' + esc(tr(b.labelL) || b.label) + '</span></div>' +
       (tr(b.labelL) ? '<div class="qko">' + esc(b.label) + '</div>' : '') + fieldsHTML(b.id, b.fields) + '</div>';
+    if (b.t === 'selfcheck') return selfcheckHTML(b);
+    if (b.t === 'visual') return visualHTML(b);
+    if (b.t === 'pcolor') return pcolorHTML(b);
+    if (b.t === 'sketch') return sketchHTML(b);
     if (b.t === 'parts') return partsHTML(b);
     if (b.t === 'scalp') return scalpHTML(did || 'scalpMap');
     if (b.t === 'prev') return prevHTML();
@@ -5528,7 +5942,8 @@ window.DATA = (function(){
     volZone: { w:650, h:368 }, grayZone: { w:650, h:368 },
     'cutDiagram.two': { w:1000, h:1000 }, 'cutDiagram.five': { w:1000, h:1000 },
     'permDiagram.diamond': { w:1000, h:1000 }, 'permDiagram.five': { w:1000, h:1000 },
-    'colorDiagram.wide': { w:749, h:1097 }
+    'colorDiagram.wide': { w:749, h:1097 },
+    'faceSketch': { w:800, h:560 }
   };
   const MODE_LABEL = { two:'2면', diamond:'4면', five:'5면', wide:'옆면' };
   const DIAG_VIEWS = [
@@ -5566,7 +5981,10 @@ window.DATA = (function(){
     if (b) rebuildBlock(b.id);
     saveDraft();
   }
-  function guideOn(b){ return !!(b.guide && (ui().guide || {})[b.zoneKey]); }
+  function guideOn(b){
+    if (b.guide === 'face') return (ui().guide || {})[b.zoneKey] !== false;   /* 얼굴형 스케치 — 가이드선 기본 켜짐 */
+    return !!(b.guide && (ui().guide || {})[b.zoneKey]);
+  }
 
   function drawState(key){
     state.draw = state.draw || {};
@@ -6536,6 +6954,7 @@ window.DATA = (function(){
   }
 
   function show(view){
+    stopFaceCam();
     document.body.classList.toggle('report-mode', view === 'report');
     $('#viewMain').hidden = view !== 'main';
     $('#viewRecords').hidden = view !== 'records';
@@ -6829,12 +7248,133 @@ window.DATA = (function(){
     if (bits.length){ L.push(''); L.push('▪ 두피 · 헤드스파'); bits.forEach(b => L.push(b)); }
     if ((rec.text || {}).scalpMemo){ L.push((rec.text.scalpMemo)); }
   }
+  /* ===== 2026-12-24 · v=20 — 결과지 연동: 3분 셀프 체크 · 비주얼 분석 · 얼굴형 스케치 · 이전 퍼스널 컬러 ===== */
+  function A2(v){ return Array.isArray(v) ? v.slice() : (v === undefined || v === null || v === '' ? [] : [v]); }
+  function selfcheckReport(rec){
+    const ans = rec.answers || {}, txt = rec.text || {}, flds = rec.fields || {};
+    const nf = flds.newProfile || {};
+    const row = (label, val) => val ? '<div class="r-qa"><b>' + esc(label) + '</b><span>' + val + '</span></div>' : '';
+    const join = v => A2(v).join(' · ');
+    const top = [];
+    if (A2(ans.selfAge).length) top.push(row('연령대', esc(join(ans.selfAge))));
+    if (nf.sns) top.push(row('SNS · 인스타그램 아이디', esc(nf.sns)));
+    const visit = A2(ans.selfVisit), visitEtc = nf.visitEtc || '';
+    if (visit.length) top.push(row('오늘 방문 목적', esc(visit.join(' · ') + (visitEtc && visit.indexOf('특별한 일정') > -1 ? ' (' + visitEtc + ')' : ''))));
+    const st = [];
+    const mood = A2(ans.selfMood), moodEtc = nf.moodEtc || '';
+    if (mood.length) st.push(row('원하는 분위기 (추구미)', esc(mood.join(' · ') + (moodEtc && mood.indexOf('기타') > -1 ? ' (' + moodEtc + ')' : ''))));
+    if (A2(ans.selfLength).length || A2(ans.selfCurl).length){
+      const g = [];
+      if (A2(ans.selfLength).length) g.push('기장 ' + join(ans.selfLength));
+      if (A2(ans.selfCurl).length) g.push('컬감 ' + join(ans.selfCurl));
+      st.push(row('선호하는 기장 · 컬감', esc(g.join(' / '))));
+    }
+    if (A2(ans.selfColorTone).length) st.push(row('원하는 컬러 톤', esc(join(ans.selfColorTone))));
+    const avoid = String(txt.selfAvoid || '');
+    const life = [];
+    if (A2(ans.selfPersona).length) life.push(row('성격 · 취향 키워드', esc(join(ans.selfPersona))));
+    if (A2(ans.selfActivity).length) life.push(row('활동 환경', esc(join(ans.selfActivity))));
+    if (A2(ans.selfMorning).length) life.push(row('아침 손질 루틴', esc(join(ans.selfMorning))));
+    if (A2(ans.selfHistory).length) life.push(row('최근 6개월 시술 이력', esc(join(ans.selfHistory))));
+    const con = [];
+    if (A2(ans.selfPain).length) con.push(row('손질이 어려운 부분', esc(join(ans.selfPain))));
+    if (A2(ans.selfFix).length) con.push(row('보완하고 싶은 점', esc(join(ans.selfFix))));
+    if (!top.length && !st.length && !avoid.trim() && !life.length && !con.length) return '';
+    let html = '<section class="r-sec"><h3>3분 셀프 체크</h3>';
+    if (top.length) html += '<div class="r-qas">' + top.join('') + '</div>';
+    if (st.length) html += '<div class="r-sub">스타일링 니즈</div><div class="r-qas">' + st.join('') + '</div>';
+    if (avoid.trim()) html += '<div class="r-avoid"><b>절대 피할 요소 · 마지노선</b><span>' + esc(avoid).replace(/\n/g, '<br>') + '</span></div>';
+    if (life.length) html += '<div class="r-sub">라이프 스타일</div><div class="r-qas">' + life.join('') + '</div>';
+    if (con.length) html += '<div class="r-sub">헤어 고민</div><div class="r-qas">' + con.join('') + '</div>';
+    return html + '</section>';
+  }
+  function visualSummary(rec){
+    const ans = rec.answers || {}, flds = rec.fields || {};
+    const V = D.VISUAL || {};
+    const gf = k => (flds.visual && flds.visual[k]) ? String(flds.visual[k]).trim() : '';
+    const rows = [];
+    const add = (label, val) => { if (val && String(val).trim()) rows.push([label, String(val).trim()]); };
+    add('니즈', A2(ans.selfVisit).join(' · '));
+    add('추구미', A2(ans.selfMood).join(' · '));
+    const ratio = [];
+    if (A2(ans.vaRatio).length) ratio.push(A2(ans.vaRatio).join(' · '));
+    if (A2(ans.vaThird).length) ratio.push(A2(ans.vaThird).join(' · '));
+    const bg = [];
+    if (A2(ans.vaBangs).length) bg.push('앞머리 ' + A2(ans.vaBangs).join(''));
+    if (gf('bangsLen')) bg.push('랭스 ' + gf('bangsLen'));
+    if (gf('bangsWide')) bg.push('넓이 ' + gf('bangsWide'));
+    if (gf('bangsAmt')) bg.push('양 ' + gf('bangsAmt'));
+    if (bg.length) ratio.push(bg.join(' · '));
+    if (ratio.length) add('비율', ratio.join(' / '));
+    const line = A2(ans.vaLine)[0] || '', con = A2(ans.vaContrast)[0] || '';
+    if (line) add('이목구비 선', line + (A2(ans.vaPoints).length ? ' · 체크 ' + A2(ans.vaPoints).join(' · ') : ''));
+    if (con){
+      const kw = line ? ((V.kwMap || {})[line.split(' ')[0].toLowerCase() + '|' + con] || '') : '';
+      add('이목구비 크기 (대비)', con + (kw ? ' → ' + kw : ''));
+    }
+    const fd = [];
+    if (A2(ans.face).length) fd.push(A2(ans.face).join(' · '));
+    const cj = [A2(ans.vaCheek)[0], A2(ans.vaJaw)[0]].filter(Boolean).join(' · ');
+    if (cj) fd.push(cj);
+    const sym = A2(ans.vaSym)[0] || '';
+    if (sym) fd.push(sym);
+    const vol = [];
+    if (A2(ans.vaHeadZone).length) vol.push(A2(ans.vaHeadZone).join(' · '));
+    if (gf('volUp')) vol.push('띄움 ' + gf('volUp'));
+    if (gf('volDown')) vol.push('누름 ' + gf('volDown'));
+    if (fd.length || vol.length) add('얼굴형 · 두상', [fd.join(', '), vol.join(' · ')].filter(Boolean).join(' / '));
+    const note = String((rec.text || {}).vaFixNote || '');
+    return { rows: rows, note: note };
+  }
+  function visualReport(rec){
+    const s = visualSummary(rec);
+    if (!s.rows.length && !s.note.trim()) return '';
+    let html = '<section class="r-sec"><h3>비주얼 분석 요약</h3>';
+    if (s.rows.length) html += '<table class="r-bva"><tbody>' + s.rows.map(r =>
+      '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('') + '</tbody></table>';
+    if (s.note.trim()) html += '<div class="r-avoid"><b>보완할 부분 메모</b><span>' + esc(s.note).replace(/\n/g, '<br>') + '</span></div>';
+    html += '<p class="r-sumline">' + esc((D.VISUAL || {}).sumline || '비율 · 이목구비로 이미지를 정하고, 얼굴형 · 두상으로 단점을 보완합니다') + '</p></section>';
+    return html;
+  }
+  function faceSketchReport(rec){
+    const st = (((rec.draw || {}).faceSketch || {}).strokes || []);
+    if (!st.length) return '';
+    const photo = (rec.photos || {}).faceShot || '';
+    return '<section class="r-sec"><h3>얼굴형 컨설팅 스케치</h3><div class="r-draws"><figure class="r-draw">' +
+      sketchReportSVG(st, photo) + '<figcaption>얼굴형 컨설팅 스케치 · 광대 · 턱라인 · 비율</figcaption></figure></div></section>';
+  }
+  function pcolorReport(rec){
+    const ans = rec.answers || {}, txt = rec.text || {};
+    const st = A2(ans.pcStatus)[0] || '';
+    if (!st || st === '잘 모름') return '';
+    const memo = String(txt.pcMemo || '');
+    if (st === '받은 적 없음' && !memo.trim())
+      return '<section class="r-sec"><h3>이전 퍼스널 컬러</h3><div class="r-qas"><div class="r-qa"><b>진단 이력</b><span>받은 적 없음</span></div></div></section>';
+    const parts = [];
+    if (st === '진단 받음'){
+      if (A2(ans.pcSeason).length) parts.push(A2(ans.pcSeason).join(' · '));
+      if (A2(ans.pcTone).length) parts.push(A2(ans.pcTone).join(' · '));
+    }
+    let html = '<section class="r-sec"><h3>이전 퍼스널 컬러</h3><div class="r-qas"><div class="r-qa"><b>' +
+      (st === '진단 받음' ? '진단 결과' : '진단 이력') + '</b><span>' +
+      esc(st === '진단 받음' ? ('진단 받음' + (parts.length ? ' · ' + parts.join(' · ') : '')) : st) + '</span></div></div>';
+    if (memo.trim()) html += '<p class="r-text">' + esc(memo).replace(/\n/g, '<br>') + '</p>';
+    return html + '</section>';
+  }
   function reportHTML(rec){
     const r = reportData(rec);
     const sol = r.flds.sol || {};
     const designer = designerName(rec);
     const sec = [];
+    const scSec = selfcheckReport(rec);
+    if (scSec) sec.push(scSec);
+    const vsSec = visualReport(rec);
+    if (vsSec) sec.push(vsSec);
+    const pcSec = pcolorReport(rec);
+    if (pcSec) sec.push(pcSec);
     if (r.face.length || r.txt.solFace) sec.push('<section class="r-sec"><h3>얼굴형 특징</h3><div class="r-grid">' + faceCards(r.face) + '</div>' + (r.txt.solFace ? '<p class="r-text">' + esc(r.txt.solFace) + '</p>' : '') + '</section>');
+    const fsSec = faceSketchReport(rec);
+    if (fsSec) sec.push(fsSec);
     if (r.head.length || r.side.length || r.txt.solHead) sec.push('<section class="r-sec"><h3>두상 특징</h3><div class="r-grid">' +
       (r.head.length ? '<div class="auto-card"><div class="fig">' + ILLO.partsSVG('head', sexOf(rec), r.head, D.PARTS.head, {zones:false}) +
         '</div><div class="ac-body"><b>옆모습 두상</b><p>' + esc(r.headText) + '</p></div></div>' : '') +
@@ -6863,12 +7403,11 @@ window.DATA = (function(){
     });
     const nf = r.flds.newProfile || {};
     const visit = arrOf2(r.ans.visitRoute), port = arrOf2(r.ans.portfolio);
-    if (visit.length || nf.job || nf.lastSalon || nf.sns || port.length){
+    if (visit.length || nf.job || nf.lastSalon || port.length){
       sec.push('<section class="r-sec"><h3>첫 방문 정보</h3>' +
         (visit.length ? '<div class="r-qa"><b>방문 경로</b><span>' + esc(visit.join(' · ')) + '</span></div>' : '') +
         (nf.job ? '<div class="r-qa"><b>직업</b><span>' + esc(nf.job) + '</span></div>' : '') +
         (nf.lastSalon ? '<div class="r-qa"><b>마지막 미용실 방문일</b><span>' + esc(nf.lastSalon) + '</span></div>' : '') +
-        (nf.sns ? '<div class="r-qa"><b>SNS 아이디</b><span>' + esc(nf.sns) + '</span></div>' : '') +
         (port.length ? '<div class="r-qa"><b>포트폴리오 사진·영상</b><span>' + esc(port.join(' · ')) + '</span></div>' : '') +
         '</section>');
     }
@@ -6922,6 +7461,36 @@ window.DATA = (function(){
     const tl = (rec.treats || []).map(D.treatLabel).filter(Boolean);
     if (tl.length) L.push('오늘 시술: ' + tl.join(' · '));
     L.push('');
+    (function(){
+      const ans = rec.answers || {}, flds = rec.fields || {}, txt = rec.text || {};
+      const nf = flds.newProfile || {};
+      const sc = [];
+      const add = (l, v) => { if (v && String(v).trim()) sc.push(l + ': ' + v); };
+      if (nf.sns) add('SNS', nf.sns);
+      add('방문 목적', A2(ans.selfVisit).join(' · '));
+      add('추구미', A2(ans.selfMood).join(' · '));
+      add('기장·컬감', [A2(ans.selfLength).join(' '), A2(ans.selfCurl).join(' ')].filter(Boolean).join(' / '));
+      add('컬러 톤', A2(ans.selfColorTone).join(' · '));
+      if (String(txt.selfAvoid || '').trim()) add('절대 피할 요소', String(txt.selfAvoid).trim());
+      add('라이프 스타일', [A2(ans.selfPersona).join(' '), A2(ans.selfActivity).join(' '), A2(ans.selfMorning).join(' '), A2(ans.selfHistory).join(' ')].filter(Boolean).join(' / '));
+      add('헤어 고민', [A2(ans.selfPain).join(' '), A2(ans.selfFix).join(' ')].filter(Boolean).join(' / '));
+      if (sc.length){ L.push('▪ 3분 셀프 체크'); sc.forEach(x => L.push(x)); L.push(''); }
+      const vs = visualSummary(rec);
+      if (vs.rows.length){
+        L.push('▪ 비주얼 분석 요약');
+        vs.rows.forEach(x => L.push(x[0] + ': ' + x[1]));
+        if (vs.note.trim()) L.push('보완: ' + vs.note.trim());
+        L.push((D.VISUAL || {}).sumline || '비율·이목구비로 이미지를 정하고, 얼굴형·두상으로 단점을 보완합니다');
+        L.push('');
+      }
+      const pst = A2(ans.pcStatus)[0] || '';
+      if (pst === '진단 받음'){
+        L.push('▪ 이전 퍼스널 컬러');
+        L.push([A2(ans.pcSeason).join(' '), A2(ans.pcTone).join(' ')].filter(Boolean).join(' · '));
+        if (String(txt.pcMemo || '').trim()) L.push(String(txt.pcMemo).trim());
+        L.push('');
+      }
+    })();
     if (r.face.length){ L.push('▪ 얼굴형 특징'); L.push(lineList(r.face)); }
     if (r.txt.solFace) L.push(r.txt.solFace);
     if (r.head.length || r.side.length){ L.push(''); L.push('▪ 두상 특징'); }
@@ -7464,6 +8033,19 @@ window.DATA = (function(){
         changed();
         return;
       }
+      const shotOpen = e.target.closest('[data-shot-open]');
+      if (shotOpen){ openFaceCam(); return; }
+      const shotTake = e.target.closest('[data-shot-take]');
+      if (shotTake){ takeFaceShot(); return; }
+      const shotClose = e.target.closest('[data-shot-close]');
+      if (shotClose){ closeFaceCam(); return; }
+      const shotGuide = e.target.closest('[data-shot-guide-toggle]');
+      if (shotGuide){
+        ui().shotGuide = ui().shotGuide === false ? true : false;
+        const g = $('[data-shot-guide]'); if (g) g.classList.toggle('off', ui().shotGuide === false);
+        shotGuide.textContent = ui().shotGuide === false ? '가이드선 켜기' : '가이드선 끄기';
+        return;
+      }
       const penBtn = e.target.closest('[data-draw-pen]');
       if (penBtn){
         const key = penBtn.dataset.drawPen;
@@ -7636,6 +8218,7 @@ window.DATA = (function(){
           delete state.photos[act.dataset.key];
           changed();
           refreshPhotos(act.dataset.key);
+          if (act.dataset.key === 'faceShot' && BLOCKS.faceSketch) rebuildBlock('faceSketch');
           toast('사진을 지웠습니다');
         }
         if (a === 'closeReport'){ show('main'); }
@@ -7729,6 +8312,12 @@ window.DATA = (function(){
           state.photos[key] = dataURL;
           changed();
           refreshPhotos(key);
+          if (key === 'faceShot'){
+            const fb = BLOCKS.faceSketch;
+            if (fb) rebuildBlock('faceSketch');
+            toast('사진을 캔버스에 넣었습니다');
+            return;
+          }
           toast((key.toLowerCase().indexOf('before') > -1 ? 'Before' : 'After') + ' 사진을 넣었습니다');
         });
         return;
