@@ -130,6 +130,19 @@ button{cursor:pointer;border:0;background:none;}
   border:1px solid var(--accent-soft);border-radius:999px;padding:1px 6px;margin-left:6px;
   vertical-align:middle;background:#fff;font-weight:400;
 }
+.mini-req--opt{color:var(--muted);border-color:var(--line);}
+
+/* ---------- more (additional questions) ---------- */
+.more{margin:28px 0 0;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--paper-2);padding:0 18px;}
+.more > summary{list-style:none;cursor:pointer;padding:18px 2px;font-size:15px;font-weight:600;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px;}
+.more > summary::-webkit-details-marker{display:none;}
+.more > summary small{font-weight:400;font-size:11.5px;color:var(--muted);}
+.more > summary::after{content:'＋';margin-left:auto;color:var(--accent);font-size:16px;line-height:1;}
+.more[open] > summary::after{content:'－';}
+.more > summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px;}
+.more-hint{margin:0 0 2px;}
+.more .subq:last-of-type{padding-bottom:18px;}
+.more.is-view{display:none;}
 
 /* ---------- inputs ---------- */
 .field{
@@ -496,6 +509,56 @@ body.is-view #form .chip{opacity:.92;}
           <button type="button" class="chip" data-value="재방문"><i class="dot"></i>재방문</button>
         </div>
       </div>
+      <div class="subq">
+        <h3>성별<span class="mini-req mini-req--opt">선택</span></h3>
+        <div class="chips" id="ch-gender" data-single="gender">
+          <button type="button" class="chip" data-value="여성"><i class="dot"></i>여성</button>
+          <button type="button" class="chip" data-value="남성"><i class="dot"></i>남성</button>
+        </div>
+      </div>
+      <div class="subq">
+        <h3>연령대<span class="mini-req mini-req--opt">선택</span></h3>
+        <div class="chips" id="ch-age" data-single="age">
+          <button type="button" class="chip" data-value="10대"><i class="dot"></i>10대</button>
+          <button type="button" class="chip" data-value="20대"><i class="dot"></i>20대</button>
+          <button type="button" class="chip" data-value="30대"><i class="dot"></i>30대</button>
+          <button type="button" class="chip" data-value="40대"><i class="dot"></i>40대</button>
+          <button type="button" class="chip" data-value="50대"><i class="dot"></i>50대</button>
+          <button type="button" class="chip" data-value="60대 이상"><i class="dot"></i>60대 이상</button>
+        </div>
+      </div>
+      <div class="subq">
+        <h3>오늘 방문 목적<span class="mini-req mini-req--opt">선택</span></h3>
+        <p class="q">편하게 여러 개 골라도 좋아요.</p>
+        <div class="chips" id="ch-visitPurpose" data-multi="visitPurpose">
+          <button type="button" class="chip" data-value="기분전환"><i class="dot"></i>기분전환</button>
+          <button type="button" class="chip" data-value="이미지 변신"><i class="dot"></i>이미지 변신</button>
+          <button type="button" class="chip" data-value="손질 편하게"><i class="dot"></i>손질 편하게</button>
+          <button type="button" class="chip" data-value="특별한 일정"><i class="dot"></i>특별한 일정</button>
+        </div>
+        <div class="fg" id="visitEtcWrap" hidden>
+          <label class="fg-lab" for="visitEtcInput">어떤 특별한 일정인지 적어 주세요</label>
+          <input class="field" id="visitEtcInput" type="text" placeholder="예) 결혼식 · 촬영 · 여행" autocomplete="off" enterkeyhint="next">
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fg-lab" for="jobInput">직업 <span class="mini-req mini-req--opt">선택</span></label>
+        <input class="field" id="jobInput" type="text" placeholder="예) 사무직 · 프리랜서" autocomplete="off" enterkeyhint="next">
+      </div>
+      <div class="fg">
+        <label class="fg-lab" for="lastSalonInput">마지막 미용실 방문일 <span class="mini-req mini-req--opt">선택</span></label>
+        <input class="field" id="lastSalonInput" type="text" placeholder="예) 2026-08 · 3개월 전" autocomplete="off" enterkeyhint="next">
+      </div>
+      <div class="subq">
+        <h3>오늘은 어떻게 알게 되어 오셨나요?<span class="mini-req mini-req--opt">선택</span></h3>
+        <div class="chips" id="ch-visitRoute" data-multi="visitRoute">
+          <button type="button" class="chip" data-value="인스타그램"><i class="dot"></i>인스타그램</button>
+          <button type="button" class="chip" data-value="네이버 블로그·플레이스"><i class="dot"></i>네이버 블로그·플레이스</button>
+          <button type="button" class="chip" data-value="지인 추천"><i class="dot"></i>지인 추천</button>
+          <button type="button" class="chip" data-value="워킹"><i class="dot"></i>워킹</button>
+          <button type="button" class="chip" data-value="기타"><i class="dot"></i>기타</button>
+        </div>
+      </div>
     </section>
 
     <!-- 02 원하는 시술 -->
@@ -503,15 +566,15 @@ body.is-view #form .chip{opacity:.92;}
       <div class="s-head"><span class="num">02</span><h2>원하는 시술 · 관심 메뉴</h2><span class="req">필수</span></div>
       <p class="q">오늘 관심 있는 시술을 모두 골라 주세요. 고민 중이면 여러 개 골라도 좋아요.</p>
       <div class="chips" id="ch-services" data-multi="services">
-        <button type="button" class="chip" data-value="밝고 자연스러운 새치커버"><i class="dot"></i>밝고 자연스러운 새치커버</button>
-        <button type="button" class="chip" data-value="저손상 블랙색소 빼기 브라운 염색"><i class="dot"></i>저손상 블랙색소 빼기 브라운 염색</button>
-        <button type="button" class="chip" data-value="빈티지펌"><i class="dot"></i>빈티지펌</button>
-        <button type="button" class="chip" data-value="볼륨 C컬펌"><i class="dot"></i>볼륨 C컬펌</button>
-        <button type="button" class="chip" data-value="볼륨 CS컬펌"><i class="dot"></i>볼륨 CS컬펌</button>
-        <button type="button" class="chip" data-value="레이어드/디자인 컷"><i class="dot"></i>레이어드/디자인 컷</button>
-        <button type="button" class="chip" data-value="두피클리닉/헤드스파(웰니스)"><i class="dot"></i>두피클리닉/헤드스파(웰니스)</button>
-        <button type="button" class="chip" data-value="모발 클리닉 세트"><i class="dot"></i>모발 클리닉 세트</button>
-        <button type="button" class="chip" data-value="기타"><i class="dot"></i>기타</button>
+        <button type="button" class="chip" data-value="컷"><i class="dot"></i>컷</button>
+        <button type="button" class="chip" data-value="컬러 밝게"><i class="dot"></i>컬러 밝게</button>
+        <button type="button" class="chip" data-value="컬러 다운"><i class="dot"></i>컬러 다운</button>
+        <button type="button" class="chip" data-value="뿌리염색"><i class="dot"></i>뿌리염색</button>
+        <button type="button" class="chip" data-value="새치커버"><i class="dot"></i>새치커버</button>
+        <button type="button" class="chip" data-value="펌"><i class="dot"></i>펌</button>
+        <button type="button" class="chip" data-value="부분펌 (다운펌·뿌리펌·앞머리펌)"><i class="dot"></i>부분펌 (다운펌·뿌리펌·앞머리펌)</button>
+        <button type="button" class="chip" data-value="모발클리닉"><i class="dot"></i>모발클리닉</button>
+        <button type="button" class="chip" data-value="두피클리닉"><i class="dot"></i>두피클리닉</button>
       </div>
       <div class="fg" id="servicesEtcWrap" hidden>
         <label class="fg-lab" for="servicesEtcInput">어떤 시술이 궁금하신가요?</label>
@@ -533,6 +596,27 @@ body.is-view #form .chip{opacity:.92;}
         <button type="button" class="chip" data-value="숱 · 가늘어짐"><i class="dot"></i>숱 · 가늘어짐</button>
         <button type="button" class="chip" data-value="곱슬 · 부스스함"><i class="dot"></i>곱슬 · 부스스함</button>
         <button type="button" class="chip" data-value="특별히 없음" data-exclusive><i class="dot"></i>특별히 없음</button>
+      </div>
+
+      <div class="subq">
+        <h3>손질이 어려운 부분<span class="mini-req mini-req--opt">선택</span></h3>
+        <p class="q">해당하는 부분을 모두 골라 주세요.</p>
+        <div class="chips" id="ch-pain" data-multi="pain">
+          <button type="button" class="chip" data-value="볼륨 죽음"><i class="dot"></i>볼륨 죽음</button>
+          <button type="button" class="chip" data-value="곱슬 · 부스스함"><i class="dot"></i>곱슬 · 부스스함</button>
+          <button type="button" class="chip" data-value="뻗침"><i class="dot"></i>뻗침</button>
+          <button type="button" class="chip" data-value="갈라짐 · 건조함"><i class="dot"></i>갈라짐 · 건조함</button>
+          <button type="button" class="chip" data-value="숱 많음/적음"><i class="dot"></i>숱 많음/적음</button>
+        </div>
+      </div>
+      <div class="subq">
+        <h3>보완하고 싶은 점<span class="mini-req mini-req--opt">선택</span></h3>
+        <div class="chips" id="ch-fix" data-multi="fix">
+          <button type="button" class="chip" data-value="얼굴형 · 광대"><i class="dot"></i>얼굴형 · 광대</button>
+          <button type="button" class="chip" data-value="이마 · 헤어라인"><i class="dot"></i>이마 · 헤어라인</button>
+          <button type="button" class="chip" data-value="납작한 뒤통수"><i class="dot"></i>납작한 뒤통수</button>
+          <button type="button" class="chip" data-value="긴/짧은 목선"><i class="dot"></i>긴/짧은 목선</button>
+        </div>
       </div>
     </section>
 
@@ -592,6 +676,11 @@ body.is-view #form .chip{opacity:.92;}
           <button type="button" class="chip" data-value="여성스러움"><i class="dot"></i>여성스러움</button>
           <button type="button" class="chip" data-value="동안 · 발랄함"><i class="dot"></i>동안 · 발랄함</button>
           <button type="button" class="chip" data-value="빈티지 · 감성"><i class="dot"></i>빈티지 · 감성</button>
+          <button type="button" class="chip" data-value="기타"><i class="dot"></i>기타</button>
+        </div>
+        <div class="fg" id="moodEtcWrap" hidden>
+          <label class="fg-lab" for="moodEtcInput">원하는 분위기를 직접 적어 주세요</label>
+          <input class="field" id="moodEtcInput" type="text" placeholder="예) 차분한 애쉬톤 · 자연스러운 웨이브" autocomplete="off" enterkeyhint="next">
         </div>
       </div>
 
@@ -610,7 +699,7 @@ body.is-view #form .chip{opacity:.92;}
         <div class="chips" id="ch-curl" data-single="curl">
           <button type="button" class="chip" data-value="생머리 · 매끈"><i class="dot"></i>생머리 · 매끈</button>
           <button type="button" class="chip" data-value="굵은 웨이브"><i class="dot"></i>굵은 웨이브</button>
-          <button type="button" class="chip" data-value="탄력 있는 컬"><i class="dot"></i>탄력 있는 컬</button>
+          <button type="button" class="chip" data-value="볼륨펌"><i class="dot"></i>볼륨펌</button>
           <button type="button" class="chip" data-value="상담 후 결정"><i class="dot"></i>상담 후 결정</button>
         </div>
       </div>
@@ -647,9 +736,44 @@ body.is-view #form .chip{opacity:.92;}
       </div>
     </section>
 
-    <!-- 08 스타일 사진 -->
+    <!-- 08 라이프스타일 -->
+    <section class="card" id="sec-life">
+      <div class="s-head"><span class="num">08</span><h2>라이프스타일</h2><span class="req req--opt">선택</span></div>
+      <p class="q">평소 생활에 맞는 스타일을 고르기 위해 여쭤봐요.</p>
+
+      <div class="subq">
+        <h3>성격 · 취향 키워드</h3>
+        <div class="chips" id="ch-persona" data-multi="persona">
+          <button type="button" class="chip" data-value="차분함"><i class="dot"></i>차분함</button>
+          <button type="button" class="chip" data-value="활발함"><i class="dot"></i>활발함</button>
+          <button type="button" class="chip" data-value="깔끔함"><i class="dot"></i>깔끔함</button>
+          <button type="button" class="chip" data-value="트렌디함"><i class="dot"></i>트렌디함</button>
+        </div>
+      </div>
+      <div class="subq">
+        <h3>활동 환경</h3>
+        <div class="chips" id="ch-activity" data-multi="activity">
+          <button type="button" class="chip" data-value="실내 근무"><i class="dot"></i>실내 근무</button>
+          <button type="button" class="chip" data-value="야외 활동 많음"><i class="dot"></i>야외 활동 많음</button>
+          <button type="button" class="chip" data-value="자유로운 복장"><i class="dot"></i>자유로운 복장</button>
+          <button type="button" class="chip" data-value="단정한 복장"><i class="dot"></i>단정한 복장</button>
+        </div>
+      </div>
+      <div class="subq">
+        <h3>최근 6개월 시술 이력</h3>
+        <div class="chips" id="ch-history6" data-multi="history6">
+          <button type="button" class="chip" data-value="펌"><i class="dot"></i>펌</button>
+          <button type="button" class="chip" data-value="염색"><i class="dot"></i>염색</button>
+          <button type="button" class="chip" data-value="탈색"><i class="dot"></i>탈색</button>
+          <button type="button" class="chip" data-value="매직 · 볼륨매직"><i class="dot"></i>매직 · 볼륨매직</button>
+          <button type="button" class="chip" data-value="없음" data-exclusive><i class="dot"></i>없음</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 스타일 사진 -->
     <section class="card" id="sec-photos">
-      <div class="s-head"><span class="num">08</span><h2>스타일 사진</h2><span class="req req--opt">선택</span></div>
+      <div class="s-head"><span class="num">09</span><h2>스타일 사진</h2><span class="req req--opt">선택</span></div>
       <p class="q">지금 머리 상태와 원하는 스타일 사진이 있으면 올려 주세요. 상담이 훨씬 정확해져요.</p>
       <p class="hint">사진은 <b>최대 4장</b>까지 담을 수 있어요 · <span id="photoTotal">0 / 4장</span></p>
 
@@ -668,13 +792,126 @@ body.is-view #form .chip{opacity:.92;}
       <p class="hint">사진은 보기 편하게 자동으로 줄여서 담아요.</p>
     </section>
 
-    <!-- 09 남기실 말씀 -->
+    <!-- 10 남기실 말씀 -->
     <section class="card" id="sec-note">
-      <div class="s-head"><span class="num">09</span><h2>남기실 말씀</h2><span class="req req--opt">선택</span></div>
+      <div class="s-head"><span class="num">10</span><h2>남기실 말씀</h2><span class="req req--opt">선택</span></div>
       <p class="q">그 밖에 궁금한 점이나 미리 알려 주실 내용을 편하게 적어 주세요.</p>
       <textarea class="field" id="noteInput" placeholder="예) 다음 주에 중요한 약속이 있어서 너무 과하지 않게 하고 싶어요."></textarea>
       <p class="hint">적어 주신 내용은 디자이너가 직접 확인합니다.</p>
     </section>
+
+    <!-- 추가 질문 (선택) · MOoN 3분 셀프 체크의 추가 질문과 같은 문항 -->
+    <details class="more" id="sec-more">
+      <summary>추가 질문 · 조금 더 자세히 알려 주기 <small>선택</small></summary>
+      <p class="hint more-hint">알고 계신 만큼만 편하게 골라 주세요. 비워 두셔도 괜찮아요.</p>
+
+      <div class="subq">
+        <h3>샴푸 하실 때 어떤 제품을 사용하시나요?</h3>
+        <div class="chips" id="ch-shampoo" data-multi="shampoo">
+          <button type="button" class="chip" data-value="샴푸"><i class="dot"></i>샴푸</button>
+          <button type="button" class="chip" data-value="두피샴푸"><i class="dot"></i>두피샴푸</button>
+          <button type="button" class="chip" data-value="린스"><i class="dot"></i>린스</button>
+          <button type="button" class="chip" data-value="트리트먼트/팩"><i class="dot"></i>트리트먼트/팩</button>
+          <button type="button" class="chip" data-value="헤어마스크"><i class="dot"></i>헤어마스크</button>
+          <button type="button" class="chip" data-value="두피팩"><i class="dot"></i>두피팩</button>
+        </div>
+      </div>
+      <div class="subq">
+        <h3>드라이 및 세팅을 하시나요?</h3>
+        <div class="chips" id="ch-dry" data-single="dry">
+          <button type="button" class="chip" data-value="예"><i class="dot"></i>예</button>
+          <button type="button" class="chip" data-value="아니오"><i class="dot"></i>아니오</button>
+        </div>
+      </div>
+      <div class="subq">
+        <h3>스타일링을 하실 때 사용하시는 제품을 알려주세요.</h3>
+        <div class="chips" id="ch-styling" data-multi="styling">
+          <button type="button" class="chip" data-value="에센스"><i class="dot"></i>에센스</button>
+          <button type="button" class="chip" data-value="컬 크림"><i class="dot"></i>컬 크림</button>
+          <button type="button" class="chip" data-value="스프레이"><i class="dot"></i>스프레이</button>
+          <button type="button" class="chip" data-value="왁스"><i class="dot"></i>왁스</button>
+          <button type="button" class="chip" data-value="포마드"><i class="dot"></i>포마드</button>
+          <button type="button" class="chip" data-value="사용안함"><i class="dot"></i>사용안함</button>
+        </div>
+      </div>
+      <div class="subq">
+        <h3>평소 즐겨입는 스타일을 알려주세요.</h3>
+        <div class="chips" id="ch-fashion" data-multi="fashion">
+          <button type="button" class="chip" data-value="캐주얼"><i class="dot"></i>캐주얼</button>
+          <button type="button" class="chip" data-value="모던시크"><i class="dot"></i>모던시크</button>
+          <button type="button" class="chip" data-value="러블리"><i class="dot"></i>러블리</button>
+          <button type="button" class="chip" data-value="스트릿"><i class="dot"></i>스트릿</button>
+          <button type="button" class="chip" data-value="트렌디"><i class="dot"></i>트렌디</button>
+          <button type="button" class="chip" data-value="보헤미안"><i class="dot"></i>보헤미안</button>
+        </div>
+      </div>
+      <div class="subq">
+        <h3>미용실 방문 주기를 알려주세요.</h3>
+        <div class="chips" id="ch-visitCycle" data-multi="visitCycle">
+          <button type="button" class="chip" data-value="1주 1회"><i class="dot"></i>1주 1회</button>
+          <button type="button" class="chip" data-value="2주 1회"><i class="dot"></i>2주 1회</button>
+          <button type="button" class="chip" data-value="1개월 1회"><i class="dot"></i>1개월 1회</button>
+          <button type="button" class="chip" data-value="1개월 이상 1회"><i class="dot"></i>1개월 이상 1회</button>
+          <button type="button" class="chip" data-value="2개월 미만 1회"><i class="dot"></i>2개월 미만 1회</button>
+          <button type="button" class="chip" data-value="3개월 미만 1회"><i class="dot"></i>3개월 미만 1회</button>
+          <button type="button" class="chip" data-value="6개월 1회"><i class="dot"></i>6개월 1회</button>
+          <button type="button" class="chip" data-value="1년 1회"><i class="dot"></i>1년 1회</button>
+          <button type="button" class="chip" data-value="1년 이상"><i class="dot"></i>1년 이상</button>
+        </div>
+      </div>
+      <div class="subq">
+        <h3>최근 염색은 언제 하셨나요?</h3>
+        <div class="chips" id="ch-lastColor" data-single="lastColor">
+          <button type="button" class="chip" data-value="없음"><i class="dot"></i>없음</button>
+          <button type="button" class="chip" data-value="0~3개월"><i class="dot"></i>0~3개월</button>
+          <button type="button" class="chip" data-value="3~6개월"><i class="dot"></i>3~6개월</button>
+          <button type="button" class="chip" data-value="6~12개월"><i class="dot"></i>6~12개월</button>
+          <button type="button" class="chip" data-value="12개월 이상"><i class="dot"></i>12개월 이상</button>
+        </div>
+      </div>
+      <div class="subq">
+        <h3>최근 펌은 언제 하셨나요?</h3>
+        <div class="chips" id="ch-lastPerm" data-single="lastPerm">
+          <button type="button" class="chip" data-value="없음"><i class="dot"></i>없음</button>
+          <button type="button" class="chip" data-value="0~3개월"><i class="dot"></i>0~3개월</button>
+          <button type="button" class="chip" data-value="3~6개월"><i class="dot"></i>3~6개월</button>
+          <button type="button" class="chip" data-value="6~12개월"><i class="dot"></i>6~12개월</button>
+          <button type="button" class="chip" data-value="12개월 이상"><i class="dot"></i>12개월 이상</button>
+        </div>
+      </div>
+      <div class="subq">
+        <h3>고객님의 모발 및 두피 고민은 무엇인가요?</h3>
+        <div class="chips" id="ch-hairConcerns" data-multi="hairConcerns">
+          <button type="button" class="chip" data-value="숱많음"><i class="dot"></i>숱많음</button>
+          <button type="button" class="chip" data-value="숱적음"><i class="dot"></i>숱적음</button>
+          <button type="button" class="chip" data-value="볼륨 적음"><i class="dot"></i>볼륨 적음</button>
+          <button type="button" class="chip" data-value="모발 얇음"><i class="dot"></i>모발 얇음</button>
+          <button type="button" class="chip" data-value="손상 모발"><i class="dot"></i>손상 모발</button>
+          <button type="button" class="chip" data-value="얇고 가는 모발"><i class="dot"></i>얇고 가는 모발</button>
+          <button type="button" class="chip" data-value="곱슬"><i class="dot"></i>곱슬</button>
+          <button type="button" class="chip" data-value="직모"><i class="dot"></i>직모</button>
+          <button type="button" class="chip" data-value="새치"><i class="dot"></i>새치</button>
+          <button type="button" class="chip" data-value="탈모"><i class="dot"></i>탈모</button>
+          <button type="button" class="chip" data-value="두피 열감"><i class="dot"></i>두피 열감</button>
+          <button type="button" class="chip" data-value="두피 가려움"><i class="dot"></i>두피 가려움</button>
+          <button type="button" class="chip" data-value="비듬 각질"><i class="dot"></i>비듬 각질</button>
+          <button type="button" class="chip" data-value="두피 트러블"><i class="dot"></i>두피 트러블</button>
+        </div>
+      </div>
+      <div class="subq">
+        <h3>관심을 가지고 계신 헤어 시술의 종류를 알려주세요.</h3>
+        <div class="chips" id="ch-hairInterest" data-multi="hairInterest">
+          <button type="button" class="chip" data-value="커트"><i class="dot"></i>커트</button>
+          <button type="button" class="chip" data-value="염색"><i class="dot"></i>염색</button>
+          <button type="button" class="chip" data-value="펌"><i class="dot"></i>펌</button>
+          <button type="button" class="chip" data-value="모발 클리닉"><i class="dot"></i>모발 클리닉</button>
+          <button type="button" class="chip" data-value="두피 클리닉"><i class="dot"></i>두피 클리닉</button>
+          <button type="button" class="chip" data-value="드라이"><i class="dot"></i>드라이</button>
+          <button type="button" class="chip" data-value="아이롱"><i class="dot"></i>아이롱</button>
+          <button type="button" class="chip" data-value="반업/업 스타일"><i class="dot"></i>반업/업 스타일</button>
+        </div>
+      </div>
+    </details>
   </main>
 
   <!-- done -->
@@ -745,16 +982,17 @@ body.is-view #form .chip{opacity:.92;}
     <input class="field" id="dDate" type="date">
 
     <label class="lab" for="dService">관심 시술 · 메뉴 <i>자유롭게 적어 주세요</i></label>
-    <input class="field" id="dService" type="text" placeholder="예) 뿌리 새치커버 + 레이어드 컷" autocomplete="off" enterkeyhint="next">
+    <input class="field" id="dService" type="text" placeholder="예) 뿌리염색 + 컷" autocomplete="off" enterkeyhint="next">
     <div class="chips" id="dServiceChips">
-      <button type="button" class="chip" data-value="밝고 자연스러운 새치커버"><i class="dot"></i>새치커버</button>
-      <button type="button" class="chip" data-value="저손상 블랙색소 빼기 브라운 염색"><i class="dot"></i>블랙색소 빼기</button>
-      <button type="button" class="chip" data-value="빈티지펌"><i class="dot"></i>빈티지펌</button>
-      <button type="button" class="chip" data-value="볼륨 C컬펌"><i class="dot"></i>볼륨 C컬펌</button>
-      <button type="button" class="chip" data-value="볼륨 CS컬펌"><i class="dot"></i>볼륨 CS컬펌</button>
-      <button type="button" class="chip" data-value="레이어드/디자인 컷"><i class="dot"></i>레이어드 컷</button>
-      <button type="button" class="chip" data-value="두피클리닉/헤드스파(웰니스)"><i class="dot"></i>두피·헤드스파</button>
-      <button type="button" class="chip" data-value="모발 클리닉 세트"><i class="dot"></i>모발 클리닉</button>
+      <button type="button" class="chip" data-value="컷"><i class="dot"></i>컷</button>
+      <button type="button" class="chip" data-value="컬러 밝게"><i class="dot"></i>컬러 밝게</button>
+      <button type="button" class="chip" data-value="컬러 다운"><i class="dot"></i>컬러 다운</button>
+      <button type="button" class="chip" data-value="뿌리염색"><i class="dot"></i>뿌리염색</button>
+      <button type="button" class="chip" data-value="새치커버"><i class="dot"></i>새치커버</button>
+      <button type="button" class="chip" data-value="펌"><i class="dot"></i>펌</button>
+      <button type="button" class="chip" data-value="부분펌 (다운펌·뿌리펌·앞머리펌)"><i class="dot"></i>부분펌 (다운펌·뿌리펌·앞머리펌)</button>
+      <button type="button" class="chip" data-value="모발클리닉"><i class="dot"></i>모발클리닉</button>
+      <button type="button" class="chip" data-value="두피클리닉"><i class="dot"></i>두피클리닉</button>
     </div>
     <p class="hint">칩을 누르면 입력칸에 더해집니다. 직접 타이핑해 고치셔도 돼요.</p>
 
@@ -784,25 +1022,34 @@ body.is-view #form .chip{opacity:.92;}
      비워 두면 결과 저장·카톡 보내기 안내(폴백)로 동작합니다.
      ========================================================= */
   var SUBMIT_ENDPOINT = "";
-  var APP_VERSION = 1;
+  var APP_VERSION = 2;
 
   var $ = function(id){ return document.getElementById(id); };
   var params = new URLSearchParams(location.search);
   var FONT_SERIF = 'Georgia,"Times New Roman",serif';
   var FONT_SANS = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
 
-  var SINGLE_SCOPES = ["visitType","blackDye","scalp","mood","length","curl","colorTone","morning"];
-  var MULTI_SCOPES  = ["services","concerns","bleach","heat"];
+  var SINGLE_SCOPES = ["visitType","gender","age","blackDye","scalp","mood","length","curl","colorTone","morning","dry","lastColor","lastPerm"];
+  var MULTI_SCOPES  = ["services","concerns","pain","fix","bleach","heat","visitPurpose","visitRoute","persona","activity","history6","shampoo","styling","fashion","visitCycle","hairConcerns","hairInterest"];
   var SCOPE_LABEL = {
-    visitType:"방문 구분", services:"원하는 시술", concerns:"평소 고민", blackDye:"최근 1년 블랙·어두운 염색",
+    visitType:"방문 구분", gender:"성별", age:"연령대", visitPurpose:"오늘 방문 목적", visitRoute:"방문 경로",
+    services:"원하는 시술", concerns:"평소 고민", pain:"손질이 어려운 부분", fix:"보완하고 싶은 점", blackDye:"최근 1년 블랙·어두운 염색",
     bleach:"탈색·셀프염색 이력", heat:"매직·볼륨매직·열펌 이력", scalp:"두피 민감도", mood:"원하는 무드",
-    length:"원하는 기장", curl:"원하는 컬감", colorTone:"원하는 컬러 톤", morning:"아침 손질 스타일"
+    length:"원하는 기장", curl:"원하는 컬감", colorTone:"원하는 컬러 톤", morning:"아침 손질 스타일",
+    persona:"성격 · 취향 키워드", activity:"활동 환경", history6:"최근 6개월 시술 이력",
+    shampoo:"샴푸 제품", dry:"드라이·세팅", styling:"스타일링 제품", fashion:"평소 패션 스타일",
+    visitCycle:"미용실 방문 주기", lastColor:"최근 염색", lastPerm:"최근 펌",
+    hairConcerns:"모발·두피 고민", hairInterest:"관심 헤어 시술"
   };
 
   var STATE = {
-    name:"", visitDate:"", contact:"", sns:"", visitType:"",
-    services:[], concerns:[], blackDye:"", bleach:[], heat:[], scalp:"",
-    mood:"", length:"", curl:"", colorTone:"", avoid:"", morning:"", note:"",
+    name:"", visitDate:"", contact:"", sns:"", visitType:"", gender:"", age:"",
+    visitPurpose:[], visitEtc:"", job:"", lastSalon:"", visitRoute:[],
+    services:[], concerns:[], pain:[], fix:[], blackDye:"", bleach:[], heat:[], scalp:"",
+    mood:"", moodEtc:"", length:"", curl:"", colorTone:"", avoid:"", morning:"", note:"",
+    persona:[], activity:[], history6:[],
+    shampoo:[], dry:"", styling:[], fashion:[], visitCycle:[], lastColor:"", lastPerm:"",
+    hairConcerns:[], hairInterest:[],
     servicesEtc:""
   };
   var DESIGNER = {name:"", date:"", service:"", msg:""};
@@ -892,6 +1139,16 @@ body.is-view #form .chip{opacity:.92;}
       $("servicesEtcWrap").hidden = !etcOn;
       if(!etcOn){ $("servicesEtcInput").value = ""; STATE.servicesEtc = ""; }
     }
+    if(scope === "visitPurpose"){
+      var vpOn = STATE.visitPurpose.indexOf("특별한 일정") > -1;
+      $("visitEtcWrap").hidden = !vpOn;
+      if(!vpOn){ $("visitEtcInput").value = ""; STATE.visitEtc = ""; }
+    }
+    if(scope === "mood"){
+      var mOn = STATE.mood === "기타";
+      $("moodEtcWrap").hidden = !mOn;
+      if(!mOn){ $("moodEtcInput").value = ""; STATE.moodEtc = ""; }
+    }
     updateProgress();
   }
 
@@ -950,6 +1207,10 @@ body.is-view #form .chip{opacity:.92;}
   bindInput("visitDateInput", "visitDate", true);
   bindInput("contactInput", "contact", true);
   bindInput("snsInput", "sns", true);
+  bindInput("visitEtcInput", "visitEtc", true);
+  bindInput("jobInput", "job", true);
+  bindInput("lastSalonInput", "lastSalon", true);
+  bindInput("moodEtcInput", "moodEtc", true);
   bindInput("servicesEtcInput", "servicesEtc", true);
   bindInput("avoidInput", "avoid", false);
   bindInput("noteInput", "note", false);
@@ -1142,21 +1403,24 @@ body.is-view #form .chip{opacity:.92;}
   }
 
   /* ---------- designer note & prefill from link ---------- */
+  var SERVICE_OPTIONS = ["컷","컬러 밝게","컬러 다운","뿌리염색","새치커버","펌","부분펌 (다운펌·뿌리펌·앞머리펌)","모발클리닉","두피클리닉"];
   function prefillServices(text){
-    var t = String(text || "").toLowerCase();
-    var map = {
-      "밝고 자연스러운 새치커버": ["새치"],
-      "저손상 블랙색소 빼기 브라운 염색": ["블랙색소", "브라운"],
-      "빈티지펌": ["빈티지"],
-      "볼륨 CS컬펌": ["cs컬", "cs 컬"],
-      "볼륨 C컬펌": ["c컬", "c 컬"],
-      "레이어드/디자인 컷": ["레이어드", "디자인 컷", "컷"],
-      "두피클리닉/헤드스파(웰니스)": ["두피", "헤드스파", "웰니스"],
-      "모발 클리닉 세트": ["모발 클리닉", "클리닉 세트"]
-    };
+    var raw = String(text || "");
+    var tokens = raw.split(/\s*\+\s*/).map(function(t){ return t.trim(); }).filter(Boolean);
     var picked = [];
-    Object.keys(map).forEach(function(v){
-      if(map[v].some(function(k){ return t.indexOf(k.toLowerCase()) > -1; })) picked.push(v);
+    function add(v){ if(picked.indexOf(v) === -1) picked.push(v); }
+    tokens.forEach(function(tok){
+      if(SERVICE_OPTIONS.indexOf(tok) > -1){ add(tok); return; }
+      var tl = tok.toLowerCase();
+      if(/부분\s*펌|다운펌|뿌리펌|앞머리펌/.test(tl)) add("부분펌 (다운펌·뿌리펌·앞머리펌)");
+      else if(/두피|헤드스파/.test(tl)) add("두피클리닉");
+      else if(/모발\s*클리닉|클리닉|트리트먼트/.test(tl)) add("모발클리닉");
+      else if(/새치/.test(tl)) add("새치커버");
+      else if(/뿌리/.test(tl)) add("뿌리염색");
+      else if(/컬러\s*다운|톤다운|다운\s*염색|어둡/.test(tl)) add("컬러 다운");
+      else if(/컬러\s*밝게|블랙색소|색소\s*빼|밝게|톤업|브라이트|탈색/.test(tl)) add("컬러 밝게");
+      else if(/펌/.test(tl)) add("펌");
+      else if(/컷|커트/.test(tl)) add("컷");
     });
     if(!picked.length) return;
     picked.forEach(function(v){ setChip("services", v, true); });
@@ -1223,6 +1487,10 @@ body.is-view #form .chip{opacity:.92;}
     var visitDate = cleanLine(safeDecode(params.get("visitDate") || ""));
     var contact = cleanLine(safeDecode(params.get("contact") || ""));
     var sns = cleanLine(safeDecode(params.get("sns") || ""));
+    var visitEtc = cleanLine(safeDecode(params.get("visitEtc") || ""));
+    var job = cleanLine(safeDecode(params.get("job") || ""));
+    var lastSalon = cleanLine(safeDecode(params.get("lastSalon") || ""));
+    var moodEtc = cleanLine(safeDecode(params.get("moodEtc") || ""));
     var avoid = safeDecode(params.get("avoid") || "").trim();
     var note = safeDecode(params.get("note") || "").trim();
     var etc = cleanLine(safeDecode(params.get("servicesEtc") || ""));
@@ -1234,6 +1502,10 @@ body.is-view #form .chip{opacity:.92;}
     STATE.visitDate = visitDate; setViewInput("visitDateInput", visitDate, "");
     STATE.contact = contact; setViewInput("contactInput", contact, "남기지 않음");
     STATE.sns = sns; setViewInput("snsInput", sns, "남기지 않음");
+    if(job){ STATE.job = job; setViewInput("jobInput", job, "적지 않음"); }
+    if(lastSalon){ STATE.lastSalon = lastSalon; setViewInput("lastSalonInput", lastSalon, "적지 않음"); }
+    if(visitEtc){ STATE.visitEtc = visitEtc; setViewInput("visitEtcInput", visitEtc, ""); $("visitEtcWrap").hidden = false; }
+    if(moodEtc){ STATE.moodEtc = moodEtc; setViewInput("moodEtcInput", moodEtc, ""); $("moodEtcWrap").hidden = false; }
     STATE.avoid = avoid; setViewInput("avoidInput", avoid, "적지 않음");
     STATE.note = note; setViewInput("noteInput", note, "적지 않음");
     if(etc){
@@ -1256,6 +1528,8 @@ body.is-view #form .chip{opacity:.92;}
       markChips(scope, arr, extra);
     });
     if(etc) extra.push("원하는 시술 기타 · " + etc);
+    if(visitEtc) extra.push("방문 목적 특별한 일정 · " + visitEtc);
+    if(moodEtc) extra.push("추구미 기타 · " + moodEtc);
 
     /* photos */
     VIEW.photoCount = photoCount || 0;
@@ -1336,19 +1610,41 @@ body.is-view #form .chip{opacity:.92;}
         visitType: STATE.visitType,
         contact: STATE.contact.trim(),
         sns: STATE.sns.trim(),
+        gender: STATE.gender,
+        age: STATE.age,
+        visitPurpose: STATE.visitPurpose,
+        visitEtc: STATE.visitEtc.trim(),
+        job: STATE.job.trim(),
+        lastSalon: STATE.lastSalon.trim(),
+        visitRoute: STATE.visitRoute,
         services: STATE.services.filter(function(v){ return v !== "기타"; }),
         servicesEtc: STATE.servicesEtc.trim(),
         concerns: STATE.concerns,
+        pain: STATE.pain,
+        fix: STATE.fix,
         blackDye: STATE.blackDye,
         bleach: STATE.bleach,
         heat: STATE.heat,
         scalp: STATE.scalp,
         mood: STATE.mood,
+        moodEtc: STATE.moodEtc.trim(),
         length: STATE.length,
         curl: STATE.curl,
         colorTone: STATE.colorTone,
         avoid: STATE.avoid.trim(),
         morning: STATE.morning,
+        persona: STATE.persona,
+        activity: STATE.activity,
+        history6: STATE.history6,
+        shampoo: STATE.shampoo,
+        dry: STATE.dry,
+        styling: STATE.styling,
+        fashion: STATE.fashion,
+        visitCycle: STATE.visitCycle,
+        lastColor: STATE.lastColor,
+        lastPerm: STATE.lastPerm,
+        hairConcerns: STATE.hairConcerns,
+        hairInterest: STATE.hairInterest,
         note: STATE.note.trim(),
         designerNote: DESIGNER.msg
       },
@@ -1537,17 +1833,33 @@ body.is-view #form .chip{opacity:.92;}
     add("방문 구분", STATE.visitType);
     var services = STATE.services.filter(function(v){ return v !== "기타"; }).join(", ");
     if(STATE.servicesEtc.trim()) services = services ? (services + " / 기타: " + STATE.servicesEtc.trim()) : ("기타: " + STATE.servicesEtc.trim());
+    add("성별 · 연령대", [STATE.gender, STATE.age].filter(Boolean).join(" · "));
+    add("방문 목적", [STATE.visitPurpose.join(", "), STATE.visitEtc.trim()].filter(Boolean).join(" · "));
+    add("직업 · 마지막 미용실 방문일", [STATE.job.trim(), STATE.lastSalon.trim()].filter(Boolean).join(" · "));
+    add("방문 경로", STATE.visitRoute.join(", "));
     add("원하는 시술", services);
     add("평소 고민", STATE.concerns.join(", "));
+    add("손질이 어려운 부분", STATE.pain.join(", "));
+    add("보완하고 싶은 점", STATE.fix.join(", "));
     add("최근 1년 블랙·어두운 염색", STATE.blackDye);
     add("탈색·셀프염색 이력", STATE.bleach.join(", "));
     add("매직·볼륨매직·열펌 이력", STATE.heat.join(", "));
     add("두피 민감도", STATE.scalp);
-    add("원하는 무드", STATE.mood);
+    add("원하는 무드", STATE.mood === "기타" && STATE.moodEtc.trim() ? ("기타: " + STATE.moodEtc.trim()) : STATE.mood);
     add("원하는 기장", STATE.length);
     add("원하는 컬감", STATE.curl);
     add("원하는 컬러 톤", STATE.colorTone);
     add("아침 손질 스타일", STATE.morning);
+    add("성격 · 취향 키워드", STATE.persona.join(", "));
+    add("활동 환경", STATE.activity.join(", "));
+    add("최근 6개월 시술 이력", STATE.history6.join(", "));
+    add("샴푸 · 드라이", [STATE.shampoo.join(", "), STATE.dry].filter(Boolean).join(" / "));
+    add("스타일링 제품", STATE.styling.join(", "));
+    add("평소 패션 스타일", STATE.fashion.join(", "));
+    add("미용실 방문 주기", STATE.visitCycle.join(", "));
+    add("최근 염색 · 펌", [STATE.lastColor, STATE.lastPerm].filter(Boolean).join(" / "));
+    add("모발 · 두피 고민", STATE.hairConcerns.join(", "));
+    add("관심 헤어 시술", STATE.hairInterest.join(", "));
     add("절대 피할 요소", STATE.avoid.trim());
     add("연락처 · SNS", [STATE.contact.trim(), STATE.sns.trim()].filter(Boolean).join(" · "));
     add("남기실 말씀", STATE.note.trim());
@@ -1767,18 +2079,40 @@ body.is-view #form .chip{opacity:.92;}
     add("contact", STATE.contact.trim());
     add("sns", STATE.sns.trim());
     add("visitType", STATE.visitType);
+    add("gender", STATE.gender);
+    add("age", STATE.age);
+    add("visitPurpose", STATE.visitPurpose);
+    add("visitEtc", STATE.visitEtc.trim());
+    add("job", STATE.job.trim());
+    add("lastSalon", STATE.lastSalon.trim());
+    add("visitRoute", STATE.visitRoute);
     add("services", STATE.services.filter(function(v){ return v !== "기타"; }));
     add("servicesEtc", STATE.servicesEtc.trim());
     add("concerns", STATE.concerns);
+    add("pain", STATE.pain);
+    add("fix", STATE.fix);
     add("blackDye", STATE.blackDye);
     add("bleach", STATE.bleach);
     add("heat", STATE.heat);
     add("scalp", STATE.scalp);
     add("mood", STATE.mood);
+    add("moodEtc", STATE.moodEtc.trim());
     add("length", STATE.length);
     add("curl", STATE.curl);
     add("colorTone", STATE.colorTone);
     add("morning", STATE.morning);
+    add("persona", STATE.persona);
+    add("activity", STATE.activity);
+    add("history6", STATE.history6);
+    add("shampoo", STATE.shampoo);
+    add("dry", STATE.dry);
+    add("styling", STATE.styling);
+    add("fashion", STATE.fashion);
+    add("visitCycle", STATE.visitCycle);
+    add("lastColor", STATE.lastColor);
+    add("lastPerm", STATE.lastPerm);
+    add("hairConcerns", STATE.hairConcerns);
+    add("hairInterest", STATE.hairInterest);
     add("avoid", STATE.avoid.trim());
     add("note", STATE.note.trim());
     add("dnote", DESIGNER.msg);
@@ -1823,10 +2157,13 @@ body.is-view #form .chip{opacity:.92;}
   });
   if(params.get("designer") === "1") setTimeout(openSheet, 120);
 
+  function serviceTokens(v){
+    return String(v || "").split(/\s*\+\s*/).map(function(t){ return t.trim(); }).filter(Boolean);
+  }
   function syncServiceChips(){
-    var v = $("dService").value || "";
+    var tokens = serviceTokens($("dService").value || "");
     Array.prototype.slice.call($("dServiceChips").querySelectorAll(".chip")).forEach(function(c){
-      c.classList.toggle("on", v.indexOf(c.getAttribute("data-value")) > -1);
+      c.classList.toggle("on", tokens.indexOf(c.getAttribute("data-value")) > -1);
     });
   }
   $("dServiceChips").addEventListener("click", function(e){
@@ -1835,7 +2172,7 @@ body.is-view #form .chip{opacity:.92;}
     var token = chip.getAttribute("data-value");
     var input = $("dService");
     var v = input.value;
-    if(v.indexOf(token) > -1){
+    if(serviceTokens(v).indexOf(token) > -1){
       toast("이미 들어 있어요 · 입력칸에서 직접 고치셔도 돼요");
       input.focus();
       return;

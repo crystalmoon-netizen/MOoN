@@ -421,20 +421,9 @@ body.is-view .head .lede{color:var(--muted);}
       <p class="hint">닉네임도 괜찮습니다. 편하게 적어 주세요.</p>
     </section>
 
-    <!-- 02 -->
-    <section class="card" id="sec-period">
-      <div class="s-head"><span class="num">02</span><h2>시술 후 경과 기간</h2><span class="req">필수</span></div>
-      <p class="q">시술을 받으신 지 얼마나 지나셨나요?</p>
-      <div class="chips" data-single="period">
-        <button type="button" class="chip" data-value="당일~3일"><i class="dot"></i>당일~3일</button>
-        <button type="button" class="chip" data-value="1주 이내"><i class="dot"></i>1주 이내</button>
-        <button type="button" class="chip" data-value="2주 이상"><i class="dot"></i>2주 이상</button>
-      </div>
-    </section>
-
     <!-- 03 -->
     <section class="card" id="sec-service">
-      <div class="s-head"><span class="num">03</span><h2>받으신 시술</h2><span class="req">필수</span></div>
+      <div class="s-head"><span class="num">02</span><h2>받으신 시술</h2><span class="req">필수</span></div>
       <p class="q">받으신 시술을 모두 골라 주세요.</p>
       <p class="hint" id="servicePrefill" hidden></p>
       <div class="chips" data-multi="services">
@@ -448,7 +437,7 @@ body.is-view .head .lede{color:var(--muted);}
 
     <!-- 04 -->
     <section class="card" id="sec-worry">
-      <div class="s-head"><span class="num">04</span><h2>시술 전에 마음에 두셨던 부분</h2><span class="req">필수</span></div>
+      <div class="s-head"><span class="num">03</span><h2>시술 전에 마음에 두셨던 부분</h2><span class="req">필수</span></div>
       <p class="q">시술 전이나 받으시면서 신경 쓰셨던 부분이 있었을까요? 다음 방문 때 참고하겠습니다.</p>
       <p class="hint" id="worryHint" hidden></p>
       <div class="chips" data-multi="worries">
@@ -465,7 +454,7 @@ body.is-view .head .lede{color:var(--muted);}
 
     <!-- 05 -->
     <section class="card card--focus" id="sec-outcome">
-      <div class="s-head"><span class="num">05</span><h2>실제로 지내보시니<br>결과는 어떠신가요?</h2><span class="req">필수</span></div>
+      <div class="s-head"><span class="num">04</span><h2>실제로 지내보시니<br>결과는 어떠신가요?</h2><span class="req">필수</span></div>
       <p class="q" id="outcomeQ">집에서 머리를 만져 보시고, 거울을 보시면서 느끼신 그대로 골라 주세요.</p>
       <div class="chips" data-single="outcome">
         <button type="button" class="chip" data-value="걱정했던 것보다 훨씬 만족스러워요"><i class="dot"></i>걱정했던 것보다 훨씬 만족스러워요</button>
@@ -476,7 +465,7 @@ body.is-view .head .lede{color:var(--muted);}
 
     <!-- 06 -->
     <section class="card" id="sec-feel">
-      <div class="s-head"><span class="num">06</span><h2>집에서 케어하시며 궁금하신 점</h2></div>
+      <div class="s-head"><span class="num">05</span><h2>집에서 케어하시며 궁금하신 점</h2></div>
       <p class="q">해당하는 부분을 모두 골라 주세요. 다음 방문 때 손질 팁으로 알려 드릴게요.</p>
       <div class="fgroups" id="feelGroups">
         <div class="fgroup" data-key="cut" data-match="기장·무게감,집에서 혼자 손질하기,앞머리·옆머리 흐름">
@@ -525,18 +514,19 @@ body.is-view .head .lede{color:var(--muted);}
 
     <!-- 07 -->
     <section class="card" id="sec-follow">
-      <div class="s-head"><span class="num">07</span><h2>원하시는 후속 케어</h2><span class="req">필수</span></div>
+      <div class="s-head"><span class="num">06</span><h2>원하시는 후속 케어</h2><span class="req">필수</span></div>
       <p class="q">알려 주신 내용을 바탕으로, 어떻게 도와드리면 좋을까요?</p>
       <div class="chips" data-single="follow">
         <button type="button" class="chip" data-value="괜찮아요, 다음 방문 때 뵐게요"><i class="dot"></i>괜찮아요, 다음 방문 때 뵐게요</button>
         <button type="button" class="chip" data-value="집에서 하는 손질 팁 카톡으로 받을래요"><i class="dot"></i>집에서 하는 손질 팁 카톡으로 받을래요</button>
         <button type="button" class="chip" data-value="다음 시술 방향 미리 상의하고 싶어요"><i class="dot"></i>다음 시술 방향 미리 상의하고 싶어요</button>
+        <button type="button" class="chip" data-value="재방문해서 상담받고 싶어요 (시술 후 7일 이내 방문 시 편하게 봐 드려요)"><i class="dot"></i>재방문해서 상담받고 싶어요 (시술 후 7일 이내 방문 시 편하게 봐 드려요)</button>
       </div>
     </section>
 
     <!-- 08 -->
     <section class="card" id="sec-comment">
-      <div class="s-head"><span class="num">08</span><h2>남기실 말씀</h2></div>
+      <div class="s-head"><span class="num">07</span><h2>남기실 말씀</h2></div>
       <p class="q">궁금하신 점이나, 다음 방문 때 참고하면 좋을 부분을 편하게 적어 주세요.</p>
       <textarea class="field" id="commentInput" placeholder="예) 집에서 말리는 순서나, 쓰면 좋을 에센스 추천해 주세요."></textarea>
       <p class="hint">적어 주신 내용은 디자이너가 직접 확인합니다.<br>※ 시술 후 1주일 이내에는 무상 A/S 기간이 포함되어 있습니다. 신경 쓰이는 부분이 있으시면 편하게 말씀해 주세요.</p>
@@ -568,7 +558,7 @@ body.is-view .head .lede{color:var(--muted);}
 <div class="bar" id="bar">
   <div class="bar-in">
     <div class="bar-top">
-      <span class="prog-text"><b id="progNum">0</b> / <b id="progTotal">6</b> 완료</span>
+      <span class="prog-text"><b id="progNum">0</b> / <b id="progTotal">5</b> 완료</span>
       <span class="track"><i id="progFill"></i></span>
     </div>
     <button type="button" class="btn" id="submitBtn">체크리스트 보내기 <span class="arrow">→</span></button>
@@ -641,7 +631,6 @@ body.is-view .head .lede{color:var(--muted);}
   var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSdjtzDMwShmLqysTrCg4MfLLz8uxQ7rimpIGIYusBBFSARaFg/formResponse";
   var ENTRY = {
     name:    "entry.1265836842",
-    period:  "entry.1946780894",
     service: "entry.2090383403",
     worry:   "entry.1525955054",
     outcome: "entry.1555671598",
@@ -665,7 +654,7 @@ body.is-view .head .lede{color:var(--muted);}
   var Q_ORDER = ["cut","color","perm","clinic","scalp"];
   var Q_LABEL = {cut:"컷 · 스타일", color:"염색 · 모발", perm:"펌 · 매직", clinic:"클리닉 · 모발", scalp:"두피 · 케어"};
   var GROUP_KEYS = ["cut","color","perm","scalp"];
-  var STATE = {name:"", period:"", services:[], worries:[], outcome:"", feelings:[], follow:"", comment:"", note:"", serviceText:""};
+  var STATE = {name:"", services:[], worries:[], outcome:"", feelings:[], follow:"", comment:"", note:"", serviceText:""};
   /* 디자이너 링크로 들어온 정보 */
   var LAYOUT = {nameGiven:false, serviceGiven:false, q:null};
   /* 고객 응답 그대로 보기 모드 (?view=1) */
@@ -764,7 +753,6 @@ body.is-view .head .lede{color:var(--muted);}
     var name      = cleanLine(safeDecode(params.get("name") || ""));
     var service   = cleanLine(safeDecode(params.get("service") || ""));
     var note      = safeDecode(params.get("note") || "").trim();
-    var elapsed   = cleanLine(safeDecode(params.get("elapsed") || ""));
     var concern   = splitValues(safeDecode(params.get("concern") || ""));
     var result    = cleanLine(safeDecode(params.get("result") || ""));
     var detail    = splitValues(safeDecode(params.get("detail") || ""));
@@ -782,7 +770,6 @@ body.is-view .head .lede{color:var(--muted);}
     LAYOUT.nameGiven = !!name;
     LAYOUT.serviceGiven = !!service;
 
-    if(elapsed){ STATE.period = elapsed; markChips("period", [elapsed], "경과 기간", extra); }
     if(concern.length){ STATE.worries = concern; markChips("worries", concern, "마음에 두셨던 부분", extra); }
     if(result){ STATE.outcome = result; markChips("outcome", [result], "결과", extra); }
     if(detail.length){ STATE.feelings = detail; markChips("feelings", detail, "궁금하신 점", extra); }
@@ -993,7 +980,6 @@ body.is-view .head .lede{color:var(--muted);}
   function requiredChecks(){
     var checks = [];
     if(!$("sec-name").hidden)    checks.push({ok: !!STATE.name, id: "sec-name"});
-    if(!$("sec-period").hidden)  checks.push({ok: !!STATE.period, id: "sec-period"});
     if(!$("sec-service").hidden) checks.push({ok: STATE.services.length > 0, id: "sec-service"});
     if(!$("sec-worry").hidden)   checks.push({ok: STATE.worries.length > 0, id: "sec-worry"});
     if(!$("sec-outcome").hidden) checks.push({ok: !!STATE.outcome, id: "sec-outcome"});
@@ -1039,7 +1025,6 @@ body.is-view .head .lede{color:var(--muted);}
     var feelings = valuesOf("feelings");
     var body = new URLSearchParams();
     body.append(ENTRY.name, STATE.name);
-    body.append(ENTRY.period, STATE.period);
     body.append(ENTRY.service, STATE.serviceText || STATE.services.join(", "));
     body.append(ENTRY.worry, STATE.worries.join(", "));
     body.append(ENTRY.outcome, STATE.outcome);
@@ -1094,6 +1079,8 @@ body.is-view .head .lede{color:var(--muted);}
       msg += " 손질 팁을 카카오톡으로 보내 드릴게요.";
     }else if(STATE.follow === "다음 시술 방향 미리 상의하고 싶어요"){
       msg += " 다음 시술 방향은 편한 시기에 맞춰 상의드릴게요.";
+    }else if(STATE.follow === "재방문해서 상담받고 싶어요 (시술 후 7일 이내 방문 시 편하게 봐 드려요)"){
+      msg += " 시술 후 7일 이내에 편하게 들러 주세요.";
     }else{
       msg += " 다음 방문 때 뵙겠습니다.";
     }
@@ -1180,7 +1167,6 @@ body.is-view .head .lede{color:var(--muted);}
     var items = [];
     if(!hasName) items.push({label: "성함", req: true, on: true});
     else items.push({label: "성함", req: true, off: true});
-    items.push({label: "시술 후 경과 기간", req: true, on: true});
     if(!hasService) items.push({label: "받으신 시술", req: true, on: true});
     else items.push({label: "받으신 시술", req: true, off: true});
     items.push({label: "시술 전에 마음에 두셨던 부분", req: true, on: true});
@@ -1258,7 +1244,7 @@ body.is-view .head .lede{color:var(--muted);}
     if(note) parts.push("note=" + encodeURIComponent(note));
     /* 시술을 적었으면 고객 화면 질문 범위(q)도 함께 보냄 */
     if(service) parts.push("q=" + sortQ(dQ).join(","));
-    parts.push("v=6");
+    parts.push("v=7");
     var url = base + "?" + parts.join("&");
     $("dLink").value = url;
     return url;

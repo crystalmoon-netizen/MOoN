@@ -27,11 +27,15 @@ var SUBFOLDER  = { precheck: '프리체크', wedding: '웨딩' };
 
 var HEADERS = {
   precheck: [
-    '접수시각', '응답ID', '성함', '방문예정일', '방문구분', '연락처·카톡', '인스타·SNS',
-    '원하는 시술·관심 메뉴', '평소 고민', '최근 1년 블랙·어두운 염색', '탈색·셀프염색 이력',
-    '매직·볼륨매직·열펌 이력', '두피 민감도', '원하는 무드', '원하는 기장', '원하는 컬감',
-    '원하는 컬러 톤', '절대 피할 요소', '아침 손질 스타일', '남기실 말씀',
-    '사진 수', '지금 머리 사진', '원하는 스타일 사진', '사진 폴더', '연결 메모'
+    '접수시각', '응답ID', '성함', '성별', '연령대', '방문예정일', '방문구분', '연락처·카톡', '인스타·SNS',
+    '방문 목적', '특별한 일정', '직업', '마지막 미용실 방문일', '방문 경로',
+    '원하는 시술·관심 메뉴', '평소 고민', '손질이 어려운 부분', '보완하고 싶은 점',
+    '최근 1년 블랙·어두운 염색', '탈색·셀프염색 이력', '매직·볼륨매직·열펌 이력', '두피 민감도',
+    '원하는 무드', '추구미 기타', '원하는 기장', '원하는 컬감', '원하는 컬러 톤', '절대 피할 요소', '아침 손질 스타일',
+    '성격·취향 키워드', '활동 환경', '최근 6개월 시술 이력',
+    '샴푸 제품', '드라이·세팅', '스타일링 제품', '평소 패션 스타일', '미용실 방문 주기',
+    '최근 염색', '최근 펌', '모발·두피 고민', '관심 헤어 시술',
+    '남기실 말씀', '사진 수', '지금 머리 사진', '원하는 스타일 사진', '사진 폴더', '연결 메모'
   ],
   wedding: [
     '접수시각', '응답ID', '대상', '성함', '예정일', '본식·촬영 구분', '샵·메이크업 진행',
@@ -194,10 +198,15 @@ function buildRow(type, stamp, id, f, photos, urls, folderUrl) {
     var services = list(f.services);
     if (text(f.servicesEtc)) services += (services ? ' / ' : '') + '기타: ' + text(f.servicesEtc);
     return [
-      stamp, id, text(f.name), text(f.visitDate), text(f.visitType), text(f.contact), text(f.sns),
-      services, list(f.concerns), text(f.blackDye), list(f.bleach), list(f.heat), text(f.scalp),
-      text(f.mood), text(f.length), text(f.curl), text(f.colorTone), text(f.avoid),
-      text(f.morning), text(f.note),
+      stamp, id, text(f.name), text(f.gender), text(f.age), text(f.visitDate), text(f.visitType), text(f.contact), text(f.sns),
+      list(f.visitPurpose), text(f.visitEtc), text(f.job), text(f.lastSalon), list(f.visitRoute),
+      services, list(f.concerns), list(f.pain), list(f.fix),
+      text(f.blackDye), list(f.bleach), list(f.heat), text(f.scalp),
+      text(f.mood), text(f.moodEtc), text(f.length), text(f.curl), text(f.colorTone), text(f.avoid), text(f.morning),
+      list(f.persona), list(f.activity), list(f.history6),
+      list(f.shampoo), text(f.dry), list(f.styling), list(f.fashion), list(f.visitCycle),
+      text(f.lastColor), text(f.lastPerm), list(f.hairConcerns), list(f.hairInterest),
+      text(f.note),
       photoCount, links(urls.before), links(urls.style), folderUrl, memo
     ];
   }
