@@ -1158,8 +1158,8 @@ function buildLoadRing(){
    DRAPE CLOTH (DOM SVG + Canvas)
    ========================================================= */
 function clothD(){
-  // base neckline: shoulders 56 · center dip 65 (shifted via translate)
-  return "M0,56 C14,48 28,48 38,57 C44,62 46,65 50,65 C54,65 56,62 62,57 C72,48 86,48 100,56 L100,170 L0,170 Z";
+  // base neckline: shoulders 58 · center dip 67 (shifted via translate)
+  return "M0,58 C14,52 28,52 38,60 C44,64 46,67 50,67 C54,67 56,64 62,60 C72,52 86,52 100,58 L100,170 L0,170 Z";
 }
 function clothSVG(color, top, tag){
   svgSeq++;
@@ -1172,7 +1172,9 @@ function clothSVG(color, top, tag){
   s += '<g class="cloth-g" transform="translate(0,'+dy.toFixed(1)+')">';
   s += '<path class="cloth-main" d="'+clothD()+'" fill="'+color+'"/>';
   s += '<path class="cloth-shade" d="'+clothD()+'" fill="url(#'+id+')"/>';
-  s += '<path class="cloth-edge" d="M0,56 C14,48 28,48 38,57 C44,62 46,65 50,65 C54,65 56,62 62,57 C72,48 86,48 100,56" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="0.7" vector-effect="non-scaling-stroke"/>';
+  s += '<path d="M21,57 C26,74 24,92 19,112" fill="none" stroke="rgba(0,0,0,.06)" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+  s += '<path d="M79,57 C74,74 76,92 81,112" fill="none" stroke="rgba(0,0,0,.06)" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+  s += '<path class="cloth-edge" d="M0,58 C14,52 28,52 38,60 C44,64 46,67 50,67 C54,67 56,64 62,60 C72,52 86,52 100,58" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="0.7" vector-effect="non-scaling-stroke"/>';
   s += '</g>';
   s += '</svg>';
   return s;
@@ -1291,7 +1293,7 @@ function renderDrapeBoard(body){
         + '<button type="button" class="pbtn mini" data-act="pick-cam">다시 촬영</button>'
         + '<button type="button" class="pbtn mini" data-act="del-photo">사진 삭제</button>'
         + '</div>';
-      html += '<div class="slider-row"><span>천 위치</span><input type="range" id="drapeH" min="32" max="68" step="1" value="'+DRAPE.top+'" aria-label="천 높이 조절"></div>';
+      html += '<div class="slider-row"><span>천 위치</span><input type="range" id="drapeH" min="30" max="68" step="1" value="'+DRAPE.top+'" aria-label="천 높이 조절"></div>';
     }
     html += '<div class="drape-color-name"><i style="background:'+c.h+'"></i>'+esc(c.n)+'</div>';
     html += '<div class="seg">'
@@ -1666,8 +1668,8 @@ function drawPhotoDrape(ctx, img, x, y, w, h, radius, color){
   }
   // cloth shape mapped from 100x100 viewBox
   function P(px, py){ return [x + px/100*w, y + py/100*h]; }
-  var p0 = P(0,56), c1 = P(14,48), c2 = P(28,48), p1 = P(38,57), c3 = P(44,62), c4 = P(46,65), p2 = P(50,65),
-      c5 = P(54,65), c6 = P(56,62), p3 = P(62,57), c7 = P(72,48), c8 = P(86,48), p4 = P(100,56);
+  var p0 = P(0,58), c1 = P(14,52), c2 = P(28,52), p1 = P(38,60), c3 = P(44,64), c4 = P(46,67), p2 = P(50,67),
+      c5 = P(54,67), c6 = P(56,64), p3 = P(62,60), c7 = P(72,52), c8 = P(86,52), p4 = P(100,58);
   ctx.beginPath();
   ctx.moveTo(p0[0], p0[1]);
   ctx.bezierCurveTo(c1[0],c1[1], c2[0],c2[1], p1[0],p1[1]);
@@ -1681,6 +1683,10 @@ function drawPhotoDrape(ctx, img, x, y, w, h, radius, color){
   g.addColorStop(0.35, "rgba(255,255,255,0.02)");
   g.addColorStop(1, "rgba(0,0,0,0.16)");
   ctx.fillStyle = g; ctx.fill();
+  // subtle fold lines
+  ctx.strokeStyle = "rgba(0,0,0,0.06)"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(x+w*0.21, y+h*0.57); ctx.bezierCurveTo(x+w*0.26, y+h*0.74, x+w*0.24, y+h*0.92, x+w*0.19, y+h*1.1); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x+w*0.79, y+h*0.57); ctx.bezierCurveTo(x+w*0.74, y+h*0.74, x+w*0.76, y+h*0.92, x+w*0.81, y+h*1.1); ctx.stroke();
   ctx.strokeStyle = "rgba(255,255,255,0.42)"; ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(p0[0], p0[1]);
