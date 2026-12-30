@@ -1789,6 +1789,7 @@ function drawReport(r, img){
   ctx.save(); rrPath(ctx, ix, cy, stripW, 14, 7); ctx.clip();
   t.best.forEach(function(c, i){ ctx.fillStyle = c[1]; ctx.fillRect(ix + i*seg, cy, seg + 1, 14); });
   ctx.restore();
+  rrPath(ctx, ix, cy, stripW, 14, 7); ctx.strokeStyle = "rgba(30,29,27,0.12)"; ctx.lineWidth = 1.5; ctx.stroke();
   cy += 14 + 26;
   // second tone
   ctx.beginPath(); ctx.arc(ix + 11, cy + 20, 11, 0, Math.PI*2); ctx.fillStyle = s.sig; ctx.fill();
