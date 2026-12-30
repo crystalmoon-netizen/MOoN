@@ -72,7 +72,10 @@ img{display:block;}
   opacity:1;visibility:visible;transform:none;
   transition:opacity .34s ease, transform .42s cubic-bezier(.22,.61,.36,1), visibility 0s;
 }
-.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;}
+.scroll::-webkit-scrollbar{display:none;}
+.shot-scroll{scrollbar-width:none;}
+.shot-scroll::-webkit-scrollbar{display:none;}
 
 /* ---------- shared bits ---------- */
 .kicker{
@@ -136,7 +139,7 @@ h2{font-size:25px;line-height:1.32;}
 .wheel-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 14px 4px;}
 .wheel-cap .cap-l{font-size:11px;color:var(--ink-2);font-weight:500;}
 .wheel-cap .cap-r{font-family:var(--serif);font-size:10px;letter-spacing:.12em;color:var(--muted);white-space:nowrap;}
-.legend-row{display:flex;flex-wrap:wrap;gap:6px 10px;padding:6px 14px 2px;}
+.legend-row{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;padding:6px 14px 2px;}
 .legend-row span{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);letter-spacing:-0.01em;}
 .legend-row i{width:8px;height:8px;border-radius:50%;display:block;}
 .chips3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;}
@@ -208,7 +211,7 @@ h2{font-size:25px;line-height:1.32;}
 .opt.sel .o-dot svg{opacity:1;transform:scale(1);}
 .opt.swatch{padding:11px 14px 11px 12px;gap:13px;}
 .opt.swatch .sw{
-  width:54px;height:54px;border-radius:14px;flex:0 0 auto;
+  width:54px;height:54px;border-radius:14px;flex:0 0 auto;margin-top:0;
   box-shadow:inset 0 0 0 1px rgba(30,29,27,.08), 0 5px 12px rgba(30,29,27,.08);
 }
 .opt.swatch .sw.unk{
@@ -373,8 +376,8 @@ h2{font-size:25px;line-height:1.32;}
 .combo-vis i:first-child{flex:1.55;}
 .combo-vis i:last-child{flex:1;}
 .combo-txt{flex:1;min-width:0;}
-.combo-use{display:inline-block;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-size:10.5px;font-weight:600;}
-.combo-txt b{display:block;margin-top:5px;font-size:13.5px;font-weight:600;letter-spacing:-0.02em;line-height:1.35;}
+.combo-txt .combo-use{display:inline-block;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-size:10.5px;font-weight:600;line-height:1.5;}
+.combo-txt b{display:block;margin-top:8px;font-size:13.5px;font-weight:600;letter-spacing:-0.02em;line-height:1.35;}
 .combo-txt span{display:block;margin-top:2px;font-size:10.5px;color:var(--muted);font-family:var(--serif);letter-spacing:.04em;}
 
 .hair-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
@@ -997,7 +1000,7 @@ var QUESTIONS = [
    title:"평소에 피하게 되는 색은?",
    help:"입었을 때 얼굴이 칙칙해 보여서 피하는 색이에요.",
    opts:[
-     {v:"a1", t:"파스텔·연한 색", d:"침칙해 보여서 피해요", w:{val:-.45, chr:.2}},
+     {v:"a1", t:"파스텔·연한 색", d:"칙칙해 보여서 피해요", w:{val:-.45, chr:.2}},
      {v:"a2", t:"형광·쨍한 색", d:"너무 튀어서 피해요", w:{chr:-.65}},
      {v:"a3", t:"누런 카키·머스터드", d:"얼굴이 누렇게 보여요", w:{temp:-.5}},
      {v:"a4", t:"회색·탁한 톤", d:"생기가 없어 보여요", w:{chr:.5, val:.1}},
@@ -1101,10 +1104,10 @@ function buildWheel(){
 
   // season bands (quadrants)
   var bands = [
-    {d0:1.6, d1:88.4, fill:"#F6E1D2", stroke:"#E9C3AE", label:"봄 웜", deg:45, color:"#A26845"},
-    {d0:91.6, d1:178.4, fill:"#EDE3D2", stroke:"#D2B995", label:"가을 웜", deg:135, color:"#8A6238"},
-    {d0:181.6, d1:268.4, fill:"#E2E1EC", stroke:"#B3B0C8", label:"겨울 쿨", deg:225, color:"#56527A"},
-    {d0:271.6, d1:358.4, fill:"#E1E8F1", stroke:"#B9C8DD", label:"여름 쿨", deg:315, color:"#4D6584"}
+    {d0:1.6, d1:88.4, fill:"#F6E1D2", stroke:"#E9C3AE", label:"봄 웜", deg:29, color:"#A26845"},
+    {d0:91.6, d1:178.4, fill:"#EDE3D2", stroke:"#D2B995", label:"가을 웜", deg:119, color:"#8A6238"},
+    {d0:181.6, d1:268.4, fill:"#E2E1EC", stroke:"#B3B0C8", label:"겨울 쿨", deg:209, color:"#56527A"},
+    {d0:271.6, d1:358.4, fill:"#E1E8F1", stroke:"#B9C8DD", label:"여름 쿨", deg:299, color:"#4D6584"}
   ];
   bands.forEach(function(b){
     s += '<path d="'+arc(158, b.d0, b.d1)+'" fill="none" stroke="'+b.fill+'" stroke-width="22" stroke-linecap="round"/>';
@@ -1155,8 +1158,8 @@ function buildLoadRing(){
    DRAPE CLOTH (DOM SVG + Canvas)
    ========================================================= */
 function clothD(){
-  // base top edge = 50 (shifted via transform)
-  return "M0,44 C14,36 28,36 38,45 C44,51 46,54 50,54 C54,54 56,51 62,45 C72,36 86,36 100,44 L100,170 L0,170 Z";
+  // base neckline: shoulders 56 · center dip 65 (shifted via translate)
+  return "M0,56 C14,48 28,48 38,57 C44,62 46,65 50,65 C54,65 56,62 62,57 C72,48 86,48 100,56 L100,170 L0,170 Z";
 }
 function clothSVG(color, top, tag){
   svgSeq++;
@@ -1169,7 +1172,7 @@ function clothSVG(color, top, tag){
   s += '<g class="cloth-g" transform="translate(0,'+dy.toFixed(1)+')">';
   s += '<path class="cloth-main" d="'+clothD()+'" fill="'+color+'"/>';
   s += '<path class="cloth-shade" d="'+clothD()+'" fill="url(#'+id+')"/>';
-  s += '<path class="cloth-edge" d="M0,44 C14,36 28,36 38,45 C44,51 46,54 50,54 C54,54 56,51 62,45 C72,36 86,36 100,44" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="0.7" vector-effect="non-scaling-stroke"/>';
+  s += '<path class="cloth-edge" d="M0,56 C14,48 28,48 38,57 C44,62 46,65 50,65 C54,65 56,62 62,57 C72,48 86,48 100,56" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="0.7" vector-effect="non-scaling-stroke"/>';
   s += '</g>';
   s += '</svg>';
   return s;
@@ -1663,8 +1666,8 @@ function drawPhotoDrape(ctx, img, x, y, w, h, radius, color){
   }
   // cloth shape mapped from 100x100 viewBox
   function P(px, py){ return [x + px/100*w, y + py/100*h]; }
-  var p0 = P(0,44), c1 = P(14,36), c2 = P(28,36), p1 = P(38,45), c3 = P(44,51), c4 = P(46,54), p2 = P(50,54),
-      c5 = P(54,54), c6 = P(56,51), p3 = P(62,45), c7 = P(72,36), c8 = P(86,36), p4 = P(100,44);
+  var p0 = P(0,56), c1 = P(14,48), c2 = P(28,48), p1 = P(38,57), c3 = P(44,62), c4 = P(46,65), p2 = P(50,65),
+      c5 = P(54,65), c6 = P(56,62), p3 = P(62,57), c7 = P(72,48), c8 = P(86,48), p4 = P(100,56);
   ctx.beginPath();
   ctx.moveTo(p0[0], p0[1]);
   ctx.bezierCurveTo(c1[0],c1[1], c2[0],c2[1], p1[0],p1[1]);
@@ -1941,12 +1944,14 @@ function drawReport(r, img){
     txt(row[0], PAD + 40, ry + 22, "600 21px " + CS, "#866444", "center");
     txt(row[1], PAD + 76, ry + 10, "700 26px " + CF, "#1E1D1B");
     txt("추천", PAD + 76, ry + 48, "500 21px " + CF, "#8B857D");
-    txt(row[2].ok.join(" · "), PAD + 126, ry + 47, "700 23px " + CF, "#1E1D1B");
-    ctx.font = "400 21px " + CF;
-    var okW = ctx.measureText(row[2].ok.join(" · ")).width;
-    txt("피할 것", PAD + 138 + okW, ry + 48, "500 21px " + CF, "#B4AEA4");
+    var okStr = row[2].ok.join(" · ");
+    txt(okStr, PAD + 126, ry + 47, "700 23px " + CF, "#1E1D1B");
     ctx.font = "700 23px " + CF;
-    var noX = PAD + 138 + okW + ctx.measureText("피할 것").width + 10;
+    var okW = ctx.measureText(okStr).width;
+    var noLabelX = PAD + 126 + okW + 30;
+    txt("피할 것", noLabelX, ry + 48, "500 21px " + CF, "#B4AEA4");
+    ctx.font = "500 21px " + CF;
+    var noX = noLabelX + ctx.measureText("피할 것").width + 12;
     txt(row[2].no.join(" · "), noX, ry + 47, "400 22px " + CF, "#8B857D");
     if(i < 2){ ctx.fillStyle = "#E5E0D6"; ctx.fillRect(PAD + 24, ry + rowH - 2, CW - 48, 1.5); }
   });
