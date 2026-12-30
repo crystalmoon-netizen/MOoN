@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F5F1">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex,nofollow">
+<title>한국 헤어스타일 분석 · 무료 헤어 분석 퀴즈</title>
+<meta name="description" content="기장·모발 결·얼굴형·취향을 바탕으로 나에게 어울리는 한국 살롱 헤어스타일 5선과 앞머리·컬러·상담 메모를 정리해 드려요. 사진은 기기 안에서만 처리돼요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="나에게 어울리는 한국 헤어스타일 찾기">
+<meta property="og:description" content="2분이면 끝나는 무료 헤어스타일 분석 — 추천 스타일 5선, 앞머리·가르마, 추천 컬러, 상담 메모까지.">
+<meta property="og:image" content="https://crystalmoon-netizen.github.io/MOoN/style-quiz/assets/hero_base.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+/* =========================================================
+   HAIR STYLE ANALYSIS · editorial salon quiz
+   warm ivory · white cards · deep charcoal · copper accent
+   ========================================================= */
+:root{
+  --paper:#F6F5F1;
+  --paper-2:#FBFAF7;
+  --surface:#FFFFFF;
+  --ink:#1E1D1B;
+  --ink-2:#45423D;
+  --muted:#8B857D;
+  --faint:#B4AEA4;
+  --line:#E5E0D6;
+  --line-2:#D6D0C4;
+  --accent:#A07E5C;
+  --accent-deep:#866444;
+  --accent-soft:#EFE7DC;
+  --accent-wash:#FAF6F0;
+  --r-xl:26px;
+  --r-lg:20px;
+  --r-md:14px;
+  --serif:Georgia,"Times New Roman",Times,"Nanum Myeongjo",serif;
+  --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background:#E9E6DF;color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.6;letter-spacing:-0.012em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overscroll-behavior:none;
+}
+button,input{font:inherit;color:inherit;}
+button{cursor:pointer;border:0;background:none;padding:0;-webkit-appearance:none;appearance:none;}
+[hidden]{display:none!important;}
+::selection{background:#E9E3D9;}
+img{display:block;}
+
+.app{
+  position:relative;width:100%;max-width:480px;margin:0 auto;
+  height:100vh;height:100dvh;overflow:hidden;background:var(--paper);
+}
+@media (min-width:560px){
+  body{padding:20px 0;height:100vh;overflow:hidden;}
+  .app{height:calc(100vh - 40px);border-radius:34px;border:1px solid var(--line);
+    box-shadow:0 34px 90px rgba(30,29,27,.13);}
+}
+
+.screen{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .26s ease, transform .26s ease, visibility 0s linear .26s;
+}
+.screen.on{
+  opacity:1;visibility:visible;transform:none;
+  transition:opacity .34s ease, transform .42s cubic-bezier(.22,.61,.36,1), visibility 0s;
+}
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+
+/* ---------- shared bits ---------- */
+.kicker{
+  font-family:var(--serif);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--accent);font-weight:400;
+}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.topline .meta{font-family:var(--serif);font-size:11px;letter-spacing:.14em;color:var(--muted);}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-0.035em;color:var(--ink);}
+h1{font-size:31px;line-height:1.28;}
+h2{font-size:25px;line-height:1.32;}
+.sub{margin:12px 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.66;}
+.tiny{margin:0;color:var(--muted);font-size:12px;line-height:1.55;}
+.foot{
+  flex:0 0 auto;padding:12px 20px calc(16px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(246,245,241,0) 0%,var(--paper) 26%);
+  display:flex;flex-direction:column;gap:8px;
+}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:56px;padding:0 22px;border-radius:17px;font-size:16px;font-weight:600;
+  letter-spacing:-0.01em;transition:transform .16s ease, background .2s ease, opacity .2s ease;
+}
+.btn:active{transform:scale(.978);}
+.btn-dark{background:var(--ink);color:#FBF9F5;box-shadow:0 10px 24px rgba(30,29,27,.18);}
+.btn-dark:disabled{background:#CFC9BE;color:#F6F5F1;box-shadow:none;}
+.btn-line{background:var(--surface);color:var(--ink);border:1px solid var(--line-2);}
+.btn-ghost{background:none;color:var(--ink-2);min-height:46px;font-weight:500;font-size:14.5px;}
+.btn-accent{background:var(--accent);color:#FFFDF9;box-shadow:0 10px 24px rgba(160,126,92,.24);}
+.btn .arr{font-family:var(--serif);font-weight:400;transition:transform .2s ease;}
+.btn:active .arr{transform:translateX(3px);}
+.link-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 6px;font-size:14px;color:var(--muted);text-decoration:underline;
+  text-underline-offset:4px;text-decoration-color:var(--line-2);
+}
+.icon-btn{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  color:var(--ink);border:1px solid transparent;transition:background .2s ease, transform .16s ease;
+}
+.icon-btn:active{transform:scale(.94);background:var(--accent-soft);}
+.icon-btn svg{width:20px;height:20px;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);}
+
+/* ---------- LANDING ---------- */
+#scr-landing .scroll{padding:26px 20px 6px;}
+.land-top{padding-bottom:20px;}
+.land-title{margin-top:26px;}
+.land-title h1 span{display:block;}
+.land-title h1 .em{color:var(--accent);}
+.hero-wrap{display:grid;grid-template-columns:1.62fr 1fr;gap:10px;margin-top:22px;}
+.hero-main{
+  position:relative;margin:0;border-radius:22px;overflow:hidden;background:#E7DED2;
+  aspect-ratio:3/4;box-shadow:0 18px 40px rgba(30,29,27,.12);
+}
+.hero-main img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;}
+.hero-guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.hero-guide *{vector-effect:non-scaling-stroke;}
+.hero-guide .gline{stroke:rgba(255,255,255,.82);stroke-width:1.1;fill:none;filter:drop-shadow(0 1px 2px rgba(40,28,18,.5));}
+.hero-guide .gline.soft{stroke:rgba(255,255,255,.46);stroke-dasharray:3 5;stroke-width:1;}
+.hero-guide .gcontour{stroke:rgba(255,255,255,.96);stroke-width:1.7;fill:rgba(255,255,255,.05);filter:drop-shadow(0 1px 3px rgba(40,28,18,.55));}
+.hero-guide .gdot{fill:#FFF;filter:drop-shadow(0 1px 2px rgba(40,28,18,.5));}
+.hero-badge{
+  position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;
+  padding:7px 12px 7px 10px;border-radius:999px;background:rgba(255,255,255,.93);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  font-size:11.5px;font-weight:600;color:var(--ink);letter-spacing:-0.01em;
+  box-shadow:0 6px 18px rgba(30,29,27,.14);
+}
+.mini-oval{width:11px;height:14px;border:1.4px solid var(--accent);border-radius:50%;display:inline-block;flex:0 0 auto;}
+.hero-side{display:grid;grid-template-rows:repeat(3,1fr);gap:10px;}
+.hero-side figure{
+  margin:0;border-radius:14px;overflow:hidden;background:#E7DED2;position:relative;
+  box-shadow:0 8px 18px rgba(30,29,27,.08);
+}
+.hero-side img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;}
+.hero-side figcaption{
+  position:absolute;left:6px;bottom:6px;padding:2px 7px;border-radius:999px;
+  background:rgba(255,255,255,.88);font-size:9.5px;font-weight:600;color:var(--ink-2);letter-spacing:-0.01em;
+}
+.hero-cap{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:0 2px;}
+.hero-cap .cap-l{font-size:12px;color:var(--ink-2);font-weight:500;}
+.hero-cap .cap-r{font-size:11px;color:var(--muted);font-family:var(--serif);letter-spacing:.08em;}
+.land-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px;}
+.feat{
+  background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:11px 10px 10px;
+  display:flex;flex-direction:column;gap:3px;
+}
+.feat b{font-size:12.5px;font-weight:600;letter-spacing:-0.02em;}
+.feat span{font-size:10.5px;color:var(--muted);line-height:1.4;}
+.feat .mark{font-family:var(--serif);color:var(--accent);font-size:13px;line-height:1;}
+.privacy-inline{
+  display:flex;gap:9px;align-items:flex-start;margin-top:16px;padding:12px 13px;
+  background:var(--accent-wash);border:1px solid var(--accent-soft);border-radius:15px;
+}
+.privacy-inline svg{width:16px;height:16px;flex:0 0 auto;margin-top:2px;color:var(--accent);}
+.privacy-inline p{margin:0;font-size:11.5px;line-height:1.55;color:var(--ink-2);}
+.privacy-inline b{font-weight:600;color:var(--ink);}
+
+/* ---------- INTRO ---------- */
+#scr-intro .scroll{padding:14px 20px 6px;}
+.intro-head{display:flex;align-items:center;gap:8px;margin-left:-10px;}
+.intro-head .kicker{margin-left:2px;}
+#scr-intro h2{margin-top:16px;}
+.checklist{display:flex;flex-direction:column;gap:0;margin-top:20px;padding:4px 18px;}
+.check-item{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid var(--line);}
+.check-item:last-child{border-bottom:0;}
+.check-dot{
+  width:24px;height:24px;flex:0 0 auto;border-radius:50%;background:var(--accent-soft);
+  display:grid;place-items:center;margin-top:1px;
+}
+.check-dot svg{width:12px;height:12px;color:var(--accent-deep);}
+.check-item b{display:block;font-size:15px;font-weight:600;letter-spacing:-0.02em;line-height:1.45;}
+.check-item span{display:block;margin-top:2px;font-size:12.5px;color:var(--muted);line-height:1.5;}
+.intro-foot-note{display:flex;align-items:center;gap:10px;padding:4px 2px 0;}
+.intro-foot-note .est{font-family:var(--serif);font-size:12px;letter-spacing:.1em;color:var(--muted);white-space:nowrap;}
+
+/* ---------- QUIZ ---------- */
+#scr-quiz .quiz-top{padding:14px 20px 0;flex:0 0 auto;}
+.quiz-nav{display:flex;align-items:center;gap:6px;margin-left:-10px;}
+.quiz-sec{
+  font-size:12px;font-weight:600;color:var(--accent-deep);letter-spacing:-0.01em;
+  padding:5px 10px;border-radius:999px;background:var(--accent-soft);
+}
+.quiz-count{margin-left:auto;font-family:var(--serif);font-size:12px;letter-spacing:.1em;color:var(--muted);padding-right:2px;}
+.quiz-count b{color:var(--ink);font-weight:400;font-size:14px;}
+.progress{height:2px;background:var(--line);border-radius:2px;margin-top:14px;overflow:hidden;}
+.progress i{display:block;height:100%;width:0;background:var(--accent);border-radius:2px;transition:width .42s cubic-bezier(.22,.61,.36,1);}
+.q-scroll{padding:26px 20px 10px;}
+.q-kicker{font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:var(--accent);}
+.q-title{margin-top:10px;font-size:23px;line-height:1.36;letter-spacing:-0.035em;}
+.q-help{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.55;}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:22px;}
+.opt{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:15px 16px;min-height:58px;border-radius:16px;background:var(--surface);
+  border:1px solid var(--line);transition:border-color .18s ease, background .18s ease, transform .16s ease, box-shadow .18s ease;
+  position:relative;
+}
+.opt:active{transform:scale(.985);}
+.opt .o-t{flex:1;min-width:0;}
+.opt b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-0.02em;line-height:1.4;}
+.opt span{display:block;font-size:12px;color:var(--muted);line-height:1.45;margin-top:1px;}
+.opt .o-dot{
+  width:20px;height:20px;flex:0 0 auto;border-radius:50%;border:1.5px solid var(--line-2);
+  display:grid;place-items:center;transition:all .18s ease;background:#fff;
+}
+.opt .o-dot svg{width:11px;height:11px;opacity:0;transform:scale(.5);transition:all .18s ease;color:#fff;}
+.opt.sel{border-color:var(--accent);background:var(--accent-wash);box-shadow:0 8px 20px rgba(160,126,92,.14);}
+.opt.sel .o-dot{background:var(--accent);border-color:var(--accent);}
+.opt.sel .o-dot svg{opacity:1;transform:scale(1);}
+.opt.dim{opacity:.42;}
+.opt.sq .o-dot{border-radius:6px;}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.opt-grid .opt{flex-direction:column;align-items:stretch;gap:10px;padding:13px 12px 12px;min-height:0;}
+.opt-grid .face-svg{width:52px;height:62px;margin:2px auto 0;display:block;}
+.opt-grid .face-svg path,.opt-grid .face-svg ellipse{fill:var(--accent-wash);stroke:var(--ink);stroke-width:1.7;transition:stroke .18s ease, fill .18s ease;}
+.opt-grid .face-svg .ghost{fill:none;stroke:var(--line-2);stroke-width:1;stroke-dasharray:2 3;}
+.opt-grid .opt.sel .face-svg path,.opt-grid .opt.sel .face-svg ellipse{stroke:var(--accent-deep);fill:#F3E9DC;}
+.opt-grid .face-name{display:flex;align-items:center;justify-content:space-between;gap:4px;}
+.opt-grid .face-name b{font-size:14px;}
+.opt-grid .face-name .o-dot{width:18px;height:18px;}
+.opt-grid .face-sub{display:block;font-size:11px;color:var(--muted);margin-top:2px;}
+.opt-unknown{grid-column:1/-1;flex-direction:row!important;align-items:center!important;justify-content:space-between;min-height:52px!important;padding:13px 16px!important;}
+.q-note{
+  display:flex;align-items:center;gap:8px;margin-top:16px;padding:10px 12px;border-radius:12px;
+  background:var(--surface);border:1px dashed var(--line-2);font-size:11.5px;color:var(--ink-2);
+}
+.q-note svg{width:14px;height:14px;color:var(--accent);flex:0 0 auto;}
+.q-note b{font-weight:600;}
+.counter{margin-left:auto;font-family:var(--serif);font-size:12px;letter-spacing:.08em;color:var(--muted);}
+
+/* ---------- Q6 photo comparator ---------- */
+.photo-empty{
+  margin-top:20px;padding:26px 18px 22px;border-radius:20px;border:1.5px dashed var(--line-2);
+  background:var(--paper-2);text-align:center;
+}
+.photo-empty .p-ico{
+  width:58px;height:58px;margin:0 auto 12px;border-radius:50%;background:var(--accent-soft);
+  display:grid;place-items:center;color:var(--accent-deep);
+}
+.photo-empty .p-ico svg{width:26px;height:26px;}
+.photo-empty b{display:block;font-size:15px;font-weight:600;}
+.photo-empty p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55;}
+.photo-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;}
+.pbtn{
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--line-2);font-size:13.5px;font-weight:600;
+  transition:transform .16s ease, border-color .2s ease;
+}
+.pbtn:active{transform:scale(.97);}
+.pbtn svg{width:16px;height:16px;color:var(--accent-deep);}
+.compare-wrap{margin-top:20px;}
+.compare{
+  position:relative;width:100%;max-width:326px;margin:0 auto;aspect-ratio:3/4;
+  border-radius:20px;overflow:hidden;background:#DDD5C9;touch-action:none;user-select:none;
+  box-shadow:0 16px 36px rgba(30,29,27,.14);
+}
+.compare img{
+  position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;
+  transform-origin:center center;will-change:transform;pointer-events:none;
+}
+.ratio-guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .2s ease;}
+.ratio-guide.off{opacity:0;}
+.ratio-guide *{vector-effect:non-scaling-stroke;}
+.ratio-guide .rg{stroke:rgba(255,255,255,.9);stroke-width:1.1;fill:none;filter:drop-shadow(0 1px 2px rgba(30,22,14,.55));}
+.ratio-guide .rg.soft{stroke:rgba(255,255,255,.42);stroke-dasharray:3 5;stroke-width:1;}
+.ratio-guide .rgc{stroke:rgba(255,255,255,.97);stroke-width:1.8;fill:rgba(255,255,255,.04);filter:drop-shadow(0 1px 3px rgba(30,22,14,.55));}
+.ratio-guide .rgd{fill:#fff;filter:drop-shadow(0 1px 2px rgba(30,22,14,.5));}
+.compare-badge{
+  position:absolute;left:10px;top:10px;padding:5px 10px;border-radius:999px;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-size:10.5px;font-weight:600;color:var(--ink);letter-spacing:-0.01em;pointer-events:none;
+}
+.compare-tools{display:flex;align-items:center;gap:10px;margin-top:12px;padding:0 4px;}
+.tool-btn{
+  padding:7px 11px;border-radius:10px;background:var(--surface);border:1px solid var(--line);
+  font-size:11.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;
+}
+.zoom-range{flex:1;min-width:0;accent-color:var(--accent);height:22px;}
+.compare-hint{margin:10px 2px 0;font-size:11.5px;color:var(--muted);line-height:1.55;text-align:center;}
+
+/* ---------- LOADING ---------- */
+#scr-loading{justify-content:center;align-items:center;padding:40px 34px;}
+.load-box{display:flex;flex-direction:column;align-items:center;text-align:center;}
+.load-ring{position:relative;width:96px;height:96px;margin-bottom:26px;}
+.load-ring i{position:absolute;inset:0;border-radius:50%;border:1.5px solid transparent;}
+.load-ring i:nth-child(1){border-top-color:var(--accent);animation:spin 1.25s linear infinite;}
+.load-ring i:nth-child(2){inset:12px;border-right-color:var(--ink);opacity:.5;animation:spin 1.7s linear infinite reverse;}
+.load-ring i:nth-child(3){inset:26px;border-bottom-color:var(--accent);opacity:.65;animation:spin 1s linear infinite;}
+.load-ring .oval{position:absolute;inset:0;display:grid;place-items:center;}
+.load-ring .oval span{width:17px;height:22px;border:1.6px solid var(--accent);border-radius:50%;display:block;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.load-box h2{font-size:22px;line-height:1.4;}
+.load-steps{display:flex;flex-direction:column;gap:7px;margin-top:18px;min-height:66px;}
+.load-steps p{margin:0;font-size:12.5px;color:var(--faint);transition:color .3s ease;letter-spacing:-0.01em;}
+.load-steps p.on{color:var(--ink-2);font-weight:500;}
+.load-steps p.done{color:var(--muted);}
+
+/* ---------- RESULT ---------- */
+#scr-result .scroll{padding:22px 20px 8px;}
+.res-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.res-date{font-family:var(--serif);font-size:11px;letter-spacing:.12em;color:var(--muted);}
+#scr-result h2{margin-top:14px;font-size:27px;line-height:1.3;}
+.summary{
+  margin-top:16px;padding:20px 18px 18px;border-radius:22px;
+  background:linear-gradient(160deg,#FBF6EF 0%,#F2E9DC 100%);
+  border:1px solid #E7DAC8;position:relative;overflow:hidden;
+}
+.summary:after{
+  content:"";position:absolute;right:-36px;top:-36px;width:150px;height:190px;
+  border:1px solid rgba(160,126,92,.22);border-radius:50%;transform:rotate(18deg);pointer-events:none;
+}
+.sum-badges{display:flex;flex-wrap:wrap;gap:6px;}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+  background:rgba(255,255,255,.86);border:1px solid rgba(160,126,92,.26);
+  font-size:11.5px;font-weight:600;color:var(--ink);letter-spacing:-0.01em;
+}
+.badge i{font-style:normal;color:var(--accent-deep);font-weight:500;}
+.summary .dir{margin:14px 0 0;font-size:17px;font-weight:600;line-height:1.5;letter-spacing:-0.03em;position:relative;z-index:1;}
+.summary .dir em{font-style:normal;color:var(--accent-deep);}
+.sum-meta{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:13px;padding-top:13px;border-top:1px solid rgba(160,126,92,.2);position:relative;z-index:1;}
+.sum-meta div{display:flex;flex-direction:column;gap:1px;}
+.sum-meta span{font-size:10px;letter-spacing:.08em;color:var(--muted);font-family:var(--serif);text-transform:uppercase;}
+.sum-meta b{font-size:13px;font-weight:600;letter-spacing:-0.02em;}
+
+.sec{margin-top:28px;}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;padding:0 2px;}
+.sec-head h3{font-size:18px;letter-spacing:-0.03em;display:flex;align-items:center;gap:8px;}
+.sec-head h3 .num{font-family:var(--serif);font-size:11px;color:var(--accent);letter-spacing:.16em;font-weight:400;}
+.sec-head .en{font-family:var(--serif);font-size:10px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;white-space:nowrap;}
+
+.style-card{overflow:hidden;margin-bottom:12px;border-radius:22px;animation:cardIn .55s cubic-bezier(.22,.61,.36,1) both;}
+.style-card .img-wrap{position:relative;aspect-ratio:16/10;overflow:hidden;background:#E7DED2;}
+.style-card .img-wrap img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform .6s ease;}
+.style-card .rank{
+  position:absolute;left:12px;top:12px;padding:6px 11px;border-radius:999px;
+  background:rgba(30,29,27,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  color:#FBF9F5;font-size:10.5px;font-weight:600;letter-spacing:.08em;
+  font-family:var(--serif);text-transform:uppercase;
+}
+.style-card .rank.first{background:rgba(160,126,92,.94);}
+.style-card .care-pill{
+  position:absolute;right:12px;bottom:12px;padding:5px 10px;border-radius:999px;
+  background:rgba(255,255,255,.92);font-size:10.5px;font-weight:600;color:var(--ink-2);letter-spacing:-0.01em;
+}
+.style-body{padding:15px 16px 16px;}
+.style-title{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
+.style-title b{font-size:21px;font-weight:600;letter-spacing:-0.035em;line-height:1.25;}
+.style-title span{font-family:var(--serif);font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;}
+.style-why{margin:8px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.62;}
+.style-meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line);}
+.style-meta div{min-width:0;}
+.style-meta span{display:block;font-size:10px;color:var(--muted);letter-spacing:-0.01em;margin-bottom:2px;}
+.style-meta b{display:block;font-size:12px;font-weight:600;letter-spacing:-0.02em;line-height:1.4;}
+.stars{color:var(--accent);letter-spacing:1.5px;font-size:11px;white-space:nowrap;}
+.stars .off{color:var(--line-2);}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+.guide-card{padding:17px 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.guide-col{padding:0 12px;}
+.guide-col:first-child{padding-left:2px;border-right:1px solid var(--line);}
+.guide-col:last-child{padding-right:2px;}
+.guide-col .g-label{font-family:var(--serif);font-size:10px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;}
+.guide-col .g-big{display:flex;align-items:baseline;gap:6px;margin-top:5px;}
+.guide-col .g-big b{font-size:20px;font-weight:600;letter-spacing:-0.03em;line-height:1.3;}
+.guide-col .g-big small{font-size:11px;color:var(--muted);}
+.guide-col p{margin:6px 0 0;font-size:11.5px;color:var(--ink-2);line-height:1.55;}
+.part-visual{display:flex;align-items:center;gap:8px;margin-top:8px;}
+.part-visual svg{width:44px;height:44px;flex:0 0 auto;}
+.guide-note{margin:14px 2px 0;font-size:11.5px;color:var(--muted);line-height:1.55;}
+
+.color-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.color-chip{
+  background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:10px 10px 12px;
+}
+.color-chip .swatch{height:62px;border-radius:12px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(30,29,27,.06);}
+.color-chip .swatch:after{content:"";position:absolute;left:8px;top:8px;width:22px;height:8px;border-radius:999px;background:rgba(255,255,255,.22);filter:blur(1px);transform:rotate(-24deg);}
+.color-chip b{display:block;margin-top:9px;font-size:12.5px;font-weight:600;letter-spacing:-0.02em;line-height:1.35;}
+.color-chip span{display:block;margin-top:3px;font-size:10.5px;color:var(--muted);line-height:1.45;}
+.color-note{margin:11px 2px 0;font-size:11px;color:var(--muted);line-height:1.55;}
+
+.tip-list{display:flex;flex-direction:column;gap:0;padding:4px 16px;}
+.tip{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);}
+.tip:last-child{border-bottom:0;}
+.tip .t-num{
+  font-family:var(--serif);font-size:11px;letter-spacing:.08em;color:var(--accent);flex:0 0 auto;
+  width:22px;height:22px;border-radius:50%;border:1px solid var(--accent-soft);display:grid;place-items:center;margin-top:1px;background:var(--accent-wash);
+}
+.tip p{margin:0;font-size:13px;line-height:1.62;color:var(--ink-2);}
+.tip p b{color:var(--ink);font-weight:600;}
+
+.memo-card{padding:16px 16px 15px;background:var(--surface);border:1px solid var(--line);border-radius:20px;position:relative;}
+.memo-card pre{
+  margin:0;white-space:pre-wrap;word-break:keep-all;font-family:var(--sans);
+  font-size:12.5px;line-height:1.72;color:var(--ink-2);letter-spacing:-0.01em;
+}
+.memo-card pre b{color:var(--ink);font-weight:600;}
+.memo-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;}
+.memo-actions .btn{min-height:50px;font-size:13.5px;border-radius:14px;padding:0 10px;}
+.memo-actions .btn svg{width:15px;height:15px;flex:0 0 auto;}
+.memo-hint{margin:10px 2px 0;font-size:11.5px;color:var(--muted);line-height:1.55;}
+.res-end{margin-top:26px;padding-bottom:10px;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.res-end .btn-line{max-width:260px;}
+.res-end .link-btn{margin-top:0;}
+.res-footline{font-family:var(--serif);font-size:10px;letter-spacing:.2em;color:var(--faint);margin-top:16px;text-transform:uppercase;}
+
+/* ---------- modal / toast ---------- */
+.modal{
+  position:absolute;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(24,22,20,.56);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  opacity:0;visibility:hidden;transition:opacity .25s ease, visibility 0s linear .25s;
+}
+.modal.on{opacity:1;visibility:visible;transition:opacity .25s ease, visibility 0s;}
+.modal-sheet{
+  width:100%;max-height:92%;background:var(--paper);border-radius:26px 26px 0 0;
+  padding:14px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:11px;
+  transform:translateY(24px);transition:transform .3s cubic-bezier(.22,.61,.36,1);
+}
+.modal.on .modal-sheet{transform:none;}
+.modal-sheet .grab{width:38px;height:4px;border-radius:4px;background:var(--line-2);margin:0 auto 2px;}
+.modal-sheet h3{font-size:17px;letter-spacing:-0.03em;}
+.shot-scroll{overflow:auto;border-radius:14px;border:1px solid var(--line);background:#fff;max-height:56vh;-webkit-overflow-scrolling:touch;}
+.shot-scroll img{width:100%;height:auto;display:block;}
+.modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.modal-btns .btn{min-height:50px;border-radius:14px;font-size:14px;}
+.modal-btns .btn:only-child{grid-column:1/-1;}
+.toast{
+  position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+  z-index:60;padding:11px 18px;border-radius:999px;background:rgba(30,29,27,.92);color:#FBF9F5;
+  font-size:13px;font-weight:500;letter-spacing:-0.01em;white-space:nowrap;max-width:88%;
+  opacity:0;visibility:hidden;pointer-events:none;transition:all .25s ease;
+  box-shadow:0 12px 30px rgba(30,29,27,.25);
+}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= LANDING ================= -->
+  <section class="screen on" id="scr-landing" aria-label="시작">
+    <div class="scroll">
+      <div class="land-top topline">
+        <span class="kicker">Hair Style Analysis</span>
+        <span class="meta">2분 · 무료</span>
+      </div>
+      <div class="land-title">
+        <h1><span>나에게 어울리는</span><span class="em">한국 헤어스타일</span><span>찾기</span></h1>
+      </div>
+      <p class="sub">기장·모발 결·얼굴형·취향을 바탕으로, 한국 살롱에서 인기 있는 12가지 스타일 중 나에게 맞는 5가지를 골라 드려요.</p>
+
+      <div class="hero-wrap">
+        <figure class="hero-main">
+          <img src="assets/hero_base.jpg" alt="계란형 얼굴 비율 가이드선이 겹쳐진 한국 여성 헤어 모델" width="540" height="720">
+          <svg class="hero-guide" viewBox="0 0 540 720" aria-hidden="true">
+            <!-- vertical 5 division -->
+            <line class="gline soft" x1="108" y1="48" x2="108" y2="672"/>
+            <line class="gline soft" x1="432" y1="48" x2="432" y2="672"/>
+            <line class="gline" x1="216" y1="48" x2="216" y2="672"/>
+            <line class="gline" x1="324" y1="48" x2="324" y2="672"/>
+            <!-- horizontal thirds lines (brow / nose base) -->
+            <line class="gline" x1="150" y1="240" x2="390" y2="240"/>
+            <line class="gline" x1="150" y1="330" x2="390" y2="330"/>
+            <!-- face contour -->
+            <path class="gcontour" d="M270 150 C336 150 362 208 362 282 C362 358 320 420 270 420 C220 420 178 358 178 282 C178 208 204 150 270 150 Z"/>
+            <!-- dots on contour -->
+            <circle class="gdot" cx="270" cy="150" r="3.2"/>
+            <circle class="gdot" cx="216" cy="240" r="3.2"/>
+            <circle class="gdot" cx="324" cy="240" r="3.2"/>
+            <circle class="gdot" cx="186" cy="282" r="3.2"/>
+            <circle class="gdot" cx="354" cy="282" r="3.2"/>
+            <circle class="gdot" cx="216" cy="330" r="3.2"/>
+            <circle class="gdot" cx="324" cy="330" r="3.2"/>
+            <circle class="gdot" cx="270" cy="420" r="3.2"/>
+          </svg>
+          <div class="hero-badge"><span class="mini-oval"></span>계란형 비율 가이드</div>
+        </figure>
+        <div class="hero-side">
+          <figure><img src="assets/styles/build_perm.jpg" alt="빌드펌 미리보기"><figcaption>빌드펌</figcaption></figure>
+          <figure><img src="assets/styles/layered_c.jpg" alt="레이어드 C컬 미리보기"><figcaption>레이어드 C컬</figcaption></figure>
+          <figure><img src="assets/styles/tassel_cut.jpg" alt="태슬컷 미리보기"><figcaption>태슬컷</figcaption></figure>
+        </div>
+      </div>
+      <div class="hero-cap">
+        <span class="cap-l">맞춤 추천 5선 · 12가지 한국 살롱 스타일</span>
+        <span class="cap-r">Lookbook 2026</span>
+      </div>
+
+      <div class="land-feats">
+        <div class="feat"><span class="mark">01</span><b>12종 스타일 매칭</b><span>한국 살롱 인기 스타일을 점수로 비교</span></div>
+        <div class="feat"><span class="mark">02</span><b>앞머리·컬러 가이드</b><span>가르마·뱅·헤어 톤까지 한 번에</span></div>
+        <div class="feat"><span class="mark">03</span><b>상담 메모·카드 저장</b><span>디자이너에게 그대로 보여 주기</span></div>
+      </div>
+
+      <div class="privacy-inline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 5 6v6c0 4.2 2.9 7.5 7 9 4.1-1.5 7-4.8 7-9V6l-7-3Z" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p><b>사진은 서버로 전송되지 않아요.</b> 얼굴형 확인용 사진(선택)은 100% 이 브라우저 안에서만 열리고 처리되며, 어디에도 업로드·저장되지 않아요.</p>
+      </div>
+    </div>
+    <div class="foot">
+      <button class="btn btn-dark" id="goIntro"><span>내 헤어스타일 찾기</span><span class="arr">→</span></button>
+    </div>
+  </section>
+
+  <!-- ================= INTRO ================= -->
+  <section class="screen" id="scr-intro" aria-label="분석 안내">
+    <div class="scroll">
+      <div class="intro-head">
+        <button class="icon-btn" data-back-to="landing" aria-label="뒤로 가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="kicker">Preview</span>
+      </div>
+      <h2>분석으로 알아볼 내용</h2>
+      <p class="sub">11가지 질문에 답하면, 아래 내용을 한 장의 헤어 리포트로 정리해 드려요.</p>
+
+      <div class="checklist card">
+        <div class="check-item">
+          <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>내 얼굴형 밸런스에 맞는 기장·층</b><span>지금 기장과 골격·고민을 함께 비교해요</span></div>
+        </div>
+        <div class="check-item">
+          <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>추천 앞머리 &amp; 가르마 비율</b><span>이마·광대 위치에 맞는 뱅과 5:5 / 6:4 / 7:3</span></div>
+        </div>
+        <div class="check-item">
+          <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>한국 살롱 인기 스타일 BEST 5</b><span>태슬컷·보니펌·빌드펌·허쉬컷 등 12종을 점수로 매칭, 이유까지</span></div>
+        </div>
+        <div class="check-item">
+          <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>아침 손질 난이도</b><span>내 손질 시간에 맞는 관리 난이도를 별점으로</span></div>
+        </div>
+        <div class="check-item">
+          <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>퍼스널 컬러·헤어 톤 제안 3가지</b><span>지금 모발색과 추구미를 기준으로 고른 컬러 칩</span></div>
+        </div>
+        <div class="check-item">
+          <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>미용실 상담용 추천 메모</b><span>디자이너에게 그대로 보여 줄 정리 + 이미지 저장</span></div>
+        </div>
+      </div>
+
+      <div class="privacy-inline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-linecap="round"/></svg>
+        <p><b>사진은 내 기기 안에서만 처리돼요.</b> 얼굴형 비교용 사진은 선택 사항이에요. 올리지 않아도 11가지 질문만으로 분석할 수 있어요.</p>
+      </div>
+    </div>
+    <div class="foot">
+      <button class="btn btn-dark" id="goQuiz"><span>계속</span><span class="arr">→</span></button>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section class="screen" id="scr-quiz" aria-label="퀴즈">
+    <div class="quiz-top">
+      <div class="quiz-nav">
+        <button class="icon-btn" id="qBack" aria-label="이전 질문"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="quiz-sec" id="qSec">내 모발 특징</span>
+        <span class="quiz-count"><b id="qNow">01</b> / <span id="qTotal">11</span></span>
+      </div>
+      <div class="progress"><i id="qBar"></i></div>
+    </div>
+    <div class="scroll q-scroll" id="qScroll">
+      <div class="q-kicker" id="qKicker">Q1</div>
+      <h2 class="q-title" id="qTitle"></h2>
+      <p class="q-help" id="qHelp"></p>
+      <div id="qBody"></div>
+    </div>
+    <div class="foot" id="qFoot" hidden>
+      <button class="btn btn-dark" id="qNext" disabled><span>다음</span><span class="arr">→</span></button>
+    </div>
+  </section>
+
+  <!-- ================= LOADING ================= -->
+  <section class="screen" id="scr-loading" aria-label="분석 중">
+    <div class="load-box">
+      <div class="load-ring" aria-hidden="true">
+        <i></i><i></i><i></i>
+        <div class="oval"><span></span></div>
+      </div>
+      <h2>모발 특징과 얼굴형<br>밸런스를 맞추는 중…</h2>
+      <div class="load-steps">
+        <p id="ls0">모발 결·굵기 정리하기</p>
+        <p id="ls1">얼굴형과 고민 포인트 비교하기</p>
+        <p id="ls2">한국 살롱 스타일 12종과 매칭하기</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section class="screen" id="scr-result" aria-label="분석 결과">
+    <div class="scroll" id="resScroll"></div>
+    <div class="foot">
+      <button class="btn btn-dark" id="saveShot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="width:17px;height:17px"><path d="M12 4v11m0 0 4-4m-4 4-4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" stroke-linecap="round"/></svg><span>결과 카드 이미지 저장 (PNG)</span></button>
+    </div>
+  </section>
+
+  <!-- modal -->
+  <div class="modal" id="shotModal" role="dialog" aria-modal="true" aria-label="결과 카드 이미지">
+    <div class="modal-sheet">
+      <div class="grab"></div>
+      <h3>결과 카드가 완성됐어요</h3>
+      <p class="tiny" id="shotHint">이미지를 길게 눌러 사진 앱에 저장하거나, 아래 버튼으로 저장해 주세요.</p>
+      <div class="shot-scroll"><img id="shotImg" alt="헤어 스타일 분석 결과 카드"></div>
+      <div class="modal-btns">
+        <button class="btn btn-accent" id="shotShare">공유 · 저장</button>
+        <button class="btn btn-line" id="shotClose">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* =========================================================
+   DATA
+   ========================================================= */
+var LEN_IDX = {short:0, bob:1, shoulder:2, collarbone:3, chest:4, waist:5};
+var LEN_LABEL = {short:"숏컷·숏단발", bob:"턱선 단발", shoulder:"어깨 중단발", collarbone:"쇄골 미디움", chest:"가슴 긴머리", waist:"허리 초장발"};
+
+var FACE = {
+  oval:{label:"계란형", sub:"균형 잡힌 부드러운 타원"},
+  round:{label:"둥근형", sub:"볼살 있고 가로가 넓어요"},
+  square:{label:"각진형", sub:"턱선·하관 라인이 또렷해요"},
+  long:{label:"긴형", sub:"세로로 길고 좁은 편"},
+  heart:{label:"하트·역삼각형", sub:"이마가 넓고 턱선이 좁아요"},
+  diamond:{label:"마름모·광대형", sub:"광대가 가장 도드라져요"},
+  unknown:{label:"잘 모르겠어요", sub:"분석은 무난한 방향으로"}
+};
+
+var WORRY = {
+  cheek:{label:"광대 부각", short:"광대 부각"},
+  jaw:{label:"턱선·하관", short:"턱선·하관"},
+  length:{label:"얼굴 길이감", short:"얼굴 길이감"},
+  volume:{label:"볼살·둥근 윤곽", short:"볼살·둥근 윤곽"},
+  crown:{label:"정수리·옆볼륨 처짐", short:"볼륨 처짐"},
+  hairline:{label:"이마·M자·헤어라인", short:"이마·헤어라인"}
+};
+
+var MOOD = {
+  natural:{label:"청순·내추럴", sub:"꾸밈없이 맑고 편안한 느낌"},
+  chic:{label:"세련·시크", sub:"도시적이고 감각적인 분위기"},
+  cute:{label:"귀여운·동안", sub:"어려 보이고 발랄한 느낌"},
+  elegant:{label:"우아·여성", sub:"단아하고 여성스러운 분위기"},
+  trendy:{label:"트렌디·힙", sub:"요즘 유행을 리드하는 감각"},
+  pro:{label:"단정·프로페셔널", sub:"깔끔하고 신뢰감 있는 인상"}
+};
+
+var TEXTURE_LABEL = {straight:"직모", weak:"약한 반곱슬", strong:"강한 곱슬", frizzy:"부스스·잘 뜨는 모발", unknown:"모발 결 모름"};
+var DENSITY_LABEL = {fine:"가늘고 숱 적음", normal:"보통 굵기·숱", thick:"굵거나 숱 많음", verythick:"숱 매우 많음", unknown:"굵기·숱 모름"};
+var HISTORY_LABEL = {natural:"자연모(시술 없음)", dyed:"염색·탈색 모발", perm:"펌 이력", magic:"매직·볼륨매직 이력"};
+var TONE_LABEL = {black:"딥 블랙", dark:"다크 브라운", choco:"내추럴·초코 브라운", ash:"애쉬·올리브", milk:"밝은 밀크·베이지", undecided:"아직 고민 중"};
+var CARE_LABEL = {quick:"드라이만 3분", roll:"롤빗·가벼운 드라이", hot:"고데기·매직기 자주", tie:"묶는 머리 위주"};
+var BANGS_LABEL = {none:"앞머리 없음(센터·여신)", see:"시스루·풀뱅", side:"옆머리·사이드뱅", recommend:"전문가 추천대로"};
+
+/* ---- 12 Korean salon styles ---- */
+var STYLES = [
+  { id:"tassel_cut", name:"태슬컷", en:"Tassel Cut", img:"assets/styles/tassel_cut.jpg",
+    len:1, lenLabel:"턱선 단발", care:2, part:"6:4", bang:"none", bangLabel:"센터 여신 라인 · 옆머리 정돈",
+    faces:["oval","long","heart"], faceAvoid:["round","square"],
+    texGood:["straight","weak"], texOk:["frizzy"], texBad:["strong"],
+    denGood:["fine","normal"], denBad:["verythick"],
+    histGood:["natural","magic"], histBad:["perm"],
+    fixes:["jaw","length"], moods:["chic","pro"],
+    why:"일자로 떨어지는 턱선 라인이 {w}을 깔끔하게 정리해 주고, {m} 무드의 단정한 인상을 살려요." },
+  { id:"bonnie_perm", name:"보니펌", en:"Bonnie Perm", img:"assets/styles/bonnie_perm.jpg",
+    len:1, lenLabel:"턱선 단발", care:4, part:"6:4", bang:"see", bangLabel:"시스루뱅",
+    faces:["oval","round","square","long","diamond"], faceAvoid:[],
+    texGood:["straight","weak","frizzy"], texOk:["strong"], texBad:[],
+    denGood:["fine","normal","thick"], denBad:[],
+    histGood:["natural","dyed"], histBad:["magic"],
+    fixes:["volume","jaw","crown"], moods:["cute","natural"],
+    why:"끝이 안으로 말리는 C컬이 턱선을 부드럽게 감싸 {w}을 보완하고, 둥근 볼륨이 생겨 {m} 분위기가 살아나요." },
+  { id:"mods_perm", name:"단발 모즈펌", en:"Mods Perm", img:"assets/styles/mods_perm.jpg",
+    len:1, lenLabel:"턱선 단발", care:4, part:"6:4", bang:"see", bangLabel:"시스루뱅 · 사이드 믹스",
+    faces:["oval","round","square","diamond","heart"], faceAvoid:[],
+    texGood:["weak","straight","strong"], texOk:["frizzy"], texBad:[],
+    denGood:["normal","thick","verythick"], denBad:["fine"],
+    histGood:["natural","dyed"], histBad:["magic"],
+    fixes:["volume","crown","cheek"], moods:["trendy","natural"],
+    why:"C컬과 S컬이 자연스럽게 섞여 힘 들이지 않은 볼륨이 생겨, {w} 부담을 덜고 {m} 무드를 만들어요." },
+  { id:"short_cut", name:"숏단발 · 리프컷", en:"Leaf Cut", img:"assets/styles/short_cut.jpg",
+    len:0.4, lenLabel:"숏단발", care:2, part:"6:4", bang:"side", bangLabel:"사이드뱅 · 옆머리 정돈",
+    faces:["oval","long","heart","diamond"], faceAvoid:["round","square"],
+    texGood:["straight","weak"], texOk:["frizzy"], texBad:["strong"],
+    denGood:["fine","normal"], denBad:["verythick"],
+    histGood:["natural","magic"], histBad:["perm"],
+    fixes:["jaw","length"], moods:["chic","pro"],
+    why:"목선을 드러내는 날렵한 숏단발이 시선을 위로 올려 {w}을 경쾌하게 정리하고, {m} 감성을 살려요." },
+  { id:"wind_cut", name:"윈드컷", en:"Wind Cut", img:"assets/styles/wind_cut.jpg",
+    len:2, lenLabel:"어깨 중단발", care:3, part:"6:4", bang:"side", bangLabel:"사이드뱅 · 잔머리",
+    faces:["oval","round","heart","diamond"], faceAvoid:["long"],
+    texGood:["straight","weak"], texOk:["frizzy"], texBad:["strong"],
+    denGood:["normal","thick"], denBad:["fine"],
+    histGood:["natural","dyed","perm"], histBad:["magic"],
+    fixes:["jaw","volume","crown"], moods:["natural","chic"],
+    why:"어깨에서 가볍게 밖으로 플립되는 층이 {w} 주변에 공기를 더해 주고, {m} 무드를 자연스럽게 만들어요." },
+  { id:"build_perm", name:"빌드펌", en:"Build Perm", img:"assets/styles/build_perm.jpg",
+    len:3, lenLabel:"쇄골 미디움", care:4, part:"6:4", bang:"none", bangLabel:"센터 여신 라인",
+    faces:["long","square","diamond","oval"], faceAvoid:["round"],
+    texGood:["straight","weak","frizzy"], texOk:["strong"], texBad:[],
+    denGood:["normal","fine"], denBad:["verythick"],
+    histGood:["natural","dyed"], histBad:["magic"],
+    fixes:["cheek","crown","length","jaw"], moods:["elegant","natural"],
+    why:"쇄골 라인의 굵은 S컬·C컬 볼륨이 {w}을 부드럽게 감싸 주고, 풍성한 {m} 실루엣이 완성돼요." },
+  { id:"medium_hush", name:"중단발 허쉬컷", en:"Hush Cut", img:"assets/styles/medium_hush.jpg",
+    len:2.3, lenLabel:"어깨 중단발", care:3, part:"6:4", bang:"see", bangLabel:"시스루뱅 · 잔머리",
+    faces:["oval","round","square","heart"], faceAvoid:["long"],
+    texGood:["straight","weak"], texOk:["frizzy"], texBad:["strong"],
+    denGood:["thick","verythick","normal"], denBad:["fine"],
+    histGood:["natural","dyed","magic"], histBad:["perm"],
+    fixes:["volume","jaw","crown","cheek"], moods:["chic","trendy"],
+    why:"허쉬컷의 가벼운 층이 답답함 없이 {w}을 정돈해 주고, 날렵한 끝선이 {m} 인상을 더해요." },
+  { id:"layered_c", name:"레이어드 C컬", en:"Layered C-Curl", img:"assets/styles/layered_c.jpg",
+    len:4, lenLabel:"가슴 긴머리", care:3, part:"5:5", bang:"see", bangLabel:"시스루뱅",
+    faces:["oval","round","long","square"], faceAvoid:[],
+    texGood:["straight","weak"], texOk:["frizzy"], texBad:["strong"],
+    denGood:["normal","thick","verythick"], denBad:["fine"],
+    histGood:["natural","dyed","magic"], histBad:["perm"],
+    fixes:["volume","jaw","cheek"], moods:["natural","pro"],
+    why:"가슴 길이의 차분한 층과 안으로 말리는 C컬이 {w}을 자연스럽게 보완하고, {m} 분위기를 완성해요." },
+  { id:"layered_s", name:"레이어드 S컬", en:"Layered S-Curl", img:"assets/styles/layered_s.jpg",
+    len:4.3, lenLabel:"가슴 긴머리", care:4, part:"6:4", bang:"none", bangLabel:"센터 여신 라인",
+    faces:["long","square","diamond","heart"], faceAvoid:["round"],
+    texGood:["weak","straight"], texOk:["strong"], texBad:["frizzy"],
+    denGood:["normal","thick"], denBad:["fine"],
+    histGood:["natural","dyed"], histBad:["magic"],
+    fixes:["jaw","length","cheek","crown"], moods:["elegant","trendy"],
+    why:"굵은 S웨이브가 여성스러운 곡선을 만들어 {w}을 부드럽게 감싸고, {m} 무드를 살려요." },
+  { id:"elizabeth_perm", name:"엘리자벳펌", en:"Elizabeth Perm", img:"assets/styles/elizabeth_perm.jpg",
+    len:4.5, lenLabel:"가슴 긴머리", care:4, part:"6:4", bang:"see", bangLabel:"여신 앞머리 (시스루)",
+    faces:["diamond","square","heart","long"], faceAvoid:["round"],
+    texGood:["straight","weak"], texOk:["strong","frizzy"], texBad:[],
+    denGood:["normal","fine"], denBad:["verythick"],
+    histGood:["natural","dyed"], histBad:["magic"],
+    fixes:["cheek","jaw","hairline"], moods:["elegant","trendy"],
+    why:"얼굴선을 따라 흐르는 굵은 S컬이 {w}을 부드럽게 감싸고, 여신 앞머리가 이마 라인까지 정리해요 — {m} 무드에 잘 맞아요." },
+  { id:"sleek_cut", name:"슬릭컷", en:"Sleek Cut", img:"assets/styles/sleek_cut.jpg",
+    len:4.2, lenLabel:"가슴 긴머리", care:2, part:"5:5", bang:"none", bangLabel:"센터 여신 라인",
+    faces:["oval","round","heart"], faceAvoid:["long","square"],
+    texGood:["straight"], texOk:["weak"], texBad:["strong","frizzy"],
+    denGood:["normal","thick"], denBad:["fine"],
+    histGood:["natural","magic"], histBad:["perm"],
+    fixes:["volume","cheek"], moods:["pro","chic"],
+    why:"매끈하게 떨어지는 스트레이트 층이 불필요한 볼륨을 정리해 {w} 부담을 덜고, {m} 무드를 깔끔하게 보여 줘요." },
+  { id:"jelly_perm", name:"젤리펌", en:"Jelly Perm", img:"assets/styles/jelly_perm.jpg",
+    len:2.2, lenLabel:"어깨 중단발", care:4, part:"6:4", bang:"see", bangLabel:"시스루뱅 · 잔머리",
+    faces:["round","oval","long","heart"], faceAvoid:[],
+    texGood:["weak","strong","frizzy"], texOk:["straight"], texBad:[],
+    denGood:["fine","normal"], denBad:["verythick"],
+    histGood:["natural","dyed"], histBad:["magic"],
+    fixes:["crown","volume","hairline"], moods:["cute","trendy"],
+    why:"통통 튀는 탄력 웨이브가 정수리와 옆라인에 생기를 더해 {w} 부담을 덜고, {m} 무드의 발랄함을 살려요." }
+];
+
+/* ---- question sequence ---- */
+var QUESTIONS = [
+  { id:"length", sec:"내 모발 특징", kicker:"Q1 · 현재 기장", title:"지금 머리 기장은 어느 정도인가요?",
+    help:"현재 기장에서 가장 가까운 길이를 골라 주세요. 추천 스타일이 자연스럽게 이어지도록 맞춰 드려요.",
+    type:"single", key:"length",
+    opts:[
+      {v:"short", t:"숏컷 · 숏단발", d:"목선이 드러나는 짧은 기장"},
+      {v:"bob", t:"턱선 단발", d:"턱선에 닿는 기장"},
+      {v:"shoulder", t:"어깨 중단발", d:"어깨(거지존)를 지나는 기장"},
+      {v:"collarbone", t:"쇄골 미디움", d:"쇄골에 닿는 중간 기장"},
+      {v:"chest", t:"가슴 긴머리", d:"가슴까지 내려오는 기장"},
+      {v:"waist", t:"허리 초장발", d:"허리까지 오는 기장"}
+    ]},
+  { id:"texture", sec:"내 모발 특징", kicker:"Q2 · 타고난 모발 결", title:"타고난 모발 결은 어떤가요?",
+    help:"펌을 하지 않았을 때의 자연스러운 결을 기준으로 골라 주세요.",
+    type:"single", key:"texture",
+    opts:[
+      {v:"straight", t:"직모(생머리)", d:"힘 없이 곧게 떨어지는 머리"},
+      {v:"weak", t:"약한 반곱슬", d:"습하면 살짝 부스스해지는 정도"},
+      {v:"strong", t:"강한 곱슬", d:"자연스러운 컬이 뚜렷한 머리"},
+      {v:"frizzy", t:"부스스 · 잘 뜨는 모발", d:"자주 뜨고 잔머리가 많은 머리"},
+      {v:"unknown", t:"잘 모르겠어요", d:"시술 전 디자이너에게 확인해도 좋아요"}
+    ]},
+  { id:"density", sec:"내 모발 특징", kicker:"Q3 · 모발 굵기 · 숱", title:"모발 굵기와 숱은 어느 쪽인가요?",
+    help:"머리를 묶었을 때의 볼륨감이나 건조 후 부해 보이는 정도를 떠올려 보세요.",
+    type:"single", key:"density",
+    opts:[
+      {v:"fine", t:"가늘고 숱 적음", d:"힘없이 가라앉고 사이가 보여요"},
+      {v:"normal", t:"보통", d:"무난한 굵기와 숱"},
+      {v:"thick", t:"굵거나 숱 많음", d:"힘 있고 밀도가 있어요"},
+      {v:"verythick", t:"숱 매우 많고 팽창됨", d:"말리면 부해 보여요"},
+      {v:"unknown", t:"잘 모르겠어요", d:"디자이너에게 문의해도 좋아요"}
+    ]},
+  { id:"history", sec:"내 모발 특징", kicker:"Q4 · 최근 시술 이력", title:"최근 모발 시술 이력은 어떻게 되나요?",
+    help:"지금 머리에 가장 최근에 한 시술을 기준으로 골라 주세요.",
+    type:"single", key:"history",
+    opts:[
+      {v:"natural", t:"자연모 (시술 없음)", d:"염색·펌 모두 하지 않았어요"},
+      {v:"dyed", t:"염색 · 탈색 모발", d:"컬러 시술을 했어요"},
+      {v:"perm", t:"펌 (C·S컬·열펌) 이력", d:"펌으로 결을 만들었어요"},
+      {v:"magic", t:"매직 · 볼륨매직 이력", d:"곧게 펴는 시술을 했어요"}
+    ]},
+  { id:"tone", sec:"내 모발 특징", kicker:"Q5 · 모발 색 · 선호 톤", title:"자연 모발 색이나 선호하는 톤은 어느 쪽인가요?",
+    help:"지금 모발 색과 앞으로 하고 싶은 톤 중 가까운 쪽을 골라 주세요. 컬러 칩 제안에 반영돼요.",
+    type:"single", key:"tone",
+    opts:[
+      {v:"black", t:"딥 블랙", d:"블루티 없이 깊고 어두운 컬러"},
+      {v:"dark", t:"다크 브라운", d:"어두운 갈색 계열"},
+      {v:"choco", t:"내추럴 · 초코 브라운", d:"따뜻한 갈색 계열"},
+      {v:"ash", t:"애쉬 · 올리브 계열", d:"쿨하고 차분한 톤"},
+      {v:"milk", t:"밝은 밀크 · 베이지 브라운", d:"한 톤 이상 밝은 톤"},
+      {v:"undecided", t:"아직 고민 중", d:"추천대로 골라 주세요"}
+    ]},
+  { id:"photo", sec:"얼굴형 · 고민", kicker:"Q6 · 셀프 얼굴형 확인 (선택)", title:"사진으로 얼굴형 비율을 직접 비교해 볼까요?",
+    help:"가이드선을 얹은 사진에서 내 얼굴을 드래그·확대해 보며 비율을 확인할 수 있어요. 건너뛰어도 괜찮아요.",
+    type:"photo", key:"photo" },
+  { id:"face", sec:"얼굴형 · 고민", kicker:"Q7 · 가장 가까운 얼굴형", title:"나에게 가장 가까운 얼굴형은 어느 쪽인가요?",
+    help:"거울을 보며 전체 윤곽이 가장 비슷한 것을 골라 주세요. 헷갈리면 '잘 모르겠어요'를 선택해도 돼요.",
+    type:"face", key:"face" },
+  { id:"worries", sec:"얼굴형 · 고민", kicker:"Q8 · 신경 쓰이는 포인트", title:"요즘 가장 신경 쓰이는 곳은 어디인가요?",
+    help:"가장 신경 쓰이는 곳을 최대 2개까지 골라 주세요.",
+    type:"multi", key:"worries", max:2,
+    opts:[
+      {v:"cheek", t:"광대 부각", d:"옆얼굴이 도드라져 보여요"},
+      {v:"jaw", t:"턱선 · 하관", d:"아래턱이 넓거나 둔해 보여요"},
+      {v:"length", t:"얼굴 길이감", d:"세로로 길어 보여요"},
+      {v:"volume", t:"볼살 · 둥근 윤곽", d:"가로로 넓고 동그래 보여요"},
+      {v:"crown", t:"정수리 · 옆볼륨 처짐", d:"머리가 달라붙어 보여요"},
+      {v:"hairline", t:"이마 · M자 · 헤어라인", d:"이마가 넓거나 라인이 신경 쓰여요"}
+    ]},
+  { id:"mood", sec:"취향 · 라이프스타일", kicker:"Q9 · 원하는 분위기 (추구미)", title:"원하는 분위기는 어느 쪽인가요?",
+    help:"미용실에서 '이런 느낌으로 해 주세요'라고 말할 때의 방향이에요.",
+    type:"single", key:"mood",
+    opts:[
+      {v:"natural", t:"청순 · 내추럴", d:"꾸밈없이 맑고 편안한 느낌"},
+      {v:"chic", t:"세련 · 시크", d:"도시적이고 감각적인 분위기"},
+      {v:"cute", t:"귀여운 · 동안", d:"어려 보이고 발랄한 느낌"},
+      {v:"elegant", t:"우아 · 여성", d:"단아하고 여성스러운 분위기"},
+      {v:"trendy", t:"트렌디 · 힙", d:"요즘 유행을 리드하는 감각"},
+      {v:"pro", t:"단정 · 프로페셔널", d:"깔끔하고 신뢰감 있는 인상"}
+    ]},
+  { id:"care", sec:"취향 · 라이프스타일", kicker:"Q10 · 아침 손질 시간", title:"평소 아침 머리 손질은 어떻게 하나요?",
+    help:"손질 난이도 별점과 스타일 추천에 반영돼요.",
+    type:"single", key:"care",
+    opts:[
+      {v:"quick", t:"드라이기 말리기만 (3분)", d:"최소한의 손질로 끝내고 싶어요"},
+      {v:"roll", t:"롤빗 · 가벼운 드라이 (5~10분)", d:"볼륨과 끝선은 조금 손보는 편"},
+      {v:"hot", t:"고데기 · 매직기 자주 사용", d:"원하는 컬·스트레이트를 직접 만들어요"},
+      {v:"tie", t:"묶는 머리가 많음", d:"업스타일·반묶음이 편했으면"}
+    ]},
+  { id:"bangs", sec:"취향 · 라이프스타일", kicker:"Q11 · 앞머리 선호", title:"앞머리는 어떤 스타일이 좋으세요?",
+    help:"얼굴형과 함께 고려해 추천 앞머리와 가르마를 정리해 드려요.",
+    type:"single", key:"bangs",
+    opts:[
+      {v:"none", t:"앞머리 없음 (여신 · 센터)", d:"이마를 드러내는 쪽"},
+      {v:"see", t:"시스루 · 풀뱅 해보고 싶음", d:"이마를 자연스럽게 덮는 앞머리"},
+      {v:"side", t:"옆머리 · 사이드뱅 · 애교머리", d:"옆으로 흘러내리는 라인"},
+      {v:"recommend", t:"전문가 추천대로", d:"내 얼굴형에 맞게 골라 주세요"}
+    ]}
+];
+
+/* =========================================================
+   STATE + NAV
+   ========================================================= */
+var A = {};       // answers
+var qIdx = 0;     // current question index
+var qLock = false;
+var photoURL = null;
+var currentResult = null;
+var shotBlob = null, shotURL = null;
+
+function $(id){ return document.getElementById(id); }
+function el(tag, cls, html){ var n=document.createElement(tag); if(cls) n.className=cls; if(html!=null) n.innerHTML=html; return n; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+
+var SCREENS = ["landing","intro","quiz","loading","result"];
+function show(name){
+  SCREENS.forEach(function(s){ $("scr-"+s).classList.toggle("on", s===name); });
+  var sc = $("scr-"+name).querySelector(".scroll");
+  if(sc) sc.scrollTop = 0;
+  try{ history.replaceState(null, "", location.pathname + location.search + (name==="landing"?"":("#"+name))); }catch(e){}
+}
+
+var toastTimer;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+}
+
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).catch(function(){ return legacyCopy(text); });
+  }
+  return legacyCopy(text);
+}
+function legacyCopy(text){
+  return new Promise(function(res, rej){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly","");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand("copy"); document.body.removeChild(ta);
+      ok ? res() : rej(new Error("copy failed"));
+    }catch(e){ rej(e); }
+  });
+}
+
+/* =========================================================
+   QUIZ RENDERING
+   ========================================================= */
+function renderQuestion(i){
+  qIdx = i; qLock = false;
+  var q = QUESTIONS[i];
+  $("qSec").textContent = q.sec;
+  $("qNow").textContent = (i+1<10?"0":"")+(i+1);
+  $("qTotal").textContent = QUESTIONS.length;
+  $("qBar").style.width = Math.round(((i+1)/QUESTIONS.length)*100) + "%";
+  $("qKicker").textContent = q.kicker;
+  $("qTitle").textContent = q.title;
+  $("qHelp").textContent = q.help;
+  var body = $("qBody"); body.innerHTML = "";
+  $("qScroll").scrollTop = 0;
+
+  var foot = $("qFoot"), next = $("qNext");
+  foot.hidden = (q.type === "single" || q.type === "face");
+
+  if(q.type === "single"){
+    var wrap = el("div","opts");
+    q.opts.forEach(function(o){
+      var b = el("button","opt");
+      b.type = "button"; b.dataset.v = o.v;
+      if(A[q.key] === o.v) b.classList.add("sel");
+      b.innerHTML = '<span class="o-t"><b>'+esc(o.t)+'</b>'+(o.d?'<span>'+esc(o.d)+'</span>':'')+'</span><span class="o-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+      b.addEventListener("click", function(){
+        if(qLock) return; qLock = true;
+        A[q.key] = o.v;
+        Array.prototype.forEach.call(wrap.children, function(c){ c.classList.toggle("sel", c===b); });
+        setTimeout(function(){
+          if(i < QUESTIONS.length-1) renderQuestion(i+1);
+          else startAnalysis();
+        }, 240);
+      });
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+    if(q.key === "texture" || q.key === "density" || q.key === "tone"){ /* no extra */ }
+  }
+
+  else if(q.type === "face"){
+    var grid = el("div","opts opt-grid");
+    var order = ["oval","round","square","long","heart","diamond","unknown"];
+    order.forEach(function(k){
+      var f = FACE[k];
+      var b = el("button","opt"+(k==="unknown"?" opt-unknown":""));
+      b.type = "button"; b.dataset.v = k;
+      if(A.face === k) b.classList.add("sel");
+      var dot = '<span class="o-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+      if(k === "unknown"){
+        b.innerHTML = '<span class="o-t"><b>'+f.label+'</b><span>'+f.sub+'</span></span>'+dot;
+      }else{
+        b.innerHTML = '<svg class="face-svg" viewBox="0 0 60 72" aria-hidden="true">'+faceSVG(k)+'</svg>'+
+          '<div class="face-name"><div><b>'+f.label+'</b><span class="face-sub">'+f.sub+'</span></div>'+dot+'</div>';
+      }
+      b.addEventListener("click", function(){
+        if(qLock) return; qLock = true;
+        A.face = k;
+        Array.prototype.forEach.call(grid.children, function(c){ c.classList.toggle("sel", c===b); });
+        setTimeout(function(){ renderQuestion(i+1); }, 240);
+      });
+      grid.appendChild(b);
+    });
+    body.appendChild(grid);
+  }
+
+  else if(q.type === "multi"){
+    var max = q.max || 2;
+    var saved = Array.isArray(A[q.key]) ? A[q.key].slice() : [];
+    var list = el("div","opts");
+    var counter = el("div","counter");
+    var note = el("div","q-note");
+    note.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01" stroke-linecap="round"/></svg><span>가장 신경 쓰이는 곳 <b>최대 '+max+'개</b>까지 골라 주세요</span>';
+    counter = el("span","counter");
+    note.appendChild(counter);
+    function sync(){
+      var arr = A[q.key] || [];
+      counter.textContent = arr.length + " / " + max;
+      Array.prototype.forEach.call(list.children, function(c){
+        var on = arr.indexOf(c.dataset.v) > -1;
+        c.classList.toggle("sel", on);
+        c.classList.toggle("dim", !on && arr.length >= max);
+      });
+      next.disabled = arr.length === 0;
+    }
+    q.opts.forEach(function(o){
+      var b = el("button","opt sq");
+      b.type = "button"; b.dataset.v = o.v;
+      b.innerHTML = '<span class="o-t"><b>'+esc(o.t)+'</b><span>'+esc(o.d)+'</span></span><span class="o-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+      b.addEventListener("click", function(){
+        var arr = (A[q.key] || []).slice();
+        var k = arr.indexOf(o.v);
+        if(k > -1) arr.splice(k,1);
+        else { if(arr.length >= max){ toast("최대 "+max+"개까지 고를 수 있어요"); return; } arr.push(o.v); }
+        A[q.key] = arr; sync();
+      });
+      list.appendChild(b);
+    });
+    body.appendChild(list); body.appendChild(note);
+    sync();
+  }
+
+  else if(q.type === "photo"){
+    renderPhotoStep(body, next);
+  }
+  next.onclick = function(){
+    if(next.disabled) return;
+    if(i < QUESTIONS.length-1) renderQuestion(i+1);
+    else startAnalysis();
+  };
+}
+
+/* --- face mini SVGs --- */
+function faceSVG(k){
+  var g = '<line class="ghost" x1="30" y1="4" x2="30" y2="68"/><line class="ghost" x1="4" y1="36" x2="56" y2="36"/>';
+  if(k==="oval")  return g+'<ellipse cx="30" cy="36" rx="16.5" ry="23"/>';
+  if(k==="round") return g+'<ellipse cx="30" cy="36" rx="20" ry="19.5"/>';
+  if(k==="square")return g+'<path d="M14.5 15 Q30 11 45.5 15 Q49 38 43.5 51 Q38 60 30 60 Q22 60 16.5 51 Q11 38 14.5 15 Z"/>';
+  if(k==="long")  return g+'<ellipse cx="30" cy="36" rx="14" ry="26.5"/>';
+  if(k==="heart") return g+'<path d="M11 21 Q30 9 49 21 Q47 39 30 61 Q13 39 11 21 Z"/>';
+  if(k==="diamond")return g+'<path d="M30 10 L46 34 L30 62 L14 34 Z" stroke-linejoin="round"/>';
+  return "";
+}
+
+/* --- Q6 photo comparator --- */
+function renderPhotoStep(body, next){
+  var wrap = el("div");
+  wrap.innerHTML =
+    '<div class="photo-empty" id="photoEmpty">'+
+      '<div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="12" cy="11" r="3"/><path d="M7 19c1.2-2.3 3-3.4 5-3.4s3.8 1.1 5 3.4" stroke-linecap="round"/></svg></div>'+
+      '<b>얼굴형을 가늠할 사진이 있으면 올려 보세요</b>'+
+      '<p>정면 · 카메라 눈높이 사진이 가장 좋아요.<br>사진은 <b>이 기기 안에서만</b> 열리고 서버로 전송되지 않아요.</p>'+
+      '<div class="photo-btns">'+
+        '<button type="button" class="pbtn" id="btnPick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="m5 16 4.5-5 3.5 3.5L16 11l3 5" stroke-linecap="round" stroke-linejoin="round"/></svg>사진 올리기</button>'+
+        '<button type="button" class="pbtn" id="btnCam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1-1.7h5.8l1 1.7h1.6A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-9Z"/><circle cx="12" cy="12.7" r="3.4"/></svg>카메라로 촬영</button>'+
+      '</div>'+
+      '<input type="file" id="filePick" accept="image/*" hidden>'+
+      '<input type="file" id="fileCam" accept="image/*" capture="user" hidden>'+
+    '</div>'+
+    '<div class="compare-wrap" id="photoWrap" hidden>'+
+      '<div class="compare" id="compareBox">'+
+        '<img id="photoImg" alt="내 사진과 얼굴형 비율 가이드 비교">'+
+        '<svg class="ratio-guide" id="ratioGuide" viewBox="0 0 300 400" aria-hidden="true">'+
+          '<line class="rg soft" x1="60" y1="10" x2="60" y2="390"/>'+
+          '<line class="rg soft" x1="240" y1="10" x2="240" y2="390"/>'+
+          '<line class="rg" x1="120" y1="10" x2="120" y2="390"/>'+
+          '<line class="rg" x1="180" y1="10" x2="180" y2="390"/>'+
+          '<line class="rg" x1="30" y1="160" x2="270" y2="160"/>'+
+          '<line class="rg" x1="30" y1="240" x2="270" y2="240"/>'+
+          '<path class="rgc" d="M150 86 C202 86 224 138 224 196 C224 258 192 314 150 314 C108 314 76 258 76 196 C76 138 98 86 150 86 Z"/>'+
+          '<circle class="rgd" cx="150" cy="86" r="3.4"/><circle class="rgd" cx="120" cy="160" r="3.4"/><circle class="rgd" cx="180" cy="160" r="3.4"/>'+
+          '<circle class="rgd" cx="84" cy="196" r="3.4"/><circle class="rgd" cx="216" cy="196" r="3.4"/><circle class="rgd" cx="120" cy="240" r="3.4"/>'+
+          '<circle class="rgd" cx="180" cy="240" r="3.4"/><circle class="rgd" cx="150" cy="314" r="3.4"/>'+
+        '</svg>'+
+        '<div class="compare-badge">가로 5등분 · 세로 3등분 가이드</div>'+
+      '</div>'+
+      '<div class="compare-tools">'+
+        '<button type="button" class="tool-btn" id="guideToggle">가이드 끄기</button>'+
+        '<input type="range" class="zoom-range" id="photoZoom" min="1" max="3" step="0.01" value="1" aria-label="사진 확대">'+
+        '<button type="button" class="tool-btn" id="photoChange">사진 바꾸기</button>'+
+      '</div>'+
+      '<p class="compare-hint">사진을 드래그하고 확대해 가이드선에 얼굴을 맞춰 보세요.<br>가로 5칸·세로 3칸이 가장 고르게 차는 모양이 내 얼굴형에 가까워요.</p>'+
+    '</div>'+
+    '<div class="q-note" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 5 6v6c0 4.2 2.9 7.5 7 9 4.1-1.5 7-4.8 7-9V6l-7-3Z" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>로컬 처리</b> · 사진은 브라우저 밖으로 나가지 않아요</span></div>';
+  body.appendChild(wrap);
+
+  var empty=$("photoEmpty"), pwrap=$("photoWrap"), img=$("photoImg"), box=$("compareBox"), guide=$("ratioGuide"), zoom=$("photoZoom");
+  var gState = {x:0, y:0, s:1, pointers:{}, last:null, pinchStart:0, pinchScale:1};
+  function apply(){
+    var r = box.getBoundingClientRect();
+    var limX = r.width*(gState.s-1)/2, limY = r.height*(gState.s-1)/2;
+    gState.x = Math.max(-limX, Math.min(limX, gState.x));
+    gState.y = Math.max(-limY, Math.min(limY, gState.y));
+    img.style.transform = "translate("+gState.x+"px,"+gState.y+"px) scale("+gState.s+")";
+    zoom.value = gState.s;
+  }
+  function resetView(){ gState.x=0; gState.y=0; gState.s=1; gState.pointers={}; apply(); }
+
+  function loadFile(file){
+    if(!file) return;
+    if(!/^image\//.test(file.type)){ toast("이미지 파일만 올릴 수 있어요"); return; }
+    if(photoURL){ try{ URL.revokeObjectURL(photoURL); }catch(e){} }
+    photoURL = URL.createObjectURL(file);
+    img.src = photoURL;
+    img.onload = function(){ resetView(); };
+    empty.hidden = true; pwrap.hidden = false;
+    A.photo = true; next.disabled = false;
+    $("qNext").querySelector("span").textContent = "이 사진으로 비교했어요";
+  }
+  $("btnPick").onclick = function(){ $("filePick").click(); };
+  $("btnCam").onclick = function(){ $("fileCam").click(); };
+  $("filePick").onchange = function(e){ loadFile(e.target.files[0]); e.target.value=""; };
+  $("fileCam").onchange = function(e){ loadFile(e.target.files[0]); e.target.value=""; };
+  $("photoChange").onclick = function(){ $("filePick").click(); };
+
+  var guideOn = true;
+  $("guideToggle").onclick = function(){
+    guideOn = !guideOn; guide.classList.toggle("off", !guideOn);
+    this.textContent = guideOn ? "가이드 끄기" : "가이드 켜기";
+  };
+  zoom.oninput = function(){ gState.s = parseFloat(this.value); apply(); };
+
+  function pDist(){ var ks=Object.keys(gState.pointers); var a=gState.pointers[ks[0]], b=gState.pointers[ks[1]]; return Math.hypot(a.x-b.x, a.y-b.y); }
+  box.addEventListener("pointerdown", function(e){
+    box.setPointerCapture(e.pointerId);
+    gState.pointers[e.pointerId] = {x:e.clientX, y:e.clientY};
+    var ks = Object.keys(gState.pointers);
+    if(ks.length === 1){ gState.last = {x:e.clientX, y:e.clientY}; }
+    else if(ks.length === 2){ gState.pinchStart = pDist(); gState.pinchScale = gState.s; }
+  });
+  box.addEventListener("pointermove", function(e){
+    if(!gState.pointers[e.pointerId]) return;
+    gState.pointers[e.pointerId] = {x:e.clientX, y:e.clientY};
+    var ks = Object.keys(gState.pointers);
+    if(ks.length === 1 && gState.last){
+      gState.x += e.clientX - gState.last.x; gState.y += e.clientY - gState.last.y;
+      gState.last = {x:e.clientX, y:e.clientY}; apply();
+    } else if(ks.length === 2){
+      var d = pDist();
+      if(gState.pinchStart > 0){
+        gState.s = Math.max(1, Math.min(3, gState.pinchScale * d / gState.pinchStart));
+        apply();
+      }
+    }
+  });
+  function up(e){
+    delete gState.pointers[e.pointerId];
+    var ks = Object.keys(gState.pointers);
+    if(ks.length === 1){ gState.last = {x:gState.pointers[ks[0]].x, y:gState.pointers[ks[0]].y}; }
+    else gState.last = null;
+  }
+  box.addEventListener("pointerup", up);
+  box.addEventListener("pointercancel", up);
+
+  if(A.photo && photoURL){
+    img.src = photoURL; empty.hidden = true; pwrap.hidden = false;
+  }
+  // footer: for photo step show next (disabled until photo) + skip link
+  next.disabled = !A.photo;
+  next.querySelector("span").textContent = A.photo ? "이 사진으로 비교했어요" : "다음";
+  if(!A.photo){
+    var skip = el("button","link-btn","사진 없이 건너뛰기");
+    skip.type = "button";
+    skip.onclick = function(){ if(qIdx < QUESTIONS.length-1) renderQuestion(qIdx+1); };
+    $("qFoot").insertBefore(skip, next);
+  }
+  // clean any previous skip link when re-rendering other steps
+}
+
+function cleanFoot(){
+  var f = $("qFoot");
+  Array.prototype.slice.call(f.querySelectorAll(".link-btn")).forEach(function(n){ n.remove(); });
+  $("qNext").querySelector("span").textContent = "다음";
+}
+
+/* =========================================================
+   ANALYZE / SCORING
+   ========================================================= */
+function scoreStyle(st, a){
+  var s = 0;
+  // length
+  var li = LEN_IDX[a.length] != null ? LEN_IDX[a.length] : 2;
+  var d = Math.abs(st.len - li);
+  s += Math.max(0, 32 - 9.5*d);
+  if(d <= 0.5) s += 4;
+  // texture
+  if(a.texture && a.texture !== "unknown"){
+    if(st.texGood.indexOf(a.texture) > -1) s += 14;
+    else if(st.texOk.indexOf(a.texture) > -1) s += 5;
+    else if(st.texBad.indexOf(a.texture) > -1) s -= 9;
+  } else s += 3;
+  // density
+  if(a.density && a.density !== "unknown"){
+    if(st.denGood.indexOf(a.density) > -1) s += 10;
+    else if(st.denBad.indexOf(a.density) > -1) s -= 8;
+  } else s += 2;
+  // history
+  if(a.history){
+    if(st.histGood.indexOf(a.history) > -1) s += 6;
+    else if(st.histBad.indexOf(a.history) > -1) s -= 7;
+  }
+  // face
+  if(a.face && a.face !== "unknown"){
+    if(st.faces.indexOf(a.face) > -1) s += 20;
+    else if(st.faceAvoid.indexOf(a.face) > -1) s -= 10;
+    else s += 4;
+  } else s += 6;
+  // worries
+  (a.worries || []).forEach(function(w){ if(st.fixes.indexOf(w) > -1) s += 11; });
+  // mood
+  if(a.mood){
+    if(st.moods[0] === a.mood) s += 16;
+    else if(st.moods[1] === a.mood) s += 10;
+    else s += 1;
+  }
+  // care
+  if(a.care === "quick"){ s += st.care<=2 ? 12 : (st.care===3 ? 3 : -8); }
+  else if(a.care === "roll"){ s += (st.care>=2 && st.care<=4) ? 10 : (st.care===5 ? 2 : 5); }
+  else if(a.care === "hot"){ s += st.care>=3 ? 11 : 5; }
+  else if(a.care === "tie"){ s += st.len>=2 ? 10 : -5; }
+  // bangs
+  if(a.bangs === "recommend") s += 5;
+  else if(a.bangs === st.bang) s += 10;
+  else if(a.bangs === "none" && st.bang !== "none") s += 3;
+  else if(a.bangs === "see" && st.bang === "side") s += 4;
+  else s += 1;
+  return s;
+}
+
+function computePart(a){
+  var f = a.face, w = a.worries || [];
+  var part = "6:4";
+  if(f === "oval") part = "5:5";
+  else if(f === "long") part = "5:5";
+  else if(f === "round") part = "6:4";
+  else if(f === "square") part = "6:4";
+  else if(f === "heart") part = "6:4";
+  else if(f === "diamond") part = "6:4";
+  if(w.indexOf("crown") > -1) part = "6:4";
+  if(w.indexOf("volume") > -1 && part === "5:5") part = "6:4";
+  if(w.indexOf("length") > -1 && part !== "5:5") part = "5:5";
+  var desc = part === "5:5"
+    ? "중앙에서 자연스럽게 갈라 좌우 대칭과 가로 볼륨을 살려요."
+    : part === "6:4"
+      ? "정수리 반대쪽으로 살짝 넘겨 옆얼굴을 부드럽게 감싸요."
+      : "7:3으로 크게 넘겨 둥근 윤곽을 가로로 길어 보이게 정리해요.";
+  return {part:part, desc:desc};
+}
+
+function computeBangs(a){
+  var f = a.face, pref = a.bangs;
+  var name, desc;
+  if(pref === "none"){
+    name = "앞머리 없음 · 센터 여신 라인";
+    desc = "이마를 드러내 시원한 인상. 센터에서 갈라 양옆으로 자연스럽게 흘러내리게 연출해요.";
+  } else if(pref === "see"){
+    name = "시스루뱅";
+    desc = "이마가 비치는 얇은 앞머리로 눈과 중안부를 부드럽게. 너무 두꺼우면 답답하니 얇게 쳐 내세요.";
+  } else if(pref === "side"){
+    name = "사이드뱅 · 애교머리";
+    desc = "옆으로 흘러내리는 라인이 광대와 이마 경계를 자연스럽게 감춰 줘요.";
+  } else {
+    if(f === "long"){ name = "시스루뱅"; desc = "얼굴 세로 길이를 나눠 주는 얇은 시스루뱅이 가장 잘 맞아요."; }
+    else if(f === "round"){ name = "사이드뱅 · 가르마 뱅"; desc = "가로 폭을 줄이도록 한쪽으로 흐르는 사이드뱅이 좋아요."; }
+    else if(f === "square" || f === "diamond"){ name = "사이드뱅 · 애교머리"; desc = "광대와 턱선을 부드럽게 감싸는 옆머리형 앞머리가 잘 어울려요."; }
+    else if(f === "heart"){ name = "시스루뱅"; desc = "넓은 이마를 얇게 덮어 주는 시스루뱅이 균형을 맞춰요."; }
+    else if(f === "oval"){ name = "시스루뱅 또는 센터 라인"; desc = "어느 쪽이든 잘 어울려요. 납작한 이마라면 시스루뱅을 추천해요."; }
+    else { name = "시스루뱅"; desc = "무난하게 가장 실패가 적은 선택은 얇은 시스루뱅이에요."; }
+  }
+  return {name:name, desc:desc};
+}
+
+var COLOR_SETS = {
+  black:[
+    {name:"딥 블랙", hex:"#15120F", note:"지금 컬러를 탄탄하게"},
+    {name:"다크 애쉬 브라운", hex:"#2E2824", note:"한 톤 차분하게"},
+    {name:"초코 브라운", hex:"#4A2E22", note:"얼굴 위쪽에 온기 한 스푼"}
+  ],
+  dark:[
+    {name:"다크 초코 브라운", hex:"#3B2A20", note:"지금 톤을 가장 자연스럽게"},
+    {name:"애쉬 브라운", hex:"#5A4C42", note:"쿨한 여름·겨울에 인기"},
+    {name:"내추럴 브라운", hex:"#5E4332", note:"한 톤 밝게, 결이 더 또렷하게"}
+  ],
+  choco:[
+    {name:"내추럴 초코 브라운", hex:"#6A4631", note:"지금 컬러에서 바로"},
+    {name:"밀크 티 브라운", hex:"#9B7555", note:"얼굴 위쪽이 화사해지는"},
+    {name:"로즈 브라운", hex:"#7A4A46", note:"혈색 더해 주는 사랑스러운"}
+  ],
+  ash:[
+    {name:"애쉬 그레이", hex:"#6E6A66", note:"지금 톤 유지에 가장 좋은"},
+    {name:"애쉬 올리브", hex:"#6C6650", note:"노란기 정돈에 탁월한"},
+    {name:"밀크 애쉬 베이지", hex:"#A99C8C", note:"한 단계 밝고 부드러운"}
+  ],
+  milk:[
+    {name:"밀크 베이지 브라운", hex:"#B79B7E", note:"지금 톤을 유지하는"},
+    {name:"카라멜 베이지", hex:"#B08057", note:"따뜻하게 생기 더하는"},
+    {name:"내추럴 샌드 브라운", hex:"#8E6F55", note:"뿌리 자라도 어색하지 않은"}
+  ],
+  undecided:[
+    {name:"내추럴 브라운", hex:"#5E4332", note:"가장 무난한 첫 컬러"},
+    {name:"애쉬 브라운", hex:"#5A4C42", note:"차분한 무드용"},
+    {name:"로즈 브라운", hex:"#7A4A46", note:"생기 더하는 포인트"}
+  ]
+};
+
+function computeColors(a){
+  var set = (COLOR_SETS[a.tone] || COLOR_SETS.undecided).map(function(c){ return {name:c.name, hex:c.hex, note:c.note}; });
+  if(a.tone === "undecided"){
+    if(a.mood === "chic" || a.mood === "pro"){ set[0] = {name:"애쉬 브라운", hex:"#5A4C42", note:"세련·시크 무드의 정석"}; set[1] = {name:"다크 초코 브라운", hex:"#3B2A20", note:"어둡고 단정하게"}; set[2] = {name:"쿨 토프 브라운", hex:"#6A6460", note:"차분한 쿨 톤"}; }
+    else if(a.mood === "cute" || a.mood === "natural"){ set[0] = {name:"밀크 티 브라운", hex:"#9B7555", note:"맑고 부드러운 인상"}; set[1] = {name:"내추럴 초코 브라운", hex:"#6A4631", note:"편안한 기본"}; set[2] = {name:"로즈 브라운", hex:"#7A4A46", note:"사랑스러운 생기"}; }
+    else if(a.mood === "elegant" || a.mood === "trendy"){ set[0] = {name:"로즈 브라운", hex:"#7A4A46", note:"우아한 혈색"}; set[1] = {name:"딥 초코 브라운", hex:"#3B2A20", note:"고급스러운 깊이"}; set[2] = {name:"밀크 베이지 브라운", hex:"#B79B7E", note:"부드럽게 밝히는"}; }
+  }
+  var note = "지금 모발 색과 추구미를 기준으로 고른 제안이에요. 정확한 퍼스널 컬러는 오프라인 진단이 더 정확해요.";
+  if(a.tone === "milk" || a.history === "dyed"){
+    note = "밝은 톤·염색 이력은 탈색 없이 바로 어려울 수 있어요. 디자이너와 톤 수위를 꼭 상의해 주세요. 정확한 퍼스널 컬러는 오프라인 진단이 더 정확해요.";
+  }
+  return {colors:set, note:note};
+}
+
+var FACE_TIP = {
+  oval:"얼굴형 균형이 좋아 웬만한 스타일이 어울려요. 과한 볼륨보다 지금 비율을 살리는 쪽이 세련돼 보여요.",
+  round:"볼살·둥근 윤곽이 강조되지 않게, 정수리 볼륨을 살리고 양옆은 붙여 떨어지는 라인을 추천해요.",
+  square:"각진 턱선이 강조되지 않게, 턱선 아래로 가볍게 층을 두거나 부드러운 S라인으로 감싸 주세요.",
+  long:"얼굴 세로길이가 길어 보이지 않게, 양옆 볼륨과 시스루뱅으로 가로 폭을 살려 주세요.",
+  heart:"넓은 이마와 좁은 턱선의 차이를 줄이도록, 턱선 부근에 볼륨을 두고 이마는 자연스럽게 덮어 주세요.",
+  diamond:"광대가 도드라져 보이지 않게, 광대 라인은 부드럽게 감싸고 가르마 쪽 볼륨은 낮춰 주세요.",
+  unknown:"얼굴형이 헷갈리면, 정수리 볼륨을 살리고 턱선 근처에 가벼운 층을 두는 무난한 방향이 실패가 적어요."
+};
+var TEX_TIP = {
+  straight:"직모는 뿌리 볼륨이 쉽게 죽어요. 뿌리 펌이나 볼륨 드라이로 정수리 탄력을 챙기면 오래가요.",
+  weak:"약한 반곱슬은 습기에 부스스해지기 쉬워요. 커트 후 클리닉이나 C컬 펌으로 결을 정돈하면 관리가 편해요.",
+  strong:"강한 곱슬은 억지로 펴기보다 살리거나, 큰 웨이브 펌으로 방향을 잡아 주는 편이 자연스러워요.",
+  frizzy:"잘 뜨는 모발은 층을 많이 내면 더 부스스해져요. 층을 절제하고 정돈 펌·클리닉으로 가라앉히는 게 좋아요.",
+  unknown:"모발 결을 잘 모르겠다면 시술 전에 디자이너에게 결·굵기 확인을 먼저 받아 보세요."
+};
+function computeTips(a){
+  var t1 = FACE_TIP[a.face] || FACE_TIP.unknown;
+  var t2 = TEX_TIP[a.texture] || TEX_TIP.unknown;
+  var extra = "";
+  if(a.density === "fine") extra += " 가늘고 숱이 적으면 강한 펌은 비어 보일 수 있어 볼륨 위치를 정수리·옆라인에 두는 게 포인트예요.";
+  else if(a.density === "thick" || a.density === "verythick") extra += " 굵고 숱이 많으면 층이 뭉쳐 부해 보이기 쉬워 안쪽 숏레이어로 볼륨을 덜어 내세요.";
+  if(a.history === "magic") extra += " 매직 이력이 있으면 2~3개월은 텐션 펌이 잘 안 먹으니 큰 웨이브 위주로 계획하세요.";
+  else if(a.history === "dyed") extra += " 염색·탈색 모발은 펌 손상이 커 시술 전 모발 강도와 클리닉을 함께 상의하세요.";
+  else if(a.history === "perm") extra += " 펌 이력이 있으면 기존 컬의 방향을 확인하고, 같은 곳에 텐션이 겹치지 않게 간격을 두세요.";
+  return [t1, t2 + extra];
+}
+
+function pickWorryPhrase(a, st){
+  var w = a.worries || [];
+  if(st){ for(var i=0;i<w.length;i++){ if(st.fixes.indexOf(w[i]) > -1) return WORRY[w[i]].short; } }
+  if(w.length) return WORRY[w[0]].short;
+  return "얼굴 윤곽";
+}
+
+function eul(word){
+  var c = word.charCodeAt(word.length-1);
+  if(c >= 0xAC00 && c <= 0xD7A3) return ((c - 0xAC00) % 28 === 0) ? "를" : "을";
+  return "을";
+}
+var DIR_WORRY = {cheek:"광대 부각", jaw:"턱선·하관", length:"얼굴 길이감", volume:"볼살", crown:"볼륨 처짐", hairline:"헤어라인"};
+function buildResult(){
+  var scored = STYLES.map(function(st, i){ return {st:st, score:scoreStyle(st, A), i:i}; });
+  scored.sort(function(x,y){ return y.score - x.score || x.i - y.i; });
+  var top = scored.slice(0,5).map(function(o){ return o.st; });
+  var face = FACE[A.face] || FACE.unknown;
+  var mood = MOOD[A.mood] || MOOD.natural;
+  var moodLabel = mood.label;
+  var part = computePart(A);
+  var bangs = computeBangs(A);
+  var colors = computeColors(A);
+  var tips = computeTips(A);
+  var top1 = top[0];
+  var wPhrase = (A.worries && A.worries.length) ? A.worries.map(function(w){ return DIR_WORRY[w] || WORRY[w].short; }).join(" · ") : "전체 밸런스";
+  var facePhrase = (A.face === "unknown" || !A.face) ? "얼굴형" : face.label+" 윤곽";
+  var dir = facePhrase+"의 "+wPhrase+eul(wPhrase)+" 부드럽게 정리하는 <em>"+esc(top1.name)+"</em> · "+esc(bangs.name)+" · "+esc(part.part)+" 가르마";
+
+  var cards = top.map(function(st, idx){
+    var w = pickWorryPhrase(A, st);
+    var why = st.why.replace("{w}", w).replace("{m}", moodLabel);
+    return {
+      rank: idx+1, id:st.id, name:st.name, en:st.en, img:st.img,
+      why: why, bang: st.bangLabel, len: st.lenLabel, care: st.care
+    };
+  });
+
+  var memo = [];
+  memo.push("헤어 스타일 상담 메모");
+  memo.push("· 얼굴형: "+face.label + ((A.worries && A.worries.length) ? " / 고민: "+A.worries.map(function(w){return WORRY[w].label;}).join(", ") : ""));
+  memo.push("· 추구미: "+moodLabel+" / 추천 가르마: "+part.part+" / 앞머리: "+bangs.name);
+  memo.push("· 모발: "+LEN_LABEL[A.length]+" · "+TEXTURE_LABEL[A.texture]+" · "+DENSITY_LABEL[A.density]+" · "+HISTORY_LABEL[A.history]);
+  memo.push("· 추천 스타일: "+top.map(function(st,i){ return (i+1)+") "+st.name; }).join("  "));
+  memo.push("· 추천 컬러: "+colors.colors.map(function(c){ return c.name; }).join(", "));
+  memo.push("· 주의 포인트: "+tips[0]);
+  memo.push("· 모발 관리: "+tips[1]);
+  memo.push("· 참고: "+top.slice(0,3).map(function(st){ return st.name+"("+st.lenLabel+", 손질 "+"★".repeat(st.care)+"☆".repeat(5-st.care)+")"; }).join(" / "));
+
+  return {
+    face: face, mood: mood, moodLabel: moodLabel, worries: A.worries || [],
+    part: part, bangs: bangs, colors: colors, tips: tips,
+    cards: cards, dir: dir, memo: memo.join("\n"), answers: Object.assign({}, A)
+  };
+}
+
+/* =========================================================
+   RESULT RENDERING
+   ========================================================= */
+function stars(n){
+  var s = "";
+  for(var i=1;i<=5;i++) s += i<=n ? "★" : '<span class="off">★</span>';
+  return s;
+}
+function starsPlain(n){ return "★".repeat(n)+"☆".repeat(5-n); }
+
+function renderResult(r){
+  currentResult = r;
+  var now = new Date();
+  var dateStr = now.getFullYear()+"."+(now.getMonth()+1)+"."+now.getDate();
+  var html = "";
+  html += '<div class="res-top"><span class="kicker">Personal Hair Report</span><span class="res-date">'+dateStr+'</span></div>';
+  html += '<h2>나에게 맞는<br>헤어 스타일 리포트</h2>';
+
+  // summary
+  html += '<div class="summary">';
+  html +=   '<div class="sum-badges">'+
+              '<span class="badge"><i>얼굴형</i>'+esc(r.face.label)+'</span>'+
+              '<span class="badge"><i>추구미</i>'+esc(r.moodLabel)+'</span>'+
+              (r.worries.length ? '<span class="badge"><i>고민</i>'+esc(r.worries.map(function(w){return WORRY[w].short;}).join("·"))+'</span>' : '')+
+            '</div>';
+  html +=   '<p class="dir">'+r.dir+'</p>';
+  html +=   '<div class="sum-meta">'+
+              '<div><span>추천 스타일</span><b>'+esc(r.cards[0].name)+'</b></div>'+
+              '<div><span>앞머리</span><b>'+esc(r.bangs.name)+'</b></div>'+
+              '<div><span>가르마</span><b>'+esc(r.part.part)+'</b></div>'+
+            '</div>';
+  html += '</div>';
+
+  // BEST 5
+  html += '<div class="sec"><div class="sec-head"><h3><span class="num">01</span>BEST 5 추천 헤어스타일</h3><span class="en">Matched for you</span></div>';
+  r.cards.forEach(function(c, i){
+    html += '<article class="style-card card" style="animation-delay:'+(i*70)+'ms">';
+    html +=   '<div class="img-wrap"><img src="'+c.img+'" alt="'+esc(c.name)+' 스타일" loading="eager" width="540" height="720">'+
+                '<span class="rank'+(i===0?' first':'')+'">Best '+(i+1)+'</span>'+
+                '<span class="care-pill">손질 난이도 '+starsPlain(c.care)+'</span></div>';
+    html +=   '<div class="style-body">';
+    html +=     '<div class="style-title"><b>'+esc(c.name)+'</b><span>'+esc(c.en)+'</span></div>';
+    html +=     '<p class="style-why">'+esc(c.why)+'</p>';
+    html +=     '<div class="style-meta">'+
+                  '<div><span>추천 앞머리</span><b>'+esc(c.bang)+'</b></div>'+
+                  '<div><span>추천 기장</span><b>'+esc(c.len)+'</b></div>'+
+                  '<div><span>손질 난이도</span><b class="stars">'+stars(c.care)+' <small style="color:var(--muted);font-size:10.5px;letter-spacing:0;">'+["","매우 쉬움","쉬움","보통","손질 필요","관리 필요"][c.care]+'</small></b></div>'+
+                '</div>';
+    html +=   '</div>';
+    html += '</article>';
+  });
+  html += '</div>';
+
+  // bangs & parting
+  html += '<div class="sec"><div class="sec-head"><h3><span class="num">02</span>앞머리 &amp; 가르마 가이드</h3><span class="en">Bangs &amp; Parting</span></div>';
+  html +=   '<div class="guide-card card">';
+  html +=     '<div class="guide-col"><span class="g-label">Parting</span><div class="g-big"><b>'+esc(r.part.part)+'</b><small>가르마</small></div>'+
+                '<div class="part-visual">'+partSVG(r.part.part)+'<p>'+esc(r.part.desc)+'</p></div></div>';
+  html +=     '<div class="guide-col"><span class="g-label">Bangs</span><div class="g-big"><b>'+esc(r.bangs.name)+'</b></div><p>'+esc(r.bangs.desc)+'</p></div>';
+  html +=   '</div>';
+  html += '</div>';
+
+  // colors
+  html += '<div class="sec"><div class="sec-head"><h3><span class="num">03</span>퍼스널 컬러 · 톤 제안</h3><span class="en">Hair Tone</span></div>';
+  html +=   '<div class="color-row">';
+  r.colors.colors.forEach(function(c){
+    html += '<div class="color-chip"><div class="swatch" style="background:'+c.hex+'"></div><b>'+esc(c.name)+'</b><span>'+esc(c.note)+'</span></div>';
+  });
+  html +=   '</div>';
+  html +=   '<p class="color-note">'+esc(r.colors.note)+'</p>';
+  html += '</div>';
+
+  // tips
+  html += '<div class="sec"><div class="sec-head"><h3><span class="num">04</span>피하면 좋은 포인트 (TIP)</h3><span class="en">Careful</span></div>';
+  html +=   '<div class="card tip-list">';
+  r.tips.forEach(function(t, i){
+    html += '<div class="tip"><span class="t-num">0'+(i+1)+'</span><p>'+esc(t)+'</p></div>';
+  });
+  html +=   '</div>';
+  html += '</div>';
+
+  // memo
+  html += '<div class="sec"><div class="sec-head"><h3><span class="num">05</span>미용실 상담용 추천 메모</h3><span class="en">For stylist</span></div>';
+  html +=   '<div class="memo-card"><pre id="memoText">'+esc(r.memo)+'</pre>';
+  html +=     '<div class="memo-actions">'+
+                '<button type="button" class="btn btn-line" id="copyMemo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="11" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v8A2.5 2.5 0 0 0 6.5 17H8" stroke-linecap="round"/></svg>상담 메모 복사</button>'+
+                '<button type="button" class="btn btn-accent" id="saveShot2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0 4-4m-4 4-4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" stroke-linecap="round"/></svg>결과 카드 저장</button>'+
+              '</div>';
+  html +=     '<p class="memo-hint">디자이너에게 이 화면을 보여 주거나 메모를 복사해 전달하세요.</p>';
+  html +=   '</div>';
+  html += '</div>';
+
+  // end actions
+  html += '<div class="res-end">';
+  html +=   '<button type="button" class="btn btn-line" id="againBtn" style="max-width:260px">다시 테스트하기</button>';
+  html +=   '<button type="button" class="link-btn" id="copyLinkBtn">링크 복사</button>';
+  html +=   '<div class="res-footline">Hair Style Analysis · Local Report</div>';
+  html += '</div>';
+
+  $("resScroll").innerHTML = html;
+  $("resScroll").scrollTop = 0;
+
+  $("copyMemo").onclick = function(){
+    copyText(r.memo).then(function(){ toast("상담 메모를 복사했어요"); }).catch(function(){ toast("복사가 어려우면 메모를 길게 눌러 선택해 주세요"); });
+  };
+  $("copyLinkBtn").onclick = function(){
+    var url = location.origin + location.pathname + (location.search || "?v=1");
+    copyText(url).then(function(){ toast("링크를 복사했어요"); }).catch(function(){ toast("주소창의 링크를 복사해 주세요"); });
+  };
+  $("againBtn").onclick = function(){
+    resetAll(); show("landing");
+  };
+  $("saveShot2").onclick = makeShot;
+}
+
+function partSVG(part){
+  // top view of head parting sketch
+  var x = part === "5:5" ? 30 : part === "6:4" ? 36 : 39;
+  return '<svg viewBox="0 0 60 60" aria-hidden="true">'+
+    '<circle cx="30" cy="30" r="24" fill="#FAF6F0" stroke="#E5E0D6"/>'+
+    '<path d="M30 6 C44 14 44 46 30 54" fill="none" stroke="#D6D0C4" stroke-width="1"/>'+
+    '<path d="M30 6 C16 14 16 46 30 54" fill="none" stroke="#D6D0C4" stroke-width="1"/>'+
+    '<path d="M'+x+' 8 C'+(x+2)+' 22 '+(x+2)+' 38 '+x+' 52" fill="none" stroke="#A07E5C" stroke-width="2.4" stroke-linecap="round"/>'+
+    '<circle cx="30" cy="8" r="2" fill="#1E1D1B"/>'+
+    '</svg>';
+}
+
+/* =========================================================
+   LOADING → RESULT
+   ========================================================= */
+function startAnalysis(){
+  cleanFoot();
+  show("loading");
+  ["ls0","ls1","ls2"].forEach(function(id,i){ var p=$(id); p.className = i===0 ? "on" : ""; });
+  setTimeout(function(){ var p=$("ls0"); p.className="done"; $("ls1").className="on"; }, 520);
+  setTimeout(function(){ var p=$("ls1"); p.className="done"; $("ls2").className="on"; }, 1050);
+  setTimeout(function(){
+    $("ls2").className="done";
+    var r = buildResult();
+    renderResult(r);
+    show("result");
+  }, 1850);
+}
+
+function resetAll(){
+  A = {}; qIdx = 0; currentResult = null;
+  cleanFoot();
+  if(photoURL){ try{ URL.revokeObjectURL(photoURL); }catch(e){} photoURL = null; }
+}
+
+/* =========================================================
+   CANVAS RESULT CARD (PNG)
+   ========================================================= */
+function loadImg(src){
+  return new Promise(function(res, rej){
+    var im = new Image();
+    im.onload = function(){ res(im); };
+    im.onerror = function(){ rej(new Error("img load failed: "+src)); };
+    im.src = src;
+  });
+}
+function rrPath(ctx, x, y, w, h, r){
+  r = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+function wrapLines(ctx, text, maxW){
+  var lines = [], cur = "";
+  var tokens = String(text).split(" ");
+  for(var i=0;i<tokens.length;i++){
+    var t = tokens[i];
+    var test = cur ? cur+" "+t : t;
+    if(ctx.measureText(test).width <= maxW){ cur = test; }
+    else{
+      if(cur){ lines.push(cur); cur = ""; }
+      if(ctx.measureText(t).width <= maxW){ cur = t; }
+      else{
+        // hard break long token by char
+        for(var j=0;j<t.length;j++){
+          var ch = t[j], tc = cur + ch;
+          if(ctx.measureText(tc).width <= maxW){ cur = tc; }
+          else{ if(cur) lines.push(cur); cur = ch; }
+        }
+      }
+    }
+  }
+  if(cur) lines.push(cur);
+  return lines;
+}
+function drawCover(ctx, img, x, y, w, h, r, focusY){
+  ctx.save();
+  rrPath(ctx, x, y, w, h, r); ctx.clip();
+  var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  var scale = Math.max(w/iw, h/ih);
+  var sw = w/scale, sh = h/scale;
+  var sx = (iw - sw)/2;
+  var sy = Math.min(ih - sh, Math.max(0, (ih - sh) * (focusY==null?0.2:focusY)));
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  ctx.restore();
+}
+
+function buildReportCanvas(r){
+  var imgs = r.cards.slice(0,3).map(function(c){ return loadImg(c.img); });
+  return Promise.all(imgs).then(function(loaded){
+    var W = 1080, Hmax = 3200;
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = Hmax;
+    var ctx = cv.getContext("2d");
+    var SANS = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+    var SERIF = 'Georgia,"Nanum Myeongjo",serif';
+    var PAD = 72, CW = W - PAD*2;
+
+    // bg
+    ctx.fillStyle = "#F6F5F1"; ctx.fillRect(0,0,W,Hmax);
+
+    // header
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#A07E5C"; ctx.font = "400 22px "+SERIF;
+    ctx.fillText("HAIR STYLE ANALYSIS", PAD, 96);
+    var now = new Date();
+    var ds = now.getFullYear()+"."+(now.getMonth()+1)+"."+now.getDate();
+    ctx.fillStyle = "#8B857D"; ctx.font = "400 22px "+SERIF; ctx.textAlign = "right";
+    ctx.fillText(ds, W-PAD, 96); ctx.textAlign = "left";
+
+    ctx.fillStyle = "#1E1D1B"; ctx.font = "600 56px "+SANS;
+    ctx.fillText("나에게 맞는 헤어 스타일 리포트", PAD, 182);
+
+    // summary card
+    var sy = 232, sh = 310;
+    ctx.fillStyle = "#FFFFFF"; rrPath(ctx, PAD, sy, CW, sh, 36); ctx.fill();
+    ctx.strokeStyle = "#E5E0D6"; ctx.lineWidth = 2; rrPath(ctx, PAD, sy, CW, sh, 36); ctx.stroke();
+
+    // pills
+    ctx.font = "600 26px "+SANS;
+    var pills = ["얼굴형 · "+r.face.label, "추구미 · "+r.moodLabel];
+    if(r.worries.length) pills.push("고민 · "+r.worries.map(function(w){return WORRY[w].short;}).join("·"));
+    var px = PAD + 34, py = sy + 34;
+    pills.forEach(function(t){
+      var tw = ctx.measureText(t).width + 44;
+      if(px + tw > W-PAD-30){ px = PAD + 34; py += 58; }
+      ctx.fillStyle = "#F4ECE0"; rrPath(ctx, px, py, tw, 46, 23); ctx.fill();
+      ctx.fillStyle = "#45423D"; ctx.fillText(t, px+22, py+32);
+      px += tw + 12;
+    });
+    // direction text
+    var dn = py + 46 + 26;
+    ctx.fillStyle = "#1E1D1B"; ctx.font = "600 36px "+SANS;
+    var dLines = wrapLines(ctx, r.dir.replace(/<[^>]+>/g, ""), CW-68).slice(0,2);
+    dLines.forEach(function(l, i){ ctx.fillText(l, PAD+34, dn + i*50); });
+    // meta line
+    ctx.fillStyle = "#8B857D"; ctx.font = "500 26px "+SANS;
+    ctx.fillText("추천 스타일 "+r.cards[0].name+"  ·  앞머리 "+r.bangs.name+"  ·  가르마 "+r.part.part, PAD+34, sy+sh-38);
+
+    // BEST 3 title
+    var y = sy + sh + 78;
+    ctx.fillStyle = "#A07E5C"; ctx.font = "400 22px "+SERIF; ctx.fillText("01", PAD, y);
+    ctx.fillStyle = "#1E1D1B"; ctx.font = "600 38px "+SANS; ctx.fillText("BEST 3 추천 헤어스타일", PAD+52, y);
+    y += 28;
+
+    // 3 cards
+    var cardH = 418, gap = 26;
+    r.cards.slice(0,3).forEach(function(c, i){
+      var cy = y, cx = PAD;
+      ctx.fillStyle = "#FFFFFF"; rrPath(ctx, cx, cy, CW, cardH, 34); ctx.fill();
+      ctx.strokeStyle = "#E5E0D6"; ctx.lineWidth = 2; rrPath(ctx, cx, cy, CW, cardH, 34); ctx.stroke();
+      // image
+      drawCover(ctx, loaded[i], cx+18, cy+18, 320, cardH-36, 24, 0.16);
+      // text
+      var tx = cx + 18 + 320 + 34;
+      ctx.fillStyle = i===0 ? "#A07E5C" : "#8B857D"; ctx.font = "600 24px "+SERIF;
+      ctx.fillText("BEST "+(i+1), tx, cy+64);
+      ctx.fillStyle = "#1E1D1B"; ctx.font = "600 48px "+SANS;
+      ctx.fillText(c.name, tx, cy+126);
+      ctx.fillStyle = "#8B857D"; ctx.font = "400 22px "+SERIF;
+      ctx.fillText(c.en.toUpperCase(), tx, cy+162);
+      ctx.fillStyle = "#45423D"; ctx.font = "500 24px "+SANS;
+      ctx.fillText(c.len+" · "+c.bang, tx, cy+208);
+      ctx.fillStyle = "#A07E5C"; ctx.font = "400 24px "+SANS;
+      ctx.fillText("손질 "+starsPlain(c.care), tx, cy+246);
+      ctx.fillStyle = "#45423D"; ctx.font = "400 25px "+SANS;
+      var whyLines = wrapLines(ctx, c.why, CW - (tx-PAD) - 38).slice(0,4);
+      whyLines.forEach(function(l, k){ ctx.fillText(l, tx, cy+298 + k*36); });
+      y += cardH + gap;
+    });
+
+    // guide + colors
+    y += 14;
+    ctx.fillStyle = "#A07E5C"; ctx.font = "400 22px "+SERIF; ctx.fillText("02", PAD, y);
+    ctx.fillStyle = "#1E1D1B"; ctx.font = "600 38px "+SANS; ctx.fillText("앞머리 · 가르마 & 추천 컬러", PAD+52, y);
+    y += 26;
+    var gy = y;
+    ctx.fillStyle = "#FFFFFF"; rrPath(ctx, PAD, gy, CW, 250, 30); ctx.fill();
+    ctx.strokeStyle = "#E5E0D6"; ctx.lineWidth = 2; rrPath(ctx, PAD, gy, CW, 250, 30); ctx.stroke();
+    // left: bangs/parting
+    ctx.fillStyle = "#A07E5C"; ctx.font = "400 20px "+SERIF; ctx.fillText("BANGS · PARTING", PAD+30, gy+44);
+    ctx.fillStyle = "#1E1D1B"; ctx.font = "600 34px "+SANS; ctx.fillText(r.bangs.name, PAD+30, gy+96);
+    ctx.fillStyle = "#45423D"; ctx.font = "500 27px "+SANS; ctx.fillText("추천 가르마  "+r.part.part, PAD+30, gy+146);
+    ctx.fillStyle = "#8B857D"; ctx.font = "400 22px "+SANS;
+    wrapLines(ctx, r.part.desc, 440).slice(0,2).forEach(function(l,k){ ctx.fillText(l, PAD+30, gy+188+k*30); });
+    // right: colors
+    ctx.fillStyle = "#A07E5C"; ctx.font = "400 20px "+SERIF; ctx.fillText("HAIR TONE", 620, gy+44);
+    r.colors.colors.forEach(function(c, i){
+      var cxp = 620 + i*118;
+      ctx.beginPath(); ctx.arc(cxp+30, gy+108, 42, 0, Math.PI*2); ctx.fillStyle = c.hex; ctx.fill();
+      ctx.strokeStyle = "#E5E0D6"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#45423D"; ctx.font = "500 19px "+SANS;
+      var nl = wrapLines(ctx, c.name, 104);
+      nl.slice(0,2).forEach(function(l,k){ ctx.fillText(l, cxp-4, gy+176+k*24); });
+    });
+    y = gy + 250 + 64;
+
+    // tips
+    ctx.fillStyle = "#A07E5C"; ctx.font = "400 22px "+SERIF; ctx.fillText("03", PAD, y);
+    ctx.fillStyle = "#1E1D1B"; ctx.font = "600 38px "+SANS; ctx.fillText("피하면 좋은 포인트", PAD+52, y);
+    y += 26;
+    var tLines = [];
+    r.tips.forEach(function(t){ tLines = tLines.concat(wrapLines(ctx, "· "+t, CW-60)); });
+    var tipH = tLines.length*36 + 44;
+    ctx.fillStyle = "#FFFFFF"; rrPath(ctx, PAD, y, CW, tipH, 30); ctx.fill();
+    ctx.strokeStyle = "#E5E0D6"; ctx.lineWidth = 2; rrPath(ctx, PAD, y, CW, tipH, 30); ctx.stroke();
+    ctx.fillStyle = "#45423D"; ctx.font = "400 26px "+SANS;
+    tLines.forEach(function(l,k){ ctx.fillText(l, PAD+30, y+52+k*36); });
+    y += tipH + 56;
+
+    // footer
+    ctx.fillStyle = "#E5E0D6"; ctx.fillRect(PAD, y, CW, 2);
+    ctx.fillStyle = "#8B857D"; ctx.font = "400 21px "+SERIF; ctx.textAlign = "center";
+    ctx.fillText("HAIR STYLE ANALYSIS  ·  LOCAL REPORT", W/2, y+46);
+    ctx.textAlign = "left";
+    var usedH = Math.min(Hmax, y+84);
+
+    // crop final
+    var out = document.createElement("canvas"); out.width = W; out.height = usedH;
+    out.getContext("2d").drawImage(cv, 0, 0, W, usedH, 0, 0, W, usedH);
+    return out;
+  });
+}
+
+function isIOS(){
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function makeShot(){
+  if(!currentResult) return;
+  var btn = $("saveShot");
+  if(btn){ btn.disabled = true; }
+  toast("결과 카드를 만드는 중…");
+  buildReportCanvas(currentResult).then(function(cv){
+    return new Promise(function(res){
+      cv.toBlob(function(b){ res(b); }, "image/png");
+    }).then(function(blob){
+      if(shotURL){ try{ URL.revokeObjectURL(shotURL); }catch(e){} }
+      shotBlob = blob; shotURL = URL.createObjectURL(blob);
+      $("shotImg").src = shotURL;
+      var shareBtn = $("shotShare");
+      var canShare = !!(navigator.share && navigator.canShare && blob);
+      try{
+        if(canShare){
+          var f = new File([blob], "hairstyle-report.png", {type:"image/png"});
+          canShare = navigator.canShare({files:[f]});
+        }
+      }catch(e){ canShare = false; }
+
+      if(isIOS()){
+        $("shotHint").textContent = "이미지를 길게 눌러 사진 앱에 저장하거나, 아래 버튼으로 공유·저장하세요.";
+        shareBtn.hidden = false;
+        if(!canShare) shareBtn.textContent = "이미지 열어 저장";
+      } else {
+        // desktop / android: auto download
+        var a = document.createElement("a");
+        a.href = shotURL; a.download = "hairstyle-report.png";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        $("shotHint").textContent = "결과 카드를 이미지로 저장했어요. 미리보기에서 다시 확인할 수 있어요.";
+        shareBtn.hidden = !canShare;
+      }
+      $("shotModal").classList.add("on");
+      shareBtn.onclick = function(){
+        if(shotBlob && navigator.share && canShare){
+          var f = new File([shotBlob], "hairstyle-report.png", {type:"image/png"});
+          navigator.share({ files:[f], title:"나의 헤어 스타일 리포트" }).catch(function(){});
+        } else {
+          // fallback: open data in new tab
+          window.open(shotURL, "_blank");
+        }
+      };
+    });
+  }).catch(function(err){
+    console.error(err);
+    toast("이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요");
+  }).then(function(){
+    if(btn) btn.disabled = false;
+  });
+}
+
+/* =========================================================
+   EVENTS
+   ========================================================= */
+$("goIntro").onclick = function(){ show("intro"); };
+$("goQuiz").onclick = function(){ cleanFoot(); renderQuestion(0); show("quiz"); };
+document.querySelectorAll("[data-back-to]").forEach(function(b){ b.onclick = function(){ show(b.getAttribute("data-back-to")); }; });
+
+$("qBack").onclick = function(){
+  cleanFoot();
+  if(qIdx === 0){ show("intro"); }
+  else { renderQuestion(qIdx-1); }
+};
+// make sure next-button label resets whenever moving between questions: wrap renderQuestion
+var _rq = renderQuestion;
+renderQuestion = function(i){
+  cleanFoot();
+  _rq(i);
+  if(QUESTIONS[i] && QUESTIONS[i].type !== "photo"){
+    $("qNext").disabled = (QUESTIONS[i].type === "multi") ? !(A.worries && A.worries.length) : false;
+  }
+};
+
+$("saveShot").onclick = makeShot;
+$("shotClose").onclick = function(){ $("shotModal").classList.remove("on"); };
+$("shotModal").addEventListener("click", function(e){ if(e.target === this) this.classList.remove("on"); });
+
+// expose for debugging only (harmless)
+window.__hairQuiz = { get answers(){ return A; }, get result(){ return currentResult; } };
+
+})();
+</script>
+</body>
+</html>
