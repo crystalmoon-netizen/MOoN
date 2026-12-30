@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F5F1">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex,nofollow">
+<title>한국인 퍼스널 컬러 진단 · 12톤 컬러 퀴즈</title>
+<meta name="description" content="피부톤·취향 9가지 질문과 기기 안에서만 처리되는 셀카 드레이핑으로 12톤 퍼스널 컬러, 베스트·워스트 컬러, 한국 살롱 헤어 컬러, 립·블러셔, 메탈을 정리해 드려요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="나의 퍼스널 컬러 찾기 · 12톤 컬러 진단">
+<meta property="og:description" content="2분이면 끝나는 무료 퍼스널 컬러 진단 — 12톤 팔레트, 옷 컬러, 헤어 컬러, 립·블러셔, 상담 메모까지.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+/* =========================================================
+   PERSONAL COLOR ANALYSIS · editorial salon quiz
+   warm ivory · white cards · deep charcoal · copper accent
+   ========================================================= */
+:root{
+  --paper:#F6F5F1;
+  --paper-2:#FBFAF7;
+  --surface:#FFFFFF;
+  --ink:#1E1D1B;
+  --ink-2:#45423D;
+  --muted:#8B857D;
+  --faint:#B4AEA4;
+  --line:#E5E0D6;
+  --line-2:#D6D0C4;
+  --accent:#A07E5C;
+  --accent-deep:#866444;
+  --accent-soft:#EFE7DC;
+  --accent-wash:#FAF6F0;
+  --r-xl:26px;
+  --r-lg:20px;
+  --r-md:14px;
+  --serif:Georgia,"Times New Roman",Times,"Nanum Myeongjo",serif;
+  --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background:#E9E6DF;color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.6;letter-spacing:-0.012em;word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overscroll-behavior:none;
+}
+button,input{font:inherit;color:inherit;}
+button{cursor:pointer;border:0;background:none;padding:0;-webkit-appearance:none;appearance:none;}
+[hidden]{display:none!important;}
+::selection{background:#E9E3D9;}
+img{display:block;}
+
+.app{
+  position:relative;width:100%;max-width:480px;margin:0 auto;
+  height:100vh;height:100dvh;overflow:hidden;background:var(--paper);
+}
+@media (min-width:560px){
+  body{padding:20px 0;height:100vh;overflow:hidden;}
+  .app{height:calc(100vh - 40px);border-radius:34px;border:1px solid var(--line);
+    box-shadow:0 34px 90px rgba(30,29,27,.13);}
+}
+
+.screen{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .26s ease, transform .26s ease, visibility 0s linear .26s;
+}
+.screen.on{
+  opacity:1;visibility:visible;transform:none;
+  transition:opacity .34s ease, transform .42s cubic-bezier(.22,.61,.36,1), visibility 0s;
+}
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+
+/* ---------- shared bits ---------- */
+.kicker{
+  font-family:var(--serif);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--accent);font-weight:400;
+}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.topline .meta{font-family:var(--serif);font-size:11px;letter-spacing:.14em;color:var(--muted);}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-0.035em;color:var(--ink);}
+h1{font-size:31px;line-height:1.28;}
+h2{font-size:25px;line-height:1.32;}
+.sub{margin:12px 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.66;}
+.tiny{margin:0;color:var(--muted);font-size:12px;line-height:1.55;}
+.foot{
+  flex:0 0 auto;padding:12px 20px calc(16px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(246,245,241,0) 0%,var(--paper) 26%);
+  display:flex;flex-direction:column;gap:8px;
+}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:56px;padding:0 22px;border-radius:17px;font-size:16px;font-weight:600;
+  letter-spacing:-0.01em;transition:transform .16s ease, background .2s ease, opacity .2s ease;
+  text-decoration:none;
+}
+.btn:active{transform:scale(.978);}
+.btn-dark{background:var(--ink);color:#FBF9F5;box-shadow:0 10px 24px rgba(30,29,27,.18);}
+.btn-dark:disabled{background:#CFC9BE;color:#F6F5F1;box-shadow:none;}
+.btn-line{background:var(--surface);color:var(--ink);border:1px solid var(--line-2);}
+.btn-ghost{background:none;color:var(--ink-2);min-height:46px;font-weight:500;font-size:14.5px;}
+.btn-accent{background:var(--accent);color:#FFFDF9;box-shadow:0 10px 24px rgba(160,126,92,.24);}
+.btn.sm{min-height:48px;font-size:13.5px;border-radius:14px;}
+.btn .arr{font-family:var(--serif);font-weight:400;transition:transform .2s ease;}
+.btn:active .arr{transform:translateX(3px);}
+.btn svg{width:17px;height:17px;flex:0 0 auto;}
+.link-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 6px;font-size:14px;color:var(--muted);text-decoration:underline;
+  text-underline-offset:4px;text-decoration-color:var(--line-2);
+}
+.icon-btn{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  color:var(--ink);border:1px solid transparent;transition:background .2s ease, transform .16s ease;
+}
+.icon-btn:active{transform:scale(.94);background:var(--accent-soft);}
+.icon-btn svg{width:20px;height:20px;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);}
+
+/* ---------- LANDING ---------- */
+#scr-landing .scroll{padding:26px 20px 6px;}
+.land-top{padding-bottom:16px;}
+.land-title{margin-top:20px;}
+.land-title h1 span{display:block;}
+.land-title h1 .em{color:var(--accent);font-style:normal;}
+.wheel-card{
+  margin-top:20px;padding:8px 6px 10px;background:var(--surface);
+  border:1px solid var(--line);border-radius:26px;
+  box-shadow:0 18px 44px rgba(30,29,27,.08);
+}
+.wheel-wrap svg{display:block;width:100%;height:auto;}
+.wheel-wrap .wc-chip{transition:transform .3s ease;transform-origin:center;transform-box:fill-box;}
+.wheel-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 14px 4px;}
+.wheel-cap .cap-l{font-size:11px;color:var(--ink-2);font-weight:500;}
+.wheel-cap .cap-r{font-family:var(--serif);font-size:10px;letter-spacing:.12em;color:var(--muted);white-space:nowrap;}
+.legend-row{display:flex;flex-wrap:wrap;gap:6px 10px;padding:6px 14px 2px;}
+.legend-row span{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);letter-spacing:-0.01em;}
+.legend-row i{width:8px;height:8px;border-radius:50%;display:block;}
+.chips3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;}
+.chip-feat{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 8px 11px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;
+}
+.chip-feat i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);margin-bottom:4px;}
+.chip-feat i svg{width:12px;height:12px;color:var(--accent-deep);}
+.chip-feat b{font-size:12.5px;font-weight:600;letter-spacing:-0.02em;}
+.chip-feat span{font-size:10.5px;color:var(--muted);line-height:1.4;}
+.privacy-inline{
+  display:flex;gap:9px;align-items:flex-start;margin-top:14px;padding:12px 13px;
+  background:var(--accent-wash);border:1px solid var(--accent-soft);border-radius:15px;
+}
+.privacy-inline svg{width:16px;height:16px;flex:0 0 auto;margin-top:2px;color:var(--accent);}
+.privacy-inline p{margin:0;font-size:11.5px;line-height:1.55;color:var(--ink-2);}
+.privacy-inline b{font-weight:600;color:var(--ink);}
+
+/* ---------- INTRO ---------- */
+#scr-intro .scroll{padding:14px 20px 6px;}
+.intro-head{display:flex;align-items:center;gap:8px;margin-left:-10px;}
+.intro-head .kicker{margin-left:2px;}
+#scr-intro h2{margin-top:16px;}
+.checklist{display:flex;flex-direction:column;gap:0;margin-top:20px;padding:4px 18px;}
+.check-item{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid var(--line);}
+.check-item:last-child{border-bottom:0;}
+.check-dot{
+  width:24px;height:24px;flex:0 0 auto;border-radius:50%;background:var(--accent-soft);
+  display:grid;place-items:center;margin-top:1px;
+}
+.check-dot svg{width:12px;height:12px;color:var(--accent-deep);}
+.check-item b{display:block;font-size:15px;font-weight:600;letter-spacing:-0.02em;line-height:1.45;}
+.check-item span{display:block;margin-top:2px;font-size:12.5px;color:var(--muted);line-height:1.5;}
+
+/* ---------- QUIZ ---------- */
+#scr-quiz .quiz-top{padding:14px 20px 0;flex:0 0 auto;}
+.quiz-nav{display:flex;align-items:center;gap:6px;margin-left:-10px;}
+.quiz-sec{
+  font-size:12px;font-weight:600;color:var(--accent-deep);letter-spacing:-0.01em;
+  padding:5px 10px;border-radius:999px;background:var(--accent-soft);
+}
+.quiz-count{margin-left:auto;font-family:var(--serif);font-size:12px;letter-spacing:.1em;color:var(--muted);padding-right:2px;}
+.quiz-count b{color:var(--ink);font-weight:400;font-size:14px;}
+.progress{height:2px;background:var(--line);border-radius:2px;margin-top:14px;overflow:hidden;}
+.progress i{display:block;height:100%;width:0;background:var(--accent);border-radius:2px;transition:width .42s cubic-bezier(.22,.61,.36,1);}
+.q-scroll{padding:26px 20px 10px;}
+.q-kicker{font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:var(--accent);}
+.q-title{margin-top:10px;font-size:23px;line-height:1.36;letter-spacing:-0.035em;}
+.q-help{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.55;}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:22px;}
+.opt{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:15px 16px;min-height:58px;border-radius:16px;background:var(--surface);
+  border:1px solid var(--line);transition:border-color .18s ease, background .18s ease, transform .16s ease, box-shadow .18s ease;
+  position:relative;
+}
+.opt:active{transform:scale(.985);}
+.opt .o-t{flex:1;min-width:0;}
+.opt b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-0.02em;line-height:1.4;}
+.opt span{display:block;font-size:12px;color:var(--muted);line-height:1.45;margin-top:1px;}
+.opt .o-dot{
+  width:20px;height:20px;flex:0 0 auto;border-radius:50%;border:1.5px solid var(--line-2);
+  display:grid;place-items:center;transition:all .18s ease;background:#fff;
+}
+.opt .o-dot svg{width:11px;height:11px;opacity:0;transform:scale(.5);transition:all .18s ease;color:#fff;}
+.opt.sel{border-color:var(--accent);background:var(--accent-wash);box-shadow:0 8px 20px rgba(160,126,92,.14);}
+.opt.sel .o-dot{background:var(--accent);border-color:var(--accent);}
+.opt.sel .o-dot svg{opacity:1;transform:scale(1);}
+.opt.swatch{padding:11px 14px 11px 12px;gap:13px;}
+.opt.swatch .sw{
+  width:54px;height:54px;border-radius:14px;flex:0 0 auto;
+  box-shadow:inset 0 0 0 1px rgba(30,29,27,.08), 0 5px 12px rgba(30,29,27,.08);
+}
+.opt.swatch .sw.unk{
+  display:grid;place-items:center;background:var(--paper-2);color:var(--faint);
+  font-family:var(--serif);font-size:20px;border:1px dashed var(--line-2);box-shadow:none;
+}
+.opt.swatch .trio{display:flex;gap:4px;margin-top:4px;}
+.opt.swatch .trio i{width:15px;height:15px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(30,29,27,.08);}
+
+/* ---------- Q10 DRAPE BOARD ---------- */
+.drape-intro{margin-top:18px;}
+.photo-empty{
+  padding:24px 18px 20px;border-radius:20px;border:1.5px dashed var(--line-2);
+  background:var(--paper-2);text-align:center;
+}
+.photo-empty .p-ico{
+  width:56px;height:56px;margin:0 auto 11px;border-radius:50%;background:var(--accent-soft);
+  display:grid;place-items:center;color:var(--accent-deep);
+}
+.photo-empty .p-ico svg{width:25px;height:25px;}
+.photo-empty b{display:block;font-size:15px;font-weight:600;}
+.photo-empty p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55;}
+.photo-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px;}
+.pbtn{
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--line-2);font-size:13.5px;font-weight:600;
+  transition:transform .16s ease, border-color .2s ease;
+}
+.pbtn:active{transform:scale(.97);}
+.pbtn svg{width:16px;height:16px;color:var(--accent-deep);}
+.pbtn.mini{min-height:38px;font-size:12px;padding:0 12px;border-radius:11px;}
+
+.drape-stage-wrap{position:relative;width:100%;max-width:296px;margin:0 auto;}
+.drape-stage{
+  position:relative;width:100%;aspect-ratio:3/4;border-radius:22px;overflow:hidden;
+  background:#ECE7DE;box-shadow:0 16px 36px rgba(30,29,27,.14);
+}
+.drape-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;}
+.drape-stage .cloth{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.drape-stage .ph{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;padding:0 26px 34%;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.5;
+}
+.drape-stage .ph svg{width:34px;height:34px;color:var(--faint);}
+.drape-stage .stage-tag{
+  position:absolute;left:9px;top:9px;padding:4px 9px;border-radius:999px;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-size:10.5px;font-weight:600;color:var(--ink);letter-spacing:-0.01em;
+}
+.drape-tools{display:flex;justify-content:center;gap:8px;margin-top:12px;}
+.drape-color-name{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;font-size:12.5px;color:var(--ink-2);font-weight:500;}
+.drape-color-name i{width:14px;height:14px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(30,29,27,.12);}
+.slider-row{display:flex;align-items:center;gap:10px;margin-top:12px;padding:0 8px;}
+.slider-row span{font-size:11px;color:var(--muted);white-space:nowrap;}
+.slider-row input{flex:1;min-width:0;accent-color:var(--accent);height:22px;}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#ECE8E0;border-radius:14px;margin-top:16px;}
+.seg button{padding:9px 6px;border-radius:11px;font-size:12.5px;font-weight:600;color:var(--muted);transition:background .2s ease, color .2s ease;}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(30,29,27,.08);}
+.pal-row{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.pal-row::-webkit-scrollbar{display:none;}
+.pal-chip{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;width:50px;font-size:9.5px;color:var(--muted);letter-spacing:-0.02em;line-height:1.25;text-align:center;}
+.pal-chip i{width:38px;height:38px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(30,29,27,.08);transition:transform .16s ease, box-shadow .16s ease;}
+.pal-chip.on{color:var(--ink);font-weight:600;}
+.pal-chip.on i{box-shadow:0 0 0 2px var(--paper), 0 0 0 4px var(--accent);transform:scale(1.03);}
+
+.switch-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;
+  padding:12px 14px;border-radius:15px;background:var(--surface);border:1px solid var(--line);
+}
+.switch-row b{display:block;font-size:13.5px;font-weight:600;letter-spacing:-0.02em;}
+.switch-row span{display:block;font-size:11px;color:var(--muted);margin-top:1px;line-height:1.45;}
+.sw-toggle{position:relative;width:44px;height:26px;border-radius:999px;background:var(--line-2);transition:background .2s;flex:0 0 auto;}
+.sw-toggle:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+.sw-toggle.on{background:var(--accent);}
+.sw-toggle.on:after{transform:translateX(18px);}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.cmp-grid .drape-stage{border-radius:18px;box-shadow:0 10px 24px rgba(30,29,27,.12);}
+.cmp-grid .drape-stage .ph{padding:0 10px 34%;font-size:10px;}
+.compare-pairs{display:flex;gap:7px;margin-top:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+.compare-pairs::-webkit-scrollbar{display:none;}
+.pair-btn{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:8px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;}
+.pair-btn i{width:13px;height:13px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);}
+.pair-btn .vs{font-family:var(--serif);font-size:9px;color:var(--muted);}
+.pair-btn.on{border-color:var(--accent);background:var(--accent-wash);color:var(--ink);}
+.drape-q{margin-top:24px;}
+.drape-q h3{font-size:17px;letter-spacing:-0.03em;display:flex;align-items:center;gap:8px;}
+.drape-q h3 .q-kicker{font-size:11px;}
+.drape-q .opts{margin-top:13px;}
+.drape-note{margin:12px 2px 0;font-size:11px;color:var(--muted);line-height:1.55;}
+
+/* ---------- LOADING ---------- */
+#scr-loading{justify-content:center;align-items:center;padding:40px 34px;}
+.load-box{display:flex;flex-direction:column;align-items:center;text-align:center;}
+.load-ring{position:relative;width:104px;height:104px;margin-bottom:26px;}
+.load-ring svg{width:100%;height:100%;animation:spin 2.6s linear infinite;}
+.load-ring .oval{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:10px;letter-spacing:.14em;color:var(--accent-deep);}
+@keyframes spin{to{transform:rotate(360deg);}}
+.load-box h2{font-size:22px;line-height:1.4;}
+.load-steps{display:flex;flex-direction:column;gap:7px;margin-top:18px;min-height:66px;}
+.load-steps p{margin:0;font-size:12.5px;color:var(--faint);transition:color .3s ease;letter-spacing:-0.01em;}
+.load-steps p.on{color:var(--ink-2);font-weight:500;}
+.load-steps p.done{color:var(--muted);}
+
+/* ---------- RESULT ---------- */
+#scr-result .scroll{padding:22px 20px 8px;}
+.res-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.res-date{font-family:var(--serif);font-size:11px;letter-spacing:.12em;color:var(--muted);}
+.hero{
+  margin-top:14px;padding:20px 18px 18px;border-radius:24px;
+  background:linear-gradient(160deg,#FBF6EF 0%,#F2E9DC 100%);
+  border:1px solid #E7DAC8;position:relative;overflow:hidden;
+}
+.hero:after{
+  content:"";position:absolute;right:-40px;top:-44px;width:168px;height:206px;
+  border:1px solid rgba(160,126,92,.22);border-radius:50%;transform:rotate(18deg);pointer-events:none;
+}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1;}
+.hero-label{font-family:var(--serif);font-size:10px;letter-spacing:.2em;color:var(--accent-deep);}
+.hero-match{
+  display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;
+  background:rgba(255,255,255,.86);border:1px solid rgba(160,126,92,.26);
+  font-family:var(--serif);font-size:11px;letter-spacing:.06em;color:var(--accent-deep);
+}
+.hero-name{margin-top:10px;font-size:31px;font-weight:600;letter-spacing:-0.04em;line-height:1.24;position:relative;z-index:1;}
+.hero-en{margin-top:4px;font-family:var(--serif);font-size:10.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;position:relative;z-index:1;}
+.kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;position:relative;z-index:1;}
+.kw{display:inline-flex;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.86);border:1px solid rgba(160,126,92,.26);font-size:12px;font-weight:600;letter-spacing:-0.01em;}
+.hero-sum{margin:14px 0 0;font-size:14px;line-height:1.68;color:var(--ink-2);position:relative;z-index:1;}
+.hero-pal{display:flex;height:10px;border-radius:999px;overflow:hidden;margin-top:16px;box-shadow:inset 0 0 0 1px rgba(30,29,27,.06);position:relative;z-index:1;}
+.hero-pal i{flex:1;display:block;}
+.hero-second{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(160,126,92,.2);position:relative;z-index:1;font-size:12.5px;color:var(--ink-2);}
+.hero-second i{width:14px;height:14px;border-radius:50%;display:block;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(30,29,27,.12);}
+.hero-second b{font-weight:600;color:var(--ink);}
+.hero-second em{margin-left:auto;font-style:normal;font-family:var(--serif);font-size:11.5px;color:var(--muted);letter-spacing:.06em;}
+
+.sec{margin-top:28px;}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;padding:0 2px;}
+.sec-head h3{font-size:18px;letter-spacing:-0.03em;display:flex;align-items:center;gap:8px;}
+.sec-head h3 .num{font-family:var(--serif);font-size:11px;color:var(--accent);letter-spacing:.16em;font-weight:400;}
+.sec-head .en{font-family:var(--serif);font-size:10px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;white-space:nowrap;}
+.subhead{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 10px;font-size:14px;font-weight:600;letter-spacing:-0.02em;}
+.subhead:first-child{margin-top:0;}
+.subhead span{font-family:var(--serif);font-size:10px;letter-spacing:.16em;color:var(--faint);font-weight:400;text-transform:uppercase;}
+
+.best-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.bchip{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:9px 9px 11px;}
+.bchip .sw{height:64px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(30,29,27,.06);}
+.bchip b{display:block;margin-top:9px;font-size:13px;font-weight:600;letter-spacing:-0.02em;line-height:1.35;}
+.bchip span{display:block;margin-top:2px;font-family:var(--serif);font-size:10.5px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;}
+.worst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.wchip{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 9px 11px;}
+.wchip .sw{height:30px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);position:relative;overflow:hidden;}
+.wchip .sw:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 44%,rgba(255,255,255,.8) 47%,rgba(255,255,255,.8) 53%,transparent 56%);}
+.wchip b{display:block;margin-top:8px;font-size:12px;font-weight:600;line-height:1.35;}
+.wchip span{display:block;margin-top:2px;font-family:var(--serif);font-size:10px;color:var(--muted);letter-spacing:.04em;}
+
+.combo-list{display:flex;flex-direction:column;gap:9px;}
+.combo{display:flex;align-items:center;gap:13px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:11px;}
+.combo-vis{width:92px;height:66px;border-radius:13px;overflow:hidden;display:flex;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);}
+.combo-vis i{display:block;height:100%;}
+.combo-vis i:first-child{flex:1.55;}
+.combo-vis i:last-child{flex:1;}
+.combo-txt{flex:1;min-width:0;}
+.combo-use{display:inline-block;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-size:10.5px;font-weight:600;}
+.combo-txt b{display:block;margin-top:5px;font-size:13.5px;font-weight:600;letter-spacing:-0.02em;line-height:1.35;}
+.combo-txt span{display:block;margin-top:2px;font-size:10.5px;color:var(--muted);font-family:var(--serif);letter-spacing:.04em;}
+
+.hair-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.hchip{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:9px 8px 11px;}
+.hchip .sw{height:52px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);}
+.hchip b{display:block;margin-top:8px;font-size:12px;font-weight:600;line-height:1.35;letter-spacing:-0.02em;}
+.hchip span{display:block;margin-top:3px;font-size:10.5px;color:var(--accent-deep);font-weight:600;}
+.sec-note{margin:10px 2px 0;font-size:11.5px;color:var(--muted);line-height:1.55;}
+
+.mk-block{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px 14px 15px;}
+.mk-label{font-family:var(--serif);font-size:10px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;}
+.mk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px;}
+.mk-row.two{grid-template-columns:repeat(2,1fr);}
+.lchip .sw{height:44px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);}
+.lchip b{display:block;margin-top:7px;font-size:11.5px;font-weight:600;line-height:1.35;}
+.lchip span{display:block;margin-top:1px;font-family:var(--serif);font-size:9.5px;color:var(--muted);letter-spacing:.04em;}
+.mk-sub{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);}
+.mk-tex{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);}
+.mk-tex span{font-size:11.5px;color:var(--muted);}
+.mk-tex b{font-size:13px;font-weight:600;}
+
+.metal-list{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:2px 15px;}
+.metal-row{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid var(--line);}
+.metal-row:last-child{border-bottom:0;}
+.metal-row .m-ico{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;flex:0 0 auto;margin-top:1px;font-family:var(--serif);font-size:11px;color:var(--accent-deep);}
+.metal-row b{display:block;font-size:13.5px;font-weight:600;}
+.metal-row p{margin:4px 0 0;font-size:12px;line-height:1.5;color:var(--ink-2);}
+.metal-row p i{font-style:normal;font-size:10px;color:var(--muted);margin-right:5px;}
+.metal-row .ok{font-weight:600;color:var(--ink);}
+.metal-row .no{color:var(--muted);}
+
+.memo-card{padding:16px 16px 15px;background:var(--surface);border:1px solid var(--line);border-radius:20px;}
+.memo-card pre{
+  margin:0;white-space:pre-wrap;word-break:keep-all;font-family:var(--sans);
+  font-size:12.5px;line-height:1.72;color:var(--ink-2);letter-spacing:-0.01em;
+}
+.memo-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;}
+.memo-actions .btn{min-height:50px;font-size:13.5px;border-radius:14px;padding:0 10px;}
+.memo-actions .btn svg{width:15px;height:15px;}
+.memo-hint{margin:10px 2px 0;font-size:11.5px;color:var(--muted);line-height:1.55;}
+.res-end{margin-top:26px;padding-bottom:10px;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.res-end .btn-line{max-width:260px;}
+.res-footline{font-family:var(--serif);font-size:10px;letter-spacing:.2em;color:var(--faint);margin-top:16px;text-transform:uppercase;}
+
+/* ---------- modal / toast ---------- */
+.modal{
+  position:absolute;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(24,22,20,.56);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  opacity:0;visibility:hidden;transition:opacity .25s ease, visibility 0s linear .25s;
+}
+.modal.on{opacity:1;visibility:visible;transition:opacity .25s ease, visibility 0s;}
+.modal-sheet{
+  width:100%;max-height:92%;background:var(--paper);border-radius:26px 26px 0 0;
+  padding:14px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:11px;
+  transform:translateY(24px);transition:transform .3s cubic-bezier(.22,.61,.36,1);
+}
+.modal.on .modal-sheet{transform:none;}
+.modal-sheet .grab{width:38px;height:4px;border-radius:4px;background:var(--line-2);margin:0 auto 2px;}
+.modal-sheet h3{font-size:17px;letter-spacing:-0.03em;}
+.shot-scroll{overflow:auto;border-radius:14px;border:1px solid var(--line);background:#fff;max-height:56vh;-webkit-overflow-scrolling:touch;}
+.shot-scroll img{width:100%;height:auto;display:block;}
+.modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.modal-btns .btn{min-height:50px;border-radius:14px;font-size:14px;}
+.modal-btns .btn:only-child{grid-column:1/-1;}
+.toast{
+  position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+  z-index:60;padding:11px 18px;border-radius:999px;background:rgba(30,29,27,.92);color:#FBF9F5;
+  font-size:13px;font-weight:500;letter-spacing:-0.01em;white-space:nowrap;max-width:88%;
+  opacity:0;visibility:hidden;pointer-events:none;transition:all .25s ease;
+  box-shadow:0 12px 30px rgba(30,29,27,.25);
+}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= LANDING ================= -->
+  <section class="screen on" id="scr-landing" aria-label="시작">
+    <div class="scroll">
+      <div class="land-top topline">
+        <span class="kicker">Personal Color Analysis</span>
+        <span class="meta">2분 · 무료</span>
+      </div>
+      <div class="land-title">
+        <h1><span>나의</span><span><em class="em">퍼스널 컬러</em> 찾기</span></h1>
+      </div>
+      <p class="sub">12톤 컬러 팔레트와 내 사진 드레이핑으로 가장 잘 어울리는 색을 찾아 보세요.</p>
+
+      <div class="wheel-card">
+        <div class="wheel-wrap" id="wheelWrap" role="img" aria-label="웜과 쿨, 밝은과 어두운 네 영역에 놓인 12톤 컬러 휠"></div>
+        <div class="wheel-cap">
+          <span class="cap-l">12톤 컬러 휠 · 봄·여름·가을·겨울</span>
+          <span class="cap-r">12 TONES</span>
+        </div>
+        <div class="legend-row">
+          <span><i style="background:#E9C3A8"></i>봄 웜 · 밝고 화사한</span>
+          <span><i style="background:#AEBBD4"></i>여름 쿨 · 밝고 차분한</span>
+          <span><i style="background:#C2A27B"></i>가을 웜 · 어둡고 차분한</span>
+          <span><i style="background:#4A4E6E"></i>겨울 쿨 · 어둡고 선명한</span>
+        </div>
+      </div>
+
+      <div class="chips3">
+        <div class="chip-feat">
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+          <b>2분 진단</b><span>9가지 질문</span>
+        </div>
+        <div class="chip-feat">
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></i>
+          <b>12톤 드레이핑</b><span>사진 위 컬러 천 비교</span>
+        </div>
+        <div class="chip-feat">
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c3 3 5 6 5 9a5 5 0 0 1-10 0c0-3 2-6 5-9Z" stroke-linejoin="round"/></svg></i>
+          <b>헤어·립 추천</b><span>살롱 컬러·메이크업</span>
+        </div>
+      </div>
+
+      <div class="privacy-inline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 5 6v6c0 4.2 2.9 7.5 7 9 4.1-1.5 7-4.8 7-9V6l-7-3Z" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p><b>사진은 서버로 전송되지 않아요.</b> 셀카 드레이핑 사진(선택)은 100% 이 기기 안에서만 열리고 처리되며, 어디에도 업로드·저장되지 않아요.</p>
+      </div>
+    </div>
+    <div class="foot">
+      <button class="btn btn-dark" id="goIntro"><span>진단 시작</span><span class="arr">→</span></button>
+    </div>
+  </section>
+
+  <!-- ================= INTRO ================= -->
+  <section class="screen" id="scr-intro" aria-label="분석 안내">
+    <div class="scroll">
+      <div class="intro-head">
+        <button class="icon-btn" data-back-to="landing" aria-label="뒤로 가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="kicker">Preview</span>
+      </div>
+      <h2>컬러 분석으로<br>알 수 있는 내용</h2>
+      <p class="sub">9가지 질문과 선택 사진 드레이핑으로, 아래 내용을 한 장의 컬러 리포트로 정리해 드려요.</p>
+
+      <div class="checklist card">
+        <div class="check-item">
+          <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>12톤 계절 팔레트</b><span>봄·여름·가을·겨울 12가지 톤 중 나의 타입과 세컨드 톤</span></div>
+        </div>
+        <div class="check-item">
+          <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>베스트 &amp; 워스트 옷 색상</b><span>얼굴을 살리는 컬러 6가지와 피하면 좋은 컬러 3가지</span></div>
+        </div>
+        <div class="check-item">
+          <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>기본색 · 포인트 컬러 조합</b><span>출근·데일리와 주말·외출에 바로 쓰는 두 가지 조합</span></div>
+        </div>
+        <div class="check-item">
+          <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>한국 립 · 블러셔 메이크업 가이드</b><span>립 3색, 블러셔 2색과 추천 텍스처까지</span></div>
+        </div>
+        <div class="check-item">
+          <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>어울리는 미용실 헤어 컬러</b><span>한국 살롱 컬러명과 밝기(레벨) 가이드 3가지</span></div>
+        </div>
+        <div class="check-item">
+          <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>주얼리 · 안경테 메탈 추천</b><span>주얼리, 안경테, 가방 메탈까지 추천과 피할 것</span></div>
+        </div>
+      </div>
+
+      <div class="privacy-inline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-linecap="round"/></svg>
+        <p><b>사진은 내 기기 안에서만 처리돼요.</b> 드레이핑 사진은 선택 사항이에요. 올리지 않아도 9가지 질문만으로 분석할 수 있어요.</p>
+      </div>
+    </div>
+    <div class="foot">
+      <button class="btn btn-dark" id="goQuiz"><span>계속</span><span class="arr">→</span></button>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section class="screen" id="scr-quiz" aria-label="퀴즈">
+    <div class="quiz-top">
+      <div class="quiz-nav">
+        <button class="icon-btn" id="qBack" aria-label="이전 질문"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="quiz-sec" id="qSec">피부 · 타고난 특징</span>
+        <span class="quiz-count"><b id="qNow">01</b> / <span id="qTotal">10</span></span>
+      </div>
+      <div class="progress"><i id="qBar"></i></div>
+    </div>
+    <div class="scroll q-scroll" id="qScroll">
+      <div class="q-kicker" id="qKicker">Q1</div>
+      <h2 class="q-title" id="qTitle"></h2>
+      <p class="q-help" id="qHelp"></p>
+      <div id="qBody"></div>
+    </div>
+    <div class="foot" id="qFoot" hidden>
+      <button class="btn btn-dark" id="qNext" disabled><span>다음</span><span class="arr">→</span></button>
+    </div>
+  </section>
+
+  <!-- ================= LOADING ================= -->
+  <section class="screen" id="scr-loading" aria-label="분석 중">
+    <div class="load-box">
+      <div class="load-ring" aria-hidden="true">
+        <div id="loadRingSvg"></div>
+        <div class="oval">12 TONE</div>
+      </div>
+      <h2>피부 톤과 취향을<br>12톤 팔레트에 맞추는 중…</h2>
+      <div class="load-steps">
+        <p id="ls0">피부 밝기·웜쿨 단서 정리하기</p>
+        <p id="ls1">12톤 컬러 팔레트와 매칭하기</p>
+        <p id="ls2">헤어·립·메탈 추천 준비하기</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section class="screen" id="scr-result" aria-label="분석 결과">
+    <div class="scroll" id="resScroll"></div>
+    <div class="foot">
+      <button class="btn btn-dark" id="saveShot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 4v11m0 0 4-4m-4 4-4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" stroke-linecap="round"/></svg><span>결과 카드 이미지 저장 (PNG)</span></button>
+    </div>
+  </section>
+
+  <!-- modal -->
+  <div class="modal" id="shotModal" role="dialog" aria-modal="true" aria-label="결과 카드 이미지">
+    <div class="modal-sheet">
+      <div class="grab"></div>
+      <h3>컬러 리포트 카드가 완성됐어요</h3>
+      <p class="tiny" id="shotHint">이미지를 길게 눌러 사진 앱에 저장하거나, 아래 버튼으로 저장해 주세요.</p>
+      <div class="shot-scroll"><img id="shotImg" alt="퍼스널 컬러 분석 결과 카드"></div>
+      <div class="modal-btns">
+        <button class="btn btn-accent" id="shotShare">공유 · 저장</button>
+        <button class="btn btn-line" id="shotClose">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<input type="file" id="filePick" accept="image/*" hidden>
+<input type="file" id="camPick" accept="image/*" capture="user" hidden>
+<script>
+(function(){
+"use strict";
+
+/* =========================================================
+   DATA · 12 TONES (wheel order, clockwise from top-right)
+   t: warm(+)/cool(-) · v: light(+)/deep(-) · c: vivid(+)/mute(-)
+   ========================================================= */
+var TONES = [
+  {
+    id:"sp_light", name:"봄 웜 라이트", en:"Spring Warm Light", season:"봄", angle:15,
+    sig:"#F6C3A4", sigName:"피치 블러시",
+    t:1, v:0.8, c:-0.15,
+    kw:["화사한","부드러운","발랄한"],
+    sum:"밝고 따뜻한 파스텔 계열이 얼굴을 화사하게 살려 주는 타입이에요. 연한 피치·코랄·아이보리로 맑고 사랑스러운 분위기를 만들어 보세요.",
+    best:[["피치 블러시","#F6C3A4"],["살구","#F4D2B8"],["웜 아이보리","#F7F0DC"],["라이트 코랄","#F08D78"],["애플 그린","#B9D08B"],["버터 옐로우","#F4E08A"]],
+    worst:[["퓨어 블랙","#171717"],["딥 버건디","#6B2230"],["쿨 그레이","#8A8F98"]],
+    combos:[
+      {b:["웜 아이보리","#F7F0DC"], p:["라이트 코랄","#F08D78"], use:"출근 · 데일리"},
+      {b:["살구","#F4D2B8"], p:["애플 그린","#B9D08B"], use:"주말 · 나들이"}
+    ],
+    hair:[["코랄 브라운","7~9레벨","#C77B5E"],["밀크티 브라운","8~10레벨","#C9A585"],["헤이즐 브라운","6~8레벨","#A97C52"]],
+    hairTip:"밝은 코랄·밀크티 브라운이 얼굴을 환하게 해요. 탈색 1~2회로 부드럽게 밝혀 보세요.",
+    lips:[["피치 코랄","#F08B76"],["웜 살구","#F2A385"],["라이트 코랄 핑크","#EF7F8C"]],
+    blush:[["피치","#F5A98E"],["웜 살구","#F3B195"]],
+    tex:"글로시 · 세미매트",
+    metal:{
+      j:{ok:["옐로우 골드","로즈 골드"], no:["실버","건메탈"]},
+      e:{ok:["라이트 골드","캐럿 브라운","웜 토터스"], no:["블랙","실버"]},
+      b:{ok:["골드 체인","골드 버클"], no:["실버 · 건메탈"]}
+    }
+  },
+  {
+    id:"sp_bright", name:"봄 웜 브라이트", en:"Spring Warm Bright", season:"봄", angle:45,
+    sig:"#FF7A5C", sigName:"클리어 코랄",
+    t:0.8, v:0.5, c:1,
+    kw:["선명한","생기 있는","발랄한"],
+    sum:"따뜻하면서도 쨍한 고명도 컬러가 잘 어울려요. 클리어 코랄·토마토 레드 같은 생생한 색으로 존재감을 살려 보세요.",
+    best:[["클리어 코랄","#FF7A5C"],["토마토 레드","#E8412F"],["비비드 오렌지","#FF9A3D"],["라임 그린","#A8CF3E"],["라이트 터쿼이즈","#33C9C0"],["웜 핑크","#FF8DA1"]],
+    worst:[["그레이","#8C8C8C"],["다크 브라운","#3E2F26"],["차가운 네이비","#1E2A44"]],
+    combos:[
+      {b:["크림 화이트","#FFF6E6"], p:["클리어 코랄","#FF7A5C"], use:"출근 · 데일리"},
+      {b:["라이트 카멜","#E7B98A"], p:["터쿼이즈","#33C9C0"], use:"휴가 · 리조트"}
+    ],
+    hair:[["오렌지 브라운","6~8레벨","#C8642F"],["코랄 브라운","7~9레벨","#D07B5F"],["카라멜 브라운","7~8레벨","#C48A4A"]],
+    hairTip:"오렌지·코랄 브라운으로 생기를 더해 주세요. 한 번 밝힌 선명한 컬러가 잘 어울려요.",
+    lips:[["클리어 코랄","#FF6B58"],["토마토 레드","#E8412F"],["웜 핫핑크","#F0508A"]],
+    blush:[["코랄","#FF8A70"],["웜 핑크","#F788A0"]],
+    tex:"글로시 · 사틴",
+    metal:{
+      j:{ok:["옐로우 골드 (얇고 맑게)","로즈 골드"], no:["실버","다크 건메탈"]},
+      e:{ok:["라이트 골드","웜 토터스","코랄 포인트"], no:["블랙","쿨 그레이"]},
+      b:{ok:["골드","코랄 포인트"], no:["실버"]}
+    }
+  },
+  {
+    id:"sp_true", name:"봄 웜 트루", en:"Spring Warm True", season:"봄", angle:75,
+    sig:"#E9A94E", sigName:"골든 옐로우",
+    t:1, v:0.3, c:0.35,
+    kw:["따뜻한","자연스러운","싱그러운"],
+    sum:"골든 옐로우·웜 코랄처럼 햇살을 머금은 따뜻한 색이 잘 어울려요. 너무 어둡거나 차가운 색은 얼굴을 가라앉게 해요.",
+    best:[["골든 옐로우","#E9A94E"],["웜 코랄","#F0796A"],["카멜","#D9A76A"],["그린","#6FA86B"],["아이보리","#F5EAD4"],["피치","#F6B99A"]],
+    worst:[["블랙","#171717"],["쿨 그레이","#9AA0A8"],["딥 버건디","#6A2A3A"]],
+    combos:[
+      {b:["아이보리","#F5EAD4"], p:["웜 코랄","#F0796A"], use:"출근 · 데일리"},
+      {b:["카멜","#D9A76A"], p:["그린","#6FA86B"], use:"가을 · 외출"}
+    ],
+    hair:[["카라멜 브라운","6~8레벨","#B97D46"],["헤이즐 브라운","6~8레벨","#9C6E45"],["골든 브라운","6~7레벨","#A8733F"]],
+    hairTip:"골든·카라멜 브라운이 자연스러운 햇살 톤을 만들어요.",
+    lips:[["웜 코랄","#E96F5E"],["피치 브라운","#D77E64"],["골든 레드","#D4472F"]],
+    blush:[["웜 피치","#E99A7C"],["코랄 브라운","#D98570"]],
+    tex:"세미매트 · 새틴",
+    metal:{
+      j:{ok:["옐로우 골드","브론즈"], no:["실버","화이트 골드"]},
+      e:{ok:["골드","캐럿 브라운","브라운 토터스"], no:["실버","블랙"]},
+      b:{ok:["골드","브라운"], no:["실버"]}
+    }
+  },
+  {
+    id:"au_mute", name:"가을 웜 뮤트", en:"Autumn Warm Mute", season:"가을", angle:105,
+    sig:"#B08D5F", sigName:"카멜",
+    t:0.7, v:-0.2, c:-0.85,
+    kw:["차분한","내추럴한","고급스러운"],
+    sum:"카멜·올리브·테라코타처럼 탁기를 머금은 따뜻한 색이 잘 어울려요. 형광이나 쨍한 색은 얼굴이 부자연스러워 보여요.",
+    best:[["카멜","#B98B5E"],["올리브","#7D7F4E"],["테라코타","#C07A5B"],["머스터드","#C9A24B"],["브라운","#7A5C48"],["더스티 피치","#D9A48C"]],
+    worst:[["형광 핑크","#FF4FA3"],["쨍한 블루","#1E6BFF"],["퓨어 화이트","#FFFFFF"]],
+    combos:[
+      {b:["카멜","#B98B5E"], p:["올리브","#7D7F4E"], use:"출근 · 데일리"},
+      {b:["브라운","#7A5C48"], p:["더스티 피치","#D9A48C"], use:"주말 · 데이트"}
+    ],
+    hair:[["카키 브라운","6~8레벨","#7C6B4F"],["올리브 애쉬","6~8레벨","#6E6A4C"],["초코 브라운","4~6레벨","#5A4132"]],
+    hairTip:"카키·올리브 브라운으로 자연스러운 탁한 톤을 살려 주세요.",
+    lips:[["브릭 로즈","#B05F52"],["말린 장미","#A9656A"],["웜 누드 베이지","#C08E7A"]],
+    blush:[["더스티 피치","#D1967F"],["브릭 로즈","#B77A70"]],
+    tex:"벨벳 매트 · 세미매트",
+    metal:{
+      j:{ok:["앤티크 골드","브론즈"], no:["실버","화이트 골드"]},
+      e:{ok:["브라운","올리브","앤티크 골드"], no:["실버","블랙"]},
+      b:{ok:["앤티크 골드","브라운"], no:["실버"]}
+    }
+  },
+  {
+    id:"au_true", name:"가을 웜 트루", en:"Autumn Warm True", season:"가을", angle:135,
+    sig:"#B5673B", sigName:"테라코타",
+    t:1, v:-0.3, c:0.1,
+    kw:["따뜻한","풍성한","성숙한"],
+    sum:"골드 브라운·테라코타처럼 깊고 풍부한 가을 색이 잘 어울려요. 파스텔이나 아이시 블루는 얼굴을 창백하게 해요.",
+    best:[["골드 브라운","#A9743F"],["토마토 레드","#C64B32"],["머스터드","#D6A63E"],["포레스트 그린","#47633F"],["웜 카멜","#C08A52"],["오렌지 브릭","#C95F3A"]],
+    worst:[["파스텔 핑크","#F7C4D4"],["아이시 블루","#BFDDF5"],["실버 그레이","#B9BDC4"]],
+    combos:[
+      {b:["웜 카멜","#C08A52"], p:["포레스트 그린","#47633F"], use:"출근 · 데일리"},
+      {b:["골드 브라운","#A9743F"], p:["오렌지 브릭","#C95F3A"], use:"외출 · 모임"}
+    ],
+    hair:[["골든 브라운","6~8레벨","#9A6A3C"],["카라멜 브라운","6~8레벨","#B27B45"],["웜 초코 브라운","4~6레벨","#5E4230"]],
+    hairTip:"골든·카라멜 브라운이 따뜻한 분위기를 완성해요.",
+    lips:[["테라코타","#B8513A"],["오렌지 브릭","#C25A34"],["웜 레드","#B22D2A"]],
+    blush:[["웜 코랄","#D9805C"],["테라코타","#C4704E"]],
+    tex:"세미매트 · 새틴",
+    metal:{
+      j:{ok:["옐로우 골드","브론즈"], no:["실버","화이트 골드"]},
+      e:{ok:["골드","캐럿 브라운","브라운"], no:["실버","아이시 블루"]},
+      b:{ok:["골드","브라운"], no:["실버"]}
+    }
+  },
+  {
+    id:"au_deep", name:"가을 웜 딥", en:"Autumn Warm Deep", season:"가을", angle:165,
+    sig:"#6E3A35", sigName:"버건디 브라운",
+    t:0.75, v:-0.85, c:0.15,
+    kw:["깊은","고급스러운","분위기 있는"],
+    sum:"버건디·다크 초콜릿처럼 어둡고 깊은 웜 컬러가 분위기를 살려 줘요. 밝은 파스텔은 얼굴이 떠 보일 수 있어요.",
+    best:[["버건디","#6E2A32"],["다크 초콜릿","#4A3428"],["딥 올리브","#4F5335"],["앤티크 골드","#B08A3E"],["딥 틸","#1F5C5C"],["와인","#7A2E45"]],
+    worst:[["파스텔 민트","#C5EAD9"],["아이보리 화이트","#FBF6E8"],["베이비 핑크","#F8C8D6"]],
+    combos:[
+      {b:["다크 초콜릿","#4A3428"], p:["앤티크 골드","#B08A3E"], use:"출근 · 저녁"},
+      {b:["딥 올리브","#4F5335"], p:["버건디","#6E2A32"], use:"주말 · 외출"}
+    ],
+    hair:[["다크 에스프레소","2~4레벨","#2E211A"],["다크 체리","4~6레벨","#5A2530"],["딥 초코 브라운","3~5레벨","#3E2C22"]],
+    hairTip:"다크 에스프레소·다크 체리처럼 어둡고 깊게. 더 어두울수록 잘 어울려요.",
+    lips:[["버건디","#7A2233"],["딥 와인","#6B2038"],["다크 테라코타","#963E2C"]],
+    blush:[["딥 로즈","#A8505C"],["브릭","#9E4A3C"]],
+    tex:"매트 · 벨벳",
+    metal:{
+      j:{ok:["앤티크 골드","브론즈"], no:["실버","화이트 골드"]},
+      e:{ok:["다크 브라운","앤티크 골드","버건디"], no:["실버","파스텔"]},
+      b:{ok:["앤티크 골드","브라운"], no:["실버"]}
+    }
+  },
+  {
+    id:"wi_deep", name:"겨울 쿨 딥", en:"Winter Cool Deep", season:"겨울", angle:195,
+    sig:"#3A2340", sigName:"딥 플럼",
+    t:-0.7, v:-0.9, c:0.35,
+    kw:["시크한","강렬한","분위기 있는"],
+    sum:"블랙·딥 버건디처럼 어둡고 차가운 컬러가 압도적인 분위기를 만들어 줘요. 연한 살구·카멜은 얼굴이 흐릿해 보여요.",
+    best:[["블랙","#111111"],["딥 버건디","#5C1F2B"],["다크 플럼","#4A2340"],["로얄 퍼플","#4B2E83"],["딥 네이비","#16243F"],["아이스 핑크","#E7B7C2"]],
+    worst:[["살구 파스텔","#F8CFB4"],["카멜","#C49A6C"],["웜 오렌지","#F28A2E"]],
+    combos:[
+      {b:["블랙","#111111"], p:["딥 버건디","#5C1F2B"], use:"저녁 · 모임"},
+      {b:["딥 네이비","#16243F"], p:["아이스 핑크","#E7B7C2"], use:"데일리 포인트"}
+    ],
+    hair:[["다크 에스프레소","2~4레벨","#231A17"],["블랙 체리","3~5레벨","#4A1C2A"],["플럼 브라운","4~6레벨","#4B2C40"]],
+    hairTip:"다크 에스프레소·플럼 브라운처럼 깊고 어두운 톤이 잘 어울려요.",
+    lips:[["딥 버건디","#6E1A2E"],["플럼","#5C2348"],["블랙 체리","#7A1630"]],
+    blush:[["딥 베리","#8E3354"],["플럼 로즈","#7E3A5E"]],
+    tex:"벨벳 매트",
+    metal:{
+      j:{ok:["실버","화이트 골드"], no:["옐로우 골드","브론즈"]},
+      e:{ok:["블랙","딥 버건디","실버"], no:["골드","카멜"]},
+      b:{ok:["실버","건메탈"], no:["골드"]}
+    }
+  },
+  {
+    id:"wi_true", name:"겨울 쿨 트루", en:"Winter Cool True", season:"겨울", angle:225,
+    sig:"#1E4C9E", sigName:"사파이어",
+    t:-1, v:-0.45, c:0.45,
+    kw:["시크한","단정한","우아한"],
+    sum:"네이비·쿨 레드처럼 차갑고 깊은 색이 잘 어울려요. 따뜻한 오렌지·카멜은 얼굴을 누렇게 보여 줄 수 있어요.",
+    best:[["윈터 화이트","#FAFAFA"],["쿨 레드","#C8102E"],["사파이어 블루","#1B4F9C"],["아이시 핑크","#F2A0B4"],["네이비","#1A2B4C"],["차콜","#2F3A45"]],
+    worst:[["오렌지","#F07A1F"],["카멜","#C49A6C"],["올리브","#7A7B4A"]],
+    combos:[
+      {b:["차콜","#2F3A45"], p:["쿨 레드","#C8102E"], use:"출근 · 데일리"},
+      {b:["윈터 화이트","#FAFAFA"], p:["사파이어 블루","#1B4F9C"], use:"주말 · 외출"}
+    ],
+    hair:[["블루 블랙","2~4레벨","#1A2030"],["쿨 다크 브라운","3~5레벨","#3A2E33"],["애쉬 그레이","8~10레벨","#8E9096"]],
+    hairTip:"블루 블랙·쿨 다크 브라운으로 차가운 광택을 살려 주세요.",
+    lips:[["쿨 레드","#C4123C"],["로즈 레드","#B81E4E"],["딥 베리","#8E2C5C"]],
+    blush:[["쿨 로즈","#D26089"],["베리","#B83A68"]],
+    tex:"세미매트 · 매트",
+    metal:{
+      j:{ok:["실버","화이트 골드","플래티넘"], no:["옐로우 골드","브론즈"]},
+      e:{ok:["실버","네이비","블랙"], no:["골드","카멜"]},
+      b:{ok:["실버","블랙"], no:["골드","브라운"]}
+    }
+  },
+  {
+    id:"wi_bright", name:"겨울 쿨 브라이트", en:"Winter Cool Bright", season:"겨울", angle:255,
+    sig:"#D81E4F", sigName:"체리 레드",
+    t:-0.8, v:-0.2, c:1,
+    kw:["선명한","시크한","도시적인"],
+    sum:"퓨어 화이트·체리 레드처럼 강하고 선명한 쿨 컬러가 잘 어울려요. 누런 카멜·오트밀 같은 흐린 색은 피해 주세요.",
+    best:[["퓨어 화이트","#FFFFFF"],["체리 레드","#D81E4F"],["로열 블루","#1E4FC2"],["핫 핑크","#E8338A"],["에메랄드","#007A5E"],["블랙","#141414"]],
+    worst:[["오트밀","#D8CDB8"],["카멜","#C19A6B"],["머스터드","#C9A227"]],
+    combos:[
+      {b:["퓨어 화이트","#FFFFFF"], p:["체리 레드","#D81E4F"], use:"출근 · 데일리"},
+      {b:["블랙","#141414"], p:["로열 블루","#1E4FC2"], use:"모임 · 저녁"}
+    ],
+    hair:[["블루 블랙","2~4레벨","#1B2233"],["다크 체리","4~6레벨","#5E1F32"],["애쉬 그레이","8~10레벨","#9A9AA0"]],
+    hairTip:"블루 블랙·다크 체리로 선명한 대비를 살려 주세요. 탈색은 최소로.",
+    lips:[["체리 레드","#D21945"],["푸시아","#D62882"],["쿨 레드","#C8102E"]],
+    blush:[["핫 핑크","#F0609A"],["베리","#D63A78"]],
+    tex:"글로시 · 사틴",
+    metal:{
+      j:{ok:["실버","화이트 골드 (광택)"], no:["옐로우 골드","앤티크 골드"]},
+      e:{ok:["실버","블랙","로열 블루"], no:["카멜","골드"]},
+      b:{ok:["실버 체인","블랙"], no:["골드","브라운"]}
+    }
+  },
+  {
+    id:"su_mute", name:"여름 쿨 뮤트", en:"Summer Cool Mute", season:"여름", angle:285,
+    sig:"#B79A9F", sigName:"로즈 베이지",
+    t:-0.7, v:-0.1, c:-0.9,
+    kw:["차분한","부드러운","은은한"],
+    sum:"회색기가 섞인 부드러운 쿨톤이 얼굴을 편안하고 고급스럽게 보여 줘요. 로즈 베이지·모브·세이지 그린이 잘 맞아요.",
+    best:[["로즈 베이지","#C9A9A0"],["더스티 핑크","#D6A7B0"],["모브","#9C8AA5"],["세이지 그린","#9BAA9B"],["슬레이트 블루","#7E8FA3"],["토프","#A7998F"]],
+    worst:[["형광 오렌지","#FF6A2B"],["쨍한 옐로우","#FFD400"],["퓨어 블랙","#111111"]],
+    combos:[
+      {b:["토프","#A7998F"], p:["더스티 핑크","#D6A7B0"], use:"출근 · 데일리"},
+      {b:["슬레이트 블루","#7E8FA3"], p:["세이지 그린","#9BAA9B"], use:"주말 · 외출"}
+    ],
+    hair:[["애쉬 브라운","6~8레벨","#857870"],["로즈 브라운","6~8레벨","#96706C"],["밀크 브라운","7~9레벨","#A99086"]],
+    hairTip:"애쉬 브라운·로즈 브라운으로 은은한 회색빛을 더해 주세요. 탈색 1~2회.",
+    lips:[["말린 장미","#B66B7C"],["로즈 베이지","#C48F8C"],["모브 핑크","#A9738A"]],
+    blush:[["더스티 로즈","#C98F9C"],["모브","#B493B0"]],
+    tex:"벨벳 매트",
+    metal:{
+      j:{ok:["새틴 실버","로즈 골드"], no:["옐로우 골드","앤티크 골드"]},
+      e:{ok:["매트 실버","그레이","모브 톤"], no:["골드","브라운"]},
+      b:{ok:["브러시드 실버","로즈 골드"], no:["골드"]}
+    }
+  },
+  {
+    id:"su_true", name:"여름 쿨 트루", en:"Summer Cool True", season:"여름", angle:315,
+    sig:"#6C93D6", sigName:"미디엄 블루",
+    t:-1, v:0.3, c:-0.05,
+    kw:["시원한","단정한","우아한"],
+    sum:"로즈 핑크·미디엄 블루처럼 차갑고 깔끔한 색이 잘 어울려요. 오렌지·골든 계열만 피하면 한층 더 맑아 보여요.",
+    best:[["로즈 핑크","#E27A9A"],["미디엄 블루","#6C93D6"],["코발트 블루","#4A82C8"],["라즈베리","#C2457C"],["민트 그린","#7FC8B0"],["쿨 그레이","#8C97A8"]],
+    worst:[["오렌지","#E8731F"],["골든 옐로우","#E0A61E"],["브릭","#A6502F"]],
+    combos:[
+      {b:["쿨 화이트","#F2F3F5"], p:["로즈 핑크","#E27A9A"], use:"출근 · 데일리"},
+      {b:["미디엄 블루","#6C93D6"], p:["민트 그린","#7FC8B0"], use:"주말 · 외출"}
+    ],
+    hair:[["애쉬 브라운","6~8레벨","#7E7069"],["쿨 브라운","5~7레벨","#5C504C"],["다크 애쉬","5~7레벨","#4C4744"]],
+    hairTip:"애쉬·다크 애쉬 계열로 차분하고 시원한 톤을 살려 주세요.",
+    lips:[["로즈 핑크","#D95C86"],["라즈베리","#C23E76"],["쿨 레드","#C8203E"]],
+    blush:[["로즈 핑크","#E27F9C"],["쿨 핑크","#D98BA8"]],
+    tex:"세미매트 · 새틴",
+    metal:{
+      j:{ok:["실버","화이트 골드"], no:["옐로우 골드","브론즈"]},
+      e:{ok:["실버","쿨 그레이","네이비"], no:["골드","브라운"]},
+      b:{ok:["실버","화이트"], no:["골드","브론즈"]}
+    }
+  },
+  {
+    id:"su_light", name:"여름 쿨 라이트", en:"Summer Cool Light", season:"여름", angle:345,
+    sig:"#C7BCE3", sigName:"라벤더",
+    t:-0.8, v:0.8, c:-0.2,
+    kw:["청순한","부드러운","시원한"],
+    sum:"밝고 차가운 파스텔 계열이 피부를 맑고 투명하게 보여 줘요. 라벤더·베이비 핑크·파우더 블루를 즐겨 보세요.",
+    best:[["라벤더","#C7BCE3"],["베이비 핑크","#F3C7D3"],["파우더 블루","#B3D3EA"],["민트","#BFE3D5"],["라일락","#D9C8EC"],["소프트 화이트","#F4F3F1"]],
+    worst:[["블랙","#171717"],["다크 브라운","#4A372C"],["비비드 오렌지","#F26A1B"]],
+    combos:[
+      {b:["소프트 화이트","#F4F3F1"], p:["라벤더","#C7BCE3"], use:"출근 · 데일리"},
+      {b:["파우더 블루","#B3D3EA"], p:["베이비 핑크","#F3C7D3"], use:"주말 · 데이트"}
+    ],
+    hair:[["라벤더 브라운","8~10레벨","#ADA0B8"],["밀크 브라운","7~9레벨","#B89C8C"],["밀크티 브라운","8~10레벨","#C2B0A2"]],
+    hairTip:"라벤더·밀크 브라운처럼 부드러운 쿨톤이 잘 어울려요. 탈색은 2회 이상 밝게.",
+    lips:[["베이비 핑크","#F2A0B8"],["라벤더 핑크","#D9A0C8"],["소프트 로즈","#E58BA2"]],
+    blush:[["베이비 핑크","#F4B6C8"],["라벤더 핑크","#DDB4DA"]],
+    tex:"글로시 · 워터리",
+    metal:{
+      j:{ok:["화이트 골드","로즈 골드","실버"], no:["옐로우 골드"]},
+      e:{ok:["실버","로즈 골드","클리어 · 라벤더"], no:["브라운","골드"]},
+      b:{ok:["실버","펄 화이트"], no:["골드"]}
+    }
+  }
+];
+
+var TONE_BY_ID = {};
+TONES.forEach(function(t){ TONE_BY_ID[t.id] = t; });
+
+/* =========================================================
+   DATA · DRAPE COLORS
+   ========================================================= */
+var SEASON_DRAPES = [
+  {id:"spring", n:"봄 웜", h:"#F2B29B"},
+  {id:"summer", n:"여름 쿨", h:"#B9C4DD"},
+  {id:"autumn", n:"가을 웜", h:"#B57A52"},
+  {id:"winter", n:"겨울 쿨", h:"#2E4270"}
+];
+var WARM_TRIO = [["웜 화이트","#F7F0DC"],["코랄","#F08A72"],["브라운","#7A5236"]];
+var COOL_TRIO = [["쿨 화이트","#F4F5F7"],["로즈","#D9738F"],["네이비","#1E2F55"]];
+var COMPARE_PAIRS = [
+  {n:"화이트", w:["웜 화이트","#F7F0DC"], c:["쿨 화이트","#F4F5F7"]},
+  {n:"코랄 · 로즈", w:["코랄","#F08A72"], c:["로즈","#D9738F"]},
+  {n:"브라운 · 네이비", w:["브라운","#7A5236"], c:["네이비","#1E2F55"]}
+];
+
+/* =========================================================
+   DATA · QUESTIONS
+   weights → temp (warm+/cool-), val (light+/deep-), chr (vivid+/mute-)
+   ========================================================= */
+var SEC_NAMES = {1:"피부 · 타고난 특징", 2:"비교 테스트 · 취향"};
+
+var QUESTIONS = [
+  {id:"q1", sec:1, type:"single",
+   title:"평소 쓰는 파운데이션·쿠션 호수는?",
+   help:"가장 자주 쓰는 호수나 얼굴에 맞는 색을 기준으로 골라 주세요.",
+   opts:[
+     {v:"f1", t:"13~17호", d:"아주 밝은 톤", w:{val:.9}},
+     {v:"f2", t:"19~21호 핑크·뉴트럴", d:"밝고 화사한 핑크 베이스", w:{temp:-.45, val:.4}},
+     {v:"f3", t:"21호 옐로우·아이보리", d:"밝고 부드러운 웜 베이스", w:{temp:.45, val:.35}},
+     {v:"f4", t:"22~23호 차분한 베이지", d:"자연스러운 중간 톤", w:{temp:.1, val:-.1, chr:-.25}},
+     {v:"f5", t:"23~25호 건강한 톤", d:"깊이 있는 웜·올리브 베이스", w:{temp:.4, val:-.55}},
+     {v:"f6", t:"잘 모르겠어요", d:"이 질문은 건너뛸게요", w:{}}
+   ]},
+  {id:"q2", sec:1, type:"single",
+   title:"손목 안쪽 혈관 색은 어떤 편인가요?",
+   help:"자연광 아래에서 손목 안쪽을 봤을 때를 기준으로 해 주세요.",
+   opts:[
+     {v:"v1", t:"초록·올리브빛", d:"웜톤에서 자주 보이는 색", w:{temp:.9}},
+     {v:"v2", t:"파랑·보라빛", d:"쿨톤에서 자주 보이는 색", w:{temp:-.9}},
+     {v:"v3", t:"초록·파랑이 섞여 보임", d:"뉴트럴에 가까워요", w:{temp:.1}},
+     {v:"v4", t:"잘 모르겠어요", d:"이 질문은 건너뛸게요", w:{}}
+   ]},
+  {id:"q3", sec:1, type:"single",
+   title:"햇빛에 오래 노출됐을 때 피부 반응은?",
+   help:"여름에 몇 시간 햇빛을 쬔 뒤를 떠올려 주세요.",
+   opts:[
+     {v:"s1", t:"빨갛게 익고 금방 가라앉음", d:"탔기보다 붉어졌다가 원래대로", w:{temp:-.6, val:.2}},
+     {v:"s2", t:"빨개졌다가 서서히 탐", d:"중간 반응이에요", w:{temp:.05}},
+     {v:"s3", t:"붉어짐 거의 없이 바로 갈색으로 탐", d:"웜·올리브 계열에서 흔해요", w:{temp:.75, val:-.1, chr:-.1}},
+     {v:"s4", t:"잘 모르겠어요", d:"이 질문은 건너뛸게요", w:{}}
+   ]},
+  {id:"q4", sec:1, type:"single",
+   title:"자연 모발과 눈동자의 대비감은?",
+   help:"염색하지 않은 자연 모발 기준으로 골라 주세요.",
+   opts:[
+     {v:"c1", t:"짙은 흑갈색·선명한 대비", d:"눈동자와 흰자 경계가 또렷해요", w:{chr:.8, val:-.4}},
+     {v:"c2", t:"부드러운 다크브라운·중간 대비", d:"자연스러운 갈색빛", w:{chr:.05}},
+     {v:"c3", t:"맑은 브라운·연한 대비", d:"부드럽고 밝은 인상", w:{val:.5, chr:.05}},
+     {v:"c4", t:"회갈색·차분하고 낮은 대비", d:"은은하고 부드러운 눈빛", w:{chr:-.65, temp:-.2, val:-.15}}
+   ]},
+  {id:"q5", sec:2, type:"swatch",
+   title:"얼굴이 더 환해 보이는 흰색 티셔츠는?",
+   help:"옷을 얼굴 아래에 대봤을 때 얼굴이 맑아 보이는 쪽을 골라 주세요.",
+   opts:[
+     {v:"w1", t:"따뜻한 아이보리·크림 화이트", sw:"#F7F1E3", w:{temp:.55, chr:-.15}},
+     {v:"w2", t:"깨끗한 퓨어 화이트", sw:"#FFFFFF", w:{temp:-.5, chr:.35}},
+     {v:"w3", t:"차분한 오트밀·그레이시 화이트", sw:"#EBEAE4", w:{temp:-.2, chr:-.5, val:-.1}},
+     {v:"w4", t:"잘 모르겠어요", w:{}}
+   ]},
+  {id:"q6", sec:2, type:"swatch",
+   title:"더 잘 어울리는 주얼리·금속은?",
+   help:"평소 귀걸이·목걸이·시계를 봤을 때 피부가 화사해 보이는 금속이에요.",
+   opts:[
+     {v:"j1", t:"옐로우 골드", sw:"#D9A441", w:{temp:.6, chr:.1}},
+     {v:"j2", t:"로즈 골드", sw:"#E0A899", w:{temp:.15, chr:-.2, val:.1}},
+     {v:"j3", t:"실버·화이트 골드", sw:"#C9CDD2", w:{temp:-.75}},
+     {v:"j4", t:"잘 모르겠어요", w:{}}
+   ]},
+  {id:"q7", sec:2, type:"swatch",
+   title:"발랐을 때 칭찬받는 립 컬러는?",
+   help:"얼굴이 가장 생기 있어 보인다고 자주 듣는 립 계열을 골라 주세요.",
+   opts:[
+     {v:"l1", t:"코랄·피치·살구", sw:"#F08A72", w:{temp:.65, val:.3, chr:.15}},
+     {v:"l2", t:"체리·로즈핑크·플럼", sw:"#D4497A", w:{temp:-.65, chr:.05}},
+     {v:"l3", t:"브릭·말린장미·테라코타", sw:"#B05F52", w:{temp:.55, chr:-.45, val:-.3}},
+     {v:"l4", t:"버건디·쿨레드·푸시아", sw:"#9E1B3A", w:{temp:-.65, chr:.5, val:-.5}},
+     {v:"l5", t:"잘 모르겠어요", w:{}}
+   ]},
+  {id:"q8", sec:2, type:"single",
+   title:"평소에 피하게 되는 색은?",
+   help:"입었을 때 얼굴이 칙칙해 보여서 피하는 색이에요.",
+   opts:[
+     {v:"a1", t:"파스텔·연한 색", d:"침칙해 보여서 피해요", w:{val:-.45, chr:.2}},
+     {v:"a2", t:"형광·쨍한 색", d:"너무 튀어서 피해요", w:{chr:-.65}},
+     {v:"a3", t:"누런 카키·머스터드", d:"얼굴이 누렇게 보여요", w:{temp:-.5}},
+     {v:"a4", t:"회색·탁한 톤", d:"생기가 없어 보여요", w:{chr:.5, val:.1}},
+     {v:"a5", t:"특별히 없음", d:"크게 피하는 색은 없어요", w:{}}
+   ]},
+  {id:"q9", sec:2, type:"single",
+   title:"남들이 말하는 나의 첫인상은?",
+   help:"가장 자주 듣는 말을 골라 주세요.",
+   opts:[
+     {v:"i1", t:"화사·발랄·맑음", d:"같이 있으면 밝아진다는 말", w:{temp:.3, val:.35, chr:.3}},
+     {v:"i2", t:"청순·시원·부드러움", d:"깔끔하고 편안해 보인다는 말", w:{temp:-.5, val:.4, chr:-.1}},
+     {v:"i3", t:"차분·고급·성숙함", d:"분위기가 있어 보인다는 말", w:{val:-.4, chr:-.3}},
+     {v:"i4", t:"시크·선명·도시적", d:"세련되고 또렷해 보인다는 말", w:{chr:.5, val:-.3, temp:-.4}}
+   ]},
+  {id:"q10", sec:2, type:"drape",
+   title:"내 사진으로 컬러 드레이핑 해보기",
+   help:"천을 바꿔 대며 어느 쪽이 얼굴을 더 환하게 하는지 봐 보세요. 사진 없이 색만 비교해도 괜찮아요.",
+   opts:[]}
+];
+
+var DRAPE_CHOICES = [
+  {v:"warm", t:"웜 쪽이 더 환해요", d:"웜 화이트 · 코랄 · 브라운", trio:["#F7F0DC","#F08A72","#7A5236"], w:{temp:.55}},
+  {v:"cool", t:"쿨 쪽이 더 환해요", d:"쿨 화이트 · 로즈 · 네이비", trio:["#F4F5F7","#D9738F","#1E2F55"], w:{temp:-.55}},
+  {v:"same", t:"비슷해요", d:"차이가 잘 느껴지지 않아요", trio:["#E7E2D8","#B9A9A5","#5E5A66"], w:{}},
+  {v:"skip", t:"건너뛰기", d:"사진 없이 질문만으로 볼게요", trio:null, w:{}}
+];
+
+var CHOICE_BY_V = {};
+QUESTIONS.forEach(function(q){ q.opts.forEach(function(o){ CHOICE_BY_V[q.id + ":" + o.v] = o; }); });
+DRAPE_CHOICES.forEach(function(o){ CHOICE_BY_V["q10:" + o.v] = o; });
+
+/* =========================================================
+   STATE & HELPERS
+   ========================================================= */
+var A = {};                 // q1..q10 answers
+var qIdx = 0, qLock = false;
+var PHOTO = null;           // dataURL (device only)
+var PHOTO_IMG = null;       // HTMLImageElement
+var DRAPE = { seg:"season", seasonIdx:0, toneIdx:0, top:50, cmp:false, pair:0 };
+var currentResult = null;
+var shotBlob = null, shotURL = null;
+var svgSeq = 0;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>\"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+function shortName(t){ return t.name.replace(" 웜 "," ").replace(" 쿨 "," "); }
+function dateStr(sep){ var s=sep||"."; var d=new Date(); var p=function(n){ return (n<10?"0":"")+n; }; return d.getFullYear()+s+p(d.getMonth()+1)+s+p(d.getDate()); }
+
+var SCREENS = ["landing","intro","quiz","loading","result"];
+function show(name){
+  SCREENS.forEach(function(s){ $("scr-"+s).classList.toggle("on", s===name); });
+  var sc = $("scr-"+name).querySelector(".scroll");
+  if(sc) sc.scrollTop = 0;
+  try{ history.replaceState(null, "", location.pathname + location.search + (name==="landing"?"":("#"+name))); }catch(e){}
+}
+
+var toastTimer;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+}
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).catch(function(){ return legacyCopy(text); });
+  }
+  return legacyCopy(text);
+}
+function legacyCopy(text){
+  return new Promise(function(res, rej){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly","");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand("copy"); document.body.removeChild(ta);
+      ok ? res() : rej(new Error("copy failed"));
+    }catch(e){ rej(e); }
+  });
+}
+function linkUrl(){ return location.origin + location.pathname + location.search; }
+
+/* =========================================================
+   WHEEL SVG · 12 TONE COLOR WHEEL
+   ========================================================= */
+function buildWheel(){
+  var cx = 180, cy = 180;
+  function pt(r, deg){ var a = deg*Math.PI/180; return [cx + r*Math.sin(a), cy - r*Math.cos(a)]; }
+  function arc(r, d0, d1){
+    var p0 = pt(r,d0), p1 = pt(r,d1);
+    return "M"+p0[0].toFixed(2)+" "+p0[1].toFixed(2)+" A"+r+" "+r+" 0 0 1 "+p1[0].toFixed(2)+" "+p1[1].toFixed(2);
+  }
+  var FONT = "'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR',sans-serif";
+  var s = '<svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  s += '<circle cx="180" cy="180" r="174" fill="#FBFAF7" stroke="#E5E0D6" stroke-width="1"/>';
+
+  // spokes
+  [0,90,180,270].forEach(function(deg){
+    var a = pt(52,deg), b = pt(142,deg);
+    s += '<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="#D6D0C4" stroke-width="1" stroke-dasharray="2 4"/>';
+  });
+
+  // season bands (quadrants)
+  var bands = [
+    {d0:1.6, d1:88.4, fill:"#F6E1D2", stroke:"#E9C3AE", label:"봄 웜", deg:45, color:"#A26845"},
+    {d0:91.6, d1:178.4, fill:"#EDE3D2", stroke:"#D2B995", label:"가을 웜", deg:135, color:"#8A6238"},
+    {d0:181.6, d1:268.4, fill:"#E2E1EC", stroke:"#B3B0C8", label:"겨울 쿨", deg:225, color:"#56527A"},
+    {d0:271.6, d1:358.4, fill:"#E1E8F1", stroke:"#B9C8DD", label:"여름 쿨", deg:315, color:"#4D6584"}
+  ];
+  bands.forEach(function(b){
+    s += '<path d="'+arc(158, b.d0, b.d1)+'" fill="none" stroke="'+b.fill+'" stroke-width="22" stroke-linecap="round"/>';
+    var lp = pt(158, b.deg);
+    s += '<text x="'+lp[0].toFixed(1)+'" y="'+(lp[1]+3.4).toFixed(1)+'" text-anchor="middle" font-size="9.6" font-weight="700" fill="'+b.color+'" font-family="'+FONT+'">'+b.label+'</text>';
+  });
+
+  // axis labels
+  var axes = [{deg:0, t:"밝은"}, {deg:90, t:"웜"}, {deg:180, t:"어두운"}, {deg:270, t:"쿨"}];
+  axes.forEach(function(ax){
+    var p = pt(132, ax.deg);
+    s += '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+3.4).toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.5" fill="#A07E5C" font-family="'+FONT+'">'+ax.t+'</text>';
+  });
+
+  // 12 tone chips + soft labels
+  TONES.forEach(function(t, i){
+    var p = pt(90, t.angle);
+    s += '<g class="wc-chip" style="animation-delay:'+(i*40)+'ms">';
+    s += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="16.5" fill="#FFFFFF"/>';
+    s += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="13.6" fill="'+t.sig+'"/>';
+    s += '</g>';
+    var lp = pt(114, t.angle);
+    var rot = (t.angle > 90 && t.angle < 270) ? (t.angle - 180) : t.angle;
+    s += '<text x="'+lp[0].toFixed(1)+'" y="'+(lp[1]+2.6).toFixed(1)+'" text-anchor="middle" font-size="7.4" font-weight="600" letter-spacing="-0.1" fill="#7C766E" transform="rotate('+rot+' '+lp[0].toFixed(1)+' '+lp[1].toFixed(1)+')" font-family="'+FONT+'">'+shortName(t)+'</text>';
+  });
+
+  // center medallion
+  s += '<circle cx="180" cy="180" r="46" fill="#FFFFFF" stroke="#E5E0D6" stroke-width="1"/>';
+  s += '<text x="180" y="175" text-anchor="middle" font-family="Georgia,serif" font-size="11" letter-spacing="2" fill="#A07E5C">12 TONE</text>';
+  s += '<text x="180" y="189" text-anchor="middle" font-size="5.4" letter-spacing="1.1" font-weight="700" fill="#8B857D" font-family="'+FONT+'">PERSONAL COLOR</text>';
+  s += '</svg>';
+  return s;
+}
+
+function buildLoadRing(){
+  var s = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  s += '<circle cx="50" cy="50" r="45" fill="none" stroke="#E5E0D6" stroke-width="1"/>';
+  TONES.forEach(function(t){
+    var a = t.angle*Math.PI/180;
+    var x = 50 + 45*Math.sin(a), y = 50 - 45*Math.cos(a);
+    s += '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5.2" fill="'+t.sig+'"/>';
+  });
+  s += '</svg>';
+  return s;
+}
+
+/* =========================================================
+   DRAPE CLOTH (DOM SVG + Canvas)
+   ========================================================= */
+function clothD(){
+  // base top edge = 50 (shifted via transform)
+  return "M0,44 C14,36 28,36 38,45 C44,51 46,54 50,54 C54,54 56,51 62,45 C72,36 86,36 100,44 L100,170 L0,170 Z";
+}
+function clothSVG(color, top, tag){
+  svgSeq++;
+  var id = "cg"+svgSeq;
+  var dy = (typeof top === "number" ? top : 50) - 50;
+  var s = '<svg class="cloth" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
+  s += '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1">';
+  s += '<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.20"/><stop offset="0.35" stop-color="#FFFFFF" stop-opacity="0.02"/><stop offset="1" stop-color="#000000" stop-opacity="0.16"/>';
+  s += '</linearGradient></defs>';
+  s += '<g class="cloth-g" transform="translate(0,'+dy.toFixed(1)+')">';
+  s += '<path class="cloth-main" d="'+clothD()+'" fill="'+color+'"/>';
+  s += '<path class="cloth-shade" d="'+clothD()+'" fill="url(#'+id+')"/>';
+  s += '<path class="cloth-edge" d="M0,44 C14,36 28,36 38,45 C44,51 46,54 50,54 C54,54 56,51 62,45 C72,36 86,36 100,44" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="0.7" vector-effect="non-scaling-stroke"/>';
+  s += '</g>';
+  s += '</svg>';
+  return s;
+}
+
+var PERSON_SVG = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="17" r="8"/><path d="M9 42c2-9 8-13 15-13s13 4 15 13" stroke-linecap="round"/></svg>';
+var PH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="1.8"/><path d="m4 17 5-4 4 3 3-2 4 3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function currentDrape(){
+  if(DRAPE.seg === "season") return SEASON_DRAPES[DRAPE.seasonIdx];
+  var t = TONES[DRAPE.toneIdx];
+  return {n: t.sigName, h: t.sig};
+}
+
+function stageHTML(color, tag, top){
+  var inner = PHOTO
+    ? '<img src="'+PHOTO+'" alt="드레이핑 내 사진">'
+    : '<div class="ph">'+PERSON_SVG+'<span>사진을 올리면 여기에<br>컬러 천을 대어 볼 수 있어요</span></div>';
+  return '<div class="drape-stage">'+inner+clothSVG(color, top)+'<span class="stage-tag">'+esc(tag)+'</span></div>';
+}
+
+/* =========================================================
+   QUIZ RENDERING
+   ========================================================= */
+function renderQuestion(i){
+  qIdx = i; qLock = false;
+  var q = QUESTIONS[i];
+  $("qSec").textContent = SEC_NAMES[q.sec];
+  $("qNow").textContent = (i+1<10?"0":"")+(i+1);
+  $("qTotal").textContent = QUESTIONS.length;
+  $("qBar").style.width = Math.round(((i+1)/QUESTIONS.length)*100) + "%";
+  $("qKicker").textContent = "Q" + (i+1);
+  $("qTitle").textContent = q.title;
+  $("qHelp").textContent = q.help;
+  var body = $("qBody"); body.innerHTML = "";
+  $("qScroll").scrollTop = 0;
+
+  var foot = $("qFoot"), next = $("qNext");
+  foot.hidden = (q.type !== "drape");
+  next.innerHTML = '<span>' + (q.type === "drape" ? "결과 보기" : "다음") + '</span><span class="arr">→</span>';
+  next.disabled = (q.type === "drape") ? false : !A[q.id];
+
+  if(q.type === "single" || q.type === "swatch"){
+    var wrap = document.createElement("div");
+    wrap.className = "opts";
+    q.opts.forEach(function(o){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt" + (q.type === "swatch" ? " swatch" : "");
+      b.dataset.v = o.v;
+      if(A[q.id] === o.v) b.classList.add("sel");
+      var sw = "";
+      if(q.type === "swatch"){
+        sw = o.sw
+          ? '<span class="sw" style="background:'+o.sw+'"></span>'
+          : '<span class="sw unk">?</span>';
+      }
+      b.innerHTML = sw + '<span class="o-t"><b>'+esc(o.t)+'</b>'+(o.d?'<span>'+esc(o.d)+'</span>':(o.sw?'<span>'+o.sw.toUpperCase()+'</span>':''))+'</span><span class="o-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+      b.addEventListener("click", function(){
+        if(qLock) return; qLock = true;
+        A[q.id] = o.v;
+        Array.prototype.forEach.call(wrap.children, function(c){ c.classList.toggle("sel", c===b); });
+        setTimeout(function(){
+          if(i < QUESTIONS.length-1) renderQuestion(i+1);
+          else startAnalysis();
+        }, 250);
+      });
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+  }
+  else if(q.type === "drape"){
+    renderDrapeBoard(body);
+  }
+
+  next.onclick = function(){
+    if(next.disabled) return;
+    if(i < QUESTIONS.length-1) renderQuestion(i+1);
+    else startAnalysis();
+  };
+}
+
+/* ---------- Q10 · draping board ---------- */
+function renderDrapeBoard(body){
+  var c = currentDrape();
+  var html = "";
+
+  if(DRAPE.cmp){
+    var pair = COMPARE_PAIRS[DRAPE.pair];
+    html += '<div class="drape-intro"><div class="cmp-grid">';
+    html += stageHTML(pair.w[1], "웜 · " + pair.w[0], 50);
+    html += stageHTML(pair.c[1], "쿨 · " + pair.c[0], 50);
+    html += '</div>';
+    html += '<div class="compare-pairs">';
+    COMPARE_PAIRS.forEach(function(p, i){
+      html += '<button type="button" class="pair-btn'+(i===DRAPE.pair?' on':'')+'" data-act="pair" data-i="'+i+'"><i style="background:'+p.w[1]+'"></i><span class="vs">vs</span><i style="background:'+p.c[1]+'"></i>'+esc(p.n)+'</button>';
+    });
+    html += '</div>';
+    html += '<div class="drape-color-name">왼쪽 웜 '+esc(pair.w[0])+' · 오른쪽 쿨 '+esc(pair.c[0])+'</div>';
+    html += '</div>';
+  } else {
+    html += '<div class="drape-intro">';
+    if(!PHOTO){
+      html += '<div class="photo-empty">'
+        + '<div class="p-ico">'+PH_ICON+'</div>'
+        + '<b>내 사진으로 드레이핑해 보세요</b>'
+        + '<p>사진은 이 기기 안에서만 열리고 어디에도 전송·저장되지 않아요. 사진이 없어도 색만 비교할 수 있어요.</p>'
+        + '<div class="photo-btns">'
+        + '<button type="button" class="pbtn" data-act="pick-photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="1.8"/><path d="m4 17 5-4 4 3 3-2 4 3" stroke-linecap="round" stroke-linejoin="round"/></svg>사진 올리기</button>'
+        + '<button type="button" class="pbtn" data-act="pick-cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l1.5-2h7L17 8h3v11H4V8Z" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4"/></svg>카메라 촬영</button>'
+        + '</div></div>';
+    } else {
+      html += '<div class="drape-stage-wrap">' + stageHTML(c.h, "드레이핑", DRAPE.top) + '</div>';
+      html += '<div class="drape-tools">'
+        + '<button type="button" class="pbtn mini" data-act="pick-photo">사진 바꾸기</button>'
+        + '<button type="button" class="pbtn mini" data-act="pick-cam">다시 촬영</button>'
+        + '<button type="button" class="pbtn mini" data-act="del-photo">사진 삭제</button>'
+        + '</div>';
+      html += '<div class="slider-row"><span>천 위치</span><input type="range" id="drapeH" min="32" max="68" step="1" value="'+DRAPE.top+'" aria-label="천 높이 조절"></div>';
+    }
+    html += '<div class="drape-color-name"><i style="background:'+c.h+'"></i>'+esc(c.n)+'</div>';
+    html += '<div class="seg">'
+      + '<button type="button" data-act="seg" data-v="season" class="'+(DRAPE.seg==="season"?"on":"")+'">4계절 대표</button>'
+      + '<button type="button" data-act="seg" data-v="tone" class="'+(DRAPE.seg==="tone"?"on":"")+'">12톤 대표</button>'
+      + '</div>';
+    html += '<div class="pal-row">';
+    if(DRAPE.seg === "season"){
+      SEASON_DRAPES.forEach(function(d, i){
+        html += '<button type="button" class="pal-chip'+(i===DRAPE.seasonIdx?' on':'')+'" data-act="season" data-i="'+i+'"><i style="background:'+d.h+'"></i>'+esc(d.n)+'</button>';
+      });
+    } else {
+      TONES.slice().sort(function(a,b){ return "봄여름가을겨울".indexOf(a.season) - "봄여름가을겨울".indexOf(b.season) || a.angle - b.angle; }).forEach(function(t){
+        var idx = TONES.indexOf(t);
+        html += '<button type="button" class="pal-chip'+(idx===DRAPE.toneIdx?' on':'')+'" data-act="tone" data-i="'+idx+'"><i style="background:'+t.sig+'"></i>'+esc(shortName(t))+'</button>';
+      });
+    }
+    html += '</div>';
+    html += '</div>';
+  }
+
+  // compare switch
+  html += '<button type="button" class="switch-row" data-act="cmp" style="width:100%;text-align:left">'
+    + '<div><b>2장 나란히 비교 (웜 vs 쿨)</b><span>웜 화이트·코랄·브라운과 쿨 화이트·로즈·네이비를 나란히 놓고 봐요</span></div>'
+    + '<span class="sw-toggle'+(DRAPE.cmp?' on':'')+'"></span>'
+    + '</button>';
+
+  // drape question
+  html += '<div class="drape-q">'
+    + '<h3><span class="q-kicker">Q10</span>어느 쪽이 환해 보여요?</h3>'
+    + '<div class="opts">';
+  DRAPE_CHOICES.forEach(function(o){
+    var sw;
+    if(o.trio){
+      sw = '<span class="sw" style="background:linear-gradient(135deg,'+o.trio[0]+' 0 34%,'+o.trio[1]+' 34% 67%,'+o.trio[2]+' 67% 100%)"></span>';
+    } else {
+      sw = '<span class="sw unk">?</span>';
+    }
+    html += '<button type="button" class="opt swatch'+(A.q10===o.v?' sel':'')+'" data-act="choice" data-v="'+o.v+'">'
+      + sw
+      + '<span class="o-t"><b>'+esc(o.t)+'</b><span>'+esc(o.d)+'</span></span>'
+      + '<span class="o-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+      + '</button>';
+  });
+  html += '</div>'
+    + '<p class="drape-note">선택은 결과에 살짝만 반영돼요. 사진 없이 건너뛰어도 괜찮아요.</p>'
+    + '</div>';
+
+  body.innerHTML = html;
+  var r = $("drapeH");
+  if(r){
+    r.addEventListener("input", function(){
+      DRAPE.top = +r.value;
+      var dy = DRAPE.top - 50;
+      Array.prototype.forEach.call(body.querySelectorAll(".cloth-g"), function(g){
+        g.setAttribute("transform", "translate(0,"+dy.toFixed(1)+")");
+      });
+    });
+  }
+}
+
+function refreshBoard(){
+  if(qIdx === QUESTIONS.length-1){
+    var sc = $("qScroll"), top = sc.scrollTop;
+    renderDrapeBoard($("qBody"));
+    sc.scrollTop = top;
+  }
+}
+
+/* drape board click delegation */
+$("qBody").addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest("[data-act]") : null;
+  if(!btn) return;
+  var act = btn.getAttribute("data-act");
+  if(act === "pick-photo"){ $("filePick").click(); }
+  else if(act === "pick-cam"){ $("camPick").click(); }
+  else if(act === "del-photo"){ PHOTO = null; PHOTO_IMG = null; refreshBoard(); }
+  else if(act === "seg"){ DRAPE.seg = btn.getAttribute("data-v"); refreshBoard(); }
+  else if(act === "season"){ DRAPE.seasonIdx = +btn.getAttribute("data-i"); refreshBoard(); }
+  else if(act === "tone"){ DRAPE.toneIdx = +btn.getAttribute("data-i"); refreshBoard(); }
+  else if(act === "pair"){ DRAPE.pair = +btn.getAttribute("data-i"); refreshBoard(); }
+  else if(act === "cmp"){ DRAPE.cmp = !DRAPE.cmp; refreshBoard(); }
+  else if(act === "choice"){ A.q10 = btn.getAttribute("data-v"); refreshBoard(); }
+});
+
+function onPhotoPick(e){
+  var input = e.target;
+  var f = input.files && input.files[0];
+  if(!f) return;
+  if(!/^image\//.test(f.type || "")){ toast("이미지 파일을 골라 주세요"); input.value = ""; return; }
+  var fr = new FileReader();
+  fr.onload = function(){
+    PHOTO = fr.result;
+    var im = new Image();
+    im.onload = function(){ PHOTO_IMG = im; input.value = ""; refreshBoard(); };
+    im.onerror = function(){ toast("사진을 열지 못했어요. 다른 사진으로 시도해 주세요"); input.value = ""; };
+    im.src = PHOTO;
+  };
+  fr.onerror = function(){ toast("사진을 읽지 못했어요"); input.value = ""; };
+  fr.readAsDataURL(f);
+}
+$("filePick").addEventListener("change", onPhotoPick);
+$("camPick").addEventListener("change", onPhotoPick);
+
+/* =========================================================
+   SCORING
+   ========================================================= */
+function computeResult(){
+  var S = {temp:0, val:0, chr:0};
+  function add(w){ if(!w) return; S.temp += (w.temp||0); S.val += (w.val||0); S.chr += (w.chr||0); }
+  QUESTIONS.forEach(function(q){
+    var v = A[q.id];
+    if(!v) return;
+    var o = CHOICE_BY_V[q.id + ":" + v];
+    if(o) add(o.w);
+  });
+  var nz = function(x){ return x / (Math.abs(x) + 1.6); };
+  var X = {temp:nz(S.temp), val:nz(S.val), chr:nz(S.chr)};
+  var list = TONES.map(function(t){
+    var d = 1.15*Math.pow(t.t - X.temp, 2) + 0.85*Math.pow(t.v - X.val, 2) + 0.95*Math.pow(t.c - X.chr, 2);
+    return {tone:t, d:d, match: Math.max(52, Math.round(100*Math.exp(-d*1.05)))};
+  }).sort(function(a,b){ return a.d - b.d; });
+  return {tone:list[0].tone, match:list[0].match, second:list[1].tone, secondMatch:list[1].match, ranked:list, axes:X};
+}
+
+/* =========================================================
+   RESULT RENDERING
+   ========================================================= */
+function buildMemo(r){
+  var t = r.tone, s = r.second;
+  return [
+    "퍼스널 컬러: " + t.name + " (궁합 " + r.match + "%)",
+    "세컨드 톤: " + s.name,
+    "키워드: " + t.kw.join(" · "),
+    "베스트 컬러: " + t.best.map(function(c){ return c[0] + " " + c[1]; }).join(", "),
+    "피할 컬러: " + t.worst.map(function(c){ return c[0]; }).join(", "),
+    "헤어 컬러: " + t.hair.map(function(h){ return h[0] + "(" + h[1] + ")"; }).join(", "),
+    "립: " + t.lips.map(function(c){ return c[0]; }).join(" · ") + " / 블러셔: " + t.blush.map(function(c){ return c[0]; }).join(" · "),
+    "텍스처: " + t.tex,
+    "주얼리: " + t.metal.j.ok.join(" · ") + " (피할 메탈: " + t.metal.j.no.join(" · ") + ")",
+    "안경테: " + t.metal.e.ok.join(" · ") + " / 가방: " + t.metal.b.ok.join(" · ")
+  ].join("\n");
+}
+
+function renderResult(r){
+  var t = r.tone, s = r.second;
+  var n = 0;
+  function num(){ n++; return (n<10?"0":"")+n; }
+  var h = "";
+
+  h += '<div class="res-top"><span class="kicker">Personal Color Report</span><span class="res-date">'+dateStr(".")+'</span></div>';
+
+  // hero
+  h += '<div class="hero">'
+    + '<div class="hero-top"><span class="hero-label">PERSONAL COLOR TYPE</span><span class="hero-match">궁합 '+r.match+'%</span></div>'
+    + '<div class="hero-name">'+esc(t.name)+'</div>'
+    + '<div class="hero-en">'+esc(t.en)+'</div>'
+    + '<div class="kw-row">'+t.kw.map(function(k){ return '<span class="kw">'+esc(k)+'</span>'; }).join("")+'</div>'
+    + '<p class="hero-sum">'+esc(t.sum)+'</p>'
+    + '<div class="hero-pal">'+t.best.map(function(c){ return '<i style="background:'+c[1]+'"></i>'; }).join("")+'</div>'
+    + '<div class="hero-second"><i style="background:'+s.sig+'"></i><span>세컨드 톤</span><b>'+esc(s.name)+'</b><em>'+r.secondMatch+'%</em></div>'
+    + '</div>';
+
+  // draping preview (photo)
+  if(PHOTO){
+    h += '<div class="sec">'
+      + '<div class="sec-head"><h3><span class="num">'+num()+'</span>내 사진 드레이핑</h3><span class="en">On Me</span></div>'
+      + '<div class="drape-stage-wrap"><div class="drape-stage" id="resStage">'
+        + '<img src="'+PHOTO+'" alt="추천 컬러 천을 댄 내 사진">'
+        + clothSVG(t.best[0][1], 50)
+        + '<span class="stage-tag" id="resDrapeTag">'+esc(t.best[0][0])+'</span>'
+      + '</div></div>'
+      + '<div class="drape-color-name" id="resDrapeName"><i style="background:'+t.best[0][1]+'"></i>'+esc(t.best[0][0])+'</div>'
+      + '<div class="pal-row" id="resDrapeRow">'
+        + t.best.map(function(c, i){ return '<button type="button" class="pal-chip'+(i===0?' on':'')+'" data-h="'+c[1]+'" data-n="'+esc(c[0])+'"><i style="background:'+c[1]+'"></i>'+esc(c[0])+'</button>'; }).join("")
+      + '</div>'
+      + '<button type="button" class="btn btn-line sm" id="redrapeBtn">드레이핑 보드 다시 열기</button>'
+      + '<p class="sec-note">추천 베스트 컬러 천을 내 사진에 대어 봤어요. 색을 눌러 다른 천으로 바꿔 볼 수 있어요.</p>'
+      + '</div>';
+  }
+
+  // palette
+  h += '<div class="sec">'
+    + '<div class="sec-head"><h3><span class="num">'+num()+'</span>컬러 팔레트</h3><span class="en">Palette</span></div>'
+    + '<div class="subhead">베스트 컬러<span>Best 6</span></div>'
+    + '<div class="best-grid">'
+      + t.best.map(function(c){ return '<div class="bchip"><div class="sw" style="background:'+c[1]+'"></div><b>'+esc(c[0])+'</b><span>'+c[1].toUpperCase()+'</span></div>'; }).join("")
+    + '</div>'
+    + '<div class="subhead">피하면 좋은 컬러<span>Avoid 3</span></div>'
+    + '<div class="worst-grid">'
+      + t.worst.map(function(c){ return '<div class="wchip"><div class="sw" style="background:'+c[1]+'"></div><b>'+esc(c[0])+'</b><span>'+c[1].toUpperCase()+'</span></div>'; }).join("")
+    + '</div>'
+    + '<div class="subhead">기본색 · 포인트 조합<span>2 Sets</span></div>'
+    + '<div class="combo-list">'
+      + t.combos.map(function(cb){
+          return '<div class="combo"><div class="combo-vis"><i style="background:'+cb.b[1]+'"></i><i style="background:'+cb.p[1]+'"></i></div>'
+            + '<div class="combo-txt"><span class="combo-use">'+esc(cb.use)+'</span>'
+            + '<b>'+esc(cb.b[0])+' + '+esc(cb.p[0])+'</b>'
+            + '<span>'+cb.b[1].toUpperCase()+' · '+cb.p[1].toUpperCase()+'</span></div></div>';
+        }).join("")
+    + '</div>'
+    + '</div>';
+
+  // hair
+  h += '<div class="sec">'
+    + '<div class="sec-head"><h3><span class="num">'+num()+'</span>헤어 컬러</h3><span class="en">Hair</span></div>'
+    + '<div class="hair-grid">'
+      + t.hair.map(function(x){ return '<div class="hchip"><div class="sw" style="background:'+x[2]+'"></div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'; }).join("")
+    + '</div>'
+    + '<p class="sec-note">'+esc(t.hairTip)+' 레벨은 1(가장 어두움)~10(가장 밝음) 기준이에요.</p>'
+    + '</div>';
+
+  // makeup
+  h += '<div class="sec">'
+    + '<div class="sec-head"><h3><span class="num">'+num()+'</span>메이크업 가이드</h3><span class="en">Makeup</span></div>'
+    + '<div class="mk-block">'
+      + '<div class="mk-label">LIP · 립 추천 3</div>'
+      + '<div class="mk-row">'
+        + t.lips.map(function(c){ return '<div class="lchip"><div class="sw" style="background:'+c[1]+'"></div><b>'+esc(c[0])+'</b><span>'+c[1].toUpperCase()+'</span></div>'; }).join("")
+      + '</div>'
+      + '<div class="mk-sub"><div class="mk-label">BLUSH · 블러셔 추천 2</div>'
+      + '<div class="mk-row two">'
+        + t.blush.map(function(c){ return '<div class="lchip"><div class="sw" style="background:'+c[1]+'"></div><b>'+esc(c[0])+'</b><span>'+c[1].toUpperCase()+'</span></div>'; }).join("")
+      + '</div></div>'
+      + '<div class="mk-tex"><span>추천 텍스처</span><b>'+esc(t.tex)+'</b></div>'
+    + '</div>'
+    + '</div>';
+
+  // metal
+  function metalRow(ico, title, m){
+    return '<div class="metal-row"><span class="m-ico">'+ico+'</span><div><b>'+esc(title)+'</b>'
+      + '<p><i>추천</i><span class="ok">'+m.ok.map(esc).join(" · ")+'</span></p>'
+      + '<p><i>피할 것</i><span class="no">'+m.no.map(esc).join(" · ")+'</span></p></div></div>';
+  }
+  h += '<div class="sec">'
+    + '<div class="sec-head"><h3><span class="num">'+num()+'</span>주얼리 · 안경테 · 메탈</h3><span class="en">Metal</span></div>'
+    + '<div class="metal-list">'
+      + metalRow("J", "주얼리 · 금속", t.metal.j)
+      + metalRow("E", "안경테", t.metal.e)
+      + metalRow("B", "가방 메탈", t.metal.b)
+    + '</div>'
+    + '</div>';
+
+  // memo
+  h += '<div class="sec">'
+    + '<div class="sec-head"><h3><span class="num">'+num()+'</span>상담용 요약 메모</h3><span class="en">Memo</span></div>'
+    + '<div class="memo-card"><pre id="memoText">'+esc(buildMemo(r))+'</pre></div>'
+    + '<div class="memo-actions"><button type="button" class="btn btn-line" id="memoCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke-linecap="round"/></svg><span>요약 메모 복사</span></button><button type="button" class="btn btn-line" id="memoSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0 4-4m-4 4-4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" stroke-linecap="round"/></svg><span>결과 카드 저장</span></button></div>'
+    + '<p class="memo-hint">미용실·메이크업샵 상담 때 그대로 보여 주거나 붙여 넣어도 좋아요.</p>'
+    + '</div>';
+
+  // bottom
+  h += '<div class="res-end">'
+    + '<button type="button" class="btn btn-line sm" id="retakeBtn">다시 진단하기</button>'
+    + '<button type="button" class="link-btn" id="copyLink">결과 링크 복사</button>'
+    + '<a class="link-btn" href="../style-quiz/?v=1">헤어스타일 분석 퀴즈 열기 →</a>'
+    + '<div class="res-footline">Personal Color · 12 Tone</div>'
+    + '</div>';
+
+  $("resScroll").innerHTML = h;
+  $("resScroll").scrollTop = 0;
+
+  // listeners
+  if(PHOTO){
+    var row = $("resDrapeRow");
+    if(row){
+      row.addEventListener("click", function(e){
+        var b = e.target.closest ? e.target.closest(".pal-chip") : null;
+        if(!b) return;
+        var hex = b.getAttribute("data-h"), nm = b.getAttribute("data-n");
+        Array.prototype.forEach.call(row.children, function(c){ c.classList.toggle("on", c===b); });
+        var main = document.querySelector("#resStage .cloth-main");
+        if(main) main.setAttribute("fill", hex);
+        var tag = $("resDrapeTag"); if(tag) tag.textContent = nm;
+        var dn = $("resDrapeName"); if(dn) dn.innerHTML = '<i style="background:'+hex+'"></i>'+esc(nm);
+      });
+    }
+    $("redrapeBtn").onclick = function(){ show("quiz"); renderQuestion(QUESTIONS.length-1); };
+  }
+  $("memoCopy").onclick = function(){
+    copyText(buildMemo(currentResult)).then(function(){ toast("요약 메모를 복사했어요"); }).catch(function(){ toast("복사하지 못했어요"); });
+  };
+  $("memoSave").onclick = makeShot;
+  $("retakeBtn").onclick = resetAll;
+  $("copyLink").onclick = function(){
+    copyText(linkUrl()).then(function(){ toast("결과 링크를 복사했어요"); }).catch(function(){ toast("복사하지 못했어요"); });
+  };
+}
+
+function resetAll(){
+  A = {}; qIdx = 0; qLock = false;
+  PHOTO = null; PHOTO_IMG = null;
+  DRAPE = { seg:"season", seasonIdx:0, toneIdx:0, top:50, cmp:false, pair:0 };
+  currentResult = null;
+  show("landing");
+}
+
+/* =========================================================
+   ANALYSIS FLOW
+   ========================================================= */
+var loadTimers = [];
+function startAnalysis(){
+  show("loading");
+  var steps = [$("ls0"), $("ls1"), $("ls2")];
+  steps.forEach(function(s){ if(s) s.className = ""; });
+  loadTimers.forEach(clearTimeout); loadTimers = [];
+  if(steps[0]) steps[0].className = "on";
+  loadTimers.push(setTimeout(function(){ if(steps[0]) steps[0].className = "done"; if(steps[1]) steps[1].className = "on"; }, 620));
+  loadTimers.push(setTimeout(function(){ if(steps[1]) steps[1].className = "done"; if(steps[2]) steps[2].className = "on"; }, 1240));
+  loadTimers.push(setTimeout(function(){
+    currentResult = computeResult();
+    renderResult(currentResult);
+    show("result");
+  }, 1850));
+}
+
+/* =========================================================
+   RESULT CARD · CANVAS (1080px editorial report)
+   ========================================================= */
+var CF = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+var CS = 'Georgia,"Nanum Myeongjo","Noto Serif CJK KR",serif';
+
+function rrPath(ctx, x, y, w, h, r){
+  r = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.arcTo(x+w, y, x+w, y+h, r);
+  ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r);
+  ctx.arcTo(x, y, x+w, y, r);
+  ctx.closePath();
+}
+function wrapLines(ctx, text, maxW){
+  var out = [];
+  String(text).split("\n").forEach(function(par){
+    var words = par.split(" ");
+    var line = "";
+    words.forEach(function(w){
+      var test = line ? line + " " + w : w;
+      if(ctx.measureText(test).width > maxW && line){
+        out.push(line);
+        line = w;
+        while(ctx.measureText(line).width > maxW && line.length > 1){
+          var k = line.length;
+          while(k > 1 && ctx.measureText(line.slice(0,k)).width > maxW) k--;
+          out.push(line.slice(0,k));
+          line = line.slice(k);
+        }
+      } else {
+        line = test;
+      }
+    });
+    out.push(line);
+  });
+  return out;
+}
+function drawLines(ctx, lines, x, y, lh){
+  lines.forEach(function(l, i){ ctx.fillText(l, x, y + i*lh); });
+  return y + lines.length*lh;
+}
+function drawPhotoDrape(ctx, img, x, y, w, h, radius, color){
+  ctx.save();
+  rrPath(ctx, x, y, w, h, radius);
+  ctx.clip();
+  if(img && img.width){
+    var ir = img.width/img.height, r = w/h, sw, sh, sx, sy;
+    if(ir > r){ sh = img.height; sw = sh*r; sx = (img.width - sw)/2; sy = 0; }
+    else { sw = img.width; sh = sw/r; sx = 0; sy = (img.height - sh)*0.18; }
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  } else {
+    ctx.fillStyle = "#ECE7DE"; ctx.fillRect(x, y, w, h);
+  }
+  // cloth shape mapped from 100x100 viewBox
+  function P(px, py){ return [x + px/100*w, y + py/100*h]; }
+  var p0 = P(0,44), c1 = P(14,36), c2 = P(28,36), p1 = P(38,45), c3 = P(44,51), c4 = P(46,54), p2 = P(50,54),
+      c5 = P(54,54), c6 = P(56,51), p3 = P(62,45), c7 = P(72,36), c8 = P(86,36), p4 = P(100,44);
+  ctx.beginPath();
+  ctx.moveTo(p0[0], p0[1]);
+  ctx.bezierCurveTo(c1[0],c1[1], c2[0],c2[1], p1[0],p1[1]);
+  ctx.bezierCurveTo(c3[0],c3[1], c4[0],c4[1], p2[0],p2[1]);
+  ctx.bezierCurveTo(c5[0],c5[1], c6[0],c6[1], p3[0],p3[1]);
+  ctx.bezierCurveTo(c7[0],c7[1], c8[0],c8[1], p4[0],p4[1]);
+  ctx.lineTo(x+w, y+h); ctx.lineTo(x, y+h); ctx.closePath();
+  ctx.fillStyle = color; ctx.fill();
+  var g = ctx.createLinearGradient(0, y + h*0.3, 0, y + h);
+  g.addColorStop(0, "rgba(255,255,255,0.20)");
+  g.addColorStop(0.35, "rgba(255,255,255,0.02)");
+  g.addColorStop(1, "rgba(0,0,0,0.16)");
+  ctx.fillStyle = g; ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.42)"; ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(p0[0], p0[1]);
+  ctx.bezierCurveTo(c1[0],c1[1], c2[0],c2[1], p1[0],p1[1]);
+  ctx.bezierCurveTo(c3[0],c3[1], c4[0],c4[1], p2[0],p2[1]);
+  ctx.bezierCurveTo(c5[0],c5[1], c6[0],c6[1], p3[0],p3[1]);
+  ctx.bezierCurveTo(c7[0],c7[1], c8[0],c8[1], p4[0],p4[1]);
+  ctx.stroke();
+  ctx.restore();
+}
+function loadImg(src){
+  return new Promise(function(res, rej){
+    var im = new Image();
+    im.onload = function(){ res(im); };
+    im.onerror = function(){ rej(new Error("img")); };
+    im.src = src;
+  });
+}
+
+function buildReportCanvas(r){
+  return new Promise(function(resolve, reject){
+    var ready = PHOTO ? loadImg(PHOTO) : Promise.resolve(null);
+    ready.then(function(img){
+      try{ resolve(drawReport(r, img)); }catch(err){ reject(err); }
+    }).catch(function(){ resolve(drawReport(r, null)); });
+  });
+}
+
+function drawReport(r, img){
+  var t = r.tone, s = r.second;
+  var W = 1080, PAD = 72, CW = W - PAD*2;
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = 4600;
+  var ctx = cv.getContext("2d");
+  ctx.fillStyle = "#F6F5F1"; ctx.fillRect(0, 0, W, 4600);
+  ctx.textAlign = "left"; ctx.textBaseline = "top";
+  var y = PAD;
+
+  function txt(str, x, yy, font, color, align){
+    ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align || "left"; ctx.fillText(str, x, yy); ctx.textAlign = "left";
+  }
+  function secHead(yy, num, title, en){
+    txt(num, PAD, yy + 6, "500 22px " + CS, "#A07E5C");
+    var nw = ctx.measureText(num).width;
+    txt(title, PAD + nw + 16, yy, "700 36px " + CF, "#1E1D1B");
+    txt(en, W - PAD, yy + 8, "500 20px " + CS, "#B4AEA4", "right");
+    return yy + 58;
+  }
+  function subHead(yy, title, en){
+    txt(title, PAD, yy, "700 27px " + CF, "#1E1D1B");
+    txt(en, W - PAD, yy + 4, "500 19px " + CS, "#B4AEA4", "right");
+    return yy + 42;
+  }
+
+  // ---- header
+  txt("PERSONAL COLOR REPORT", PAD, y, "600 22px " + CS, "#A07E5C");
+  txt(dateStr("."), W - PAD, y + 1, "500 22px " + CF, "#8B857D", "right");
+  y += 60;
+
+  // ---- hero card
+  var heroY = y;
+  ctx.font = "400 30px " + CF;
+  var sumLines = wrapLines(ctx, t.sum, CW - 88);
+  var heroH = 44 + 26 + 14 + 88 + 4 + 30 + 22 + 46 + 20 + sumLines.length*46 + 30 + 14 + 26 + 44 + 44;
+  var hg = ctx.createLinearGradient(PAD, heroY, PAD + CW, heroY + heroH);
+  hg.addColorStop(0, "#FBF6EF"); hg.addColorStop(1, "#F2E9DC");
+  rrPath(ctx, PAD, heroY, CW, heroH, 36); ctx.fillStyle = hg; ctx.fill();
+  ctx.strokeStyle = "#E7DAC8"; ctx.lineWidth = 2; ctx.stroke();
+
+  var cy = heroY + 44, ix = PAD + 44;
+  txt("PERSONAL COLOR TYPE", ix, cy, "600 20px " + CS, "#866444");
+  // match pill
+  var mTxt = "궁합 " + r.match + "%";
+  ctx.font = "600 22px " + CS;
+  var mw = ctx.measureText(mTxt).width + 36;
+  rrPath(ctx, PAD + CW - 44 - mw, cy - 6, mw, 40, 20); ctx.fillStyle = "rgba(255,255,255,0.88)"; ctx.fill();
+  ctx.strokeStyle = "rgba(160,126,92,0.30)"; ctx.lineWidth = 1.5; ctx.stroke();
+  txt(mTxt, PAD + CW - 44 - mw/2, cy + 4, "600 22px " + CS, "#866444", "center");
+  cy += 26 + 14;
+  txt(t.name, ix, cy, "700 78px " + CF, "#1E1D1B");
+  cy += 88 + 4;
+  txt(t.en.toUpperCase(), ix, cy, "500 22px " + CS, "#8B857D");
+  cy += 30 + 22;
+  // keywords
+  var kx = ix;
+  t.kw.forEach(function(k){
+    ctx.font = "600 24px " + CF;
+    var kwW = ctx.measureText(k).width + 44;
+    rrPath(ctx, kx, cy, kwW, 46, 23); ctx.fillStyle = "rgba(255,255,255,0.88)"; ctx.fill();
+    ctx.strokeStyle = "rgba(160,126,92,0.30)"; ctx.lineWidth = 1.5; ctx.stroke();
+    txt(k, kx + 22, cy + 10, "600 24px " + CF, "#1E1D1B");
+    kx += kwW + 12;
+  });
+  cy += 46 + 20;
+  // summary
+  ctx.font = "400 30px " + CF; ctx.fillStyle = "#45423D";
+  cy = drawLines(ctx, sumLines, ix, cy, 46);
+  cy += 30;
+  // palette strip
+  var stripW = CW - 88, seg = stripW / t.best.length;
+  ctx.save(); rrPath(ctx, ix, cy, stripW, 14, 7); ctx.clip();
+  t.best.forEach(function(c, i){ ctx.fillStyle = c[1]; ctx.fillRect(ix + i*seg, cy, seg + 1, 14); });
+  ctx.restore();
+  cy += 14 + 26;
+  // second tone
+  ctx.beginPath(); ctx.arc(ix + 11, cy + 20, 11, 0, Math.PI*2); ctx.fillStyle = s.sig; ctx.fill();
+  ctx.strokeStyle = "rgba(30,29,27,0.12)"; ctx.lineWidth = 1.5; ctx.stroke();
+  txt("세컨드 톤", ix + 34, cy + 5, "500 24px " + CF, "#8B857D");
+  txt(s.name, ix + 158, cy + 4, "700 25px " + CF, "#1E1D1B");
+  txt(r.secondMatch + "%", PAD + CW - 44, cy + 6, "500 22px " + CS, "#8B857D", "right");
+
+  y = heroY + heroH + 56;
+
+  // ---- draping + palette
+  var n = 0;
+  function num(){ n++; return (n<10 ? "0" : "") + n; }
+
+  if(img){
+    y = secHead(y, num(), "내 사진 드레이핑 · 컬러 팔레트", "Palette");
+    // photo left
+    var phW = 300, phH = 400;
+    drawPhotoDrape(ctx, img, PAD, y, phW, phH, 28, t.best[0][1]);
+    // label on photo
+    ctx.font = "600 20px " + CF;
+    var tagW = ctx.measureText(t.best[0][0]).width + 28;
+    rrPath(ctx, PAD + 14, y + 14, tagW, 36, 18); ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.fill();
+    txt(t.best[0][0], PAD + 28, y + 21, "600 20px " + CF, "#1E1D1B");
+    // palette right: 6 chips 2 x 3
+    var rx = PAD + phW + 34, rw = CW - phW - 34;
+    var cw = (rw - 16) / 2, chH = 118, gap = 14;
+    t.best.forEach(function(c, i){
+      var cx0 = rx + (i % 2) * (cw + 16);
+      var cy0 = y + Math.floor(i / 2) * (chH + gap);
+      rrPath(ctx, cx0, cy0, cw, chH, 20); ctx.fillStyle = "#FFFFFF"; ctx.fill();
+      ctx.strokeStyle = "#E5E0D6"; ctx.lineWidth = 1.5; ctx.stroke();
+      rrPath(ctx, cx0 + 12, cy0 + 14, 90, chH - 28, 14); ctx.fillStyle = c[1]; ctx.fill();
+      ctx.strokeStyle = "rgba(30,29,27,0.08)"; ctx.lineWidth = 1.2; ctx.stroke();
+      txt(c[0], cx0 + 114, cy0 + 26, "700 24px " + CF, "#1E1D1B");
+      txt(c[1].toUpperCase(), cx0 + 114, cy0 + 62, "500 19px " + CS, "#8B857D");
+    });
+    y += phH + 36;
+    y = subHead(y, "피하면 좋은 컬러", "Avoid 3");
+    var ww = (CW - 32) / 3;
+    t.worst.forEach(function(c, i){
+      var wx = PAD + i * (ww + 16);
+      rrPath(ctx, wx, y, ww, 150, 20); ctx.fillStyle = "#FFFFFF"; ctx.fill();
+      ctx.strokeStyle = "#E5E0D6"; ctx.lineWidth = 1.5; ctx.stroke();
+      rrPath(ctx, wx + 14, y + 14, ww - 28, 48, 12); ctx.fillStyle = c[1]; ctx.fill();
+      txt(c[0], wx + 16, y + 74, "700 23px " + CF, "#1E1D1B");
+      txt(c[1].toUpperCase(), wx + 16, y + 106, "500 18px " + CS, "#8B857D");
+    });
+    y += 150 + 34;
+  } else {
+    y = secHead(y, num(), "컬러 팔레트", "Palette");
+    y = subHead(y, "베스트 컬러", "Best 6");
+    var bw = (CW - 32) / 3, bh = 178;
+    t.best.forEach(function(c, i){
+      var bx = PAD + (i % 3) * (bw + 16);
+      var by = y + Math.floor(i / 3) * (bh + 16);
+      rrPath(ctx, bx, by, bw, bh, 22); ctx.fillStyle = "#FFFFFF"; ctx.fill();
+      ctx.strokeStyle = "#E5E0D6"; ctx.lineWidth = 1.5; ctx.stroke();
+      rrPath(ctx, bx + 12, by + 12, bw - 24, 104, 14); ctx.fillStyle = c[1]; ctx.fill();
+      ctx.strokeStyle = "rgba(30,29,27,0.08)"; ctx.lineWidth = 1.2; ctx.stroke();
+      txt(c[0], bx + 16, by + 126, "700 24px " + CF, "#1E1D1B");
+      txt(c[1].toUpperCase(), bx + 16, by + 153, "500 17px " + CS, "#8B857D");
+    });
+    y += bh*2 + 16 + 34;
+    y = subHead(y, "피하면 좋은 컬러", "Avoid 3");
+    var ww = (CW - 32) / 3;
+    t.worst.forEach(function(c, i){
+      var wx = PAD + i * (ww + 16);
+      rrPath(ctx, wx, y, ww, 150, 20); ctx.fillStyle = "#FFFFFF"; ctx.fill();
+      ctx.strokeStyle = "#E5E0D6"; ctx.lineWidth = 1.5; ctx.stroke();
+      rrPath(ctx, wx + 14, y + 14, ww - 28, 48, 12); ctx.fillStyle = c[1]; ctx.fill();
+      txt(c[0], wx + 16, y + 74, "700 23px " + CF, "#1E1D1B");
+      txt(c[1].toUpperCase(), wx + 16, y + 106, "500 18px " + CS, "#8B857D");
+    });
+    y += 150 + 34;
+  }
+
+  // combos (2 across)
+  y = subHead(y, "기본색 · 포인트 조합", "2 Sets");
+  var cbW = (CW - 18) / 2, cbH = 250;
+  t.combos.forEach(function(cb, i){
+    var x0 = PAD + i * (cbW + 18);
+    rrPath(ctx, x0, y, cbW, cbH, 24); ctx.fillStyle = "#FFFFFF"; ctx.fill();
+    ctx.strokeStyle = "#E5E0D6"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.save(); rrPath(ctx, x0 + 16, y + 16, cbW - 32, 104, 16); ctx.clip();
+    ctx.fillStyle = cb.b[1]; ctx.fillRect(x0 + 16, y + 16, (cbW - 32)*0.61, 104);
+    ctx.fillStyle = cb.p[1]; ctx.fillRect(x0 + 16 + (cbW - 32)*0.61, y + 16, (cbW - 32)*0.39, 104);
+    ctx.restore();
+    // use pill
+    ctx.font = "700 19px " + CF;
+    var uw = ctx.measureText(cb.use).width + 28;
+    rrPath(ctx, x0 + 18, y + 134, uw, 34, 17); ctx.fillStyle = "#EFE7DC"; ctx.fill();
+    txt(cb.use, x0 + 32, y + 140, "700 19px " + CF, "#866444");
+    txt(cb.b[0] + " + " + cb.p[0], x0 + 18, y + 178, "700 25px " + CF, "#1E1D1B");
+    txt(cb.b[1].toUpperCase() + " · " + cb.p[1].toUpperCase(), x0 + 18, y + 212, "500 17px " + CS, "#8B857D");
+  });
+  y += cbH + 54;
+
+  // ---- hair
+  y = secHead(y, num(), "헤어 컬러", "Hair");
+  var hw = (CW - 32) / 3, hhH = 236;
+  t.hair.forEach(function(h, i){
+    var hx = PAD + i * (hw + 16);
+    rrPath(ctx, hx, y, hw, hhH, 22); ctx.fillStyle = "#FFFFFF"; ctx.fill();
+    ctx.strokeStyle = "#E5E0D6"; ctx.lineWidth = 1.5; ctx.stroke();
+    rrPath(ctx, hx + 12, y + 12, hw - 24, 112, 14); ctx.fillStyle = h[2]; ctx.fill();
+    ctx.strokeStyle = "rgba(30,29,27,0.08)"; ctx.lineWidth = 1.2; ctx.stroke();
+    txt(h[0], hx + 16, y + 138, "700 24px " + CF, "#1E1D1B");
+    txt(h[1], hx + 16, y + 172, "700 23px " + CF, "#866444");
+    txt(h[2].toUpperCase(), hx + 16, y + 204, "500 16px " + CS, "#8B857D");
+  });
+  y += hhH + 26;
+  ctx.font = "400 24px " + CF;
+  var tipLines = wrapLines(ctx, t.hairTip + " 레벨은 1(어두움)~10(밝음) 기준이에요.", CW);
+  ctx.fillStyle = "#8B857D";
+  y = drawLines(ctx, tipLines, PAD, y, 36) + 44;
+
+  // ---- makeup
+  y = secHead(y, num(), "메이크업 가이드", "Makeup");
+  var mhw = (CW - 24) / 3;
+  txt("LIP · 립 추천 3", PAD, y, "600 20px " + CS, "#A07E5C");
+  y += 38;
+  t.lips.forEach(function(c, i){
+    var lx = PAD + i * (mhw + 12);
+    rrPath(ctx, lx, y, mhw, 150, 20); ctx.fillStyle = "#FFFFFF"; ctx.fill();
+    ctx.strokeStyle = "#E5E0D6"; ctx.lineWidth = 1.5; ctx.stroke();
+    rrPath(ctx, lx + 12, y + 12, mhw - 24, 62, 12); ctx.fillStyle = c[1]; ctx.fill();
+    txt(c[0], lx + 14, y + 86, "700 22px " + CF, "#1E1D1B");
+    txt(c[1].toUpperCase(), lx + 14, y + 116, "500 17px " + CS, "#8B857D");
+  });
+  y += 150 + 34;
+  var bhw = (CW - 12) / 2;
+  txt("BLUSH · 블러셔 추천 2", PAD, y, "600 20px " + CS, "#A07E5C");
+  y += 38;
+  t.blush.forEach(function(c, i){
+    var bx0 = PAD + i * (bhw + 12);
+    rrPath(ctx, bx0, y, bhw, 110, 20); ctx.fillStyle = "#FFFFFF"; ctx.fill();
+    ctx.strokeStyle = "#E5E0D6"; ctx.lineWidth = 1.5; ctx.stroke();
+    rrPath(ctx, bx0 + 14, y + 20, 70, 70, 14); ctx.fillStyle = c[1]; ctx.fill();
+    txt(c[0], bx0 + 100, y + 30, "700 24px " + CF, "#1E1D1B");
+    txt(c[1].toUpperCase(), bx0 + 100, y + 64, "500 18px " + CS, "#8B857D");
+  });
+  y += 110 + 30;
+  rrPath(ctx, PAD, y, CW, 70, 18); ctx.fillStyle = "#FFFFFF"; ctx.fill();
+  ctx.strokeStyle = "#E5E0D6"; ctx.lineWidth = 1.5; ctx.stroke();
+  txt("추천 텍스처", PAD + 24, y + 21, "500 23px " + CF, "#8B857D");
+  txt(t.tex, W - PAD - 24, y + 19, "700 25px " + CF, "#1E1D1B", "right");
+  y += 70 + 54;
+
+  // ---- metal
+  y = secHead(y, num(), "주얼리 · 안경테 · 메탈", "Metal");
+  var rows = [["J", "주얼리 · 금속", t.metal.j], ["E", "안경테", t.metal.e], ["B", "가방 메탈", t.metal.b]];
+  var rowH = 104;
+  rrPath(ctx, PAD, y, CW, rowH*3 + 16, 24); ctx.fillStyle = "#FFFFFF"; ctx.fill();
+  ctx.strokeStyle = "#E5E0D6"; ctx.lineWidth = 1.5; ctx.stroke();
+  rows.forEach(function(row, i){
+    var ry = y + 8 + i*rowH;
+    ctx.beginPath(); ctx.arc(PAD + 40, ry + 34, 22, 0, Math.PI*2); ctx.fillStyle = "#EFE7DC"; ctx.fill();
+    txt(row[0], PAD + 40, ry + 22, "600 21px " + CS, "#866444", "center");
+    txt(row[1], PAD + 76, ry + 10, "700 26px " + CF, "#1E1D1B");
+    txt("추천", PAD + 76, ry + 48, "500 21px " + CF, "#8B857D");
+    txt(row[2].ok.join(" · "), PAD + 126, ry + 47, "700 23px " + CF, "#1E1D1B");
+    ctx.font = "400 21px " + CF;
+    var okW = ctx.measureText(row[2].ok.join(" · ")).width;
+    txt("피할 것", PAD + 138 + okW, ry + 48, "500 21px " + CF, "#B4AEA4");
+    ctx.font = "700 23px " + CF;
+    var noX = PAD + 138 + okW + ctx.measureText("피할 것").width + 10;
+    txt(row[2].no.join(" · "), noX, ry + 47, "400 22px " + CF, "#8B857D");
+    if(i < 2){ ctx.fillStyle = "#E5E0D6"; ctx.fillRect(PAD + 24, ry + rowH - 2, CW - 48, 1.5); }
+  });
+  y += rowH*3 + 16 + 60;
+
+  // ---- footer
+  ctx.fillStyle = "#E5E0D6"; ctx.fillRect(PAD, y, CW, 1.5);
+  y += 28;
+  txt("12 TONE PERSONAL COLOR", PAD, y, "500 20px " + CS, "#B4AEA4");
+  txt("사진은 기기 안에서만 처리돼요", W - PAD, y, "400 20px " + CF, "#B4AEA4", "right");
+  y += 20 + PAD + 20;
+
+  var usedH = Math.min(4600, Math.ceil(y));
+  var out = document.createElement("canvas");
+  out.width = W; out.height = usedH;
+  out.getContext("2d").drawImage(cv, 0, 0, W, usedH, 0, 0, W, usedH);
+  return out;
+}
+
+/* =========================================================
+   RESULT CARD · PNG MODAL
+   ========================================================= */
+function isIOS(){
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function makeShot(){
+  if(!currentResult) return;
+  var btn = $("saveShot");
+  if(btn) btn.disabled = true;
+  toast("결과 카드를 만드는 중…");
+  buildReportCanvas(currentResult).then(function(cv){
+    return new Promise(function(res){
+      cv.toBlob(function(b){ res(b); }, "image/png");
+    }).then(function(blob){
+      if(!blob){ toast("이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요"); return; }
+      if(shotURL){ try{ URL.revokeObjectURL(shotURL); }catch(e){} }
+      shotBlob = blob; shotURL = URL.createObjectURL(blob);
+      $("shotImg").src = shotURL;
+      var shareBtn = $("shotShare");
+      var canShare = !!(navigator.share && navigator.canShare && blob);
+      try{
+        if(canShare){
+          var f = new File([blob], "personal-color-report.png", {type:"image/png"});
+          canShare = navigator.canShare({files:[f]});
+        }
+      }catch(e){ canShare = false; }
+
+      if(isIOS()){
+        $("shotHint").textContent = "이미지를 길게 눌러 사진 앱에 저장하거나, 아래 버튼으로 공유·저장하세요.";
+        shareBtn.hidden = false;
+        if(!canShare) shareBtn.textContent = "이미지 열어 저장";
+      } else {
+        var a = document.createElement("a");
+        a.href = shotURL; a.download = "personal-color-report.png";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        $("shotHint").textContent = "결과 카드를 이미지로 저장했어요. 미리보기에서 다시 확인할 수 있어요.";
+        shareBtn.hidden = !canShare;
+      }
+      $("shotModal").classList.add("on");
+      shareBtn.onclick = function(){
+        if(shotBlob && navigator.share && canShare){
+          var f = new File([shotBlob], "personal-color-report.png", {type:"image/png"});
+          navigator.share({ files:[f], title:"나의 퍼스널 컬러 리포트" }).catch(function(){});
+        } else if(shotURL){
+          window.open(shotURL, "_blank");
+        }
+      };
+    });
+  }).catch(function(err){
+    console.error(err);
+    toast("이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요");
+  }).then(function(){
+    if(btn) btn.disabled = false;
+  });
+}
+
+/* =========================================================
+   EVENTS
+   ========================================================= */
+$("goIntro").onclick = function(){ show("intro"); };
+$("goQuiz").onclick = function(){ renderQuestion(0); show("quiz"); };
+document.querySelectorAll("[data-back-to]").forEach(function(b){
+  b.onclick = function(){ show(b.getAttribute("data-back-to")); };
+});
+$("qBack").onclick = function(){
+  qLock = false;
+  if(qIdx === 0) show("intro");
+  else renderQuestion(qIdx - 1);
+};
+$("saveShot").onclick = makeShot;
+$("shotClose").onclick = function(){ $("shotModal").classList.remove("on"); };
+$("shotModal").addEventListener("click", function(e){ if(e.target === this) this.classList.remove("on"); });
+
+/* init graphics */
+$("wheelWrap").innerHTML = buildWheel();
+$("loadRingSvg").innerHTML = buildLoadRing();
+
+// expose for debugging only
+window.__colorQuiz = { get answers(){ return A; }, get result(){ return currentResult; }, get photo(){ return PHOTO; } };
+
+})();
+</script>
+</body>
+</html>
