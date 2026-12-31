@@ -1293,7 +1293,7 @@ var COLOR_SETS = {
   ],
   ash:[
     {name:"애쉬 그레이", hex:"#6E6A66", note:"지금 톤 유지에 가장 좋은"},
-    {name:"애쉬 올리브", hex:"#6C6650", note:"노란기 정돈에 탁월한"},
+    {name:"애쉬 올리브", hex:"#6C6650", note:"붉은기 정돈에 탁월한"},
     {name:"밀크 애쉬 베이지", hex:"#A99C8C", note:"한 단계 밝고 부드러운"}
   ],
   milk:[
@@ -1316,8 +1316,8 @@ function computeColors(a){
     else if(a.mood === "elegant" || a.mood === "trendy"){ set[0] = {name:"로즈 브라운", hex:"#7A4A46", note:"우아한 혈색"}; set[1] = {name:"딥 초코 브라운", hex:"#3B2A20", note:"고급스러운 깊이"}; set[2] = {name:"밀크 베이지 브라운", hex:"#B79B7E", note:"부드럽게 밝히는"}; }
   }
   var note = "지금 모발 색과 추구미를 기준으로 고른 제안이에요. 정확한 퍼스널 컬러는 오프라인 진단이 더 정확해요.";
-  if(a.tone === "milk" || a.history === "dyed"){
-    note = "밝은 톤·염색 이력은 탈색 없이 바로 어려울 수 있어요. 디자이너와 톤 수위를 꼭 상의해 주세요. 정확한 퍼스널 컬러는 오프라인 진단이 더 정확해요.";
+  if(a.tone === "black" || a.tone === "dark" || a.history === "dyed"){
+    note = "어두운 모발이나 기존 염색·탈색 이력은 희망 톤에 따라 탈색·톤업 조절이 필요할 수 있어요. 디자이너와 상의해 주세요. 정확한 퍼스널 컬러는 오프라인 진단이 더 정확해요.";
   }
   return {colors:set, note:note};
 }
@@ -1343,8 +1343,8 @@ function computeTips(a){
   var t2 = TEX_TIP[a.texture] || TEX_TIP.unknown;
   var extra = "";
   if(a.density === "fine") extra += " 가늘고 숱이 적으면 강한 펌은 비어 보일 수 있어 볼륨 위치를 정수리·옆라인에 두는 게 포인트예요.";
-  else if(a.density === "thick" || a.density === "verythick") extra += " 굵고 숱이 많으면 층이 뭉쳐 부해 보이기 쉬워 안쪽 숏레이어로 볼륨을 덜어 내세요.";
-  if(a.history === "magic") extra += " 매직 이력이 있으면 2~3개월은 텐션 펌이 잘 안 먹으니 큰 웨이브 위주로 계획하세요.";
+  else if(a.density === "thick" || a.density === "verythick") extra += " 굵고 숱이 많으면 층이 뭉쳐 부해 보이기 쉬워 안쪽 층 조절과 양감·질감 처리로 부피를 덜어 내세요.";
+  if(a.history === "magic") extra += " 매직 이력이 있으면 2~3개월 내 열펌(셋팅·디지털) 시 탄력 저하·손상이 클 수 있어 모발 상태를 보고 신중하게 계획하세요.";
   else if(a.history === "dyed") extra += " 염색·탈색 모발은 펌 손상이 커 시술 전 모발 강도와 클리닉을 함께 상의하세요.";
   else if(a.history === "perm") extra += " 펌 이력이 있으면 기존 컬의 방향을 확인하고, 같은 곳에 텐션이 겹치지 않게 간격을 두세요.";
   return [t1, t2 + extra];
