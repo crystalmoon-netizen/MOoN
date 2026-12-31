@@ -443,6 +443,343 @@ body.is-view .pthumb .pdel{display:none;}
 body.is-view #form .field{border-color:var(--line);background:var(--paper-2);color:var(--ink-2);}
 body.is-view #form .chip{opacity:.92;}
 
+
+/* ---------- top tabs ---------- */
+.tabs{
+  display:flex;gap:5px;margin:24px 0 0;padding:5px;
+  background:#EAE5DC;border-radius:999px;
+}
+.tab{
+  flex:1 1 0;min-height:44px;padding:8px 10px;border-radius:999px;
+  font-size:14px;font-weight:600;letter-spacing:-0.02em;color:var(--ink-2);
+  display:flex;align-items:center;justify-content:center;white-space:nowrap;
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.tab.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(30,29,27,.12);}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+body.is-view .tabs,body.is-done .tabs{display:none;}
+body.is-map{padding-bottom:calc(168px + env(safe-area-inset-bottom));}
+
+/* ---------- style map tab ---------- */
+.map-panel{padding:4px 0 0;}
+.map-lede{margin:20px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted);word-break:keep-all;}
+.map-sub{margin:8px 4px 0;font-size:12.5px;line-height:1.7;color:var(--muted);word-break:keep-all;}
+.map-sub b{color:var(--ink-2);font-weight:600;}
+.modes{display:grid;grid-template-columns:1.22fr 1fr .8fr;gap:7px;margin-top:14px;}
+.mode{
+  min-height:56px;padding:8px 6px;border-radius:16px;border:1px solid var(--line-2);
+  background:var(--surface);color:var(--ink-2);
+  font-size:12.5px;font-weight:600;line-height:1.35;letter-spacing:-0.02em;
+  word-break:keep-all;display:flex;align-items:center;justify-content:center;text-align:center;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+.mode.on{background:var(--ink);color:#F6F5F1;border-color:var(--ink);}
+.mode:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.mode-note{margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6;word-break:keep-all;}
+
+.viewswitch{display:flex;gap:4px;margin-top:16px;padding:4px;background:#EAE5DC;border-radius:13px;}
+.vsw{flex:1;min-height:40px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:-0.015em;}
+.vsw.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(30,29,27,.12);}
+.vsw:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+
+.olist-head{display:flex;align-items:baseline;gap:8px;margin:28px 4px 0;}
+.olist-head .num{font-size:11px;}
+.olist-head h2{margin:0;font-size:16.5px;font-weight:600;letter-spacing:-0.03em;}
+.olist-count{margin-left:auto;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+/* people cards */
+.pcard,.pgroup{
+  margin-top:10px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);overflow:hidden;
+}
+.pgroup{margin-top:10px;}
+.pcard-head,.pgroup-head{
+  width:100%;display:flex;align-items:center;gap:8px;padding:13px 15px;text-align:left;min-height:52px;
+}
+.pcard-head--static{background:var(--paper-2);border-bottom:1px dashed var(--line);}
+.pbadge{
+  flex:0 0 auto;font-size:10.5px;font-weight:600;letter-spacing:-0.01em;color:#8A6544;
+  background:var(--accent-soft);border-radius:999px;padding:4px 9px;line-height:1.2;white-space:nowrap;
+}
+.pcard-title{
+  flex:1;min-width:0;font-size:14.5px;font-weight:600;letter-spacing:-0.025em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pcard-title.is-empty{color:var(--muted);font-weight:500;}
+.pcard-meta{flex:0 0 auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.pcaret{flex:0 0 auto;font-size:11.5px;color:var(--accent);letter-spacing:-0.01em;}
+.pcard-body{padding:14px 15px 16px;}
+.pgroup-body{padding:12px 12px 14px;background:var(--paper-2);}
+.pcard--sub{background:var(--surface);margin-top:10px;border-radius:16px;}
+.pcard--sub .pcard-head--static{padding:10px 12px;background:transparent;}
+.pcard--sub .pcard-body{padding:12px 12px 14px;}
+.relchips{display:flex;gap:4px;flex:0 0 auto;}
+.relchip{
+  min-height:32px;padding:5px 10px;border-radius:999px;border:1px solid var(--line-2);
+  background:var(--surface);font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:-0.01em;
+}
+.relchip.on{background:var(--ink);border-color:var(--ink);color:#F6F5F1;}
+.pextra{
+  margin-top:8px;display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;
+  border:1px dashed var(--line-2);border-radius:10px;background:var(--paper-2);
+  font-size:12px;color:var(--ink-2);letter-spacing:-0.015em;
+}
+.padds{display:flex;gap:8px;margin-top:10px;}
+.paddbtn{
+  flex:1;min-height:44px;border-radius:12px;border:1px dashed var(--line-2);
+  background:var(--surface);font-size:12.5px;font-weight:600;color:var(--ink-2);
+  display:flex;align-items:center;justify-content:center;gap:5px;
+}
+.paddbtn span{color:var(--accent);font-size:14px;line-height:1;}
+.pempty{margin:10px 2px 0;font-size:11.5px;line-height:1.65;color:var(--muted);word-break:keep-all;}
+.mp-field{margin-top:8px;padding:11px 13px;font-size:14px;min-height:46px;}
+textarea.mp-field{min-height:72px;line-height:1.6;}
+.pcard .fg:first-of-type{margin-top:14px;}
+
+/* mcard */
+.mcard{
+  margin-top:16px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:16px 16px 20px;
+}
+.mcard-head{
+  width:100%;display:flex;align-items:center;gap:9px;text-align:left;padding:0;min-height:32px;
+}
+.mcard-head .num{font-size:11px;}
+.mcard-head h2{margin:0;font-size:16.5px;font-weight:600;letter-spacing:-0.03em;}
+.mcaret{margin-left:auto;font-size:11.5px;color:var(--accent);letter-spacing:-0.01em;padding:4px 2px;white-space:nowrap;}
+.mcard-body{margin-top:4px;}
+.mcard.is-collapsed .mcard-body{display:none;}
+
+/* D-7 */
+.d7-head{display:flex;align-items:baseline;gap:8px;}
+.d7-head h3{margin:0;font-size:14px;font-weight:600;color:var(--ink-2);letter-spacing:-0.02em;}
+.d7-count{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.d7-count b{color:var(--accent);font-weight:700;}
+.d7-track{height:2px;background:var(--line);border-radius:2px;margin-top:12px;overflow:hidden;}
+.d7-track i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease;}
+.d7list{margin-top:4px;}
+.d7item{
+  width:100%;display:flex;align-items:flex-start;gap:11px;padding:12px 0;
+  text-align:left;border-bottom:1px dashed var(--line);
+}
+.d7item:last-child{border-bottom:0;padding-bottom:2px;}
+.d7box{
+  flex:0 0 auto;width:22px;height:22px;margin-top:1px;border-radius:50%;
+  border:1.5px solid var(--line-2);display:grid;place-items:center;
+  color:transparent;font-size:12px;line-height:1;transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.d7item .d7txt{flex:1;font-size:13.5px;line-height:1.6;color:var(--ink);letter-spacing:-0.015em;word-break:keep-all;}
+.d7must{
+  display:inline-block;margin-left:5px;font-size:9.5px;letter-spacing:.04em;color:var(--accent);
+  border:1px solid var(--accent-soft);background:var(--accent-wash);border-radius:999px;padding:1px 6px;
+  vertical-align:middle;font-weight:600;
+}
+.d7item.on .d7box{background:var(--accent);border-color:var(--accent);color:#fff;}
+.d7item.on .d7txt{color:var(--muted);}
+
+/* outfit cards */
+.ocard{
+  margin-top:12px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:15px 15px 15px;
+}
+.ocard-head{display:flex;align-items:center;gap:6px;}
+.onum{
+  flex:0 0 auto;font-family:var(--serif);font-size:12px;letter-spacing:.08em;color:var(--accent);
+  font-variant-numeric:tabular-nums;min-width:20px;
+}
+.oname{
+  flex:1;min-width:0;border:0;border-bottom:1px solid transparent;background:transparent;
+  font-size:15.5px;font-weight:600;letter-spacing:-0.025em;padding:8px 2px;outline:none;
+}
+.oname:focus{border-bottom-color:var(--ink);}
+.oname::placeholder{color:#B5AFA6;font-weight:500;}
+.ocontrols{display:flex;align-items:center;gap:4px;flex:0 0 auto;}
+.ocbtn{
+  min-width:34px;height:36px;padding:0 8px;border-radius:10px;border:1px solid var(--line);
+  background:var(--paper-2);font-size:12.5px;color:var(--ink-2);display:grid;place-items:center;
+  transition:opacity .15s ease,border-color .15s ease;
+}
+.ocbtn:disabled{opacity:.3;}
+.ocbtn--del{color:#8A5E3B;border-color:#EAD9C4;background:#FBF6EF;}
+
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.pgroup2{min-width:0;}
+.pg2-head{display:flex;align-items:center;gap:5px;margin-bottom:5px;}
+.pg2-lab{font-size:11px;font-weight:600;color:var(--ink-2);letter-spacing:-0.015em;line-height:1.3;word-break:keep-all;}
+.angles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;}
+.p-angles.one{grid-template-columns:128px;margin-bottom:2px;}
+.angle{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  aspect-ratio:3/4;border-radius:10px;overflow:hidden;
+  border:1px solid var(--line-2);background:#EFEBE4;padding:0;width:100%;
+}
+.angle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.ang-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);}
+.ang-empty i{font-style:normal;font-size:13px;line-height:1;color:var(--accent);}
+.ang-empty b{font-size:9.5px;font-weight:600;letter-spacing:-0.01em;color:var(--ink-2);}
+.ang-cap{
+  position:absolute;left:0;right:0;bottom:0;padding:12px 2px 3px;
+  background:linear-gradient(transparent,rgba(30,29,27,.72));
+  font-size:9.5px;font-weight:600;color:#F6F5F1;text-align:center;letter-spacing:-0.01em;line-height:1.2;
+}
+.ang-link{
+  position:absolute;left:3px;top:3px;font-size:8px;font-weight:700;letter-spacing:.04em;
+  background:rgba(160,126,92,.92);color:#fff;border-radius:999px;padding:1px 4px;line-height:1.3;
+}
+.angle:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+
+.ofield{margin-top:14px;}
+.ofield-lab{display:block;font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:-0.01em;margin:0 0 7px;}
+.ochips{display:flex;flex-wrap:wrap;gap:6px;margin-top:0;}
+.ochips .chip{min-height:36px;padding:7px 12px;font-size:12.5px;gap:5px;}
+.ochips .chip .dot{width:5px;height:5px;}
+.ocard .field{margin-top:8px;padding:11px 13px;font-size:13.5px;min-height:44px;}
+.ocard textarea.field{min-height:72px;line-height:1.6;}
+.ocard .ochips + .field{margin-top:8px;}
+.odone{
+  margin-top:16px;width:100%;min-height:44px;border-radius:12px;
+  border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2);
+  font-size:13px;font-weight:600;letter-spacing:-0.015em;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.odone .tick{
+  width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-2);
+  display:grid;place-items:center;font-size:10px;line-height:1;color:transparent;
+}
+.odone.on{background:#F1F3EC;border-color:#D4DDC8;color:#4B5B41;}
+.odone.on .tick{background:var(--accent);border-color:var(--accent);color:#fff;}
+.oadd{
+  margin-top:14px;width:100%;min-height:52px;border-radius:16px;
+  border:1px dashed var(--line-2);background:var(--paper-2);color:var(--ink-2);
+  font-size:14px;font-weight:600;letter-spacing:-0.015em;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+}
+.oadd span{color:var(--accent);font-size:16px;line-height:1;}
+
+/* save card */
+.msave{margin-top:24px;background:var(--accent-wash);border:1px solid var(--accent-soft);border-radius:var(--r-lg);padding:20px 18px 18px;}
+.msave h2{margin:8px 0 0;font-size:16.5px;font-weight:600;letter-spacing:-0.03em;}
+.msave p{margin:8px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-2);word-break:keep-all;}
+.msave-btns{margin-top:16px;display:flex;flex-direction:column;gap:8px;}
+.msave .btn{min-height:50px;font-size:14px;}
+.msave .btn-ghost{margin-top:0;}
+.btn--line{background:var(--surface);border:1px solid var(--line-2);color:var(--ink-2);}
+.btn--line .arrow{color:var(--accent);}
+.map-reset{margin:18px auto 0;display:block;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line-2);padding:4px 2px 2px;}
+.map-privacy{margin:18px 0 0;padding:12px 14px;border-radius:12px;background:var(--paper-2);border:1px solid var(--line);font-size:11.5px;line-height:1.65;color:var(--muted);word-break:keep-all;}
+.map-privacy b{color:var(--ink-2);font-weight:600;}
+
+/* image map board (DOM + print) */
+#mapBoardView{padding:4px 0 0;}
+.board{
+  margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:20px;
+  padding:20px 16px 16px;color:var(--ink);
+}
+.b-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:11px;border-bottom:1.5px solid var(--accent);}
+.b-brand{font-family:var(--serif);font-size:14px;letter-spacing:.06em;display:flex;align-items:center;gap:6px;}
+.b-brand i{width:22px;height:22px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;padding-bottom:1px;}
+.b-tag{font-family:var(--serif);font-size:8.5px;letter-spacing:.18em;color:var(--muted);white-space:nowrap;}
+.b-eyebrow{margin-top:16px;font-size:10px;letter-spacing:.18em;font-weight:600;color:var(--accent);}
+.b-title{margin:6px 0 0;font-size:21px;font-weight:700;letter-spacing:-0.035em;line-height:1.3;word-break:keep-all;}
+.b-sub{margin:6px 0 0;font-size:13.5px;font-weight:600;color:var(--accent);letter-spacing:-0.02em;word-break:keep-all;}
+.b-meta{margin:6px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted);word-break:keep-all;white-space:pre-wrap;}
+.b-d7{margin-top:14px;padding:12px 13px;background:var(--surface);border:1px solid var(--line);border-radius:14px;}
+.b-d7head{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-2);}
+.b-d7head span{color:var(--accent);font-weight:600;white-space:nowrap;}
+.b-d7 ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;}
+.b-d7 li{display:flex;gap:6px;font-size:11px;line-height:1.5;color:var(--ink);word-break:keep-all;}
+.b-d7 li i{flex:0 0 auto;width:14px;height:14px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-style:normal;font-size:8px;margin-top:2px;color:transparent;}
+.b-d7 li.is-done{color:var(--muted);}
+.b-d7 li.is-done i{background:var(--accent);border-color:var(--accent);color:#fff;}
+.b-sec-head{display:flex;align-items:baseline;gap:7px;margin-top:22px;}
+.b-sec-num{font-family:var(--serif);font-size:10px;letter-spacing:.1em;color:var(--accent);}
+.b-sec-head h3{margin:0;font-size:15px;font-weight:600;letter-spacing:-0.03em;}
+.b-sec-sub{margin-left:auto;font-size:10px;color:var(--muted);white-space:nowrap;}
+.b-people{display:flex;flex-direction:column;gap:8px;margin-top:9px;}
+.b-person{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 13px;}
+.b-p-head{display:flex;align-items:center;gap:6px;}
+.b-role{font-size:10px;font-weight:600;color:#8A6544;background:var(--accent-soft);border-radius:999px;padding:3px 8px;white-space:nowrap;}
+.b-p-head b{font-size:14px;letter-spacing:-0.02em;word-break:keep-all;}
+.b-p-photos{margin-top:8px;}
+.b-tiles{display:grid;gap:5px;margin-top:6px;}
+.b-tiles.n1{grid-template-columns:minmax(0, 58%);}
+.b-tiles.n2{grid-template-columns:repeat(2, minmax(0, 1fr));}
+.b-tiles.n3{grid-template-columns:repeat(3, minmax(0, 1fr));}
+.b-tile{margin:0;}
+.b-tile-img{aspect-ratio:3/4;border-radius:9px;overflow:hidden;background:#EFEBE4;border:1px solid var(--line);}
+.b-tile-img img{width:100%;height:100%;object-fit:contain;display:block;}
+.b-tile figcaption{margin-top:3px;font-size:9.5px;color:var(--muted);text-align:center;letter-spacing:-0.01em;}
+.b-empty{grid-column:1 / -1;aspect-ratio:3/1;border-radius:9px;background:#EFEBE4;border:1px dashed var(--line-2);display:grid;place-items:center;font-size:11px;color:#B5AFA6;}
+.b-rows{margin:8px 0 0;padding:0;}
+.b-rows div{display:flex;gap:8px;padding:3px 0;font-size:11.5px;line-height:1.55;}
+.b-rows dt{flex:0 0 82px;margin:0;color:var(--accent);font-weight:600;font-size:10.5px;word-break:keep-all;}
+.b-rows dd{margin:0;flex:1;min-width:0;color:var(--ink);word-break:keep-all;white-space:pre-wrap;}
+.b-look{margin-top:10px;padding-top:12px;border-top:1px solid var(--line);}
+.b-look-top{display:flex;align-items:center;gap:8px;}
+.b-look-num{font-size:9.5px;font-weight:600;letter-spacing:.14em;color:var(--accent);}
+.b-done{margin-left:auto;font-size:9.5px;font-weight:600;color:#8A6544;background:var(--accent-soft);border-radius:999px;padding:2px 8px;white-space:nowrap;}
+.b-look h4{margin:4px 0 0;font-size:16px;font-weight:700;letter-spacing:-0.025em;word-break:keep-all;}
+.b-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+.b-compare .b-side-cap{font-size:10px;font-weight:600;color:var(--ink-2);letter-spacing:-0.01em;word-break:keep-all;}
+.b-empty-note{font-size:12px;color:var(--muted);margin:14px 0 0;}
+.b-foot{display:flex;justify-content:space-between;gap:10px;margin-top:18px;padding-top:10px;border-top:1px solid var(--line);font-size:8.5px;color:var(--muted);}
+.board-actions{display:flex;gap:8px;margin-top:14px;}
+.board-actions .btn{flex:1;min-height:48px;font-size:13px;}
+.board-actions .btn-ghost{margin-top:0;}
+
+/* photo sheet */
+.ps-prev{margin-top:14px;border-radius:14px;border:1px solid var(--line);background:#EFEBE4;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:120px;}
+.ps-prev img{display:block;max-width:100%;max-height:44vh;object-fit:contain;}
+.ps-none{font-size:12px;color:var(--muted);padding:26px 12px;text-align:center;line-height:1.65;word-break:keep-all;}
+.ps-routes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.ps-routes .btn{min-height:46px;font-size:13px;margin-top:0;padding:0 8px;}
+.ps-routes .btn--full{grid-column:1 / -1;}
+.psdel{margin-top:14px;width:100%;min-height:44px;border-radius:12px;border:1px solid #EAD9C4;background:#FBF6EF;color:#8A5E3B;font-size:13px;font-weight:600;}
+.ps-sheet .linkbox{margin-top:10px;}
+
+/* map png modal + confirm */
+.modal-wrap{position:fixed;inset:0;z-index:92;display:none;}
+.modal-wrap.on{display:block;}
+.msheet{
+  position:absolute;left:0;right:0;bottom:0;max-height:94vh;overflow-y:auto;
+  background:var(--paper);border-radius:22px 22px 0 0;
+  padding:10px 20px calc(24px + env(safe-area-inset-bottom));
+  box-shadow:0 -12px 40px rgba(30,29,27,.18);
+  animation:sheetUp .26s ease;-webkit-overflow-scrolling:touch;
+}
+.mimgwrap{margin-top:14px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#ECE8E1;max-height:54vh;overflow-y:auto;}
+.mimgwrap img{display:block;width:100%;height:auto;}
+.msheet .btn{margin-top:12px;min-height:50px;font-size:14.5px;}
+.btn-link{text-decoration:none;}
+.msheet .hint{margin-top:10px;text-align:center;}
+.ios-tip{
+  margin:12px 0 0;padding:11px 14px;border-radius:12px;background:var(--accent-wash);
+  border:1px solid var(--accent-soft);font-size:12.5px;line-height:1.65;color:#6E5A45;text-align:center;word-break:keep-all;
+}
+.cwrap{position:absolute;inset:0;display:grid;place-items:center;padding:24px;}
+.cbox{width:100%;max-width:340px;background:var(--paper);border-radius:20px;padding:24px 22px 18px;box-shadow:0 14px 44px rgba(30,29,27,.22);animation:sheetUp .2s ease;}
+.cbox h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-0.03em;}
+.cbox p{margin:10px 0 0;font-size:13px;line-height:1.7;color:var(--ink-2);word-break:keep-all;}
+.cbtns{display:flex;gap:8px;margin-top:20px;}
+.cbtns button{flex:1;min-height:46px;border-radius:12px;font-size:14px;font-weight:600;}
+.cbtn-cancel{background:var(--surface);border:1px solid var(--line-2);color:var(--ink-2);}
+.cbtn-ok{background:var(--ink);color:#F6F5F1;}
+
+/* print sheet: hidden on screen */
+#printSheet{display:none;}
+@media print{
+  @page{size:A4;margin:10mm;}
+  html,body{background:#fff !important;}
+  body{padding:0 !important;overflow:visible !important;}
+  body > *:not(#printSheet){display:none !important;}
+  #printSheet{display:block !important;}
+  #printSheet .board{background:#fff !important;border:0 !important;border-radius:0 !important;padding:0 !important;margin:0 !important;}
+  #printSheet .b-person,#printSheet .b-look,#printSheet .b-d7{break-inside:avoid;page-break-inside:avoid;}
+  #printSheet .b-sec-head{break-after:avoid;page-break-after:avoid;}
+  #printSheet .b-p-head,#printSheet .b-look-top,#printSheet .b-look h4{break-after:avoid;page-break-after:avoid;}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
+}
+
 @media (min-width:520px){
   .head h1{font-size:38px;}
   .wrap{padding:0 28px;}
@@ -466,6 +803,11 @@ body.is-view #form .chip{opacity:.92;}
     <p class="lede">본식 · 촬영 전에 원하시는 분위기와 스타일을<br>미리 알려 주시면, 당일을 더 편하게 준비할 수 있어요.</p>
     <div class="meta">2026 · WEDDING STYLING NOTE</div>
   </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="웨딩 도구">
+    <button type="button" class="tab on" role="tab" data-tab="check" aria-selected="true">사전 체크리스트</button>
+    <button type="button" class="tab" role="tab" data-tab="map" aria-selected="false">스타일 맵</button>
+  </nav>
 
   <!-- designer note (rendered from ?msg=) -->
   <div class="note" id="designerNote" hidden>
@@ -807,6 +1149,108 @@ body.is-view #form .chip{opacity:.92;}
     </section>
   </main>
 
+
+  <!-- ============ STYLE MAP TAB ============ -->
+  <main class="map-panel" id="mapPanel" hidden>
+    <p class="map-lede">의상 · 스튜디오 사진과 원하는 헤어 · 메이크업 사진을 착장별로 나란히 담아 두면, 당일 순서가 바뀌어도 가이드가 한눈에 통합니다. 모드마다 따로 저장돼요.</p>
+
+    <div class="modes" id="mapModes" role="tablist" aria-label="스타일 맵 모드">
+      <button type="button" class="mode on" data-mode="rehearsal" role="tab" aria-selected="true">웨딩 촬영<br>(리허설)</button>
+      <button type="button" class="mode" data-mode="ceremony" role="tab" aria-selected="false">웨딩 본식</button>
+      <button type="button" class="mode" data-mode="parents" role="tab" aria-selected="false">혼주</button>
+    </div>
+    <p class="mode-note">모드마다 D-7 사전 체크 항목과 기본 착장이 달라지고, 사진 · 메모는 모드별로 각각 저장돼요.</p>
+
+    <div class="viewswitch" id="mapViewSwitch" role="tablist" aria-label="스타일 맵 보기 방식">
+      <button type="button" class="vsw on" role="tab" data-mapview="edit" aria-selected="true">편집</button>
+      <button type="button" class="vsw" role="tab" data-mapview="board" aria-selected="false">이미지 맵 보기</button>
+    </div>
+
+    <div id="mapEditView">
+      <!-- 01 함께하는 분들 -->
+      <div class="olist-head">
+        <span class="num">01</span>
+        <h2>함께하는 분들</h2>
+        <span class="olist-count">신부 · 신랑 · 혼주</span>
+      </div>
+      <p class="map-sub">사진과 핵심 정보를 함께 담아 두면 이미지 맵에서 나란히 비교할 수 있어요. 사용할 분만 펼쳐 주세요.</p>
+      <div id="peopleList"></div>
+
+      <!-- 02 기본 정보 & D-7 -->
+      <section class="mcard" id="mapInfoCard" style="margin-top:28px">
+        <button type="button" class="mcard-head" id="infoToggle" aria-expanded="true" aria-controls="infoBody">
+          <span class="num">02</span>
+          <h2>기본 정보 &amp; D-7 사전 체크</h2>
+          <span class="mcaret" id="infoCaret">접기</span>
+        </button>
+        <div class="mcard-body" id="infoBody">
+          <div class="fg">
+            <label class="fg-lab" for="mapName">고객명</label>
+            <input class="field" id="mapName" type="text" placeholder="성함 또는 닉네임" autocomplete="off" enterkeyhint="next">
+          </div>
+          <div class="fg">
+            <label class="fg-lab" for="mapDate">촬영 · 본식 날짜</label>
+            <input class="field" id="mapDate" type="date">
+          </div>
+          <div class="subq">
+            <h3>샵 출발 · 출장 여부</h3>
+            <div class="chips" id="mapDepart">
+              <button type="button" class="chip" data-value="샵 출발"><i class="dot"></i>샵 출발</button>
+              <button type="button" class="chip" data-value="출장"><i class="dot"></i>출장</button>
+              <button type="button" class="chip" data-value="현장 합류"><i class="dot"></i>현장 합류</button>
+            </div>
+          </div>
+          <div class="fg">
+            <label class="fg-lab" for="mapVenue">스튜디오 · 홀 무드 메모</label>
+            <textarea class="field" id="mapVenue" placeholder="예) 화이트 톤 스튜디오, 창가 자연광 / 야외 정원 / 호텔 연회장 샴페인 톤"></textarea>
+          </div>
+          <div class="subq">
+            <div class="d7-head">
+              <h3>D-7 사전 체크</h3>
+              <span class="d7-count"><b id="d7Done">0</b> / <span id="d7Total">0</span> 완료</span>
+            </div>
+            <p class="q">D-7일 전까지 챙겨 두면 좋은 것들이에요. 하나씩 눌러 완료 표시를 해 두세요.</p>
+            <div class="d7-track"><i id="d7Fill"></i></div>
+            <div class="d7list" id="d7List"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 착장별 스타일 맵 -->
+      <div class="olist-head">
+        <span class="num">03</span>
+        <h2>착장별 스타일 맵</h2>
+        <span class="olist-count" id="olistCount">0 LOOKS</span>
+      </div>
+      <p class="map-sub">착장마다 의상과 참고 헤어를 <b>정면 · 측면 · 뒷면</b>으로 담고, 무드 · 헤어 · 액세서리 · 변형 메모를 적어 주세요. 비워 둔 각도는 그대로 두셔도 돼요.</p>
+      <div id="outfitList"></div>
+      <button type="button" class="oadd" id="outfitAdd"><span>＋</span> 착장 추가</button>
+
+      <section class="msave">
+        <p class="note-label">Consulting Result · Share</p>
+        <h2>컨설팅 결과 · 이미지 맵으로 보기</h2>
+        <p>신부 · 신랑 · 혼주 정보와 착장별 스타일을 하나의 이미지 맵 보드로 모아 봅니다. 카톡 전송용 PNG(1080px)로 저장하거나 A4 인쇄 · PDF로 남길 수 있어요.</p>
+        <div class="msave-btns">
+          <button type="button" class="btn btn--line" id="mapBoardBtn">컨설팅 결과 이미지 맵 보기 <span class="arrow">→</span></button>
+          <button type="button" class="btn" data-map-save>스타일 맵 이미지 저장 (PNG) <span class="arrow">↓</span></button>
+          <button type="button" class="btn btn-ghost" data-map-print>인쇄 · PDF 저장</button>
+        </div>
+      </section>
+
+      <p class="map-privacy"><b>개인정보 안내</b> · 사진과 메모는 모두 이 기기(브라우저) 안에만 저장되고 외부 서버로 전송되지 않아요. 저장한 이미지도 직접 공유하실 때만 밖으로 나갑니다.</p>
+
+      <button type="button" class="map-reset" id="mapReset">이 모드 스타일 맵 초기화</button>
+    </div>
+
+    <div id="mapBoardView" hidden>
+      <div class="board" id="mapBoard"></div>
+      <div class="board-actions">
+        <button type="button" class="btn btn--line" id="mapBoardEditBack">← 편집으로 돌아가기</button>
+        <button type="button" class="btn btn-ghost" data-map-print>인쇄 · PDF</button>
+      </div>
+    </div>
+  </main>
+
   <!-- done -->
   <section class="done" id="done">
     <div class="done-mark" id="doneMark">✓</div>
@@ -856,6 +1300,18 @@ body.is-view #form .chip{opacity:.92;}
   </div>
 </div>
 
+
+<!-- style map bar -->
+<div class="bar" id="mapBar" hidden>
+  <div class="bar-in">
+    <div class="bar-top">
+      <span class="prog-text"><b id="mapProgDone">0</b> / <b id="mapProgTotal">3</b> 착장 완료</span>
+      <span class="track"><i id="mapProgFill"></i></span>
+    </div>
+    <button type="button" class="btn" data-map-save>스타일 맵 이미지 저장 (PNG) <span class="arrow">↓</span></button>
+  </div>
+</div>
+
 <!-- designer sheet -->
 <div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
   <div class="backdrop" data-close></div>
@@ -896,6 +1352,73 @@ body.is-view #form .chip{opacity:.92;}
   </div>
 </div>
 
+
+<!-- photo sheet (album · camera · url · pinterest) -->
+<div class="modal-wrap" id="photoSheet" aria-hidden="true">
+  <div class="backdrop" data-pclose></div>
+  <div class="msheet ps-sheet" role="dialog" aria-modal="true" aria-labelledby="psTitle">
+    <div class="grip"></div>
+    <div class="sheet-head">
+      <span class="num">Photo</span>
+      <h3 id="psTitle">사진</h3>
+      <button type="button" class="sheet-close" data-pclose aria-label="닫기">×</button>
+    </div>
+    <p class="sheet-desc" id="psDesc"></p>
+    <div class="ps-prev" id="psPrev"></div>
+    <div class="ps-routes">
+      <button type="button" class="btn ps-btn" id="psAlbum">사진첩에서 선택</button>
+      <button type="button" class="btn btn-ghost ps-btn" id="psCam">카메라로 촬영</button>
+      <a class="btn btn-ghost btn-link ps-btn btn--full" id="psPin" href="https://www.pinterest.com/" target="_blank" rel="noopener">핀터레스트에서 찾기 ↗</a>
+    </div>
+    <input type="file" id="psFileAlbum" accept="image/*" hidden>
+    <input type="file" id="psFileCam" accept="image/*" capture="environment" hidden>
+    <label class="lab" for="psUrl">핀터레스트 · 인터넷 이미지 주소(URL) 붙여넣기</label>
+    <div class="linkbox">
+      <input id="psUrl" type="text" inputmode="url" placeholder="https://... 이미지 주소" autocomplete="off" enterkeyhint="done">
+      <button type="button" id="psApply">적용</button>
+    </div>
+    <p class="hint">핀터레스트에서 이미지를 길게 눌러 <b>‘이미지 주소 복사’</b> 후 붙여넣어 주세요. 외부 링크 이미지는 PNG 저장 시 보안(CORS) 때문에 썸네일로 대체될 수 있어요. 스크린샷 저장 후 업로드하면 PNG에 선명하게 포함됩니다.</p>
+    <button type="button" class="psdel" id="psDel" hidden>이 사진 빼기</button>
+  </div>
+</div>
+
+<!-- style map png modal -->
+<div class="modal-wrap" id="mapModal" aria-hidden="true">
+  <div class="backdrop" data-mclose></div>
+  <div class="msheet" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
+    <div class="grip"></div>
+    <div class="sheet-head">
+      <span class="num">Style Map</span>
+      <h3 id="mapModalTitle">스타일 맵 이미지</h3>
+      <button type="button" class="sheet-close" data-mclose aria-label="닫기">×</button>
+    </div>
+    <p class="sheet-desc" id="mapModalHint"></p>
+    <div class="mimgwrap"><img id="mapModalImg" alt="웨딩 스타일 맵 보드"></div>
+    <p class="ios-tip" id="mapIosTip" hidden>이미지를 길게 눌러 <b>‘사진에 저장’</b>을 선택해 주세요.</p>
+    <button type="button" class="btn" id="mapShare" hidden>공유 · 사진에 저장</button>
+    <a class="btn btn-ghost btn-link" id="mapDownload" download="style-map.png">이미지 다운로드</a>
+    <p class="hint">사진과 메모는 이 기기에서만 처리됐어요 · 외부로 전송되지 않습니다</p>
+  </div>
+</div>
+
+<!-- confirm modal -->
+<div class="modal-wrap" id="confirmWrap" aria-hidden="true">
+  <div class="backdrop" data-cclose></div>
+  <div class="cwrap" data-cclose>
+    <div class="cbox" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+      <h3 id="confirmTitle"></h3>
+      <p id="confirmText"></p>
+      <div class="cbtns">
+        <button type="button" class="cbtn-cancel" id="confirmCancel">취소</button>
+        <button type="button" class="cbtn-ok" id="confirmOk">확인</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- print sheet (print only) -->
+<section id="printSheet" aria-hidden="true"></section>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -909,7 +1432,7 @@ body.is-view #form .chip{opacity:.92;}
      비워 두면 결과 저장·카톡 보내기 안내(폴백)로 동작합니다.
      ========================================================= */
   var SUBMIT_ENDPOINT = "";
-  var APP_VERSION = 2;
+  var APP_VERSION = 3;
 
   var $ = function(id){ return document.getElementById(id); };
   var params = new URLSearchParams(location.search);
@@ -2162,12 +2685,1707 @@ body.is-view #form .chip{opacity:.92;}
     }
   })();
 
+  /* =========================================================
+     STYLE MAP (스타일 맵) — 사진 플래닝 · 착장별 보드 · 이미지 맵
+     ========================================================= */
+  var MAP_KEY = "moon_wedding_map_v3";
+  var MP_ANGLE_LABEL = {front:"정면", side:"측면", back:"뒷면"};
+  var MP_ANGLES = ["front", "side", "back"];
+  var MP_MOODS = ["청순 · 러블리","단아 · 클래식","파리지앵 · 앤틱","모던 · 시크","내추럴 · 야외","빈티지 · 로맨틱"];
+  var MP_HAIRS = ["로우번","미들번","하이번","포니테일","반묶음","웨이브","스트레이트","올백 · 업스타일","단정 컷 · 가르마"];
+  var MP_MODES = {
+    rehearsal: {
+      key:"rehearsal", label:"웨딩 촬영(리허설)", short:"촬영", en:"REHEARSAL", full:"웨딩 촬영 · 리허설",
+      outfits:["메인 드레스","한복 · 유색 드레스","캐주얼 · 야외 (변형 포니테일 등)"],
+      d7:[
+        {id:"brideColor", label:"신부 헤어 컬러 — 메이크업 무드·얼굴톤에 맞춰 상담·예약"},
+        {id:"brideCut", label:"신부 컷 라인 — 기르기만 해서 없어진 쉐입·페이스라인 정리"},
+        {id:"groomCut", label:"신랑 컷 — 촬영 전 신랑님 컷 예약 (필수)", must:true},
+        {id:"accessory", label:"액세서리 · 베일 수령 확인"},
+        {id:"flower", label:"생화 · 꽃 준비 (부케 · 화관 등)"},
+        {id:"studio", label:"스튜디오 · 야외 동선과 소품 확인"}
+      ]
+    },
+    ceremony: {
+      key:"ceremony", label:"웨딩 본식", short:"본식", en:"CEREMONY", full:"웨딩 본식",
+      outfits:["본식 드레스 (베일·티아라)","2부 드레스","피로연 한복"],
+      d7:[
+        {id:"brideColor", label:"신부 헤어 컬러 — 본식 D-7, 톤·새치 최종 점검"},
+        {id:"brideCut", label:"신부 컷 · 페이스라인 정리"},
+        {id:"groomCut", label:"신랑 컷 — 본식 전 신랑님 컷 예약 (필수)", must:true},
+        {id:"accessory", label:"베일 · 티아라 · 헤어피스 수령 확인"},
+        {id:"flower", label:"생화 · 화관 · 부케 준비"},
+        {id:"secondLook", label:"2부 드레스 · 피로연 한복 최종 확인"},
+        {id:"parentsHair", label:"혼주 헤어 · 메이크업 예약 확인"}
+      ]
+    },
+    parents: {
+      key:"parents", label:"혼주", short:"혼주", en:"PARENTS", full:"혼주",
+      outfits:["어머님 (한복 · 드레스)","아버님 (수트 · 컷)"],
+      d7:[
+        {id:"hanbokColor", label:"한복 · 드레스 색감 확정"},
+        {id:"hairCut", label:"헤어 컷 · 펌 · 염색 예약"},
+        {id:"makeupTone", label:"메이크업 톤 상담 — 한복 색감에 맞춤"},
+        {id:"groomCut", label:"신랑 컷 — 신랑(아드님) 컷 예약 확인 (필수)", must:true},
+        {id:"upstyle", label:"업스타일 · 드라이 셋팅 예약"},
+        {id:"accessory", label:"비녀 · 헤어핀 등 액세서리 준비"}
+      ]
+    }
+  };
+  var MP_MODE_ORDER = ["rehearsal","ceremony","parents"];
+
+  var mapMode = "rehearsal";
+  var mapStates = {};
+  var mapPeople = null;
+  var mpOpen = {bride:true, groom:true, parents:false};
+  var mpExtraOpen = {};
+  var mapSaveTimer = null;
+  var mapDowngrading = false;
+  var mapNoPhotoPersist = false;
+  var activeMapView = "edit";
+  var activeTab = "check";
+  var psTarget = null;
+  var mapPng = {blob:null, url:"", name:""};
+  var mapBusy = false;
+
+  function mpUid(prefix){ return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function mapEsc(s){ return escapeHtml(String(s == null ? "" : s)); }
+  function mpNewPhotos(){ return {front:"", side:"", back:""}; }
+  function mpNormPhotos(p){
+    var o = mpNewPhotos();
+    if(p && typeof p === "object"){
+      MP_ANGLES.forEach(function(k){ if(typeof p[k] === "string") o[k] = p[k]; });
+    }
+    return o;
+  }
+  function mpNewOutfit(name){
+    return {id:mpUid("o"), name:name || "", mood:"", hair:[], hairText:"", acc:"", varMemo:"", done:false,
+            photos:{outfit:mpNewPhotos(), hair:mpNewPhotos()}};
+  }
+  function mpDefaultModeState(key){
+    var m = MP_MODES[key];
+    var st = {name:"", date:"", depart:[], venue:"", d7:{}, outfits:[]};
+    m.outfits.forEach(function(n){ st.outfits.push(mpNewOutfit(n)); });
+    return st;
+  }
+  function mpNormModeState(key, raw){
+    var def = mpDefaultModeState(key);
+    if(!raw || typeof raw !== "object") return def;
+    var st = {
+      name: typeof raw.name === "string" ? raw.name : "",
+      date: typeof raw.date === "string" ? raw.date : "",
+      depart: Array.isArray(raw.depart) ? raw.depart.filter(function(x){ return typeof x === "string"; }) : [],
+      venue: typeof raw.venue === "string" ? raw.venue : "",
+      d7: (raw.d7 && typeof raw.d7 === "object") ? raw.d7 : {},
+      outfits: []
+    };
+    if(Array.isArray(raw.outfits)){
+      st.outfits = raw.outfits.map(function(o){
+        o = o || {};
+        var ph = (o.photos && typeof o.photos === "object") ? o.photos : {};
+        return {
+          id: (typeof o.id === "string" && o.id) ? o.id : mpUid("o"),
+          name: typeof o.name === "string" ? o.name : "",
+          mood: typeof o.mood === "string" ? o.mood : "",
+          hair: Array.isArray(o.hair) ? o.hair.filter(function(x){ return typeof x === "string"; }) : [],
+          hairText: typeof o.hairText === "string" ? o.hairText : "",
+          acc: typeof o.acc === "string" ? o.acc : "",
+          varMemo: typeof o.varMemo === "string" ? o.varMemo : "",
+          done: !!o.done,
+          photos: {outfit: mpNormPhotos(ph.outfit), hair: mpNormPhotos(ph.hair)}
+        };
+      });
+    }
+    return st;
+  }
+  function mpDefaultPeople(){
+    return {
+      bride: {name:"", hairState:"", memo:"", photos:mpNewPhotos()},
+      groom: {name:"", hairState:"", memo:"", direction:"", photos:mpNewPhotos()},
+      parents: []
+    };
+  }
+  function mpNormPeople(raw){
+    var def = mpDefaultPeople();
+    if(!raw || typeof raw !== "object") return def;
+    var b = raw.bride || {}, g = raw.groom || {};
+    def.bride = {
+      name: typeof b.name === "string" ? b.name : "",
+      hairState: typeof b.hairState === "string" ? b.hairState : "",
+      memo: typeof b.memo === "string" ? b.memo : "",
+      photos: mpNormPhotos(b.photos)
+    };
+    def.groom = {
+      name: typeof g.name === "string" ? g.name : "",
+      hairState: typeof g.hairState === "string" ? g.hairState : "",
+      memo: typeof g.memo === "string" ? g.memo : "",
+      direction: typeof g.direction === "string" ? g.direction : "",
+      photos: mpNormPhotos(g.photos)
+    };
+    if(Array.isArray(raw.parents)){
+      def.parents = raw.parents.map(function(p){
+        p = p || {};
+        return {
+          id: (typeof p.id === "string" && p.id) ? p.id : mpUid("p"),
+          relation: (p.relation === "아버님") ? "아버님" : "어머님",
+          name: typeof p.name === "string" ? p.name : "",
+          outfit: typeof p.outfit === "string" ? p.outfit : "",
+          direction: typeof p.direction === "string" ? p.direction : "",
+          photos: mpNormPhotos(p.photos)
+        };
+      });
+    }
+    return def;
+  }
+  function mpCur(){ return mapStates[mapMode]; }
+  function mpFindOutfit(id){
+    var st = mapStates[mapMode];
+    for(var i = 0; i < st.outfits.length; i++) if(st.outfits[i].id === id) return st.outfits[i];
+    return null;
+  }
+  function mpFindOutfitIndex(id){
+    var st = mapStates[mapMode];
+    for(var i = 0; i < st.outfits.length; i++) if(st.outfits[i].id === id) return i;
+    return -1;
+  }
+  function mpPersonByKey(pkey){
+    if(pkey === "bride") return mapPeople.bride;
+    if(pkey === "groom") return mapPeople.groom;
+    if(pkey && pkey.indexOf("parent:") === 0){
+      var id = pkey.slice(7);
+      for(var i = 0; i < mapPeople.parents.length; i++) if(mapPeople.parents[i].id === id) return mapPeople.parents[i];
+    }
+    return null;
+  }
+
+  /* ---------- storage ---------- */
+  function mapLoad(){
+    var store = null;
+    try{ store = JSON.parse(localStorage.getItem(MAP_KEY) || "null"); }catch(e){ store = null; }
+    if(store && typeof store === "object"){
+      if(store.mode && MP_MODES[store.mode]) mapMode = store.mode;
+      var states = (store.states && typeof store.states === "object") ? store.states : {};
+      MP_MODE_ORDER.forEach(function(k){ mapStates[k] = mpNormModeState(k, states[k]); });
+      mapPeople = mpNormPeople(store.people);
+    } else {
+      MP_MODE_ORDER.forEach(function(k){ mapStates[k] = mpDefaultModeState(k); });
+      mapPeople = mpDefaultPeople();
+    }
+    if(mapMode === "parents") mpOpen.parents = true;
+  }
+  function mapPersist(){
+    clearTimeout(mapSaveTimer); mapSaveTimer = null;
+    var snap = {v:3, mode:mapMode, states:mapStates, people:mapPeople};
+    if(mapNoPhotoPersist) snap = mpStripPhotosClone(snap);
+    try{
+      localStorage.setItem(MAP_KEY, JSON.stringify(snap));
+      return true;
+    }catch(e){
+      mpDowngradeStorage();
+      return false;
+    }
+  }
+  function mapSave(){
+    if(mapSaveTimer) clearTimeout(mapSaveTimer);
+    mapSaveTimer = setTimeout(function(){ mapPersist(); }, 320);
+  }
+  function mpClone(obj){ try{ return JSON.parse(JSON.stringify(obj)); }catch(e){ return obj; } }
+  function mpForEachPhoto(store, fn){
+    if(!store || !store.states) return;
+    Object.keys(store.states).forEach(function(mk){
+      (store.states[mk].outfits || []).forEach(function(o){
+        if(o.photos){ fn(o.photos.outfit); fn(o.photos.hair); }
+      });
+    });
+    if(store.people){
+      if(store.people.bride) fn(store.people.bride.photos);
+      if(store.people.groom) fn(store.people.groom.photos);
+      (store.people.parents || []).forEach(function(p){ fn(p.photos); });
+    }
+  }
+  function mpStripPhotosClone(store){
+    var s = mpClone(store);
+    mpForEachPhoto(s, function(ph){
+      if(!ph) return;
+      MP_ANGLES.forEach(function(k){ if(typeof ph[k] === "string" && ph[k].indexOf("data:") === 0) ph[k] = ""; });
+    });
+    return s;
+  }
+  function recompressDataUrl(dataUrl, maxDim, quality){
+    return new Promise(function(resolve){
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          var scale = Math.min(1, maxDim / Math.max(w, h));
+          var c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(w * scale)); c.height = Math.max(1, Math.round(h * scale));
+          var cx = c.getContext("2d");
+          cx.fillStyle = "#FFFFFF"; cx.fillRect(0, 0, c.width, c.height);
+          cx.drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL("image/jpeg", quality));
+        }catch(e){ resolve(dataUrl); }
+      };
+      img.onerror = function(){ resolve(dataUrl); };
+      img.src = dataUrl;
+    });
+  }
+  function mpDowngradeStorage(){
+    if(mapDowngrading) return;
+    mapDowngrading = true;
+    var snap = mpClone({v:3, mode:mapMode, states:mapStates, people:mapPeople});
+    var jobs = [];
+    mpForEachPhoto(snap, function(ph){
+      if(!ph) return;
+      MP_ANGLES.forEach(function(k){
+        var v = ph[k];
+        if(typeof v === "string" && v.indexOf("data:") === 0 && v.length > 60000){
+          jobs.push(recompressDataUrl(v, 760, 0.6).then(function(d){ ph[k] = d; }));
+        }
+      });
+    });
+    Promise.all(jobs).then(function(){
+      var ok = false;
+      try{ localStorage.setItem(MAP_KEY, JSON.stringify(snap)); ok = true; }catch(e){ ok = false; }
+      if(ok){
+        mapStates = snap.states;
+        mapPeople = snap.people;
+        renderMapAll();
+        toast("사진 용량이 커서 보관용 사진을 조금 줄여 저장했어요");
+      } else {
+        var s2 = mpStripPhotosClone(snap);
+        try{ localStorage.setItem(MAP_KEY, JSON.stringify(s2)); mapNoPhotoPersist = true; }catch(e2){}
+        toast("저장 공간이 부족해 사진은 이번 화면에서만 보여요. 이미지로 저장해 두세요");
+      }
+      mapDowngrading = false;
+    }).catch(function(){ mapDowngrading = false; });
+  }
+
+  /* ---------- photo compress (map) ---------- */
+  function compressMapPhoto(file){
+    return new Promise(function(resolve, reject){
+      function attempt(maxDim, quality, tries){
+        var img = new Image();
+        var url = URL.createObjectURL(file);
+        img.onload = function(){
+          try{
+            var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+            if(!w || !h) throw new Error("empty image");
+            var scale = Math.min(1, maxDim / Math.max(w, h));
+            var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+            var c = document.createElement("canvas"); c.width = cw; c.height = ch;
+            var cx = c.getContext("2d");
+            cx.fillStyle = "#FFFFFF"; cx.fillRect(0, 0, cw, ch);
+            cx.drawImage(img, 0, 0, cw, ch);
+            URL.revokeObjectURL(url);
+            var dataUrl = c.toDataURL("image/jpeg", quality);
+            if(dataUrl.length > 300000 && tries > 0){
+              if(quality > 0.56) attempt(maxDim, Math.round((quality - 0.08) * 100) / 100, tries - 1);
+              else attempt(Math.round(maxDim * 0.82), 0.62, tries - 1);
+              return;
+            }
+            resolve(dataUrl);
+          }catch(err){
+            try{ URL.revokeObjectURL(url); }catch(e){}
+            reject(err);
+          }
+        };
+        img.onerror = function(){ try{ URL.revokeObjectURL(url); }catch(e){} reject(new Error("decode")); };
+        img.src = url;
+      }
+      attempt(1280, 0.78, 5);
+    });
+  }
+
+  /* ---------- photo target helpers ---------- */
+  function mpGetTargetValue(t){
+    if(!t) return "";
+    if(t.type === "outfit"){
+      var o = mpFindOutfit(t.oid);
+      if(!o || !o.photos || !o.photos[t.group]) return "";
+      return o.photos[t.group][t.angle] || "";
+    }
+    var p = mpPersonByKey(t.pkey);
+    return (p && p.photos) ? (p.photos[t.angle] || "") : "";
+  }
+  function mpSetTargetValue(t, val){
+    if(!t) return;
+    if(t.type === "outfit"){
+      var o = mpFindOutfit(t.oid);
+      if(!o) return;
+      if(!o.photos) o.photos = {outfit:mpNewPhotos(), hair:mpNewPhotos()};
+      if(!o.photos[t.group]) o.photos[t.group] = mpNewPhotos();
+      o.photos[t.group][t.angle] = val;
+    } else {
+      var p = mpPersonByKey(t.pkey);
+      if(!p) return;
+      if(!p.photos) p.photos = mpNewPhotos();
+      p.photos[t.angle] = val;
+    }
+  }
+  function mpSheetTitle(t){
+    var ang = MP_ANGLE_LABEL[t.angle];
+    if(t.type === "outfit"){
+      var o = mpFindOutfit(t.oid) || {};
+      var nm = (o.name && o.name.trim()) || "착장";
+      return nm + " · " + (t.group === "outfit" ? "의상" : "참고 헤어") + " " + ang;
+    }
+    if(t.pkey === "bride") return "신부 현재 사진 · " + ang;
+    if(t.pkey === "groom") return "신랑 현재 사진 · " + ang;
+    var p = mpPersonByKey(t.pkey) || {};
+    return (p.relation || "혼주") + " 사진 · " + ang;
+  }
+  function mpSheetDesc(t){
+    if(t.type === "outfit"){
+      if(t.group === "hair") return "원하는 헤어 · 메이크업 스타일 레퍼런스 사진이에요. 앞머리 · 옆라인 · 뒷머리(번 · 핀 · 생화 위치)까지 담아 두세요.";
+      return "드레스 · 한복 · 수트 · 스튜디오 분위기 사진이에요. 앞 · 옆 · 뒤 라인과 등 파임 · 백 포인트까지 확인해요.";
+    }
+    if(t.pkey === "bride") return "지금 머리 상태(기장 · 컬러 · 질감)를 앞 · 옆 · 뒤에서 담아 두면 D-7 컷과 컬러 상담에 좋아요.";
+    if(t.pkey === "groom") return "신랑님 현재 헤어 사진이에요. 앞 · 옆 · 뒤 라인을 담아 두면 D-7 컷 방향을 잡기 쉬워요.";
+    return "혼주님 현재 헤어 또는 의상(한복 · 드레스 · 수트) 사진이에요.";
+  }
+  function mpCleanQuery(s){ return String(s || "").replace(/[·|,]/g, " ").replace(/\s+/g, " ").trim(); }
+  function mpAngleWord(angle, kind){
+    if(angle === "side") return "옆모습";
+    if(angle === "back") return "뒷모습";
+    return kind === "hair" ? "앞모습" : "정면";
+  }
+  function mpPinterestQuery(t){
+    if(t.type === "outfit"){
+      var o = mpFindOutfit(t.oid) || {};
+      var mood = mpCleanQuery(o.mood);
+      if(t.group === "hair"){
+        var hairFirst = mpCleanQuery((o.hair || [])[0] || "");
+        var baseHair = mapMode === "parents" ? "혼주 헤어" : (mapMode === "ceremony" ? "신부 본식 헤어" : "신부 웨딩 헤어");
+        return [baseHair, hairFirst, mood, mpAngleWord(t.angle, "hair")].filter(Boolean).join(" ");
+      }
+      var base = mapMode === "parents" ? "혼주 한복 드레스" : (mapMode === "ceremony" ? "웨딩 본식 드레스" : "웨딩 촬영 드레스");
+      return [base, mpCleanQuery(o.name), mood, mpAngleWord(t.angle, "outfit")].filter(Boolean).join(" ");
+    }
+    if(t.pkey === "bride") return ["신부 웨딩 헤어", mpAngleWord(t.angle, "hair")].join(" ");
+    if(t.pkey === "groom") return ["남자 신랑 헤어컷", mpAngleWord(t.angle, "hair")].join(" ");
+    var p = mpPersonByKey(t.pkey) || {};
+    var rel = p.relation === "아버님" ? "아버님 수트 헤어" : "어머님 한복 헤어";
+    return [rel, mpAngleWord(t.angle, "hair")].join(" ");
+  }
+  function mpPinterestUrl(t){
+    return "https://www.pinterest.com/search/pins/?q=" + encodeURIComponent(mpPinterestQuery(t));
+  }
+
+  /* ---------- render: mode / info / d7 ---------- */
+  function mpHairDisplay(o){
+    var parts = (o.hair || []).slice();
+    if(o.hairText && o.hairText.trim()) parts.push(o.hairText.trim());
+    return parts.join(" · ");
+  }
+  function renderMapModeBar(){
+    Array.prototype.forEach.call(document.querySelectorAll("#mapModes .mode"), function(btn){
+      var on = btn.getAttribute("data-mode") === mapMode;
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+  function renderMapInfo(){
+    var st = mpCur();
+    $("mapName").value = st.name;
+    $("mapDate").value = /^\d{4}-\d{2}-\d{2}$/.test(st.date) ? st.date : "";
+    $("mapVenue").value = st.venue;
+    Array.prototype.forEach.call(document.querySelectorAll("#mapDepart .chip"), function(c){
+      c.classList.toggle("on", st.depart.indexOf(c.getAttribute("data-value")) > -1);
+    });
+  }
+  function renderD7(){
+    var m = MP_MODES[mapMode], st = mpCur();
+    $("d7List").innerHTML = m.d7.map(function(it){
+      var on = !!st.d7[it.id];
+      return '<button type="button" class="d7item' + (on ? " on" : "") + '" data-d7="' + it.id + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        '<span class="d7box">✓</span>' +
+        '<span class="d7txt">' + mapEsc(it.label) + (it.must ? '<span class="d7must">필수</span>' : "") + '</span>' +
+        '</button>';
+    }).join("");
+    updateD7Count();
+  }
+  function updateD7Count(){
+    var m = MP_MODES[mapMode], st = mpCur();
+    var total = m.d7.length, done = m.d7.filter(function(it){ return !!st.d7[it.id]; }).length;
+    $("d7Done").textContent = done;
+    $("d7Total").textContent = total;
+    $("d7Fill").style.width = (total ? (done / total * 100) : 0) + "%";
+  }
+
+  /* ---------- render: photo angles ---------- */
+  function mpAnglesHtml(photos, angs){
+    return angs.map(function(ang){
+      var val = (photos && photos[ang]) || "";
+      var lab = MP_ANGLE_LABEL[ang];
+      var isUrl = /^https?:\/\//i.test(val);
+      return '<button type="button" class="angle' + (val ? " has" : "") + '" data-angle="' + ang + '" aria-label="' + lab + ' 사진">' +
+        (val
+          ? '<img src="' + mapEsc(val) + '" alt="' + lab + '"' + (isUrl ? ' referrerpolicy="no-referrer"' : '') + ' loading="lazy"><span class="ang-cap">' + lab + '</span>' + (isUrl ? '<span class="ang-link">URL</span>' : '')
+          : '<span class="ang-empty"><i>＋</i><b>' + lab + '</b></span>') +
+        '</button>';
+    }).join("");
+  }
+
+  /* ---------- render: people ---------- */
+  function mpPersonPhotoStrip(pkey, photos){
+    var hasSideBack = !!(photos.side || photos.back);
+    var extra = hasSideBack || !!mpExtraOpen[pkey];
+    var angs = extra ? MP_ANGLES : ["front"];
+    var html = '<div class="angles p-angles' + (extra ? "" : " one") + '">' + mpAnglesHtml(photos, angs) + '</div>';
+    if(!hasSideBack){
+      html += '<button type="button" class="pextra" data-pextra>' + (extra ? "측면 · 뒷면 접기" : "＋ 측면 · 뒷면 사진 추가") + '</button>';
+    }
+    return html;
+  }
+  function mpPfField(pkey, key, label, value, placeholder, multiline, hint){
+    var id = "mpf_" + pkey.replace(/[^a-z0-9]/gi, "") + "_" + key;
+    var html = '<div class="fg"><label class="fg-lab" for="' + id + '">' + label + '</label>';
+    if(multiline){
+      html += '<textarea class="field mp-field" id="' + id + '" data-pf="' + key + '" placeholder="' + mapEsc(placeholder) + '">' + mapEsc(value) + '</textarea>';
+    } else {
+      html += '<input class="field mp-field" id="' + id + '" type="text" data-pf="' + key + '" value="' + mapEsc(value) + '" placeholder="' + mapEsc(placeholder) + '" autocomplete="off" enterkeyhint="done">';
+    }
+    if(hint) html += '<p class="hint">' + hint + '</p>';
+    html += '</div>';
+    return html;
+  }
+  function mpPhotoCount(photos){
+    return MP_ANGLES.filter(function(k){ return photos && photos[k]; }).length;
+  }
+  function mpPeopleHtml(){
+    var b = mapPeople.bride, g = mapPeople.groom;
+    var html = "";
+
+    /* 신부 */
+    var bOpen = !!mpOpen.bride;
+    html += '<article class="pcard" data-pkey="bride">' +
+      '<button type="button" class="pcard-head" data-ptoggle="bride" aria-expanded="' + (bOpen ? "true" : "false") + '">' +
+        '<span class="pbadge">신부</span>' +
+        '<span class="pcard-title' + (b.name ? "" : " is-empty") + '">' + mapEsc(b.name || "이름 · 현재 상태") + '</span>' +
+        '<span class="pcard-meta">사진 ' + mpPhotoCount(b.photos) + '</span>' +
+        '<span class="pcaret">' + (bOpen ? "접기" : "펼치기") + '</span>' +
+      '</button>' +
+      '<div class="pcard-body"' + (bOpen ? "" : " hidden") + '>' +
+        mpPersonPhotoStrip("bride", b.photos) +
+        mpPfField("bride", "name", "이름", b.name, "예) 김민지", false) +
+        mpPfField("bride", "hairState", "현재 모발 상태 (기장 · 컬러 · 고민)", b.hairState, "예) 가슴 아래 기장, 밝은 갈색, 끝부분 잔머리 · 앞머리 자람", true) +
+        mpPfField("bride", "memo", "D-7 컷 · 컬러 메모", b.memo, "예) 얼굴선 정리 컷, 새치커버 밝게, 톤다운 컬러 상담", true) +
+      '</div>' +
+    '</article>';
+
+    /* 신랑 */
+    var gOpen = !!mpOpen.groom;
+    html += '<article class="pcard" data-pkey="groom">' +
+      '<button type="button" class="pcard-head" data-ptoggle="groom" aria-expanded="' + (gOpen ? "true" : "false") + '">' +
+        '<span class="pbadge">신랑</span>' +
+        '<span class="pcard-title' + (g.name ? "" : " is-empty") + '">' + mapEsc(g.name || "이름 · 현재 헤어") + '</span>' +
+        '<span class="pcard-meta">사진 ' + mpPhotoCount(g.photos) + '</span>' +
+        '<span class="pcaret">' + (gOpen ? "접기" : "펼치기") + '</span>' +
+      '</button>' +
+      '<div class="pcard-body"' + (gOpen ? "" : " hidden") + '>' +
+        mpPersonPhotoStrip("groom", g.photos) +
+        mpPfField("groom", "name", "이름", g.name, "예) 박준호", false) +
+        mpPfField("groom", "hairState", "현재 헤어 상태", g.hairState, "예) 보통 기장, 이마 넓은 편, 옆머리 뜸", true) +
+        mpPfField("groom", "memo", "D-7 컷 (필수) 메모", g.memo, "예) D-7 신랑 컷 예약 · 옆머리 다운펌 · 앞머리 정리", true, "<b>신랑님 컷은 필수예요.</b> D-7 전에 미리 컷을 예약해 두세요.") +
+        mpPfField("groom", "direction", "스타일 방향", g.direction, "예) 깔끔 가르마(6:4), 과한 포마드보다 내추럴하게", true) +
+      '</div>' +
+    '</article>';
+
+    /* 혼주 */
+    var pOpen = !!mpOpen.parents;
+    var cnt = mapPeople.parents.length;
+    html += '<div class="pgroup">' +
+      '<button type="button" class="pcard-head pgroup-head" data-ptoggle="parents" aria-expanded="' + (pOpen ? "true" : "false") + '">' +
+        '<span class="pbadge">혼주</span>' +
+        '<span class="pcard-title' + (cnt ? "" : " is-empty") + '">' + (cnt ? ("어머님 · 아버님 " + cnt + "명") : "어머님 · 아버님") + '</span>' +
+        '<span class="pcard-meta">' + (cnt ? ("사진 " + mapPeople.parents.reduce(function(n, p){ return n + mpPhotoCount(p.photos); }, 0)) : "추가하기") + '</span>' +
+        '<span class="pcaret">' + (pOpen ? "접기" : "펼치기") + '</span>' +
+      '</button>' +
+      '<div class="pgroup-body"' + (pOpen ? "" : " hidden") + '>';
+    mapPeople.parents.forEach(function(p){
+      var pk = "parent:" + p.id;
+      html += '<article class="pcard pcard--sub" data-pkey="' + pk + '">' +
+        '<div class="pcard-head pcard-head--static">' +
+          '<div class="relchips">' +
+            '<button type="button" class="relchip' + (p.relation === "어머님" ? " on" : "") + '" data-prel="어머님">어머님</button>' +
+            '<button type="button" class="relchip' + (p.relation === "아버님" ? " on" : "") + '" data-prel="아버님">아버님</button>' +
+          '</div>' +
+          '<span class="pcard-title' + (p.name ? "" : " is-empty") + '">' + mapEsc(p.name || (p.relation + " 이름")) + '</span>' +
+          '<button type="button" class="ocbtn ocbtn--del" data-pdel aria-label="혼주 카드 삭제">삭제</button>' +
+        '</div>' +
+        '<div class="pcard-body">' +
+          mpPersonPhotoStrip(pk, p.photos) +
+          mpPfField(pk, "name", "관계 · 이름", p.name, "예) 어머님 · 김○○", false) +
+          mpPfField(pk, "outfit", "의상 (한복 · 드레스 · 수트 색감)", p.outfit, "예) 은은한 샴페인 한복, 남색 수트", true) +
+          mpPfField(pk, "direction", "헤어 · 메이크업 방향", p.direction, "예) 두상 볼륨 컷, 밝고 자연스러운 새치커버, 업스타일", true) +
+        '</div>' +
+      '</article>';
+    });
+    html += '<div class="padds">' +
+      '<button type="button" class="paddbtn" data-paddrel="어머님"><span>＋</span> 어머님 추가</button>' +
+      '<button type="button" class="paddbtn" data-paddrel="아버님"><span>＋</span> 아버님 추가</button>' +
+    '</div>';
+    if(!cnt) html += '<p class="pempty">어머님 · 아버님 카드를 추가해 사진과 의상 · 헤어 방향을 함께 정리해 보세요.</p>';
+    html += '</div></div>';
+    return html;
+  }
+  function renderPeople(){
+    var el = $("peopleList");
+    if(el) el.innerHTML = mpPeopleHtml();
+  }
+  function mpAddParent(relation){
+    var id = mpUid("p");
+    mapPeople.parents.push({id:id, relation:(relation === "아버님" ? "아버님" : "어머님"), name:"", outfit:"", direction:"", photos:mpNewPhotos()});
+    mpOpen.parents = true;
+    renderPeople();
+    mapPersist();
+    toast(relation + " 카드를 추가했어요");
+    var cards = $("peopleList").querySelectorAll(".pcard--sub");
+    if(cards.length){
+      var last = cards[cards.length - 1];
+      try{ last.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
+    }
+  }
+
+  /* ---------- render: outfits ---------- */
+  function mpMoodChipsHtml(o){
+    return MP_MOODS.map(function(mo){
+      return '<button type="button" class="chip' + (o.mood === mo ? " on" : "") + '" data-mchip="mood" data-value="' + mapEsc(mo) + '"><i class="dot"></i>' + mapEsc(mo) + '</button>';
+    }).join("");
+  }
+  function mpHairChipsHtml(o){
+    return MP_HAIRS.map(function(h){
+      return '<button type="button" class="chip' + ((o.hair || []).indexOf(h) > -1 ? " on" : "") + '" data-mchip="hair" data-value="' + mapEsc(h) + '"><i class="dot"></i>' + mapEsc(h) + '</button>';
+    }).join("");
+  }
+  function renderOutfits(){
+    var st = mpCur();
+    $("outfitList").innerHTML = st.outfits.map(function(o, i){
+      var ph = o.photos || {outfit:mpNewPhotos(), hair:mpNewPhotos()};
+      return '<article class="ocard" data-id="' + mapEsc(o.id) + '">' +
+        '<div class="ocard-head">' +
+          '<span class="onum">' + pad2(i + 1) + '</span>' +
+          '<input class="oname" type="text" data-f="name" value="' + mapEsc(o.name) + '" placeholder="착장명" aria-label="착장명" enterkeyhint="done">' +
+          '<div class="ocontrols">' +
+            '<button type="button" class="ocbtn" data-act="up" aria-label="위로 옮기기"' + (i === 0 ? " disabled" : "") + '>↑</button>' +
+            '<button type="button" class="ocbtn" data-act="down" aria-label="아래로 옮기기"' + (i === st.outfits.length - 1 ? " disabled" : "") + '>↓</button>' +
+            '<button type="button" class="ocbtn ocbtn--del" data-act="del" aria-label="착장 삭제">삭제</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="duo2">' +
+          '<div class="pgroup2" data-pgroup="outfit">' +
+            '<div class="pg2-head"><span class="pg2-lab">의상 · 스튜디오</span></div>' +
+            '<div class="angles">' + mpAnglesHtml(ph.outfit, MP_ANGLES) + '</div>' +
+          '</div>' +
+          '<div class="pgroup2" data-pgroup="hair">' +
+            '<div class="pg2-head"><span class="pg2-lab">참고 헤어 · 메이크업</span></div>' +
+            '<div class="angles">' + mpAnglesHtml(ph.hair, MP_ANGLES) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ofield">' +
+          '<span class="ofield-lab">무드</span>' +
+          '<div class="chips ochips" data-mgroup="mood">' + mpMoodChipsHtml(o) + '</div>' +
+        '</div>' +
+        '<div class="ofield">' +
+          '<label class="ofield-lab" for="hair_' + mapEsc(o.id) + '">헤어스타일</label>' +
+          '<div class="chips ochips" data-mgroup="hair">' + mpHairChipsHtml(o) + '</div>' +
+          '<input class="field oinput" id="hair_' + mapEsc(o.id) + '" type="text" data-f="hairText" value="' + mapEsc(o.hairText) + '" placeholder="직접 입력 (예: 잔머리 포인트, 7:3 가르마)" enterkeyhint="done">' +
+        '</div>' +
+        '<div class="ofield">' +
+          '<label class="ofield-lab">액세서리 · 생화</label>' +
+          '<input class="field oinput" type="text" data-f="acc" value="' + mapEsc(o.acc) + '" placeholder="예: 롱 베일, 티아라, 생화 화관, 비녀" enterkeyhint="done">' +
+        '</div>' +
+        '<div class="ofield">' +
+          '<label class="ofield-lab">변형 · 현장 메모</label>' +
+          '<textarea class="field oinput" data-f="varMemo" placeholder="예: 출장 2번째 컷에서 포니테일 변형, 잔머리 포인트">' + mapEsc(o.varMemo) + '</textarea>' +
+        '</div>' +
+        '<button type="button" class="odone' + (o.done ? " on" : "") + '" data-act="done" aria-pressed="' + (o.done ? "true" : "false") + '"><span class="tick">✓</span>현장 진행 완료</button>' +
+      '</article>';
+    }).join("");
+    var count = $("olistCount");
+    if(count) count.textContent = st.outfits.length + " LOOKS";
+    updateMapProgress();
+  }
+  function updateMapProgress(){
+    var st = mpCur();
+    var total = st.outfits.length;
+    var done = st.outfits.filter(function(o){ return !!o.done; }).length;
+    if($("mapProgDone")) $("mapProgDone").textContent = done;
+    if($("mapProgTotal")) $("mapProgTotal").textContent = total;
+    if($("mapProgFill")) $("mapProgFill").style.width = (total ? (done / total * 100) : 0) + "%";
+  }
+
+  /* ---------- render: board view (DOM) ---------- */
+  function mpBuildMapData(){
+    var m = MP_MODES[mapMode], st = mpCur();
+    var people = [];
+    function hasContent(p, fields){
+      if(!p) return false;
+      for(var i = 0; i < fields.length; i++) if(p[fields[i]] && String(p[fields[i]]).trim()) return true;
+      return mpPhotoCount(p.photos) > 0;
+    }
+    var b = mapPeople.bride, g = mapPeople.groom;
+    if(hasContent(b, ["name","hairState","memo"])){
+      people.push({role:"신부", name:(b.name || "").trim(), rows:[
+        {k:"현재 모발 상태", v:(b.hairState || "").trim()},
+        {k:"D-7 컷 · 컬러 메모", v:(b.memo || "").trim()}
+      ], photos:b.photos});
+    }
+    if(hasContent(g, ["name","hairState","memo","direction"])){
+      people.push({role:"신랑", name:(g.name || "").trim(), rows:[
+        {k:"현재 헤어 상태", v:(g.hairState || "").trim()},
+        {k:"D-7 컷 (필수) 메모", v:(g.memo || "").trim()},
+        {k:"스타일 방향", v:(g.direction || "").trim()}
+      ], photos:g.photos});
+    }
+    (mapPeople.parents || []).forEach(function(p){
+      if(!hasContent(p, ["name","outfit","direction"])) return;
+      people.push({role:(p.relation || "혼주"), name:(p.name || "").trim(), rows:[
+        {k:"의상 (한복 · 드레스 · 수트 색감)", v:(p.outfit || "").trim()},
+        {k:"헤어 · 메이크업 방향", v:(p.direction || "").trim()}
+      ], photos:p.photos});
+    });
+    var d7 = m.d7.map(function(it){ return {label:it.label, done:!!st.d7[it.id]}; });
+    var outfits = st.outfits.map(function(o, i){
+      return {
+        num:pad2(i + 1), name:(o.name || "").trim(), mood:o.mood,
+        hair:mpHairDisplay(o), acc:(o.acc || "").trim(), varMemo:(o.varMemo || "").trim(), done:!!o.done,
+        photos:o.photos || {outfit:mpNewPhotos(), hair:mpNewPhotos()}
+      };
+    });
+    return {
+      modeFull:m.full, modeEn:m.en, modeShort:m.short, modeLabel:m.label,
+      name:(st.name || "").trim(), date:st.date, depart:st.depart.slice(), venue:(st.venue || "").trim(),
+      d7:d7, people:people, outfits:outfits
+    };
+  }
+  function mpBoardTilesHtml(photos){
+    var angs = MP_ANGLES.filter(function(k){ return photos && photos[k]; });
+    if(!angs.length) return '<div class="b-tiles n1"><div class="b-empty">사진 없음</div></div>';
+    return '<div class="b-tiles n' + angs.length + '">' + angs.map(function(k){
+      var v = photos[k];
+      var isUrl = /^https?:\/\//i.test(v);
+      return '<figure class="b-tile"><div class="b-tile-img"><img src="' + mapEsc(v) + '" alt="' + MP_ANGLE_LABEL[k] + ' 사진"' + (isUrl ? ' referrerpolicy="no-referrer"' : '') + ' loading="lazy"></div><figcaption>' + MP_ANGLE_LABEL[k] + '</figcaption></figure>';
+    }).join("") + '</div>';
+  }
+  function mpBoardHtml(){
+    var data = mpBuildMapData();
+    var d7Done = data.d7.filter(function(d){ return d.done; }).length;
+    var h = '<div class="b-top"><span class="b-brand"><i>M</i> MOoN</span><span class="b-tag">WEDDING STYLE MAP</span></div>' +
+      '<div class="b-eyebrow">STYLE MAP · ' + mapEsc(data.modeEn) + '</div>' +
+      '<h2 class="b-title">' + mapEsc(data.modeFull) + '</h2>';
+    var subBits = [];
+    if(data.name) subBits.push(mapEsc(data.name) + " 님");
+    if(/^\d{4}-\d{2}-\d{2}$/.test(data.date)) subBits.push(mapEsc(datePretty(data.date)));
+    if(subBits.length) h += '<p class="b-sub">' + subBits.join(" · ") + '</p>';
+    var metaBits = [];
+    if(data.depart.length) metaBits.push(mapEsc(data.depart.join(" · ")));
+    if(data.venue) metaBits.push(mapEsc(data.venue).replace(/\n/g, "<br>"));
+    if(metaBits.length) h += '<p class="b-meta">' + metaBits.join("<br>") + '</p>';
+
+    if(data.d7.length){
+      h += '<div class="b-d7"><div class="b-d7head"><b>D-7 사전 체크</b><span>' + d7Done + ' / ' + data.d7.length + ' 완료</span></div><ul>' +
+        data.d7.map(function(d){
+          return '<li class="' + (d.done ? "is-done" : "") + '"><i>' + (d.done ? "✓" : "") + '</i><span>' + mapEsc(d.label) + '</span></li>';
+        }).join("") + '</ul></div>';
+    }
+
+    if(data.people.length){
+      h += '<div class="b-sec-head"><span class="b-sec-num">01</span><h3>함께하는 분들</h3><span class="b-sec-sub">신부 · 신랑 · 혼주</span></div><div class="b-people">';
+      data.people.forEach(function(p){
+        h += '<article class="b-person"><div class="b-p-head"><span class="b-role">' + mapEsc(p.role) + '</span>' + (p.name ? '<b>' + mapEsc(p.name) + '</b>' : '') + '</div>';
+        if(mpPhotoCount(p.photos)) h += '<div class="b-p-photos">' + mpBoardTilesHtml(p.photos) + '</div>';
+        var rows = p.rows.filter(function(r){ return r.v; });
+        if(rows.length){
+          h += '<dl class="b-rows">' + rows.map(function(r){ return '<div><dt>' + mapEsc(r.k) + '</dt><dd>' + mapEsc(r.v).replace(/\n/g, "<br>") + '</dd></div>'; }).join("") + '</dl>';
+        }
+        h += '</article>';
+      });
+      h += '</div>';
+    }
+
+    if(data.outfits.length){
+      h += '<div class="b-sec-head"><span class="b-sec-num">' + (data.people.length ? "02" : "01") + '</span><h3>착장별 스타일 맵</h3><span class="b-sec-sub">' + data.outfits.length + ' LOOKS</span></div>';
+      data.outfits.forEach(function(o){
+        h += '<article class="b-look">' +
+          '<div class="b-look-top"><span class="b-look-num">LOOK ' + o.num + '</span>' + (o.done ? '<span class="b-done">현장 진행 완료</span>' : '') + '</div>' +
+          '<h4>' + mapEsc(o.name || ("착장 " + o.num)) + '</h4>' +
+          '<div class="b-compare">' +
+            '<div class="b-side"><div class="b-side-cap">의상 · 스튜디오</div>' + mpBoardTilesHtml(o.photos.outfit) + '</div>' +
+            '<div class="b-side"><div class="b-side-cap">참고 헤어 · 메이크업</div>' + mpBoardTilesHtml(o.photos.hair) + '</div>' +
+          '</div>';
+        var rows = [
+          {k:"무드", v:o.mood}, {k:"헤어", v:o.hair}, {k:"액세서리 · 생화", v:o.acc}, {k:"변형 · 현장 메모", v:o.varMemo}
+        ].filter(function(r){ return r.v; });
+        if(rows.length){
+          h += '<dl class="b-rows">' + rows.map(function(r){ return '<div><dt>' + mapEsc(r.k) + '</dt><dd>' + mapEsc(r.v).replace(/\n/g, "<br>") + '</dd></div>'; }).join("") + '</dl>';
+        }
+        h += '</article>';
+      });
+    } else {
+      h += '<p class="b-empty-note">아직 착장 카드가 없어요. 편집 화면에서 착장을 추가해 주세요.</p>';
+    }
+    h += '<div class="b-foot"><span>MOoN · WEDDING STYLE MAP</span><span>사진은 기기 안에서만 보관 · 처리됩니다</span></div>';
+    return h;
+  }
+  function renderBoard(){
+    var el = $("mapBoard");
+    if(el) el.innerHTML = mpBoardHtml();
+  }
+  function mpSetMapView(view){
+    activeMapView = (view === "board") ? "board" : "edit";
+    $("mapEditView").hidden = activeMapView !== "edit";
+    $("mapBoardView").hidden = activeMapView !== "board";
+    Array.prototype.forEach.call(document.querySelectorAll("#mapViewSwitch .vsw"), function(b){
+      var on = b.getAttribute("data-mapview") === activeMapView;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if(activeMapView === "board") renderBoard();
+    window.scrollTo({top: 0, behavior: "auto"});
+  }
+
+  function renderMapAll(){
+    renderMapModeBar();
+    renderPeople();
+    renderMapInfo();
+    renderD7();
+    renderOutfits();
+    updateMapProgress();
+    if(activeMapView === "board") renderBoard();
+  }
+
+  /* ---------- photo sheet ---------- */
+  function openPhotoSheet(target){
+    psTarget = target;
+    $("psTitle").textContent = mpSheetTitle(target);
+    $("psDesc").textContent = mpSheetDesc(target);
+    $("psPin").href = mpPinterestUrl(target);
+    var val = mpGetTargetValue(target);
+    $("psUrl").value = /^https?:\/\//i.test(val) ? val : "";
+    renderPsPrev();
+    $("photoSheet").classList.add("on");
+    $("photoSheet").setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function closePhotoSheet(){
+    $("photoSheet").classList.remove("on");
+    $("photoSheet").setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    psTarget = null;
+  }
+  function renderPsPrev(){
+    var wrap = $("psPrev");
+    var val = psTarget ? mpGetTargetValue(psTarget) : "";
+    var del = $("psDel");
+    if(val){
+      wrap.innerHTML = '<img id="psPrevImg" alt="선택한 사진 미리보기">';
+      var img = $("psPrevImg");
+      var isUrl = /^https?:\/\//i.test(val);
+      if(isUrl) img.setAttribute("referrerpolicy", "no-referrer");
+      img.onerror = function(){
+        wrap.innerHTML = '<div class="ps-none">사진을 불러오지 못했어요.<br>주소를 확인하거나 다른 사진으로 바꿔 주세요.</div>';
+      };
+      img.src = val;
+      del.hidden = false;
+    } else {
+      wrap.innerHTML = '<div class="ps-none">아직 사진이 없어요.<br>사진첩 · 카메라 · 인터넷 이미지 링크 중 편한 방법으로 담아 보세요.</div>';
+      del.hidden = true;
+    }
+  }
+  function mpApplyToTarget(val, msg){
+    if(!psTarget) return;
+    mpSetTargetValue(psTarget, val);
+    renderOutfits();
+    renderPeople();
+    if(activeMapView === "board") renderBoard();
+    renderPsPrev();
+    mapPersist();
+    if(msg) toast(msg);
+  }
+  function mpTestUrlImage(url){
+    return new Promise(function(resolve){
+      var done = false;
+      var img = new Image();
+      var timer = setTimeout(function(){ if(!done){ done = true; resolve(false); } }, 9000);
+      try{ img.referrerPolicy = "no-referrer"; }catch(e){}
+      img.onload = function(){ if(done) return; done = true; clearTimeout(timer); resolve(true); };
+      img.onerror = function(){ if(done) return; done = true; clearTimeout(timer); resolve(false); };
+      img.src = url;
+    });
+  }
+  function mpApplyUrl(){
+    if(!psTarget) return;
+    var url = ($("psUrl").value || "").trim();
+    if(!url){ toast("이미지 주소(URL)를 붙여넣어 주세요"); $("psUrl").focus(); return; }
+    if(!/^https:\/\/\S+$/i.test(url)){
+      toast("https:// 로 시작하는 이미지 주소를 붙여넣어 주세요");
+      $("psUrl").focus();
+      return;
+    }
+    var btn = $("psApply");
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = "확인 중…";
+    mpTestUrlImage(url).then(function(ok){
+      btn.disabled = false; btn.textContent = label;
+      if(!ok){ toast("이미지를 불러오지 못했어요. 이미지 주소인지 확인해 주세요"); return; }
+      var cur = psTarget;
+      mpApplyToTarget(url, "링크 이미지를 담았어요");
+      if(cur) $("psUrl").value = url;
+    });
+  }
+  $("psAlbum").addEventListener("click", function(){ var f = $("psFileAlbum"); f.value = ""; f.click(); });
+  $("psCam").addEventListener("click", function(){ var f = $("psFileCam"); f.value = ""; f.click(); });
+  function mpOnSheetFile(input){
+    var files = Array.prototype.slice.call(input.files || []);
+    if(!files.length || !psTarget) return;
+    compressMapPhoto(files[0]).then(function(dataUrl){
+      mpApplyToTarget(dataUrl, "사진을 담았어요");
+    }).catch(function(){
+      toast("사진을 불러오지 못했어요. 다른 사진으로 시도해 주세요");
+    });
+  }
+  $("psFileAlbum").addEventListener("change", function(){ mpOnSheetFile(this); });
+  $("psFileCam").addEventListener("change", function(){ mpOnSheetFile(this); });
+  $("psApply").addEventListener("click", mpApplyUrl);
+  $("psUrl").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); mpApplyUrl(); } });
+  $("psDel").addEventListener("click", function(){ mpApplyToTarget("", "사진을 뺐어요"); });
+  $("photoSheet").addEventListener("click", function(e){
+    if(e.target.hasAttribute && e.target.hasAttribute("data-pclose")) closePhotoSheet();
+  });
+
+  /* ---------- confirm modal ---------- */
+  var confirmOnOk = null;
+  function openConfirm(opts){
+    confirmOnOk = opts.onOk || null;
+    $("confirmTitle").textContent = opts.title || "";
+    $("confirmText").textContent = opts.text || "";
+    $("confirmOk").textContent = opts.okLabel || "확인";
+    $("confirmWrap").classList.add("on");
+    $("confirmWrap").setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeConfirm(){
+    $("confirmWrap").classList.remove("on");
+    $("confirmWrap").setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    confirmOnOk = null;
+  }
+  $("confirmCancel").addEventListener("click", closeConfirm);
+  $("confirmOk").addEventListener("click", function(){
+    var fn = confirmOnOk;
+    closeConfirm();
+    if(fn) fn();
+  });
+  $("confirmWrap").addEventListener("click", function(e){
+    if(e.target.hasAttribute && e.target.hasAttribute("data-cclose")) closeConfirm();
+  });
+
+  /* ---------- map events ---------- */
+  $("mapModes").addEventListener("click", function(e){
+    var btn = e.target.closest(".mode");
+    if(!btn) return;
+    var key = btn.getAttribute("data-mode");
+    if(!MP_MODES[key] || key === mapMode) return;
+    mapPersist();
+    mapMode = key;
+    if(key === "parents") mpOpen.parents = true;
+    try{ localStorage.setItem(MAP_KEY + "_mode", mapMode); }catch(err){}
+    renderMapAll();
+    mapPersist();
+  });
+
+  $("infoToggle").addEventListener("click", function(){
+    var card = $("mapInfoCard");
+    var col = card.classList.toggle("is-collapsed");
+    this.setAttribute("aria-expanded", col ? "false" : "true");
+    $("infoCaret").textContent = col ? "펼치기" : "접기";
+  });
+
+  $("mapName").addEventListener("input", function(){ mpCur().name = this.value; mapSave(); if(activeMapView === "board") renderBoard(); });
+  $("mapVenue").addEventListener("input", function(){ mpCur().venue = this.value; mapSave(); });
+  $("mapDate").addEventListener("input", function(){ mpCur().date = this.value; mapSave(); });
+  $("mapDate").addEventListener("change", function(){ mpCur().date = this.value; mapSave(); });
+  $("mapDepart").addEventListener("click", function(e){
+    var chip = e.target.closest(".chip");
+    if(!chip) return;
+    var val = chip.getAttribute("data-value");
+    var st = mpCur();
+    var idx = st.depart.indexOf(val);
+    if(idx > -1){ st.depart.splice(idx, 1); chip.classList.remove("on"); }
+    else { st.depart.push(val); chip.classList.add("on"); }
+    mapSave();
+  });
+  $("d7List").addEventListener("click", function(e){
+    var item = e.target.closest(".d7item");
+    if(!item) return;
+    var id = item.getAttribute("data-d7");
+    var st = mpCur();
+    if(st.d7[id]) delete st.d7[id]; else st.d7[id] = true;
+    item.classList.toggle("on", !!st.d7[id]);
+    item.setAttribute("aria-pressed", st.d7[id] ? "true" : "false");
+    updateD7Count();
+    mapSave();
+  });
+
+  $("peopleList").addEventListener("input", function(e){
+    var t = e.target;
+    var card = t.closest ? t.closest(".pcard") : null;
+    if(!card) return;
+    var pkey = card.getAttribute("data-pkey");
+    var p = mpPersonByKey(pkey);
+    if(!p) return;
+    var f = t.getAttribute("data-pf");
+    if(!f) return;
+    p[f] = t.value;
+    if(f === "name"){
+      var title = card.querySelector(".pcard-title");
+      if(title){
+        var ph = pkey === "bride" ? "이름 · 현재 상태" : (pkey === "groom" ? "이름 · 현재 헤어" : ((p.relation || "혼주") + " 이름"));
+        title.textContent = t.value.trim() || ph;
+        title.classList.toggle("is-empty", !t.value.trim());
+      }
+    }
+    mapSave();
+  });
+  $("peopleList").addEventListener("click", function(e){
+    var toggle = e.target.closest("[data-ptoggle]");
+    if(toggle){
+      var key = toggle.getAttribute("data-ptoggle");
+      mpOpen[key] = !mpOpen[key];
+      renderPeople();
+      return;
+    }
+    var extra = e.target.closest("[data-pextra]");
+    if(extra){
+      var cardE = extra.closest(".pcard");
+      if(!cardE) return;
+      var pkE = cardE.getAttribute("data-pkey");
+      mpExtraOpen[pkE] = !mpExtraOpen[pkE];
+      renderPeople();
+      return;
+    }
+    var xbtn = e.target.closest("[data-pdel]");
+    if(xbtn){
+      var cardD = xbtn.closest(".pcard");
+      var pkD = cardD.getAttribute("data-pkey");
+      var pD = mpPersonByKey(pkD);
+      openConfirm({
+        title: "혼주 카드를 삭제할까요?",
+        text: ((pD && pD.relation) || "혼주") + " 카드에 담은 사진과 메모가 함께 지워지고 되돌릴 수 없어요.",
+        okLabel: "삭제",
+        onOk: function(){
+          mapPeople.parents = mapPeople.parents.filter(function(x){ return "parent:" + x.id !== pkD; });
+          delete mpOpen[pkD]; delete mpExtraOpen[pkD];
+          renderPeople(); mapPersist(); toast("카드를 삭제했어요");
+        }
+      });
+      return;
+    }
+    var rel = e.target.closest("[data-prel]");
+    if(rel){
+      var cardR = rel.closest(".pcard");
+      var pR = mpPersonByKey(cardR.getAttribute("data-pkey"));
+      if(pR){ pR.relation = rel.getAttribute("data-prel"); renderPeople(); mapPersist(); }
+      return;
+    }
+    var add = e.target.closest("[data-paddrel]");
+    if(add){ mpAddParent(add.getAttribute("data-paddrel")); return; }
+    var angle = e.target.closest(".angle");
+    if(angle){
+      var cardA = angle.closest(".pcard");
+      if(!cardA) return;
+      openPhotoSheet({type:"person", pkey:cardA.getAttribute("data-pkey"), angle:angle.getAttribute("data-angle")});
+    }
+  });
+
+  $("outfitList").addEventListener("input", function(e){
+    var t = e.target;
+    var card = t.closest ? t.closest(".ocard") : null;
+    if(!card) return;
+    var o = mpFindOutfit(card.getAttribute("data-id"));
+    if(!o) return;
+    if(t.classList.contains("oname")){ o.name = t.value; mapSave(); return; }
+    var f = t.getAttribute("data-f");
+    if(f === "hairText"){ o.hairText = t.value; mapSave(); }
+    else if(f === "acc"){ o.acc = t.value; mapSave(); }
+    else if(f === "varMemo"){ o.varMemo = t.value; mapSave(); }
+  });
+  $("outfitList").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-act], [data-mchip], .angle");
+    if(!btn) return;
+    var card = btn.closest(".ocard");
+    if(!card) return;
+    var id = card.getAttribute("data-id");
+    var o = mpFindOutfit(id);
+    if(!o) return;
+
+    if(btn.classList.contains("angle")){
+      var grp = btn.closest("[data-pgroup]");
+      openPhotoSheet({type:"outfit", oid:id, group:(grp ? grp.getAttribute("data-pgroup") : "outfit"), angle:btn.getAttribute("data-angle")});
+      return;
+    }
+    var mchip = btn.getAttribute("data-mchip");
+    if(mchip){
+      var val = btn.getAttribute("data-value");
+      if(mchip === "mood"){
+        var already = o.mood === val;
+        o.mood = already ? "" : val;
+        Array.prototype.forEach.call(card.querySelectorAll('[data-mgroup="mood"] .chip'), function(c){
+          c.classList.toggle("on", c === btn && !already);
+        });
+      } else if(mchip === "hair"){
+        var idx = o.hair.indexOf(val);
+        if(idx > -1){ o.hair.splice(idx, 1); btn.classList.remove("on"); }
+        else { o.hair.push(val); btn.classList.add("on"); }
+      }
+      mapSave();
+      return;
+    }
+    var act = btn.getAttribute("data-act");
+    if(act === "done"){
+      o.done = !o.done;
+      btn.classList.toggle("on", o.done);
+      btn.setAttribute("aria-pressed", o.done ? "true" : "false");
+      mapSave(); updateMapProgress();
+    } else if(act === "up" || act === "down"){
+      var i = mpFindOutfitIndex(id);
+      var j = act === "up" ? i - 1 : i + 1;
+      var arr = mpCur().outfits;
+      if(i < 0 || j < 0 || j >= arr.length) return;
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      renderOutfits(); mapPersist();
+    } else if(act === "del"){
+      openConfirm({
+        title: "착장 카드를 삭제할까요?",
+        text: "이 착장에 담은 사진과 메모가 함께 지워지고 되돌릴 수 없어요.",
+        okLabel: "삭제",
+        onOk: function(){
+          var k = mpFindOutfitIndex(id);
+          if(k < 0) return;
+          mpCur().outfits.splice(k, 1);
+          renderOutfits(); mapPersist();
+          toast("착장 카드를 삭제했어요");
+        }
+      });
+    }
+  });
+  $("outfitAdd").addEventListener("click", function(){
+    var st = mpCur();
+    st.outfits.push(mpNewOutfit(""));
+    renderOutfits(); mapPersist();
+    var cards = $("outfitList").querySelectorAll(".ocard");
+    if(cards.length){
+      var last = cards[cards.length - 1];
+      try{ last.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
+      var nm = last.querySelector(".oname");
+      if(nm) setTimeout(function(){ try{ nm.focus(); }catch(e){} }, 260);
+    }
+  });
+  $("mapReset").addEventListener("click", function(){
+    var m = MP_MODES[mapMode];
+    openConfirm({
+      title: "스타일 맵을 초기화할까요?",
+      text: "‘" + m.full + "’ 모드에 담은 사진·메모·체크가 모두 지워지고 처음 상태로 돌아가요. 되돌릴 수 없어요.",
+      okLabel: "초기화",
+      onOk: function(){
+        mapStates[mapMode] = mpDefaultModeState(mapMode);
+        renderMapAll(); mapPersist();
+        toast("스타일 맵을 초기화했어요");
+      }
+    });
+  });
+  $("mapViewSwitch").addEventListener("click", function(e){
+    var b = e.target.closest(".vsw");
+    if(b) mpSetMapView(b.getAttribute("data-mapview"));
+  });
+  if($("mapBoardBtn")) $("mapBoardBtn").addEventListener("click", function(){ mpSetMapView("board"); });
+  if($("mapBoardEditBack")) $("mapBoardEditBack").addEventListener("click", function(){ mpSetMapView("edit"); });
+
+  /* ---------- PNG: canvas layout ---------- */
+  function wrapCanvasText(ctx, text, maxWidth){
+    var out = [];
+    String(text == null ? "" : text).split(/\n/).forEach(function(par){
+      par = par.replace(/\r/g, "").trim();
+      if(!par) return;
+      var words = par.split(/\s+/);
+      var line = "";
+      words.forEach(function(w){
+        if(!w) return;
+        var test = line ? (line + " " + w) : w;
+        if(ctx.measureText(test).width <= maxWidth){ line = test; return; }
+        if(line){
+          if(/^[·,.\-—–)\]」』”’!?%]/.test(w)){
+            var parts = line.split(" ");
+            var last = parts.pop();
+            if(parts.length){ out.push(parts.join(" ")); line = last + " " + w; }
+            else { out.push(line); line = w; }
+          } else {
+            out.push(line); line = w;
+          }
+        } else { line = w; }
+        while(ctx.measureText(line).width > maxWidth && line.length > 1){
+          var cut = line.length - 1;
+          while(cut > 1 && ctx.measureText(line.slice(0, cut)).width > maxWidth) cut--;
+          out.push(line.slice(0, cut));
+          line = line.slice(cut);
+        }
+      });
+      if(line) out.push(line);
+    });
+    return out.length ? out : [""];
+  }
+  function mpLoadCanvasImage(src){
+    return new Promise(function(resolve){
+      if(!src){ resolve(null); return; }
+      if(/^https?:\/\//i.test(src)){
+        var settled = false;
+        var img = new Image();
+        try{ img.crossOrigin = "anonymous"; }catch(e){}
+        try{ img.referrerPolicy = "no-referrer"; }catch(e2){}
+        var timer = setTimeout(function(){ if(!settled){ settled = true; resolve({img:null, url:src}); } }, 9000);
+        img.onload = function(){ if(settled) return; settled = true; clearTimeout(timer); resolve({img:img, url:null}); };
+        img.onerror = function(){ if(settled) return; settled = true; clearTimeout(timer); resolve({img:null, url:src}); };
+        img.src = src;
+        return;
+      }
+      loadImage(src).then(function(img){
+        if(img) resolve({img:img, url:null}); else resolve(null);
+      });
+    });
+  }
+  function mpResolvePhotos(photos){
+    var res = {};
+    var tasks = MP_ANGLES.map(function(k){
+      var src = photos ? (photos[k] || "") : "";
+      if(!src) return Promise.resolve();
+      return mpLoadCanvasImage(src).then(function(r){ if(r) res[k] = r; });
+    });
+    return Promise.all(tasks).then(function(){ return res; });
+  }
+  function drawContain(ctx, img, x, y, w, h){
+    var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    if(!iw || !ih) return;
+    var scale = Math.min(w / iw, h / ih);
+    var dw = iw * scale, dh = ih * scale;
+    var dx = x + (w - dw) / 2, dy = y + (h - dh) / 2;
+    ctx.drawImage(img, dx, dy, dw, dh);
+  }
+  function buildStyleMapOps(ctx, data){
+    var W = 1080, pad = 72, innerW = W - pad * 2;
+    var ops = [];
+    var corsMissing = 0;
+    function addText(str, x, y, font, color, opt){
+      opt = opt || {};
+      ops.push({t:"text", str:String(str), x:x, y:y, font:font, color:color, align:opt.align || "left", base:opt.base || "alphabetic", ls:opt.ls || 0});
+    }
+    function addRect(x, y, w, h, fill, r, stroke, lw){
+      ops.push({t:"rect", x:x, y:y, w:w, h:h, fill:fill, r:r || 0, stroke:stroke || "", lw:lw || 0});
+    }
+    function addLine(x1, y1, x2, y2, color, lw){
+      ops.push({t:"line", x1:x1, y1:y1, x2:x2, y2:y2, color:color, lw:lw || 2});
+    }
+    function addCircle(x, y, r, stroke, lw, fill){
+      ops.push({t:"circle", x:x, y:y, r:r, stroke:stroke || "", lw:lw || 2, fill:fill || ""});
+    }
+    function addImage(img, x, y, w, h, r){
+      ops.push({t:"image", img:img, x:x, y:y, w:w, h:h, r:r || 0});
+    }
+    function drawTextBlock(text, x, firstBaseline, font, color, lineH, maxW){
+      ctx.font = font;
+      var lines = maxW ? wrapCanvasText(ctx, text, maxW) : String(text).split("\n");
+      lines.forEach(function(ln, i){ addText(ln, x, firstBaseline + i * lineH, font, color); });
+      return firstBaseline + (lines.length - 1) * lineH;
+    }
+    function drawPhotoTile(res, x, yy, w, h, cap){
+      if(res && res.img){
+        addRect(x, yy, w, h, "#EFEBE4", 16, "#DDD7CC", 2);
+        addImage(res.img, x, yy, w, h, 16);
+      } else if(res && res.url){
+        corsMissing++;
+        addRect(x, yy, w, h, "#F3EFE8", 16, "#DDD7CC", 2);
+        var host = "외부 링크";
+        try{ host = new URL(res.url).hostname.replace(/^www\./, ""); }catch(e){}
+        var fs = Math.max(13, Math.min(21, Math.round(w / 10)));
+        var lns = [];
+        function pushLines(str, font, color){
+          ctx.font = font;
+          wrapCanvasText(ctx, str, Math.max(40, w - 14)).forEach(function(t){ lns.push({t:t, font:font, color:color}); });
+        }
+        pushLines("외부 링크 이미지", "600 " + fs + "px " + FONT_SANS, "#6E5A45");
+        pushLines(host, "600 " + fs + "px " + FONT_SANS, "#A07E5C");
+        pushLines("스크린샷 저장 후 업로드 시 이미지 포함", fs + "px " + FONT_SANS, "#8B857D");
+        var lh = Math.round(fs * 1.45);
+        var totalH = lns.length * lh;
+        var startY = yy + h / 2 - totalH / 2 + lh * 0.8;
+        lns.forEach(function(l, i){ addText(l.t, x + w / 2, startY + i * lh, l.font, l.color, {align:"center"}); });
+      } else {
+        addRect(x, yy, w, h, "#EFEBE4", 16, "#E0DAD0", 2);
+        addText("사진 없음", x + w / 2, yy + h / 2, "22px " + FONT_SANS, "#B5AFA6", {align:"center", base:"middle"});
+        return;
+      }
+      addText(cap, x + w / 2, yy + h + 26, "600 21px " + FONT_SANS, "#8B857D", {align:"center"});
+    }
+    function tileMetrics(width, height){
+      var angs = MP_ANGLES.filter(function(k){ return !!(height && height[k]); });
+      var n = angs.length;
+      if(!n) return {angs:[], n:0, tw:0, th:0};
+      var gap = 10, tw, th;
+      if(n === 1){ tw = width; th = Math.round(width * 1.05); }
+      else if(n === 2){ tw = Math.floor((width - gap) / 2); th = Math.round(tw * 1.25); }
+      else { tw = Math.floor((width - gap * 2) / 3); th = Math.round(tw * 1.25); }
+      return {angs:angs, n:n, tw:tw, th:th, gap:gap};
+    }
+
+    /* ---- top bar ---- */
+    var hy = 100;
+    addCircle(pad + 26, hy, 26, "#1E1D1B", 2);
+    addText("M", pad + 26, hy + 2, "42px " + FONT_SERIF, "#1E1D1B", {align:"center", base:"middle"});
+    addText("MOoN", pad + 72, hy + 1, "34px " + FONT_SERIF, "#1E1D1B", {base:"middle"});
+    addText("WEDDING STYLE MAP", W - pad, hy + 1, "22px " + FONT_SERIF, "#8B857D", {align:"right", base:"middle", ls:3});
+    addLine(pad, 152, W - pad, 152, "#A07E5C", 2);
+
+    /* ---- title ---- */
+    var y = 152 + 62;
+    addText("STYLE MAP  ·  " + data.modeEn, pad, y, "600 24px " + FONT_SANS, "#A07E5C", {ls:3});
+    y += 66;
+    y = drawTextBlock(data.modeFull, pad, y, "700 54px " + FONT_SANS, "#1E1D1B", 66, innerW);
+    var subBits = [];
+    if(data.name) subBits.push(data.name + " 님");
+    if(data.date && /^\d{4}-\d{2}-\d{2}$/.test(data.date)) subBits.push(datePretty(data.date));
+    if(subBits.length){
+      y += 52;
+      addText(subBits.join("  ·  "), pad, y, "600 34px " + FONT_SANS, "#A07E5C");
+    }
+    if(data.depart.length){
+      y += 46;
+      addText(data.depart.join("  ·  "), pad, y, "600 26px " + FONT_SANS, "#6E5A45");
+    }
+    if(data.venue){
+      y += 42;
+      y = drawTextBlock(data.venue, pad, y, "26px " + FONT_SANS, "#8B857D", 40, innerW);
+    }
+
+    /* ---- D-7 box ---- */
+    var d7Done = data.d7.filter(function(d){ return d.done; }).length;
+    if(data.d7.length){
+      var boxPadX = 34, boxTop = 36;
+      var circleX = pad + boxPadX + 15;
+      var textX = pad + boxPadX + 15 + 15 + 20;
+      var textMaxW = (W - pad - boxPadX) - textX;
+      ctx.font = "26px " + FONT_SANS;
+      var d7Rows = data.d7.map(function(it){
+        return {done:it.done, lines:wrapCanvasText(ctx, it.label, textMaxW)};
+      });
+      var rowsH = 0;
+      d7Rows.forEach(function(r){ rowsH += r.lines.length * 38 + 16; });
+      rowsH -= 16;
+      var boxH = boxTop + 46 + 20 + rowsH + 34;
+      var boxY = y + 46;
+      addRect(pad, boxY, innerW, boxH, "#FFFFFF", 24, "#E5E0D6", 2);
+      addText("D-7 사전 체크", pad + boxPadX, boxY + boxTop + 28, "600 30px " + FONT_SANS, "#1E1D1B");
+      addText(d7Done + " / " + data.d7.length + " 완료", W - pad - boxPadX, boxY + boxTop + 28, "600 26px " + FONT_SANS, d7Done === data.d7.length ? "#A07E5C" : "#8B857D", {align:"right"});
+      var ry = boxY + boxTop + 46 + 20;
+      d7Rows.forEach(function(r){
+        var baseY = ry + 27;
+        var ccy = baseY - 9;
+        addCircle(circleX, ccy, 15, r.done ? "#A07E5C" : "#D9D4CB", 2, r.done ? "#A07E5C" : "");
+        if(r.done) ops.push({t:"check", x:circleX, y:ccy, color:"#FFFFFF", lw:3});
+        r.lines.forEach(function(ln, idx){
+          addText(ln, textX, baseY + idx * 38, "26px " + FONT_SANS, r.done ? "#8B857D" : "#1E1D1B");
+        });
+        ry += r.lines.length * 38 + 16;
+      });
+      y = boxY + boxH;
+    }
+
+    /* ---- 1단: people ---- */
+    var secNum = 1;
+    if(data.people.length){
+      y += 62;
+      addText("함께하는 분들", pad, y, "700 38px " + FONT_SANS, "#1E1D1B");
+      addText("신부 · 신랑 · 혼주", W - pad, y, "24px " + FONT_SERIF, "#8B857D", {align:"right"});
+      addLine(pad, y + 24, W - pad, y + 24, "#D9D4CB", 2);
+      y += 24;
+
+      data.people.forEach(function(p){
+        y += 18;
+        var cardPad = 26;
+        var met = tileMetrics(316, p.resolved);
+        var photoW = met.n ? (met.n === 3 ? 340 : 316) : 0;
+        var photoBlockH = met.n ? (met.th + 34) : 0;
+        var textX = pad + cardPad + (met.n ? photoW + 26 : 0);
+        var textMaxW = (W - pad - cardPad) - textX;
+        var roleFont = "600 23px " + FONT_SANS;
+        ctx.font = roleFont;
+        var roleW = ctx.measureText(p.role).width + 34;
+        ctx.font = "700 36px " + FONT_SANS;
+        var nameLines = p.name ? wrapCanvasText(ctx, p.name, textMaxW) : [];
+        var rowBlocks = [];
+        ctx.font = "25px " + FONT_SANS;
+        p.rows.forEach(function(r){
+          if(r.v) rowBlocks.push({k:r.k, lines:wrapCanvasText(ctx, r.v, textMaxW)});
+        });
+        var textH = 40 + 14 + (nameLines.length ? (nameLines.length * 46 + 10) : 0);
+        rowBlocks.forEach(function(b){ textH += 34 + b.lines.length * 36 + 12; });
+        var contentH = Math.max(photoBlockH, textH);
+        var cardH = cardPad * 2 + contentH;
+        var cy0 = y;
+        addRect(pad, cy0, innerW, cardH, "#FFFFFF", 24, "#E5E0D6", 2);
+        if(met.n){
+          var px0 = pad + cardPad, py0 = cy0 + cardPad;
+          met.angs.forEach(function(k, idx){
+            drawPhotoTile(p.resolved[k], px0 + idx * (met.tw + met.gap), py0, met.tw, met.th, MP_ANGLE_LABEL[k]);
+          });
+        }
+        var top = cy0 + cardPad;
+        addRect(textX, top, roleW, 40, "#EFE7DC", 20);
+        addText(p.role, textX + 17, top + 27, roleFont, "#8A6544");
+        var cur = top + 40 + 14;
+        if(nameLines.length){
+          nameLines.forEach(function(ln, i){ addText(ln, textX, cur + 30 + i * 46, "700 36px " + FONT_SANS, "#1E1D1B"); });
+          cur += nameLines.length * 46 + 10;
+        }
+        rowBlocks.forEach(function(b){
+          addText(b.k, textX, cur + 22, "600 21px " + FONT_SANS, "#A07E5C");
+          cur += 34;
+          b.lines.forEach(function(ln, i){ addText(ln, textX, cur + 26 + i * 36, "25px " + FONT_SANS, "#1E1D1B"); });
+          cur += b.lines.length * 36 + 12;
+        });
+        y = cy0 + cardH;
+      });
+      secNum = 2;
+    }
+
+    /* ---- 2단: outfits ---- */
+    if(data.outfits.length){
+      y += 64;
+      addText("착장별 스타일 맵", pad, y, "700 38px " + FONT_SANS, "#1E1D1B");
+      addText(data.outfits.length + " LOOKS", W - pad, y, "24px " + FONT_SERIF, "#8B857D", {align:"right"});
+      addLine(pad, y + 24, W - pad, y + 24, "#D9D4CB", 2);
+      y += 24;
+    }
+    var colGap = 20, colW = Math.floor((innerW - colGap) / 2);
+    data.outfits.forEach(function(o, i){
+      y += 48;
+      var top = y;
+      addText("LOOK " + pad2(i + 1), pad, top, "600 22px " + FONT_SANS, "#A07E5C", {ls:4});
+      if(o.done){
+        var bw = 196, bh = 46;
+        addRect(W - pad - bw, top - 32, bw, bh, "#EFE7DC", 23);
+        addText("현장 진행 완료", W - pad - bw / 2, top - 32 + 24, "600 22px " + FONT_SANS, "#8A6544", {align:"center", base:"middle"});
+      }
+      y += 56;
+      y = drawTextBlock(o.name || ("착장 " + pad2(i + 1)), pad, y, "700 42px " + FONT_SANS, "#1E1D1B", 54, innerW - (o.done ? 215 : 0));
+      y += 46;
+      var gTop = y;
+      var metL = tileMetrics(colW, o.resolvedOutfit);
+      var metR = tileMetrics(colW, o.resolvedHair);
+      var hL = 24 + (metL.n ? (metL.th + 34) : 240);
+      var hR = 24 + (metR.n ? (metR.th + 34) : 240);
+      addText("의상 · 스튜디오", pad, gTop, "600 24px " + FONT_SANS, "#A07E5C");
+      addText("참고 헤어 · 메이크업", pad + colW + colGap, gTop, "600 24px " + FONT_SANS, "#A07E5C");
+      function drawGroup(met, resolved, x){
+        var tTop = gTop + 24;
+        if(!met.n){
+          addRect(x, tTop, colW, 240, "#EFEBE4", 18, "#E0DAD0", 2);
+          addText("사진 없음", x + colW / 2, tTop + 120, "24px " + FONT_SANS, "#B5AFA6", {align:"center", base:"middle"});
+          return;
+        }
+        met.angs.forEach(function(k, idx){
+          drawPhotoTile(resolved[k], x + idx * (met.tw + met.gap), tTop, met.tw, met.th, MP_ANGLE_LABEL[k]);
+        });
+      }
+      drawGroup(metL, o.resolvedOutfit, pad);
+      drawGroup(metR, o.resolvedHair, pad + colW + colGap);
+      y = gTop + Math.max(hL, hR) + 10;
+      var rows = [
+        {k:"무드", v:o.mood}, {k:"헤어", v:o.hair}, {k:"액세서리 · 생화", v:o.acc}, {k:"변형 · 현장 메모", v:o.varMemo}
+      ];
+      var rowFirst = true;
+      rows.forEach(function(rw){
+        if(!rw.v) return;
+        y += rowFirst ? 50 : 52;
+        rowFirst = false;
+        addText(rw.k, pad + 4, y, "600 23px " + FONT_SANS, "#A07E5C");
+        y = drawTextBlock(rw.v, pad + 206, y, "600 28px " + FONT_SANS, "#1E1D1B", 42, innerW - 206);
+      });
+      y += 52;
+      if(i < data.outfits.length - 1){
+        addLine(pad, y - 26, W - pad, y - 26, "#E7E4DE", 2);
+      }
+    });
+    if(!data.outfits.length){
+      y += 70;
+      addText("아직 착장 카드가 없어요", pad, y, "600 32px " + FONT_SANS, "#8B857D");
+    }
+    if(corsMissing){
+      y += 50;
+      y = drawTextBlock("안내 · 외부 링크 이미지 " + corsMissing + "장은 보안(CORS) 때문에 PNG에 담지 못했어요. 이미지를 길게 눌러 스크린샷으로 저장한 뒤 업로드하면 선명하게 포함됩니다.", pad, y, "22px " + FONT_SANS, "#8B857D", 34, innerW);
+    }
+
+    /* ---- footer ---- */
+    var H = Math.ceil(y + 116);
+    addLine(pad, H - 104, W - pad, H - 104, "#E7E4DE", 2);
+    addText("MOoN · WEDDING STYLE MAP", pad, H - 58, "20px " + FONT_SERIF, "#8B857D", {ls:2});
+    addText("사진은 기기 안에서만 보관 · 처리됩니다", W - pad, H - 58, "21px " + FONT_SANS, "#8B857D", {align:"right"});
+    return {ops:ops, height:Math.max(900, H)};
+  }
+  function renderStyleMapOps(canvas, layout){
+    canvas.width = 1080; canvas.height = layout.height;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#F6F5F1"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    layout.ops.forEach(function(op){
+      if(op.t === "rect"){
+        ctx.save();
+        ctx.beginPath();
+        if(op.r && ctx.roundRect) ctx.roundRect(op.x, op.y, op.w, op.h, op.r);
+        else ctx.rect(op.x, op.y, op.w, op.h);
+        if(op.fill){ ctx.fillStyle = op.fill; ctx.fill(); }
+        if(op.stroke){ ctx.strokeStyle = op.stroke; ctx.lineWidth = op.lw || 1; ctx.stroke(); }
+        ctx.restore();
+      } else if(op.t === "line"){
+        ctx.save(); ctx.strokeStyle = op.color; ctx.lineWidth = op.lw; ctx.beginPath();
+        ctx.moveTo(op.x1, op.y1); ctx.lineTo(op.x2, op.y2); ctx.stroke(); ctx.restore();
+      } else if(op.t === "circle"){
+        ctx.save(); ctx.beginPath(); ctx.arc(op.x, op.y, op.r, 0, Math.PI * 2);
+        if(op.fill){ ctx.fillStyle = op.fill; ctx.fill(); }
+        if(op.stroke){ ctx.strokeStyle = op.stroke; ctx.lineWidth = op.lw; ctx.stroke(); }
+        ctx.restore();
+      } else if(op.t === "check"){
+        ctx.save(); ctx.strokeStyle = op.color; ctx.lineWidth = op.lw; ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.beginPath(); ctx.moveTo(op.x - 7, op.y + 1); ctx.lineTo(op.x - 2, op.y + 6); ctx.lineTo(op.x + 7, op.y - 5); ctx.stroke(); ctx.restore();
+      } else if(op.t === "image"){
+        ctx.save(); ctx.beginPath();
+        if(op.r && ctx.roundRect) ctx.roundRect(op.x, op.y, op.w, op.h, op.r);
+        else ctx.rect(op.x, op.y, op.w, op.h);
+        ctx.clip();
+        ctx.fillStyle = "#EFEBE4"; ctx.fillRect(op.x, op.y, op.w, op.h);
+        drawContain(ctx, op.img, op.x, op.y, op.w, op.h);
+        ctx.restore();
+      } else if(op.t === "text"){
+        ctx.save();
+        ctx.font = op.font; ctx.fillStyle = op.color;
+        ctx.textAlign = op.align; ctx.textBaseline = op.base;
+        if("letterSpacing" in ctx) ctx.letterSpacing = (op.ls || 0) + "px";
+        ctx.fillText(op.str, op.x, op.y);
+        ctx.restore();
+      }
+    });
+  }
+  function canvasToBlobPng(canvas){
+    return new Promise(function(resolve){
+      if(canvas.toBlob){
+        canvas.toBlob(function(blob){
+          if(blob){ resolve(blob); return; }
+          resolve(dataUrlToBlob(canvas.toDataURL("image/png")));
+        }, "image/png");
+      } else {
+        resolve(dataUrlToBlob(canvas.toDataURL("image/png")));
+      }
+    });
+  }
+  function dataUrlToBlob(dataUrl){
+    try{
+      var parts = dataUrl.split(",");
+      var mime = (parts[0].match(/:(.*?);/) || [0, "image/png"])[1];
+      var bin = atob(parts[1]);
+      var arr = new Uint8Array(bin.length);
+      for(var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], {type:mime});
+    }catch(e){ return null; }
+  }
+  function isIOSDevice(){
+    var ua = navigator.userAgent || "";
+    return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  async function buildStyleMapPng(){
+    var data = mpBuildMapData();
+    var peopleOut = [];
+    for(var i = 0; i < data.people.length; i++){
+      var p = data.people[i];
+      var pr = await mpResolvePhotos(p.photos);
+      peopleOut.push({role:p.role, name:p.name, rows:p.rows, resolved:pr});
+    }
+    var outfitsOut = [];
+    for(var j = 0; j < data.outfits.length; j++){
+      var o = data.outfits[j];
+      var ro = await mpResolvePhotos(o.photos.outfit);
+      var rh = await mpResolvePhotos(o.photos.hair);
+      outfitsOut.push({name:o.name, mood:o.mood, hair:o.hair, acc:o.acc, varMemo:o.varMemo, done:o.done, resolvedOutfit:ro, resolvedHair:rh});
+    }
+    var layoutData = {
+      modeFull:data.modeFull, modeEn:data.modeEn, name:data.name, date:data.date,
+      depart:data.depart, venue:data.venue, d7:data.d7, people:peopleOut, outfits:outfitsOut
+    };
+    var measureCtx = document.createElement("canvas").getContext("2d");
+    var layout = buildStyleMapOps(measureCtx, layoutData);
+    var canvas = document.createElement("canvas");
+    renderStyleMapOps(canvas, layout);
+    var blob = await canvasToBlobPng(canvas);
+    return {blob:blob, name:"MOoN_스타일맵_" + MP_MODES[mapMode].short + "_" + (data.name || "고객") + ".png", width:canvas.width, height:canvas.height};
+  }
+  function downloadBlob(blob, name){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+  }
+  function openMapModal(){
+    $("mapModal").classList.add("on");
+    $("mapModal").setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeMapModal(){
+    $("mapModal").classList.remove("on");
+    $("mapModal").setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+  $("mapModal").addEventListener("click", function(e){
+    if(e.target.hasAttribute && e.target.hasAttribute("data-mclose")) closeMapModal();
+  });
+  $("mapShare").addEventListener("click", function(){
+    if(!mapPng.blob) return;
+    var file = null;
+    try{ file = new File([mapPng.blob], mapPng.name, {type:"image/png"}); }catch(e){}
+    if(file && navigator.share){
+      navigator.share({files:[file], title:"MOoN 웨딩 스타일 맵"}).catch(function(){});
+    }
+  });
+  async function saveStyleMapPng(){
+    if(mapBusy) return;
+    mapBusy = true;
+    var btns = Array.prototype.slice.call(document.querySelectorAll("[data-map-save]"));
+    var labels = btns.map(function(b){ return b.innerHTML; });
+    btns.forEach(function(b){ b.disabled = true; b.textContent = "스타일 맵 이미지 만드는 중…"; });
+    try{
+      var out = await buildStyleMapPng();
+      if(!out.blob){ toast("이미지를 만들지 못했어요. 다시 시도해 주세요"); return; }
+      if(mapPng.url){ try{ URL.revokeObjectURL(mapPng.url); }catch(e){} mapPng.url = ""; }
+      mapPng.blob = out.blob; mapPng.name = out.name; mapPng.url = URL.createObjectURL(out.blob);
+      $("mapModalImg").src = mapPng.url;
+      var ios = isIOSDevice();
+      $("mapModalHint").textContent = ios
+        ? "아래 이미지를 길게 눌러 ‘사진에 저장’을 선택하면 카카오톡으로 보내기 좋아요."
+        : "스타일 맵 보드가 만들어졌어요. 이미지가 자동으로 다운로드되며, 아래 버튼으로 다시 저장할 수도 있어요.";
+      $("mapIosTip").hidden = !ios;
+      var dl = $("mapDownload");
+      dl.href = mapPng.url;
+      dl.setAttribute("download", mapPng.name);
+      var shareBtn = $("mapShare");
+      var file = null;
+      try{ file = new File([mapPng.blob], mapPng.name, {type:"image/png"}); }catch(e){}
+      var canShare = false;
+      try{ canShare = !!(file && navigator.canShare && navigator.canShare({files:[file]})); }catch(e2){ canShare = false; }
+      shareBtn.hidden = !canShare;
+      openMapModal();
+      if(!ios){
+        downloadBlob(mapPng.blob, mapPng.name);
+        toast("스타일 맵 이미지를 저장했어요");
+      }
+    } catch(err){
+      toast("이미지를 만들지 못했어요. 다시 시도해 주세요");
+    } finally {
+      mapBusy = false;
+      btns.forEach(function(b, i){ b.disabled = false; b.innerHTML = labels[i]; });
+    }
+  }
+  document.querySelectorAll("[data-map-save]").forEach(function(b){
+    b.addEventListener("click", saveStyleMapPng);
+  });
+
+  /* ---------- print ---------- */
+  function printStyleMap(){
+    var ps = $("printSheet");
+    ps.innerHTML = '<div class="board board--print">' + mpBoardHtml() + '</div>';
+    var imgs = Array.prototype.slice.call(ps.querySelectorAll("img"));
+    var waits = imgs.map(function(img){
+      if(img.complete) return Promise.resolve();
+      return new Promise(function(resolve){ img.onload = img.onerror = resolve; });
+    });
+    Promise.all(waits).then(function(){
+      setTimeout(function(){ try{ window.print(); }catch(e){} }, 80);
+    });
+  }
+  document.querySelectorAll("[data-map-print]").forEach(function(b){
+    b.addEventListener("click", printStyleMap);
+  });
+
+  /* ---------- tabs & header ---------- */
+  var HEADER_COPY = {
+    check: {edition:"Wedding Check", h1:'웨딩 <em>사전 체크</em>',
+      lede:'본식 · 촬영 전에 원하시는 분위기와 스타일을<br>미리 알려 주시면, 당일을 더 편하게 준비할 수 있어요.',
+      meta:"2026 · WEDDING STYLING NOTE"},
+    map: {edition:"Style Map", h1:'웨딩 <em>스타일 맵</em>',
+      lede:'의상 · 스튜디오 사진과 원하는 헤어 · 메이크업을<br>착장별로 정리해, 당일을 한눈에 맞춰 드려요.',
+      meta:"2026 · WEDDING STYLE MAP"}
+  };
+  function applyHeader(tab){
+    var c = HEADER_COPY[tab] || HEADER_COPY.check;
+    var ed = document.querySelector(".head .edition");
+    var h1 = document.querySelector(".head h1");
+    var lede = document.querySelector(".head .lede");
+    var meta = document.querySelector(".head .meta");
+    if(ed) ed.textContent = c.edition;
+    if(h1) h1.innerHTML = c.h1;
+    if(lede) lede.innerHTML = c.lede;
+    if(meta) meta.textContent = c.meta;
+  }
+  function switchTab(tab){
+    if(VIEW.active) return;
+    if(tab !== "map") tab = "check";
+    activeTab = tab;
+    document.body.classList.toggle("is-map", tab === "map");
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs .tab"), function(t){
+      var on = t.getAttribute("data-tab") === tab;
+      t.classList.toggle("on", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    applyHeader(tab);
+    $("form").hidden = tab === "map";
+    $("mapPanel").hidden = tab !== "map";
+    $("mapBar").hidden = tab !== "map";
+    $("foot").hidden = tab === "map";
+    $("designerNote").hidden = tab === "map" || !(DESIGNER.msg || DESIGNER.role || DESIGNER.date);
+    if(tab === "map"){
+      $("bar").style.display = "none";
+    } else if(!document.body.classList.contains("is-done")){
+      $("bar").style.display = "";
+    }
+    try{
+      var base = location.href.split("#")[0];
+      if(history.replaceState) history.replaceState(null, "", base + (tab === "map" ? "#map" : ""));
+    }catch(e){}
+    window.scrollTo({top:0, behavior:"auto"});
+  }
+  document.querySelectorAll("#tabs .tab").forEach(function(t){
+    t.addEventListener("click", function(){ switchTab(t.getAttribute("data-tab")); });
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key !== "Escape") return;
+    if($("confirmWrap").classList.contains("on")) closeConfirm();
+    else if($("photoSheet").classList.contains("on")) closePhotoSheet();
+    else if($("mapModal").classList.contains("on")) closeMapModal();
+  });
+  function initMap(){
+    mapLoad();
+    renderMapAll();
+    var wantMap = (location.hash === "#map") || params.get("tab") === "map";
+    if(wantMap && !VIEW.active) switchTab("map");
+    window.addEventListener("pagehide", function(){
+      try{ if(mapSaveTimer) mapPersist(); }catch(e){}
+    });
+  }
+
   /* ---------- init ---------- */
   initFromParams();
   renderDesignerPreview();
   renumber();
   updateProgress();
   renderPhotos();
+  initMap();
 })();
 </script>
 </body>
