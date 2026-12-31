@@ -741,7 +741,7 @@ textarea.mp-field{min-height:72px;line-height:1.6;}
 .modal-wrap{position:fixed;inset:0;z-index:92;display:none;}
 .modal-wrap.on{display:block;}
 .msheet{
-  position:absolute;left:0;right:0;bottom:0;max-height:94vh;overflow-y:auto;
+  position:absolute;left:0;right:0;bottom:0;max-width:600px;margin:0 auto;max-height:94vh;overflow-y:auto;
   background:var(--paper);border-radius:22px 22px 0 0;
   padding:10px 20px calc(24px + env(safe-area-inset-bottom));
   box-shadow:0 -12px 40px rgba(30,29,27,.18);
@@ -3366,7 +3366,7 @@ textarea.mp-field{min-height:72px;line-height:1.6;}
     return '<div class="b-tiles n' + angs.length + '">' + angs.map(function(k){
       var v = photos[k];
       var isUrl = /^https?:\/\//i.test(v);
-      return '<figure class="b-tile"><div class="b-tile-img"><img src="' + mapEsc(v) + '" alt="' + MP_ANGLE_LABEL[k] + ' 사진"' + (isUrl ? ' referrerpolicy="no-referrer"' : '') + ' loading="lazy"></div><figcaption>' + MP_ANGLE_LABEL[k] + '</figcaption></figure>';
+      return '<figure class="b-tile"><div class="b-tile-img"><img src="' + mapEsc(v) + '" alt="' + MP_ANGLE_LABEL[k] + ' 사진"' + (isUrl ? ' referrerpolicy="no-referrer"' : '') + '></div><figcaption>' + MP_ANGLE_LABEL[k] + '</figcaption></figure>';
     }).join("") + '</div>';
   }
   function mpBoardHtml(){
@@ -4305,8 +4305,9 @@ textarea.mp-field{min-height:72px;line-height:1.6;}
       if(img.complete) return Promise.resolve();
       return new Promise(function(resolve){ img.onload = img.onerror = resolve; });
     });
-    Promise.all(waits).then(function(){
-      setTimeout(function(){ try{ window.print(); }catch(e){} }, 80);
+    var timeout = new Promise(function(resolve){ setTimeout(resolve, 1800); });
+    Promise.race([Promise.all(waits), timeout]).then(function(){
+      setTimeout(function(){ try{ window.print(); }catch(e){} }, 120);
     });
   }
   document.querySelectorAll("[data-map-print]").forEach(function(b){
